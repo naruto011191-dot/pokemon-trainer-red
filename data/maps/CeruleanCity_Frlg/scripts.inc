@@ -534,3 +534,79 @@ CeruleanCity_Text_GymSign::
 	.string "LEADER: MISTY\l"
 	.string "The Tomboyish Mermaid!$"
 
+CeruleanCity_EventScript_BulbasaurGirl::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_CERULEAN_BULBASAUR, CeruleanCity_EventScript_BulbasaurGirlAfterGift
+    goto_if_unset FLAG_DEFEATED_MISTY, CeruleanCity_EventScript_BulbasaurGirlBeforeMisty
+    msgbox CeruleanCity_Text_BulbasaurOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, CeruleanCity_EventScript_BulbasaurGirlDecline
+
+    bufferspeciesname STR_VAR_1, SPECIES_BULBASAUR
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_BULBASAUR
+    givemon SPECIES_BULBASAUR, 10
+
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, CeruleanCity_EventScript_BulbasaurReceived
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, CeruleanCity_EventScript_BulbasaurReceivedPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+CeruleanCity_EventScript_BulbasaurGirlBeforeMisty::
+    msgbox CeruleanCity_Text_BulbasaurBeforeMisty, MSGBOX_DEFAULT
+    release
+    end
+
+CeruleanCity_EventScript_BulbasaurGirlDecline::
+    msgbox CeruleanCity_Text_BulbasaurDecline, MSGBOX_DEFAULT
+    release
+    end
+
+CeruleanCity_EventScript_BulbasaurReceived::
+    setflag FLAG_GOT_CERULEAN_BULBASAUR
+    removeobject LOCALID_CERULEAN_BULBASAUR
+    playfanfare MUS_OBTAIN_ITEM
+    message CeruleanCity_Text_ReceivedBulbasaur
+    waitmessage
+    waitfanfare
+    msgbox CeruleanCity_Text_BulbasaurTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+CeruleanCity_EventScript_BulbasaurReceivedPC::
+    setflag FLAG_GOT_CERULEAN_BULBASAUR
+    removeobject LOCALID_CERULEAN_BULBASAUR
+    playfanfare MUS_OBTAIN_ITEM
+    message CeruleanCity_Text_ReceivedBulbasaur
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    msgbox CeruleanCity_Text_BulbasaurTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+CeruleanCity_EventScript_BulbasaurGirlAfterGift::
+    msgbox CeruleanCity_Text_BulbasaurTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+CeruleanCity_Text_BulbasaurBeforeMisty:
+    .string "This BULBASAUR needs a strong\n"
+    .string "and dependable TRAINER.\p"
+    .string "I'd like to see what you're capable\n"
+    .string "of first.$"
+
+CeruleanCity_Text_BulbasaurOffer:
+    .string "I heard you defeated MISTY!\p"
+    .string "I think BULBASAUR would be happy\n"
+    .string "traveling with you.\p"
+    .string "Will you take care of BULBASAUR?$"
+
+CeruleanCity_Text_BulbasaurDecline:
+    .string "That's okay.\n"
+    .string "Come back if you change your mind.$"
+
+CeruleanCity_Text_ReceivedBulbasaur:
+    .string "{PLAYER} received the {STR_VAR_1}!$"
+
+CeruleanCity_Text_BulbasaurTakeCare:
+    .string "Please take good care of BULBASAUR!$"
