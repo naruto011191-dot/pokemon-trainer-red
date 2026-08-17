@@ -128,3 +128,68 @@ Route25_Text_AreYouHereAlone::
 	.string "If you're out at CERULEAN's cape…\n"
 	.string "Well, it should be as a couple.$"
 
+Route25_EventScript_CharmanderBoy::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_ROUTE25_CHARMANDER, Route25_EventScript_CharmanderBoyAfterGift
+    msgbox Route25_Text_CharmanderOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, Route25_EventScript_CharmanderBoyDecline
+
+    bufferspeciesname STR_VAR_1, SPECIES_CHARMANDER
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHARMANDER
+    givemon SPECIES_CHARMANDER, 10
+
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Route25_EventScript_CharmanderReceived
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Route25_EventScript_CharmanderReceivedPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+Route25_EventScript_CharmanderBoyDecline::
+    msgbox Route25_Text_CharmanderDecline, MSGBOX_DEFAULT
+    release
+    end
+
+Route25_EventScript_CharmanderReceived::
+    setflag FLAG_GOT_ROUTE25_CHARMANDER
+    removeobject LOCALID_ROUTE25_CHARMANDER
+    playfanfare MUS_OBTAIN_ITEM
+    message Route25_Text_ReceivedCharmander
+    waitmessage
+    waitfanfare
+    msgbox Route25_Text_CharmanderTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+Route25_EventScript_CharmanderReceivedPC::
+    setflag FLAG_GOT_ROUTE25_CHARMANDER
+    removeobject LOCALID_ROUTE25_CHARMANDER
+    playfanfare MUS_OBTAIN_ITEM
+    message Route25_Text_ReceivedCharmander
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    msgbox Route25_Text_CharmanderTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+Route25_EventScript_CharmanderBoyAfterGift::
+    msgbox Route25_Text_CharmanderTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+Route25_Text_CharmanderOffer::
+    .string "This CHARMANDER needs a new TRAINER.\p"
+    .string "I haven't been able to give it the\n"
+    .string "care it deserves.\p"
+    .string "Will you take care of CHARMANDER?$"
+
+Route25_Text_CharmanderDecline::
+    .string "I understand...\n"
+    .string "Maybe someone else can care for it.$"
+
+Route25_Text_ReceivedCharmander::
+    .string "{PLAYER} received CHARMANDER!$"
+
+Route25_Text_CharmanderTakeCare::
+    .string "Please take good care of CHARMANDER.$"
+

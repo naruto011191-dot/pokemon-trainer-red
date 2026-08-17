@@ -3,7 +3,6 @@
   "name": "Route25_Frlg",
   "layout": "LAYOUT_ROUTE25",
   "music": "MUS_RG_ROUTE24",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_ROUTE_25",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -203,6 +202,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route25_EventScript_Man",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_CHARMANDER_BOY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "x": 53,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route25_EventScript_CharmanderBoy",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "(4 + OBJ_EVENT_MON)",
+      "x": 53,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_GOT_ROUTE25_CHARMANDER",
+      "local_id": "LOCALID_ROUTE25_CHARMANDER"
     }
   ],
   "warp_events": [
@@ -214,9 +243,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -266,5 +293,6 @@
       "quantity": 1,
       "underfoot": false
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }
