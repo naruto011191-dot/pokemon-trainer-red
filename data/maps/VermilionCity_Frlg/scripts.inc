@@ -394,3 +394,80 @@ VermilionCity_Text_Route2AideHasPackageForYou::
 	.string "If you're in the ROUTE 2 area,\n"
 	.string "please look for him.$"
 
+VermilionCity_EventScript_JennySquirtle::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_VERMILION_SQUIRTLE, VermilionCity_EventScript_JennySquirtleAfterGift
+    goto_if_unset FLAG_DEFEATED_LT_SURGE, VermilionCity_EventScript_JennySquirtleBeforeSurge
+    msgbox VermilionCity_Text_JennySquirtleOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, VermilionCity_EventScript_JennySquirtleDecline
+
+    bufferspeciesname STR_VAR_1, SPECIES_SQUIRTLE
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SQUIRTLE
+    givemon SPECIES_SQUIRTLE, 10
+
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, VermilionCity_EventScript_SquirtleReceived
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, VermilionCity_EventScript_SquirtleReceivedPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+VermilionCity_EventScript_JennySquirtleBeforeSurge::
+    msgbox VermilionCity_Text_JennySquirtleBeforeSurge, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_EventScript_JennySquirtleDecline::
+    msgbox VermilionCity_Text_JennySquirtleDecline, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_EventScript_SquirtleReceived::
+    setflag FLAG_GOT_VERMILION_SQUIRTLE
+    removeobject LOCALID_VERMILION_SQUIRTLE
+    playfanfare MUS_OBTAIN_ITEM
+    message VermilionCity_Text_ReceivedSquirtle
+    waitmessage
+    waitfanfare
+    msgbox VermilionCity_Text_JennySquirtleTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_EventScript_SquirtleReceivedPC::
+    setflag FLAG_GOT_VERMILION_SQUIRTLE
+    removeobject LOCALID_VERMILION_SQUIRTLE
+    playfanfare MUS_OBTAIN_ITEM
+    message VermilionCity_Text_ReceivedSquirtle
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    msgbox VermilionCity_Text_JennySquirtleTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_EventScript_JennySquirtleAfterGift::
+    msgbox VermilionCity_Text_JennySquirtleTakeCare, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_Text_JennySquirtleBeforeSurge::
+    .string "This SQUIRTLE has been causing\n"
+    .string "trouble around town.\p"
+    .string "I need to know you can handle\n"
+    .string "a strong POKEMON first.$"
+
+VermilionCity_Text_JennySquirtleOffer::
+    .string "You defeated LT. SURGE?\p"
+    .string "Then I think you can handle\n"
+    .string "this SQUIRTLE.\p"
+    .string "Will you take care of it?$"
+
+VermilionCity_Text_JennySquirtleDecline::
+    .string "All right.\n"
+    .string "I'll keep looking after it.$"
+
+VermilionCity_Text_ReceivedSquirtle::
+    .string "{PLAYER} received SQUIRTLE!$"
+
+VermilionCity_Text_JennySquirtleTakeCare::
+    .string "Please take good care of SQUIRTLE.$"
+
