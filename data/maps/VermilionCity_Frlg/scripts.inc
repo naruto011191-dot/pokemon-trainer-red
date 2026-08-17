@@ -190,13 +190,19 @@ VermilionCity_EventScript_CheckTicket::
 	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresentTrigger
+	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckPostGamePierAccess
 	msgbox VermilionCity_Text_DoYouHaveATicket
 	goto_if_unset FLAG_GOT_SS_TICKET, VermilionCity_EventScript_DontHaveSSTicket
 	msgbox VermilionCity_Text_FlashedSSTicket
 	setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
 	releaseall
 	end
+
+VermilionCity_EventScript_CheckPostGamePierAccess::
+    goto_if_unset FLAG_SYS_GAME_CLEAR, VermilionCity_EventScript_CheckSeagallopPresentTrigger
+    setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
+    releaseall
+    end
 
 VermilionCity_EventScript_DontHaveSSTicket::
 	msgbox VermilionCity_Text_DontHaveNeededSSTicket
@@ -470,4 +476,3 @@ VermilionCity_Text_ReceivedSquirtle::
 
 VermilionCity_Text_JennySquirtleTakeCare::
     .string "Please take good care of SQUIRTLE.$"
-
