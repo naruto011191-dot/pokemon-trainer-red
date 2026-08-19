@@ -12512,7 +12512,7 @@
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_PIKACHU"
+                "species": "SPECIES_PINECO"
               },
               {
                 "min_level": 6,
@@ -12522,7 +12522,7 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_PIKACHU"
+                "species": "SPECIES_KAKUNA"
               }
             ]
           }
@@ -12581,7 +12581,7 @@
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_KAKUNA"
+                "species": "SPECIES_PINECO"
               },
               {
                 "min_level": 6,
@@ -12591,7 +12591,7 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_PIKACHU"
+                "species": "SPECIES_KAKUNA"
               }
             ]
           }
@@ -12650,7 +12650,7 @@
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_KAKUNA"
+                "species": "SPECIES_PINECO"
               },
               {
                 "min_level": 6,
@@ -12660,7 +12660,7 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_PIKACHU"
+                "species": "SPECIES_KAKUNA"
               }
             ]
           }
@@ -13488,7 +13488,7 @@
               {
                 "min_level": 43,
                 "max_level": 43,
-                "species": "SPECIES_ONIX"
+                "species": "SPECIES_DRILBUR"
               },
               {
                 "min_level": 46,
@@ -13503,7 +13503,7 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_ARBOK"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 44,
@@ -13513,17 +13513,17 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_PIKACHU"
               },
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_EEVEE"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_LARVITAR"
               },
               {
                 "min_level": 46,
@@ -13641,7 +13641,7 @@
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_ARBOK"
+                "species": "SPECIES_GIBLE"
               },
               {
                 "min_level": 46,
@@ -13651,17 +13651,17 @@
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_AXEW"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 48,
                 "max_level": 48,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_DRILBUR"
               },
               {
                 "min_level": 48,
@@ -13779,7 +13779,7 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_ARBOK"
+                "species": "SPECIES_DEINO"
               },
               {
                 "min_level": 44,
@@ -13789,22 +13789,22 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_LARVITAR"
               },
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_GIBLE"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_MACHOKE"
+                "species": "SPECIES_AXEW"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_DRILBUR"
               }
             ]
           }
