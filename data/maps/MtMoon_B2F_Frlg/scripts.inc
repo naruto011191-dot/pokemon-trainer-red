@@ -7,8 +7,27 @@ MtMoon_B2F_OnTransition::
 	end
 
 MtMoon_B2F_EventScript_ShowFossils::
+	goto_if_set FLAG_GOT_DOME_FOSSIL, MtMoon_B2F_EventScript_CheckHelixFossil
+	goto_if_set FLAG_GOT_HELIX_FOSSIL, MtMoon_B2F_EventScript_ShowOnlyDomeFossil
 	clearflag FLAG_HIDE_DOME_FOSSIL
 	clearflag FLAG_HIDE_HELIX_FOSSIL
+	return
+
+MtMoon_B2F_EventScript_CheckHelixFossil::
+	goto_if_set FLAG_GOT_HELIX_FOSSIL, MtMoon_B2F_EventScript_HideBothFossils
+	setflag FLAG_HIDE_DOME_FOSSIL
+	clearflag FLAG_HIDE_HELIX_FOSSIL
+	return
+
+MtMoon_B2F_EventScript_ShowOnlyDomeFossil::
+	clearflag FLAG_HIDE_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
+	return
+
+MtMoon_B2F_EventScript_HideBothFossils::
+	setflag FLAG_HIDE_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
+	setflag FLAG_GOT_FOSSIL_FROM_MT_MOON
 	return
 
 MtMoon_B2F_EventScript_MiguelTrigger::
@@ -58,18 +77,9 @@ MtMoon_B2F_EventScript_DomeFossil::
 	removeobject LOCALID_DOME_FOSSIL
 	giveitem_msg MtMoon_B2F_Text_ObtainedDomeFossil, ITEM_DOME_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
 	closemessage
-	delay 10
-	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToHelixFossil
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MIGUEL
-	textcolor NPC_TEXT_COLOR_MALE
-	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-	message MtMoon_B2F_Text_ThenThisFossilIsMine
-	waitmessage
-	waitfanfare
-	removeobject LOCALID_HELIX_FOSSIL
+	setflag FLAG_HIDE_DOME_FOSSIL
 	setflag FLAG_GOT_DOME_FOSSIL
-	setflag FLAG_GOT_FOSSIL_FROM_MT_MOON
+	goto_if_set FLAG_GOT_HELIX_FOSSIL, MtMoon_B2F_EventScript_CompletedBothFossils
 	release
 	end
 
@@ -88,17 +98,15 @@ MtMoon_B2F_EventScript_HelixFossil::
 	removeobject LOCALID_HELIX_FOSSIL
 	giveitem_msg MtMoon_B2F_Text_ObtainedHelixFossil, ITEM_HELIX_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
 	closemessage
-	delay 10
-	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToDomeFossil
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MIGUEL
-	textcolor NPC_TEXT_COLOR_MALE
-	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-	message MtMoon_B2F_Text_ThenThisFossilIsMine
-	waitmessage
-	waitfanfare
-	removeobject LOCALID_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
 	setflag FLAG_GOT_HELIX_FOSSIL
+	goto_if_set FLAG_GOT_DOME_FOSSIL, MtMoon_B2F_EventScript_CompletedBothFossils
+	release
+	end
+
+MtMoon_B2F_EventScript_CompletedBothFossils::
+	setflag FLAG_HIDE_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
 	setflag FLAG_GOT_FOSSIL_FROM_MT_MOON
 	release
 	end
@@ -143,8 +151,8 @@ MtMoon_B2F_Text_MiguelDefeat::
 	.string "I'll share!$"
 
 MtMoon_B2F_Text_WellEachTakeAFossil::
-	.string "We'll each take a fossil!\n"
-	.string "No being greedy!$"
+	.string "You beat me fair and square!\n"
+	.string "Go ahead, take both fossils!$"
 
 MtMoon_B2F_Text_ThenThisFossilIsMine::
 	.string "All right.\n"
