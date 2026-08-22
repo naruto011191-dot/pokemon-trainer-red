@@ -1,0 +1,54 @@
+POKEMON TRAINER RED - CHECKPOINT TITLE DEFENSE V1
+=================================================
+
+STATO: FUNZIONANTE E TESTATO IN GIOCO
+
+Sistema Title Defense:
+- La Champions Room gestisce il post-Elite Four come difesa del titolo.
+- Il testo del rivale è stato lasciato nella versione "Difendi il titolo", ed è considerato corretto.
+- Title Defense seleziona casualmente uno sfidante.
+- Dopo 5 vittorie viene aggiunto il pool HARD.
+- Lo stesso sfidante non viene selezionato immediatamente due volte.
+- Il trainer selezionato viene usato realmente nella battaglia.
+- Il testo di intro/defeat/farewell è attualmente placeholder "Defend your title!" per gli sfidanti.
+- Il sistema è stato compilato e testato realmente.
+
+Grafica fuori battaglia:
+- Champions Room:
+  data/maps/PokemonLeague_ChampionsRoom_Frlg/map.json
+- L'object event del rivale usa:
+  "graphics_id": "OBJ_EVENT_GFX_VAR_0"
+- NON modificare direttamente events.inc: è generato automaticamente da map.json.
+- TitleDefense_SelectChallenger() imposta:
+  VAR_OBJ_GFX_ID_0
+  con objectGfxId dello sfidante selezionato.
+- Il sistema dinamico della grafica è stato TESTATO IN GIOCO e funziona.
+
+Nota:
+- Attualmente trainer e sprite possono non corrispondere semanticamente.
+  Esempio verificato: è stato selezionato Elias (Psychic), mentre il vecchio sistema
+  mostrava un altro personaggio.
+- Questo NON è considerato un bug per la V1.
+- La randomizzazione trainer/grafica è accettata per ora.
+- In futuro si può creare una corrispondenza precisa trainer -> sprite -> identità.
+
+File principali:
+- src/title_defense.c
+- include/title_defense.h
+- data/specials.inc
+- data/maps/PokemonLeague_ChampionsRoom_Frlg/scripts.inc
+- data/maps/PokemonLeague_ChampionsRoom_Frlg/map.json
+
+Build verificata:
+make firered -j$(nproc)
+
+RISULTATO:
+- compilazione riuscita
+- pokefirered.gba generata
+- test in gioco riuscito
+- grafica dinamica fuori battaglia funzionante
+
+PROSSIMO PASSO:
+Non modificare ancora il sistema Title Defense.
+Ripartire da questo checkpoint per eventuali rifiniture grafiche,
+testi e corrispondenza trainer/sprite.
