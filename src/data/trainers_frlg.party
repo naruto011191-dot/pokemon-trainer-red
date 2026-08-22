@@ -13603,181 +13603,229 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 
 === TRAINER_CHAMPION_REMATCH_SQUIRTLE ===
-Name: TERRY
-Class: Champion Frlg
-Pic: Champion Rival Frlg
+Name: ADRIAN
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
 Gender: Male
-Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Music: Intense
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
-Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
+Staraptor
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
 - Earthquake
-- Counter
-- Rock Tomb
+- Protect
+- U-turn
+- Swords Dance
 
-Alakazam
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Shadow Ball
-- Calm Mind
-- Reflect
-
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
+Gastrodon @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Storm Drain
 - Earthquake
-- Thunderbolt
-- Aerial Ace
+- Protect
+- U-turn
+- Swords Dance
 
-Arcanine
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Extreme Speed
-- Overheat
-- Aerial Ace
-- Iron Tail
-
-Exeggutor
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Psychic
-- Sleep Powder
-- Light Screen
-
-Blastoise @ Sitrus Berry
+Arcanine @ Leftovers
 Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Ice Beam
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Intimidate
 - Earthquake
-- Rain Dance
+- Protect
+- U-turn
+- Swords Dance
+
+Jolteon
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Volt Absorb
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scizor
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Technician
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Krookodile @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
 
 === TRAINER_CHAMPION_REMATCH_BULBASAUR ===
-Name: TERRY
-Class: Champion Frlg
-Pic: Champion Rival Frlg
-Gender: Male
-Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Name: NAOMI
+Class: Cooltrainer Frlg
+Pic: Cooltrainer F Frlg
+Gender: Female
+Music: Cool
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
-Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
-- Earthquake
-- Counter
-- Rock Tomb
-
-Alakazam
+Crobat
 Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Shadow Ball
-- Calm Mind
-- Reflect
-
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
 - Earthquake
-- Thunderbolt
-- Aerial Ace
+- Protect
+- U-turn
+- Swords Dance
 
-Gyarados
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Dragon Dance
+Rotom-Wash @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
 - Earthquake
-- Hyper Beam
+- Protect
+- U-turn
+- Swords Dance
 
-Arcanine
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Extreme Speed
-- Overheat
-- Aerial Ace
-- Iron Tail
-
-Venusaur @ Sitrus Berry
+Mienshao @ Leftovers
 Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Solar Beam
-- Sludge Bomb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Regenerator
 - Earthquake
-- Sunny Day
+- Protect
+- U-turn
+- Swords Dance
+
+Gliscor
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Poison Heal
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Noivern
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Infiltrator
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scizor @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Technician
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
 
 === TRAINER_CHAMPION_REMATCH_CHARMANDER ===
-Name: TERRY
-Class: Champion Frlg
-Pic: Champion Rival Frlg
+Name: ELIAS
+Class: Psychic Frlg
+Pic: Psychic M Frlg
 Gender: Male
-Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
-Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
-- Earthquake
-- Counter
-- Rock Tomb
-
-Alakazam
+Slowbro
 Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Shadow Ball
-- Calm Mind
-- Reflect
-
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
-- Earthquake
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Regenerator
 - Thunderbolt
-- Aerial Ace
+- Shadow Ball
+- Protect
+- Calm Mind
 
-Exeggutor
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Psychic
-- Sleep Powder
-- Light Screen
+Gardevoir @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Trace
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
 
-Gyarados
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Dragon Dance
-- Earthquake
-- Hyper Beam
-
-Charizard @ Sitrus Berry
+Hatterene @ Leftovers
 Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fire Blast
-- Dragon Claw
-- Aerial Ace
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Bounce
 - Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Chandelure
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Flash Fire
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Espeon
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Magic Bounce
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Alakazam @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Guard
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
 
 === TRAINER_CUE_BALL_PAXTON ===
 Name: PAXTON
@@ -13795,3 +13843,914 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 Muk
 Level: 39
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_TITLE_DEFENSE_ADRIAN ===
+Name: ADRIAN
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Staraptor
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Gastrodon @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Storm Drain
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Arcanine @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Jolteon
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Volt Absorb
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scizor
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Technician
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Krookodile @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_NAOMI ===
+Name: NAOMI
+Class: Cooltrainer Frlg
+Pic: Cooltrainer F Frlg
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Rotom-Wash @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Mienshao @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Regenerator
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Gliscor
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Poison Heal
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Noivern
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Infiltrator
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scizor @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Technician
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_ELIAS ===
+Name: ELIAS
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Slowbro
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Regenerator
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
+
+Gardevoir @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Trace
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
+
+Hatterene @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Bounce
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Chandelure
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Flash Fire
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Espeon
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Magic Bounce
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Alakazam @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Guard
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_KENJI ===
+Name: KENJI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Hitmontop
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Hawlucha @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Unburden
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Pangoro @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Iron Fist
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Lucario
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Conkeldurr
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Guts
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Gallade @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Steadfast
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_VICTOR ===
+Name: VICTOR
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Magnezone
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Sturdy
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Toxtricity @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Punk Rock
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
+
+Porygon2 @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Download
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Weezing
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Rotom-Heat
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Metagross @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Clear Body
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_ARTHUR ===
+Name: ARTHUR
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Milotic
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Competitive
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Umbreon @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Synchronize
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Skarmory @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sturdy
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Roserade
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Natural Cure
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Flygon
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Tyranitar @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sand Stream
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_MAYA ===
+Name: MAYA
+Class: Crush Girl Frlg
+Pic: Crush Girl Frlg
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Azumarill
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Huge Power
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scrafty @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Cloyster @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Skill Link
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Heracross
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Guts
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Froslass
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Cursed Body
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Kommo-o @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Bulletproof
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
+
+
+=== TRAINER_TITLE_DEFENSE_IRIS ===
+Name: IRIS
+Class: Cooltrainer Frlg
+Pic: Cooltrainer F Frlg
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pelipper
+Level: 73
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Drizzle
+- Thunderbolt
+- Shadow Ball
+- Protect
+- Calm Mind
+
+Ludicolo @ Leftovers
+Level: 74
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Swift Swim
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Ferrothorn @ Leftovers
+Level: 75
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Iron Barbs
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Barraskewda
+Level: 76
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Swift Swim
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Kingdra
+Level: 77
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Swift Swim
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Swampert @ Sitrus Berry
+Level: 79
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Torrent
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_ORION ===
+Name: ORION
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Aerodactyl
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Pressure
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Azelf @ Leftovers
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Bisharp @ Leftovers
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Defiant
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Volcarona
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Flame Body
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Garchomp
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Rough Skin
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Dragonite @ Sitrus Berry
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Multiscale
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_SELENE ===
+Name: SELENE
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Grimmsnarl
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Prankster
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Slowking @ Leftovers
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Regenerator
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Indeedee @ Leftovers
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Psychic Surge
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Hatterene
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Magic Bounce
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Reuniclus
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Magic Guard
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Metagross @ Sitrus Berry
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Clear Body
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_CASSIAN ===
+Name: CASSIAN
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Gliscor
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Poison Heal
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Corviknight @ Leftovers
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Mirror Armor
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Gastrodon @ Leftovers
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Storm Drain
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Clefable
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Magic Guard
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Scizor
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Technician
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Tyranitar @ Sitrus Berry
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sand Stream
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+
+=== TRAINER_TITLE_DEFENSE_NOVA ===
+Name: NOVA
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Rotom-Heat
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Excadrill @ Leftovers
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Mold Breaker
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Hydreigon @ Leftovers
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Volcarona
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Flame Body
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Electivire
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Motor Drive
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance
+
+Magnezone @ Sitrus Berry
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sturdy
+- Earthquake
+- Protect
+- U-turn
+- Swords Dance

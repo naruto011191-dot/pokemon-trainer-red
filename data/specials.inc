@@ -639,3 +639,8 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+def_special TitleDefense_SelectChallenger
+def_special TitleDefense_ShowIntro
+def_special TitleDefense_PrepareBattle
+def_special TitleDefense_ShowFarewell
+def_special TitleDefense_IncrementWins
