@@ -13859,10 +13859,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Intimidate
-- Earthquake
-- Protect
+- Brave Bird
+- Close Combat
 - U-turn
-- Swords Dance
+- Roost
 
 Gastrodon @ Leftovers
 Level: 74
@@ -13870,10 +13870,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Storm Drain
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Earth Power
+- Scald
+- Recover
+- Ice Beam
 
 Arcanine @ Leftovers
 Level: 75
@@ -13881,10 +13881,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Intimidate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
 
 Jolteon
 Level: 76
@@ -13892,10 +13892,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Volt Absorb
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Thunderbolt
+- Volt Switch
+- Shadow Ball
+- Thunder Wave
 
 Scizor
 Level: 77
@@ -13903,10 +13903,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Technician
-- Earthquake
-- Protect
+- Bullet Punch
 - U-turn
 - Swords Dance
+- Roost
 
 Krookodile @ Sitrus Berry
 Level: 79
@@ -13915,10 +13915,9 @@ Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Intimidate
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
-
+- Knock Off
+- Stealth Rock
+- Taunt
 
 === TRAINER_TITLE_DEFENSE_NAOMI ===
 Name: NAOMI
@@ -13935,10 +13934,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Inner Focus
-- Earthquake
-- Protect
+- Brave Bird
+- Cross Poison
 - U-turn
-- Swords Dance
+- Roost
 
 Rotom-Wash @ Leftovers
 Level: 74
@@ -13946,10 +13945,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Levitate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
 
 Mienshao @ Leftovers
 Level: 75
@@ -13957,10 +13956,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Regenerator
-- Earthquake
-- Protect
+- Close Combat
 - U-turn
-- Swords Dance
+- Knock Off
+- Fake Out
 
 Gliscor
 Level: 76
@@ -13969,9 +13968,9 @@ Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Poison Heal
 - Earthquake
+- Roost
+- Toxic
 - Protect
-- U-turn
-- Swords Dance
 
 Noivern
 Level: 77
@@ -13979,10 +13978,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Infiltrator
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Draco Meteor
+- Hurricane
+- Flamethrower
+- Roost
 
 Scizor @ Sitrus Berry
 Level: 79
@@ -13990,10 +13989,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Technician
-- Earthquake
-- Protect
+- Bullet Punch
 - U-turn
 - Swords Dance
+- Roost
 
 
 === TRAINER_TITLE_DEFENSE_ELIAS ===
@@ -14011,9 +14010,9 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Regenerator
-- Thunderbolt
-- Shadow Ball
-- Protect
+- Psychic
+- Scald
+- Slack Off
 - Calm Mind
 
 Gardevoir @ Leftovers
@@ -14022,9 +14021,9 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Trace
+- Psychic
+- Moonblast
 - Thunderbolt
-- Shadow Ball
-- Protect
 - Calm Mind
 
 Hatterene @ Leftovers
@@ -14033,10 +14032,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Magic Bounce
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
 
 Chandelure
 Level: 76
@@ -14044,10 +14043,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Flash Fire
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Will-O-Wisp
 
 Espeon
 Level: 77
@@ -14055,10 +14054,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Magic Bounce
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Calm Mind
 
 Alakazam @ Sitrus Berry
 Level: 79
@@ -14066,10 +14065,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Magic Guard
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
 
 
 === TRAINER_TITLE_DEFENSE_KENJI ===
@@ -14087,10 +14086,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Intimidate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Close Combat
+- Fake Out
+- Sucker Punch
+- Rapid Spin
 
 Hawlucha @ Leftovers
 Level: 74
@@ -14098,10 +14097,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Unburden
-- Earthquake
-- Protect
-- U-turn
+- Acrobatics
+- Close Combat
 - Swords Dance
+- Roost
 
 Pangoro @ Leftovers
 Level: 75
@@ -14109,10 +14108,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Iron Fist
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Drain Punch
+- Knock Off
+- Mach Punch
+- Parting Shot
 
 Lucario
 Level: 76
@@ -14120,9 +14119,9 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Inner Focus
-- Earthquake
-- Protect
-- U-turn
+- Close Combat
+- Meteor Mash
+- Extreme Speed
 - Swords Dance
 
 Conkeldurr
@@ -14131,10 +14130,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Guts
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Drain Punch
+- Mach Punch
+- Knock Off
+- Bulk Up
 
 Gallade @ Sitrus Berry
 Level: 79
@@ -14142,9 +14141,9 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Steadfast
-- Earthquake
-- Protect
-- U-turn
+- Psycho Cut
+- Close Combat
+- Knock Off
 - Swords Dance
 
 
@@ -14163,10 +14162,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Sturdy
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
 
 Toxtricity @ Leftovers
 Level: 74
@@ -14174,10 +14173,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Punk Rock
-- Thunderbolt
-- Shadow Ball
-- Protect
-- Calm Mind
+- Overdrive
+- Sludge Wave
+- Boomburst
+- Volt Switch
 
 Porygon2 @ Leftovers
 Level: 75
@@ -14185,10 +14184,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Download
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Tri Attack
+- Ice Beam
+- Recover
+- Thunder Wave
 
 Weezing
 Level: 76
@@ -14196,10 +14195,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Levitate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+- Pain Split
 
 Rotom-Heat
 Level: 77
@@ -14207,10 +14206,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Levitate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Overheat
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
 
 Metagross @ Sitrus Berry
 Level: 79
@@ -14218,10 +14217,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
 
 
 === TRAINER_TITLE_DEFENSE_ARTHUR ===
@@ -14239,10 +14238,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Competitive
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
 Umbreon @ Leftovers
 Level: 74
@@ -14250,10 +14249,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Synchronize
-- Earthquake
+- Foul Play
+- Wish
 - Protect
-- U-turn
-- Swords Dance
+- Toxic
 
 Skarmory @ Leftovers
 Level: 75
@@ -14261,10 +14260,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Sturdy
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Brave Bird
+- Roost
+- Spikes
+- Whirlwind
 
 Roserade
 Level: 76
@@ -14272,10 +14271,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Natural Cure
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Giga Drain
+- Sludge Bomb
+- Sleep Powder
+- Spikes
 
 Flygon
 Level: 77
@@ -14284,9 +14283,9 @@ Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Levitate
 - Earthquake
-- Protect
+- Dragon Claw
 - U-turn
-- Swords Dance
+- Roost
 
 Tyranitar @ Sitrus Berry
 Level: 79
@@ -14294,10 +14293,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Sand Stream
+- Stone Edge
+- Crunch
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Dragon Dance
 
 
 === TRAINER_TITLE_DEFENSE_MAYA ===
@@ -14315,10 +14314,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Huge Power
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Aqua Jet
+- Play Rough
+- Liquidation
+- Belly Drum
 
 Scrafty @ Leftovers
 Level: 74
@@ -14326,10 +14325,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Intimidate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Drain Punch
+- Knock Off
+- Dragon Dance
+- Ice Punch
 
 Cloyster @ Leftovers
 Level: 75
@@ -14337,10 +14336,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Skill Link
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Icicle Spear
+- Rock Blast
+- Liquidation
+- Shell Smash
 
 Heracross
 Level: 76
@@ -14348,9 +14347,9 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Guts
-- Earthquake
-- Protect
-- U-turn
+- Close Combat
+- Megahorn
+- Knock Off
 - Swords Dance
 
 Froslass
@@ -14359,10 +14358,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Cursed Body
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Ice Beam
+- Shadow Ball
+- Spikes
+- Destiny Bond
 
 Kommo-o @ Sitrus Berry
 Level: 79
@@ -14370,10 +14369,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Bulletproof
-- Thunderbolt
-- Shadow Ball
-- Protect
-- Calm Mind
+- Clanging Scales
+- Flamethrower
+- Aura Sphere
+- Clangorous Soul
 
 
 === TRAINER_TITLE_DEFENSE_IRIS ===
@@ -14391,10 +14390,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Drizzle
-- Thunderbolt
-- Shadow Ball
-- Protect
-- Calm Mind
+- Hurricane
+- Hydro Pump
+- Roost
+- U-turn
 
 Ludicolo @ Leftovers
 Level: 74
@@ -14402,10 +14401,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Swift Swim
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Rain Dance
 
 Ferrothorn @ Leftovers
 Level: 75
@@ -14413,10 +14412,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Iron Barbs
-- Earthquake
+- Power Whip
+- Gyro Ball
+- Leech Seed
 - Protect
-- U-turn
-- Swords Dance
 
 Barraskewda
 Level: 76
@@ -14424,10 +14423,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Swift Swim
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Flip Turn
 
 Kingdra
 Level: 77
@@ -14435,10 +14434,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Swift Swim
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Hydro Pump
+- Draco Meteor
+- Hurricane
+- Ice Beam
 
 Swampert @ Sitrus Berry
 Level: 79
@@ -14446,10 +14445,10 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Torrent
+- Waterfall
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Ice Punch
+- Stealth Rock
 
 
 === TRAINER_TITLE_DEFENSE_ORION ===
@@ -14543,10 +14542,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Prankster
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Spirit Break
+- Thunder Wave
+- Taunt
+- Parting Shot
 
 Slowking @ Leftovers
 Level: 84
@@ -14554,10 +14553,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Regenerator
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Scald
+- Slack Off
+- Future Sight
 
 Indeedee @ Leftovers
 Level: 85
@@ -14565,10 +14564,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Psychic Surge
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
 
 Hatterene
 Level: 86
@@ -14576,10 +14575,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Magic Bounce
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
 
 Reuniclus
 Level: 88
@@ -14587,10 +14586,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Magic Guard
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Calm Mind
 
 Metagross @ Sitrus Berry
 Level: 89
@@ -14598,10 +14597,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
 
 
 === TRAINER_TITLE_DEFENSE_CASSIAN ===
@@ -14620,9 +14619,9 @@ Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Poison Heal
 - Earthquake
+- Roost
+- Toxic
 - Protect
-- U-turn
-- Swords Dance
 
 Corviknight @ Leftovers
 Level: 84
@@ -14630,10 +14629,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Mirror Armor
-- Earthquake
-- Protect
+- Brave Bird
+- Roost
+- Defog
 - U-turn
-- Swords Dance
 
 Gastrodon @ Leftovers
 Level: 85
@@ -14641,10 +14640,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Storm Drain
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Scald
+- Earth Power
+- Recover
+- Ice Beam
 
 Clefable
 Level: 86
@@ -14652,10 +14651,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Magic Guard
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Moonblast
+- Soft-Boiled
+- Thunder Wave
+- Flamethrower
 
 Scizor
 Level: 88
@@ -14663,10 +14662,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Technician
-- Earthquake
-- Protect
+- Bullet Punch
 - U-turn
 - Swords Dance
+- Roost
 
 Tyranitar @ Sitrus Berry
 Level: 89
@@ -14674,10 +14673,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Sand Stream
+- Stone Edge
+- Crunch
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Dragon Dance
 
 
 === TRAINER_TITLE_DEFENSE_NOVA ===
@@ -14695,10 +14694,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Levitate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Thunderbolt
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
 
 Excadrill @ Leftovers
 Level: 84
@@ -14707,9 +14706,9 @@ Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Mold Breaker
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Iron Head
+- Rock Slide
+- Rapid Spin
 
 Hydreigon @ Leftovers
 Level: 85
@@ -14717,10 +14716,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Levitate
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Draco Meteor
+- Dark Pulse
+- Flamethrower
+- Roost
 
 Volcarona
 Level: 86
@@ -14728,10 +14727,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Flame Body
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Fiery Dance
+- Bug Buzz
+- Quiver Dance
+- Roost
 
 Electivire
 Level: 88
@@ -14739,10 +14738,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Motor Drive
+- Wild Charge
+- Ice Punch
 - Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Volt Switch
 
 Magnezone @ Sitrus Berry
 Level: 89
@@ -14750,7 +14749,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Sturdy
-- Earthquake
-- Protect
-- U-turn
-- Swords Dance
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
