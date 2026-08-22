@@ -106,7 +106,13 @@ PokemonLeague_ChampionsRoom_EventScript_Battle::
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_Rematch::
-        goto PokemonLeague_ChampionsRoom_EventScript_RematchSquirtle
+        special TitleDefense_SelectChallenger
+        special TitleDefense_ShowIntro
+        special TitleDefense_PrepareBattle
+        dotrainerbattle
+        special TitleDefense_ShowFarewell
+        special TitleDefense_IncrementWins
+        return
 
 PokemonLeague_ChampionsRoom_EventScript_Intro::
 	msgbox PokemonLeague_ChampionsRoom_Text_Intro
