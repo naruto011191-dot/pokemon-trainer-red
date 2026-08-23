@@ -27486,12 +27486,12 @@
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_SENTRET"
+                "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 48,
@@ -27501,12 +27501,12 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_SENTRET"
+                "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_MEOWTH_GALAR"
+                "species": "SPECIES_SMOLIV"
               },
               {
                 "min_level": 50,
@@ -27521,7 +27521,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 47,
@@ -27531,7 +27531,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 50,
@@ -27555,12 +27555,12 @@
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_SENTRET"
+                "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 48,
@@ -27570,12 +27570,12 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_SENTRET"
+                "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_MEOWTH_GALAR"
+                "species": "SPECIES_SMOLIV"
               },
               {
                 "min_level": 50,
@@ -27590,7 +27590,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 47,
@@ -27600,7 +27600,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NYMBLE"
               },
               {
                 "min_level": 50,
@@ -27624,12 +27624,12 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NACLI"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_CUBONE"
+                "species": "SPECIES_CHARCADET"
               },
               {
                 "min_level": 50,
@@ -27644,7 +27644,7 @@
               {
                 "min_level": 43,
                 "max_level": 43,
-                "species": "SPECIES_MEOWTH_ALOLA"
+                "species": "SPECIES_CAPSAKID"
               },
               {
                 "min_level": 54,
@@ -27659,7 +27659,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_LARVITAR"
+                "species": "SPECIES_RELLOR"
               },
               {
                 "min_level": 49,
@@ -27669,7 +27669,7 @@
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_LARVITAR"
+                "species": "SPECIES_RELLOR"
               },
               {
                 "min_level": 52,
@@ -27723,12 +27723,12 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_NACLI"
               },
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_CUBONE"
+                "species": "SPECIES_CHARCADET"
               },
               {
                 "min_level": 50,
@@ -27743,7 +27743,7 @@
               {
                 "min_level": 43,
                 "max_level": 43,
-                "species": "SPECIES_MEOWTH_ALOLA"
+                "species": "SPECIES_CAPSAKID"
               },
               {
                 "min_level": 54,
@@ -27758,7 +27758,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_LARVITAR"
+                "species": "SPECIES_RELLOR"
               },
               {
                 "min_level": 49,
@@ -27768,7 +27768,7 @@
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_LARVITAR"
+                "species": "SPECIES_RELLOR"
               },
               {
                 "min_level": 52,
