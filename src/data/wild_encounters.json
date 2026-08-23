@@ -20659,42 +20659,47 @@
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN_ALOLA"
+                "species": "SPECIES_RATTATA_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_VILEPLUME"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_RATICATE_ALOLA"
+                "species": "SPECIES_SANDSHREW_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_SANDSLASH_ALOLA"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_VENOMOTH"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_HYPNO"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_EXEGGUTOR_ALOLA"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_RAICHU_ALOLA"
+                "species": "SPECIES_GRAVELER_ALOLA"
+              },
+              {
+                "min_level": 37,
+                "max_level": 37,
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 37,
@@ -20702,19 +20707,14 @@
                 "species": "SPECIES_MUK_ALOLA"
               },
               {
-                "min_level": 37,
-                "max_level": 37,
-                "species": "SPECIES_NINETALES_ALOLA"
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MUK_ALOLA"
-              },
-              {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_NINETALES_ALOLA"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           },
@@ -20813,62 +20813,62 @@
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_RATICATE_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_WEEPINBELL"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_SANDSLASH_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_BELLSPROUT"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_VENONAT"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_DROWZEE"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_EXEGGCUTE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_SLOWPOKE"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_VENOMOTH"
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_HYPNO"
+                "species": "SPECIES_MUK_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_VENOMOTH"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HYPNO"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           },
@@ -24913,62 +24913,62 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_RATTATA_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_ODDISH"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 29,
                 "max_level": 29,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_SANDSHREW_ALOLA"
               },
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_GLOOM"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_VENONAT"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_MUK_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           },
@@ -25067,62 +25067,62 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_RATICATE_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_BELLSPROUT"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 29,
                 "max_level": 29,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_SANDSLASH_ALOLA"
               },
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_WEEPINBELL"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_VENONAT"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_SLOWPOKE"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_MUK_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PIDGEOTTO"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           },
@@ -25221,62 +25221,62 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_RATTATA_ALOLA"
               },
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_SANDSHREW_ALOLA"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MUK_ALOLA"
               },
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           }
@@ -25290,62 +25290,62 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_RATICATE_ALOLA"
               },
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_RAICHU_ALOLA"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_SANDSLASH_ALOLA"
               },
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_VULPIX_ALOLA"
               },
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_DIGLETT_ALOLA"
               },
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_GRIMER_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MUK_ALOLA"
               },
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_DUNSPARCE"
+                "species": "SPECIES_MAROWAK_ALOLA"
               }
             ]
           }
