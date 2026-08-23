@@ -27506,7 +27506,7 @@
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_GALAR"
               },
               {
                 "min_level": 50,
@@ -27526,7 +27526,7 @@
               {
                 "min_level": 47,
                 "max_level": 47,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 15,
@@ -27536,7 +27536,7 @@
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           }
@@ -27575,7 +27575,7 @@
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_GALAR"
               },
               {
                 "min_level": 50,
@@ -27595,7 +27595,7 @@
               {
                 "min_level": 47,
                 "max_level": 47,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 15,
@@ -27605,7 +27605,7 @@
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           }
@@ -27619,7 +27619,7 @@
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 15,
@@ -27639,12 +27639,12 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_MAROWAK_ALOLA"
               },
               {
                 "min_level": 43,
                 "max_level": 43,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 54,
@@ -27664,7 +27664,7 @@
               {
                 "min_level": 49,
                 "max_level": 49,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 20,
@@ -27674,7 +27674,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           },
@@ -27684,27 +27684,27 @@
               {
                 "min_level": 25,
                 "max_level": 35,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 45,
-                "species": "SPECIES_GRAVELER"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 50,
-                "species": "SPECIES_GRAVELER"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 40,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 40,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               }
             ]
           }
@@ -27718,7 +27718,7 @@
               {
                 "min_level": 46,
                 "max_level": 46,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 15,
@@ -27738,12 +27738,12 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_MAROWAK"
+                "species": "SPECIES_MAROWAK_ALOLA"
               },
               {
                 "min_level": 43,
                 "max_level": 43,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWTH_ALOLA"
               },
               {
                 "min_level": 54,
@@ -27763,7 +27763,7 @@
               {
                 "min_level": 49,
                 "max_level": 49,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 20,
@@ -27773,7 +27773,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           },
@@ -27783,27 +27783,27 @@
               {
                 "min_level": 25,
                 "max_level": 35,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 45,
-                "species": "SPECIES_GRAVELER"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 35,
                 "max_level": 50,
-                "species": "SPECIES_GRAVELER"
+                "species": "SPECIES_GRAVELER_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 40,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               },
               {
                 "min_level": 30,
                 "max_level": 40,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GEODUDE_ALOLA"
               }
             ]
           }
