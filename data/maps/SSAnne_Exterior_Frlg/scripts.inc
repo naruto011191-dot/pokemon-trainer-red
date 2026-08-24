@@ -169,6 +169,7 @@ SSAnne_Exterior_EventScript_Mew::
     clearflag FLAG_SYS_CTRL_OBJ_DELETE
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_WON, SSAnne_Exterior_EventScript_DefeatedMew
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SSAnne_Exterior_EventScript_DefeatedMew
     goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SSAnne_Exterior_EventScript_RanFromMew
     goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SSAnne_Exterior_EventScript_RanFromMew
     setflag FLAG_DEFEATED_MEW_TRUCK
