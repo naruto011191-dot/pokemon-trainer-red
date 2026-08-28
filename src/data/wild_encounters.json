@@ -10826,7 +10826,7 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_QWILFISH_HISUI"
+                "species": "SPECIES_URSALUNA_BLOODMOON"
               },
               {
                 "min_level": 10,
@@ -15711,7 +15711,7 @@
               {
                 "min_level": 55,
                 "max_level": 55,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_TOXEL"
               },
               {
                 "min_level": 55,
@@ -16054,7 +16054,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_LILEEP"
+                "species": "SPECIES_TANDEMAUS"
               },
               {
                 "min_level": 55,
@@ -16064,7 +16064,7 @@
               {
                 "min_level": 55,
                 "max_level": 55,
-                "species": "SPECIES_ANORITH"
+                "species": "SPECIES_TINKATINK"
               },
               {
                 "min_level": 58,
@@ -16267,7 +16267,7 @@
               {
                 "min_level": 67,
                 "max_level": 67,
-                "species": "SPECIES_SHIELDON"
+                "species": "SPECIES_MORPEKO"
               },
               {
                 "min_level": 67,
