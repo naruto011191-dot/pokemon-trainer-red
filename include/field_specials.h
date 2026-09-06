@@ -41,4 +41,11 @@ bool32 CheckPartyHasSpecies(enum Species);
 bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
+
+void Special_ChangeCosplayPikachuForm(void);
+
+
+void Special_HasCosplayPikachu(void);
+void Special_ChangeFurfrouForm(void);
+void Special_HasFurfrou(void);
 #endif // GUARD_FIELD_SPECIALS_H

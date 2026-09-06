@@ -188,6 +188,154 @@ static const u8 sText_Winona[] = _("WINONA");
 static const u8 sText_Phoebe[] = _("PHOEBE");
 static const u8 sText_Glacia[] = _("GLACIA");
 
+
+
+
+void Special_ChangeFurfrouForm(void)
+{
+    u32 i;
+    u16 species;
+    u16 targetSpecies = gSpecialVar_0x8004;
+
+    gSpecialVar_Result = FALSE;
+
+    switch (targetSpecies)
+    {
+    case SPECIES_FURFROU_NATURAL:
+    case SPECIES_FURFROU_HEART:
+    case SPECIES_FURFROU_STAR:
+    case SPECIES_FURFROU_DIAMOND:
+    case SPECIES_FURFROU_DEBUTANTE:
+    case SPECIES_FURFROU_MATRON:
+    case SPECIES_FURFROU_DANDY:
+    case SPECIES_FURFROU_LA_REINE:
+    case SPECIES_FURFROU_KABUKI:
+    case SPECIES_FURFROU_PHARAOH:
+        break;
+    default:
+        return;
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+
+        switch (species)
+        {
+        case SPECIES_FURFROU_NATURAL:
+        case SPECIES_FURFROU_HEART:
+        case SPECIES_FURFROU_STAR:
+        case SPECIES_FURFROU_DIAMOND:
+        case SPECIES_FURFROU_DEBUTANTE:
+        case SPECIES_FURFROU_MATRON:
+        case SPECIES_FURFROU_DANDY:
+        case SPECIES_FURFROU_LA_REINE:
+        case SPECIES_FURFROU_KABUKI:
+        case SPECIES_FURFROU_PHARAOH:
+            SetMonData(&gPlayerParty[i], MON_DATA_SPECIES, &targetSpecies);
+            CalculateMonStats(&gPlayerParty[i]);
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+
+void Special_HasFurfrou(void)
+{
+    u32 i;
+    u16 species;
+
+    gSpecialVar_Result = FALSE;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+
+        switch (species)
+        {
+        case SPECIES_FURFROU_NATURAL:
+        case SPECIES_FURFROU_HEART:
+        case SPECIES_FURFROU_STAR:
+        case SPECIES_FURFROU_DIAMOND:
+        case SPECIES_FURFROU_DEBUTANTE:
+        case SPECIES_FURFROU_MATRON:
+        case SPECIES_FURFROU_DANDY:
+        case SPECIES_FURFROU_LA_REINE:
+        case SPECIES_FURFROU_KABUKI:
+        case SPECIES_FURFROU_PHARAOH:
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+void Special_HasCosplayPikachu(void)
+{
+    u32 i;
+    u16 species;
+
+    gSpecialVar_Result = FALSE;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+
+        switch (species)
+        {
+        case SPECIES_PIKACHU_COSPLAY:
+        case SPECIES_PIKACHU_ROCK_STAR:
+        case SPECIES_PIKACHU_BELLE:
+        case SPECIES_PIKACHU_POP_STAR:
+        case SPECIES_PIKACHU_PHD:
+        case SPECIES_PIKACHU_LIBRE:
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+void Special_ChangeCosplayPikachuForm(void)
+{
+    u32 i;
+    u16 species;
+    u16 targetSpecies = gSpecialVar_0x8004;
+
+    gSpecialVar_Result = FALSE;
+
+    switch (targetSpecies)
+    {
+    case SPECIES_PIKACHU_COSPLAY:
+    case SPECIES_PIKACHU_ROCK_STAR:
+    case SPECIES_PIKACHU_BELLE:
+    case SPECIES_PIKACHU_POP_STAR:
+    case SPECIES_PIKACHU_PHD:
+    case SPECIES_PIKACHU_LIBRE:
+        break;
+    default:
+        return;
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+
+        switch (species)
+        {
+        case SPECIES_PIKACHU_COSPLAY:
+        case SPECIES_PIKACHU_ROCK_STAR:
+        case SPECIES_PIKACHU_BELLE:
+        case SPECIES_PIKACHU_POP_STAR:
+        case SPECIES_PIKACHU_PHD:
+        case SPECIES_PIKACHU_LIBRE:
+            SetMonData(&gPlayerParty[i], MON_DATA_SPECIES, &targetSpecies);
+            CalculateMonStats(&gPlayerParty[i]);
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
 void Special_ShowDiploma(void)
 {
     SetMainCallback2(CB2_ShowDiploma);
@@ -2502,6 +2650,16 @@ void ShowScrollableMultichoice(void)
         task->tScrollOffset = sElevatorScroll;
         task->tSelectedRow = sElevatorCursorPos;
         break;
+    case SCROLL_MULTI_FURFROU_STYLIST:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 11;
+        task->tLeft = 14;
+        task->tTop = 1;
+        task->tWidth = 15;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
     default:
         gSpecialVar_Result = MULTI_B_PRESSED;
         DestroyTask(taskId);
@@ -2689,7 +2847,21 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_2F,
         gText_1F,
         gText_Exit,
-    }
+    },
+    [SCROLL_MULTI_FURFROU_STYLIST] =
+    {
+        COMPOUND_STRING("NATURAL"),
+        COMPOUND_STRING("HEART"),
+        COMPOUND_STRING("STAR"),
+        COMPOUND_STRING("DIAMOND"),
+        COMPOUND_STRING("DEBUTANTE"),
+        COMPOUND_STRING("MATRON"),
+        COMPOUND_STRING("DANDY"),
+        COMPOUND_STRING("LA REINE"),
+        COMPOUND_STRING("KABUKI"),
+        COMPOUND_STRING("PHARAOH"),
+        COMPOUND_STRING("CANCEL"),
+    },
 };
 
 static void Task_ShowScrollableMultichoice(u8 taskId)

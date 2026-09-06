@@ -176,6 +176,10 @@ gSpecials::
 	def_special Overworld_PlaySpecialMapMusic
 	def_special StartWallClock, waitstate=1
 	def_special Special_ViewWallClock, waitstate=1
+	def_special Special_ChangeCosplayPikachuForm
+	def_special Special_HasCosplayPikachu
+	def_special Special_ChangeFurfrouForm
+	def_special Special_HasFurfrou
 	def_special ChooseStarter, waitstate=1
 	def_special StartWallyTutorialBattle, waitstate=1
 	def_special ChangePokemonNickname, waitstate=1
