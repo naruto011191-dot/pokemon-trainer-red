@@ -22,6 +22,8 @@ static u8 HandleWriteSector(u16, const struct SaveSectorLocation *);
 static u8 HandleReplaceSector(u16, const struct SaveSectorLocation *);
 static void CopyToSaveBlock3(u32, struct SaveSector *);
 static void CopyFromSaveBlock3(u32, struct SaveSector *);
+static u8 SavePokemonStorageExtension(void);
+static u8 LoadPokemonStorageExtension(void);
 
 // Divide save blocks into individual chunks to be written to flash sectors
 
@@ -80,7 +82,10 @@ struct
 STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT, SaveBlock3FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
-STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+#define PKMN_STORAGE_BASE_SIZE (SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1))
+#define PKMN_STORAGE_EXT_SECTOR_SIZE (SECTOR_SIZE - sizeof(u32))
+
+STATIC_ASSERT(sizeof(struct PokemonStorage) <= PKMN_STORAGE_BASE_SIZE + PKMN_STORAGE_EXT_SECTOR_SIZE * 2, PokemonStorageFreeSpace);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -710,6 +715,87 @@ static void UpdateSaveAddresses(void)
     }
 }
 
+static u8 WritePokemonStorageExtensionSector(u8 sectorId, const u8 *src, u16 size)
+{
+    u8 *buffer = (u8 *)&gSaveDataBuffer;
+
+    if (size > PKMN_STORAGE_EXT_SECTOR_SIZE)
+        return SAVE_STATUS_ERROR;
+
+    memset(buffer, 0, SECTOR_SIZE);
+    *(u32 *)buffer = SPECIAL_SECTOR_SENTINEL;
+    memcpy(buffer + sizeof(u32), src, size);
+
+    if (ProgramFlashSectorAndVerify(sectorId, buffer))
+    {
+        SetDamagedSectorBits(ENABLE, sectorId);
+        return SAVE_STATUS_ERROR;
+    }
+
+    SetDamagedSectorBits(DISABLE, sectorId);
+    return SAVE_STATUS_OK;
+}
+
+static u8 ReadPokemonStorageExtensionSector(u8 sectorId, u8 *dst, u16 size)
+{
+    u8 *buffer = (u8 *)&gSaveDataBuffer;
+
+    if (size > PKMN_STORAGE_EXT_SECTOR_SIZE)
+        return SAVE_STATUS_ERROR;
+
+    ReadFlashSector(sectorId, &gSaveDataBuffer);
+
+    if (*(u32 *)buffer != SPECIAL_SECTOR_SENTINEL)
+        return SAVE_STATUS_ERROR;
+
+    memcpy(dst, buffer + sizeof(u32), size);
+    return SAVE_STATUS_OK;
+}
+
+static u8 SavePokemonStorageExtension(void)
+{
+    u8 *src = (u8 *)gPokemonStoragePtr + PKMN_STORAGE_BASE_SIZE;
+    u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
+    u16 size;
+
+    size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
+    if (WritePokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, src, size) != SAVE_STATUS_OK)
+        return SAVE_STATUS_ERROR;
+
+    src += size;
+    remaining -= size;
+
+    if (remaining != 0)
+    {
+        if (WritePokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, src, remaining) != SAVE_STATUS_OK)
+            return SAVE_STATUS_ERROR;
+    }
+
+    return SAVE_STATUS_OK;
+}
+
+static u8 LoadPokemonStorageExtension(void)
+{
+    u8 *dst = (u8 *)gPokemonStoragePtr + PKMN_STORAGE_BASE_SIZE;
+    u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
+    u16 size;
+
+    size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
+    if (ReadPokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, dst, size) != SAVE_STATUS_OK)
+        return SAVE_STATUS_ERROR;
+
+    dst += size;
+    remaining -= size;
+
+    if (remaining != 0)
+    {
+        if (ReadPokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, dst, remaining) != SAVE_STATUS_OK)
+            return SAVE_STATUS_ERROR;
+    }
+
+    return SAVE_STATUS_OK;
+}
+
 u8 HandleSavingData(u8 saveType)
 {
     u8 i;
@@ -732,6 +818,7 @@ u8 HandleSavingData(u8 saveType)
         // Write the full save slot first
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        SavePokemonStorageExtension();
 
         // Save the Hall of Fame
         if (gHoFSaveBuffer != NULL)
@@ -745,6 +832,7 @@ u8 HandleSavingData(u8 saveType)
     default:
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        SavePokemonStorageExtension();
         break;
     case SAVE_LINK:
     case SAVE_EREADER: // Dummied, now duplicate of SAVE_LINK
@@ -764,6 +852,7 @@ u8 HandleSavingData(u8 saveType)
         // Overwrite save slot
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        SavePokemonStorageExtension();
         break;
     }
     gTrainerHillVBlankCounter = backupVar;
@@ -892,6 +981,8 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        if (status == SAVE_STATUS_OK && LoadPokemonStorageExtension() != SAVE_STATUS_OK)
+            status = SAVE_STATUS_ERROR;
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
