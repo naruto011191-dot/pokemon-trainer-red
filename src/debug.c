@@ -302,6 +302,12 @@ static void DebugAction_Party_ClearParty(u8 taskId);
 static void DebugAction_Party_SetParty(u8 taskId);
 static void DebugAction_Party_BattleSingle(u8 taskId);
 
+static void Debug_Trainers_ResetTrainersData(void);
+static void TrainerChallenge_ChooseTrainer(u8 taskId);
+static void TrainerChallenge_ChooseTrainerInput(u8 taskId);
+static void TrainerChallenge_TryBattle(u8 taskId);
+static void TrainerChallenge_Cancel(u8 taskId);
+static void TrainerChallenge_ShowMenu(void);
 static void DebugAction_Trainers_ChooseFromMap(u8 taskId);
 static void DebugAction_Trainers_ChooseTrainer(u8 taskId, void *selection);
 static void DebugAction_Trainers_SwitchDoublesFlag(u8 taskId);
@@ -677,6 +683,16 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { NULL }
 };
 
+static const struct DebugMenuOption sTrainerChallengeMenu[] =
+{
+    { COMPOUND_STRING("Trainer: {STR_VAR_1}"), TrainerChallenge_ChooseTrainer },
+    { COMPOUND_STRING("Heal Party"), DebugAction_Party_HealParty },
+    { COMPOUND_STRING("Try Battle"), TrainerChallenge_TryBattle },
+    { COMPOUND_STRING("Recharge VS Seeker"), DebugAction_Trainers_RechargeVsSeeker },
+    { COMPOUND_STRING("Cancel"), TrainerChallenge_Cancel },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {
     { COMPOUND_STRING("Choose trainer from map"), DebugAction_Trainers_ChooseFromMap },
@@ -766,6 +782,17 @@ static const struct WindowTemplate sDebugMenuWindowTemplateMain =
     .baseBlock = 1,
 };
 
+static const struct WindowTemplate sTrainerChallengeWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = DEBUG_MENU_WIDTH_MAIN,
+    .height = 2 * (ARRAY_COUNT(sTrainerChallengeMenu) - 1),
+    .paletteNum = 15,
+    .baseBlock = 1,
+};
+
 static const struct WindowTemplate sDebugMenuWindowTemplateExtra =
 {
     .bg = 0,
@@ -800,6 +827,16 @@ static const struct WindowTemplate sDebugMenuWindowTemplateSound =
 };
 
 static bool32 Debug_SaveCallbackMenu(struct DebugMenuOption *callbackItems);
+static u32 Debug_RemoveCallbackMenu(void);
+static void Debug_DestroyMenu_Full(u8 taskId);
+static void Debug_HandleInput_Numeric(u8 taskId, s32 min, s32 max, u32 digits);
+static void Debug_Display_TrainerID(u32 trainerID, u32 selection, u32 digit, u8 windowId);
+
+#define tMenuTaskId          data[0]
+#define tWindowId            data[1]
+#define tSubWindowId         data[2]
+#define tInput               data[3]
+#define tDigit               data[4]
 
 // *******************************
 // Functions universal
@@ -810,11 +847,243 @@ void Debug_ShowMainMenu(void)
     Debug_ShowMenu(DebugTask_HandleMenuInput_General, sDebugMenu_Actions_Main);
 }
 
-#define tMenuTaskId          data[0]
-#define tWindowId            data[1]
-#define tSubWindowId         data[2]
-#define tInput               data[3]
-#define tDigit               data[4]
+static void TrainerChallenge_SetTrainerText(void)
+{
+    ConvertIntToDecimalStringN(
+        gStringVar1,
+        sDebugMenuListData->data[0],
+        STR_CONV_MODE_LEADING_ZEROS,
+        3
+    );
+}
+
+static void TrainerChallenge_ShowMenu(void)
+{
+    sDebugMenuListData->menuType = DEBUG_BASIC_MENU;
+    TrainerChallenge_SetTrainerText();
+    Debug_ShowMenu(
+        DebugTask_HandleMenuInput_General,
+        sTrainerChallengeMenu
+    );
+}
+
+static void TrainerChallenge_ReturnToMenu(u8 taskId)
+{
+    ClearStdWindowAndFrame(gTasks[taskId].tSubWindowId, TRUE);
+    RemoveWindow(gTasks[taskId].tSubWindowId);
+
+    DestroyListMenuTask(gTasks[taskId].tMenuTaskId, NULL, NULL);
+    DestroyTask(taskId);
+
+    Debug_RemoveCallbackMenu();
+    TrainerChallenge_ShowMenu();
+}
+
+static void TrainerChallenge_DisplayTrainerID(u32 trainerID, u32 selection, u32 digit, u8 windowId)
+{
+    (void)selection;
+
+    StringCopy(gStringVar2, gText_DigitIndicator[digit]);
+
+    ConvertIntToDecimalStringN(
+        gStringVar3,
+        trainerID,
+        STR_CONV_MODE_LEADING_ZEROS,
+        DEBUG_NUMBER_DIGITS_TRAINERS
+    );
+
+    if (trainerID < 1 || trainerID > 225 || !HasTrainerBeenFought(trainerID))
+    {
+        StringCopy(gStringVar1, COMPOUND_STRING("???????????????"));
+    }
+    else
+    {
+        u8 *end = StringCopy(gStringVar1, GetTrainerNameFromId(trainerID));
+
+        WrapFontIdToFit(
+            gStringVar1,
+            end,
+            DEBUG_MENU_FONT,
+            WindowWidthPx(windowId)
+        );
+
+        StringCopyPadded(
+            gStringVar1,
+            gStringVar1,
+            CHAR_SPACE,
+            15
+        );
+    }
+
+    StringExpandPlaceholders(
+        gStringVar4,
+        COMPOUND_STRING(
+            "ID: {STR_VAR_3}\n"
+            "{STR_VAR_1}{CLEAR_TO 90}\n\n"
+            "{STR_VAR_2}{CLEAR_TO 90}"
+        )
+    );
+
+    AddTextPrinterParameterized(
+        windowId,
+        DEBUG_MENU_FONT,
+        gStringVar4,
+        0,
+        0,
+        0,
+        NULL
+    );
+}
+
+static void TrainerChallenge_ChooseTrainerInput(u8 taskId)
+{
+    if (JOY_NEW(DPAD_ANY))
+    {
+        PlaySE(SE_SELECT);
+
+        Debug_HandleInput_Numeric(
+            taskId,
+            1,
+            225,
+            3
+        );
+
+        TrainerChallenge_DisplayTrainerID(
+            gTasks[taskId].tInput,
+            TRAINERS_DEBUG_SELECTION_TRAINER1,
+            gTasks[taskId].tDigit,
+            gTasks[taskId].tSubWindowId
+        );
+    }
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        u32 trainerId = gTasks[taskId].tInput;
+
+        if (trainerId == 0
+            || trainerId > 225
+            || !HasTrainerBeenFought(trainerId))
+        {
+            PlaySE(SE_FAILURE);
+            return;
+        }
+
+        PlaySE(SE_SELECT);
+        sDebugMenuListData->data[0] = trainerId;
+        TrainerChallenge_ReturnToMenu(taskId);
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        TrainerChallenge_ReturnToMenu(taskId);
+    }
+}
+
+static void TrainerChallenge_ChooseTrainer(u8 taskId)
+{
+    ClearStdWindowAndFrame(gTasks[taskId].tWindowId, TRUE);
+    RemoveWindow(gTasks[taskId].tWindowId);
+
+    HideMapNamePopUpWindow();
+    LoadMessageBoxAndBorderGfx();
+
+    u32 windowId = AddWindow(&sDebugMenuWindowTemplateExtra);
+    DrawStdWindowFrame(windowId, FALSE);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+
+    gTasks[taskId].func = TrainerChallenge_ChooseTrainerInput;
+    gTasks[taskId].tSubWindowId = windowId;
+    gTasks[taskId].tDigit = 0;
+    gTasks[taskId].tInput = sDebugMenuListData->data[0];
+
+    if (gTasks[taskId].tInput < 1 || gTasks[taskId].tInput > 225)
+        gTasks[taskId].tInput = 1;
+
+    TrainerChallenge_DisplayTrainerID(
+        gTasks[taskId].tInput,
+        TRAINERS_DEBUG_SELECTION_TRAINER1,
+        0,
+        windowId
+    );
+}
+
+static void TrainerChallenge_TryBattle(u8 taskId)
+{
+    u32 trainerId = sDebugMenuListData->data[0];
+
+    if (trainerId == 0
+        || trainerId > 225
+        || !HasTrainerBeenFought(trainerId))
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+
+    TRAINER_BATTLE_PARAM.opponentA = trainerId;
+    TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
+
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
+
+    CalculateEnemyPartyCount();
+    BattleSetup_StartTrainerBattle_Debug();
+
+    Debug_DestroyMenu_Full(taskId);
+}
+
+static void TrainerChallenge_Cancel(u8 taskId)
+{
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+static void Task_ShowTrainerBattleMenu(u8 taskId)
+{
+    if (JOY_HELD(A_BUTTON))
+        return;
+
+    DestroyTask(taskId);
+
+    if (!FlagGet(FLAG_GOT_VS_SEEKER))
+    {
+        PlaySE(SE_FAILURE);
+        ScriptContext_Enable();
+        UnfreezeObjectEvents();
+        return;
+    }
+
+    sDebugMenuListData = AllocZeroed(sizeof(*sDebugMenuListData));
+
+    if (sDebugMenuListData == NULL)
+    {
+        ScriptContext_Enable();
+        UnfreezeObjectEvents();
+        return;
+    }
+
+    // Default sicuro. ID 0 non viene mai esposto.
+    sDebugMenuListData->data[0] = 1;
+
+    // Se possibile, apri direttamente sul primo trainer già sconfitto.
+    for (u32 trainerId = 1; trainerId <= 225; trainerId++)
+    {
+        if (HasTrainerBeenFought(trainerId))
+        {
+            sDebugMenuListData->data[0] = trainerId;
+            break;
+        }
+    }
+
+    TrainerChallenge_ShowMenu();
+}
+
+void Debug_ShowTrainerBattleMenu(void)
+{
+    FreezeObjectEvents();
+    CreateTask(Task_ShowTrainerBattleMenu, 3);
+}
+
 
 static bool32 Debug_SaveCallbackMenu(struct DebugMenuOption *callbackItems)
 {
@@ -900,7 +1169,11 @@ static void Debug_ShowMenu(DebugFunc HandleInput, const struct DebugMenuOption *
     // create window
     HideMapNamePopUpWindow();
     LoadMessageBoxAndBorderGfx();
-    windowId = AddWindow(&sDebugMenuWindowTemplateMain);
+    windowId = AddWindow(
+        items == sTrainerChallengeMenu
+            ? &sTrainerChallengeWindowTemplate
+            : &sDebugMenuWindowTemplateMain
+    );
     DrawStdWindowFrame(windowId, FALSE);
     CopyWindowToVram(windowId, COPYWIN_GFX);
 
@@ -910,7 +1183,10 @@ static void Debug_ShowMenu(DebugFunc HandleInput, const struct DebugMenuOption *
     menuTemplate.items = sDebugMenuListData->listItems;
     menuTemplate.moveCursorFunc = ListMenuDefaultCursorMoveFunc;
     menuTemplate.totalItems = totalItems;
-    menuTemplate.maxShowed = DEBUG_MENU_HEIGHT_MAIN;
+    menuTemplate.maxShowed =
+        (items == sTrainerChallengeMenu)
+            ? totalItems
+            : DEBUG_MENU_HEIGHT_MAIN;
     menuTemplate.windowId = windowId;
     menuTemplate.header_X = 0;
     menuTemplate.item_X = 8;

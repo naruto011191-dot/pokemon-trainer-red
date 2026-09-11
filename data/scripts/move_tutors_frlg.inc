@@ -460,27 +460,28 @@ EventScript_BodySlamTaught::
 	end
 
 TwoIsland_CapeBrink_House_EventScript_StarterTutor::
-	lock
-	faceplayer
-	goto_if_set FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK, CapeBrinkTutor_EventScript_TaughtAllMoves
-	goto_if_set FLAG_TEMP_2, CapeBrinkTutor_EventScript_MoveJustTaught
-	bufferleadmonspeciesname STR_VAR_1
-	msgbox Text_UltimateMoveThatMon
-	specialvar VAR_RESULT, CapeBrinkGetMoveToTeachLeadPokemon
-	goto_if_eq VAR_RESULT, FALSE, CapeBrinkTutor_EventScript_NoLeadStarter
-	copyvar VAR_0x8009, VAR_0x8005
-	call_if_eq VAR_FACING, DIR_NORTH, CapeBrinkTutor_EventScript_JumpInPlaceDown
-	call_if_eq VAR_FACING, DIR_SOUTH, CapeBrinkTutor_EventScript_JumpInPlaceUp
-	call_if_eq VAR_FACING, DIR_EAST, CapeBrinkTutor_EventScript_JumpInPlaceLeft
-	call_if_eq VAR_FACING, DIR_WEST, CapeBrinkTutor_EventScript_JumpInPlaceRight
-	msgbox Text_AllowMeToTeachMonUltimateMove, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
-	call EventScript_CanOnlyBeLearnedOnce
-	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
-	msgbox Text_LetMeConferUltimateMove
-	closemessage
-	fadescreen FADE_TO_BLACK
-	goto CapeBrinkTutor_EventScript_ChooseMon
+    lock
+    faceplayer
+    goto_if_set FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK, CapeBrinkTutor_EventScript_TeraOrbAlreadyReceived
+    msgbox CapeBrinkTutor_Text_GiveTeraOrb
+    checkitemspace ITEM_TERA_ORB
+    goto_if_eq VAR_RESULT, FALSE, CapeBrinkTutor_EventScript_NoRoomForTeraOrb
+    additem ITEM_TERA_ORB
+    setflag FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK
+    msgreceiveditem CapeBrinkTutor_Text_ReceivedTeraOrb, ITEM_TERA_ORB
+    release
+    end
+
+CapeBrinkTutor_EventScript_TeraOrbAlreadyReceived::
+    msgbox CapeBrinkTutor_Text_TeraOrbAlreadyReceived
+    release
+    end
+
+CapeBrinkTutor_EventScript_NoRoomForTeraOrb::
+    msgbox CapeBrinkTutor_Text_NoRoomForTeraOrb
+    release
+    end
+
 
 CapeBrinkTutor_EventScript_MoveJustTaught::
 	msgbox Text_MakeBestUseOfMove
@@ -573,6 +574,24 @@ Movement_JumpInPlaceLeft:
 Movement_JumpInPlaceRight:
 	jump_in_place_right
 	step_end
+
+CapeBrinkTutor_Text_GiveTeraOrb::
+    .string "You have traveled a long way.\p"
+    .string "I sense a special strength in you\n"
+    .string "and your POKéMON.\p"
+    .string "Please, take this TERA ORB.$"
+
+CapeBrinkTutor_Text_ReceivedTeraOrb::
+    .string "{PLAYER} received the TERA ORB\n"
+    .string "from the old woman.$"
+
+CapeBrinkTutor_Text_TeraOrbAlreadyReceived::
+    .string "The TERA ORB will reveal the hidden\n"
+    .string "potential of your POKéMON.$"
+
+CapeBrinkTutor_Text_NoRoomForTeraOrb::
+    .string "Oh, your BAG is full.\n"
+    .string "Come back when you have room.$"
 
 Text_MoveCanOnlyBeLearnedOnce::
 	.string "This move can be learned only\n"

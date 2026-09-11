@@ -4985,6 +4985,11 @@ BattleScript_ColorChangeActivates::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_LegendPlateTypeChange::
+   printstring STRINGID_PKMNCHANGEDTYPE
+   waitmessage B_WAIT_TIME_LONG
+   return
+
 BattleScript_ProteanActivates::
 	pause B_WAIT_TIME_SHORTEST
 	call BattleScript_AbilityPopUp

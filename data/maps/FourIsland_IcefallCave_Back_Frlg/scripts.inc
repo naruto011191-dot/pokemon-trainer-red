@@ -4,7 +4,12 @@ FourIsland_IcefallCave_Back_Frlg_MapScripts::
 
 FourIsland_IcefallCave_Back_OnTransition::
 	call_if_eq VAR_MAP_SCENE_ICEFALL_CAVE_BACK, 1, FourIsland_IcefallCave_Back_EventScript_HideLorelei
+        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FourIsland_IcefallCave_Back_EventScript_HideKyogrePostgame
 	end
+
+FourIsland_IcefallCave_Back_EventScript_HideKyogrePostgame::
+        removeobject LOCALID_KYOGRE
+        return
 
 FourIsland_IcefallCave_Back_EventScript_HideLorelei::
 	setflag FLAG_HIDE_ICEFALL_CAVE_LORELEI
@@ -263,3 +268,42 @@ FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful::
 	.string "I had no idea that those horrible\n"
 	.string "criminals were loose here…$"
 
+
+FourIsland_IcefallCave_Back_EventScript_Kyogre::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
+        message FourIsland_IcefallCave_Back_Text_Kyogre
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_KYOGRE, 70, ITEM_BLUE_ORB
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, FourIsland_IcefallCave_Back_EventScript_KyogreGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, FourIsland_IcefallCave_Back_EventScript_KyogreGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FourIsland_IcefallCave_Back_EventScript_KyogreRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FourIsland_IcefallCave_Back_EventScript_KyogreRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FourIsland_IcefallCave_Back_EventScript_KyogreRan
+        setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        release
+        end
+
+FourIsland_IcefallCave_Back_EventScript_KyogreGone::
+        setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        goto EventScript_RemoveStaticMon
+        end
+
+FourIsland_IcefallCave_Back_EventScript_KyogreRan::
+        setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        setvar VAR_0x8004, SPECIES_KYOGRE
+        goto EventScript_MonFlewAway
+        end
+
+FourIsland_IcefallCave_Back_Text_Kyogre::
+        .string "Kyogre!$"

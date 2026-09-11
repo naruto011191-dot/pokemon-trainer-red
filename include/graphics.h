@@ -783,6 +783,7 @@ extern const u16 gItemIconPalette_PinkNectar[];
 extern const u16 gItemIconPalette_PurpleNectar[];
 // Plates
 extern const u32 gItemIcon_Plate[];
+extern const u32 gItemIcon_LegendPlate[];
 extern const u16 gItemIconPalette_FlamePlate[];
 extern const u16 gItemIconPalette_SplashPlate[];
 extern const u16 gItemIconPalette_ZapPlate[];
@@ -800,6 +801,7 @@ extern const u16 gItemIconPalette_DracoPlate[];
 extern const u16 gItemIconPalette_DreadPlate[];
 extern const u16 gItemIconPalette_IronPlate[];
 extern const u16 gItemIconPalette_PixiePlate[];
+extern const u16 gItemIconPalette_LegendPlate[];
 // Drives
 extern const u32 gItemIcon_Drive[];
 extern const u16 gItemIconPalette_DouseDrive[];

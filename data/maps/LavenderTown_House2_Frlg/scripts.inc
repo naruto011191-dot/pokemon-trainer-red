@@ -2,12 +2,20 @@ LavenderTown_House2_Frlg_MapScripts::
 	.byte 0
 
 LavenderTown_House2_EventScript_NameRater::
-	lock
-	faceplayer
-	msgbox LavenderTown_House2_Text_WantMeToRateNicknames, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LavenderTown_House2_EventScript_ChooseMon
-	goto_if_eq VAR_RESULT, NO, LavenderTown_House2_EventScript_DontRateNickname
-	end
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart LavenderTown_House2_AbilityItems
+        msgbox gText_PleaseComeAgain
+        release
+        end
+
+        .align 2
+LavenderTown_House2_AbilityItems::
+        .2byte ITEM_ABILITY_CAPSULE
+        .2byte ITEM_ABILITY_PATCH
+        .2byte ITEM_NONE
 
 LavenderTown_House2_EventScript_ChooseMon::
 	msgbox LavenderTown_House2_Text_CritiqueWhichMonsNickname

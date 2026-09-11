@@ -2312,6 +2312,12 @@
 	.2byte \slot
 	.endm
 
+	.macro givegigantamaxfactor slot:req
+	callnative GiveGigantamaxFactor, requests_effects=1
+	.2byte \slot
+	.endm
+
+
 	@ Sets VAR_RESULT to one of the arguments (via setorcopyvar).
 	.macro randomelement element:req, elements:vararg
 	.set _randomelement_n, 0

@@ -3,7 +3,6 @@
   "name": "ThreeIsland_Port_Frlg",
   "layout": "LAYOUT_THREE_ISLAND_PORT",
   "music": "MUS_RG_ROUTE3",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_THREE_ISLE_PORT",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -63,6 +62,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThreeIsland_Port_EventScript_Biker2",
       "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS"
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_STARTER_GIVER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 39,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_Port_EventScript_StarterGiver",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ARMOR_FOSSIL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FOSSIL_FRLG",
+      "x": 31,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_Port_EventScript_ArmorFossil",
+      "flag": "FLAG_GOT_ARMOR_FOSSIL_THREE_ISLAND"
+    },
+    {
+      "local_id": "LOCALID_SKULL_FOSSIL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FOSSIL_FRLG",
+      "x": 36,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_Port_EventScript_SkullFossil",
+      "flag": "FLAG_GOT_SKULL_FOSSIL_THREE_ISLAND"
     }
   ],
   "warp_events": [
@@ -88,10 +132,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

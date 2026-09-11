@@ -264,3 +264,27 @@ SevenIsland_House_Room1_Text_FeelYourDisappointment::
 	.string "Forget not this disappointment\n"
 	.string "and redouble your training!$"
 
+SevenIsland_House_Room1_EventScript_GiveGen9Starters::
+    lock
+    goto_if_set FLAG_GOT_GEN9_STARTERS, SevenIsland_House_Room1_EventScript_Gen9StartersAlreadyReceived
+    msgbox SevenIsland_House_Room1_Text_GiveGen9Starters
+    givemon SPECIES_SPRIGATITO, 5
+    givemon SPECIES_FUECOCO, 5
+    givemon SPECIES_QUAXLY, 5
+    setflag FLAG_GOT_GEN9_STARTERS
+    release
+    end
+
+SevenIsland_House_Room1_EventScript_Gen9StartersAlreadyReceived::
+    msgbox SevenIsland_House_Room1_Text_Gen9StartersAlreadyReceived
+    release
+    end
+
+SevenIsland_House_Room1_Text_GiveGen9Starters:
+    .string "Inside the bag are three rare Pokémon!\n"
+    .string "You received SPRIGATITO, FUECOCO,\n"
+    .string "and QUAXLY!$"
+
+SevenIsland_House_Room1_Text_Gen9StartersAlreadyReceived:
+    .string "The bag is empty.$"
+

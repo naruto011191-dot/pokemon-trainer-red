@@ -272,6 +272,30 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+void ItemUseOutOfBattle_DynamaxBand(u8 taskId)
+{
+    if (FlagGet(FLAG_DYNAMAX_BATTLE))
+    {
+        PlaySE(SE_PC_OFF);
+
+        if (!gTasks[taskId].data[2])
+            DisplayItemMessageOnField(taskId, COMPOUND_STRING("Dynamax Band disattivata."), Task_CloseCantUseKeyItemMessage);
+        else
+            DisplayItemMessage(taskId, FONT_NORMAL, COMPOUND_STRING("Dynamax Band disattivata."), CloseItemMessage);
+    }
+    else
+    {
+        PlaySE(SE_EXP_MAX);
+
+        if (!gTasks[taskId].data[2])
+            DisplayItemMessageOnField(taskId, COMPOUND_STRING("Dynamax Band attivata!"), Task_CloseCantUseKeyItemMessage);
+        else
+            DisplayItemMessage(taskId, FONT_NORMAL, COMPOUND_STRING("Dynamax Band attivata!"), CloseItemMessage);
+    }
+
+    FlagToggle(FLAG_DYNAMAX_BATTLE);
+}
+
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -854,6 +878,12 @@ void ItemUseOutOfBattle_Medicine(u8 taskId)
 void ItemUseOutOfBattle_AbilityCapsule(u8 taskId)
 {
     gItemUseCB = ItemUseCB_AbilityCapsule;
+    SetUpItemUseCallback(taskId);
+}
+
+void ItemUseOutOfBattle_TeraShard(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_TeraShard;
     SetUpItemUseCallback(taskId);
 }
 

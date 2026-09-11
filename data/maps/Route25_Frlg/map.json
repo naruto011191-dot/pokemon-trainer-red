@@ -219,6 +219,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ROUTE25_CHARMANDER",
       "type": "object",
       "graphics_id": "(4 + OBJ_EVENT_MON)",
       "x": 53,
@@ -230,8 +231,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_GOT_ROUTE25_CHARMANDER",
-      "local_id": "LOCALID_ROUTE25_CHARMANDER"
+      "flag": "FLAG_GOT_ROUTE25_CHARMANDER"
     }
   ],
   "warp_events": [

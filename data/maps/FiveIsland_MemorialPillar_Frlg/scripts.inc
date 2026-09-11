@@ -1,5 +1,10 @@
 FiveIsland_MemorialPillar_Frlg_MapScripts::
-	.byte 0
+        map_script MAP_SCRIPT_ON_TRANSITION, FiveIsland_MemorialPillar_OnTransition
+        .byte 0
+
+FiveIsland_MemorialPillar_OnTransition::
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        end
 
 FiveIsland_MemorialPillar_EventScript_MemorialMan::
 	lock
@@ -24,7 +29,7 @@ FiveIsland_MemorialPillar_EventScript_AlreadyGotTM42::
 
 FiveIsland_MemorialPillar_EventScript_ReturnedForTM42::
 	msgbox FiveIsland_MemorialPillar_Text_StillHaveThingAsMyThanks
-	giveitem ITEM_TM42
+	giveitem ITEM_DREAD_PLATE
 	goto_if_eq VAR_RESULT, FALSE, FiveIsland_MemorialPillar_EventScript_NoRoomForTM42
 	call FiveIsland_MemorialPillar_EventScript_ReceivedTM42
 	release
@@ -57,7 +62,7 @@ FiveIsland_MemorialPillar_EventScript_PlaceLemonade::
 	waitmovement 0
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FiveIsland_MemorialPillar_Text_ThankYouPleaseTakeThis
-	giveitem ITEM_TM42
+	giveitem ITEM_DREAD_PLATE
 	goto_if_eq VAR_RESULT, FALSE, FiveIsland_MemorialPillar_EventScript_NoRoomForTM42
 	call FiveIsland_MemorialPillar_EventScript_ReceivedTM42
 	releaseall
@@ -180,3 +185,57 @@ FiveIsland_MemorialPillar_Text_HereLiesTectonix::
 	.string "“Here lies TECTONIX” is engraved\n"
 	.string "on a boulder.$"
 
+
+FiveIsland_MemorialPillar_EventScript_RayquazaTrigger::
+        lockall
+        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
+        goto_if_set FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
+        clearflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        addobject LOCALID_RAYQUAZA
+        applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+        waitmovement 0
+        delay 20
+        waitse
+        playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+        message FiveIsland_MemorialPillar_Text_Rayquaza
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setvar VAR_LAST_TALKED, LOCALID_RAYQUAZA
+        setwildbattle SPECIES_RAYQUAZA, 70
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_MemorialPillar_EventScript_RayquazaGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, FiveIsland_MemorialPillar_EventScript_RayquazaGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FiveIsland_MemorialPillar_EventScript_RayquazaRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FiveIsland_MemorialPillar_EventScript_RayquazaRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FiveIsland_MemorialPillar_EventScript_RayquazaRan
+        setflag FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        removeobject LOCALID_RAYQUAZA
+        releaseall
+        end
+
+FiveIsland_MemorialPillar_EventScript_RayquazaGone::
+        setflag FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        goto EventScript_RemoveStaticMon
+        end
+
+FiveIsland_MemorialPillar_EventScript_RayquazaRan::
+        setflag FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        setvar VAR_0x8004, SPECIES_RAYQUAZA
+        goto EventScript_MonFlewAway
+        end
+
+FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd::
+        releaseall
+        end
+
+FiveIsland_MemorialPillar_Text_Rayquaza::
+        .string "Rayquaza!$"

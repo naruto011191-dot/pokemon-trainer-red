@@ -260,45 +260,41 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM13::
-	setvar VAR_TEMP_1, ITEM_TM13
-	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_ICE_BEAM
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
-	end
+    setvar VAR_TEMP_1, ITEM_BUG_MEMORY
+    setvar VAR_TEMP_2, 2000
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM23::
-	setvar VAR_TEMP_1, ITEM_TM23
-	setvar VAR_TEMP_2, 3500
-	buffermovename STR_VAR_2, MOVE_IRON_TAIL
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
-	end
+    setvar VAR_TEMP_1, ITEM_GRASS_MEMORY
+    setvar VAR_TEMP_2, 1750
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM24::
-	setvar VAR_TEMP_1, ITEM_TM24
-	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_THUNDERBOLT
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
-	end
+    setvar VAR_TEMP_1, ITEM_ELECTRIC_MEMORY
+    setvar VAR_TEMP_2, 2000
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM30::
-	setvar VAR_TEMP_1, ITEM_TM30
-	setvar VAR_TEMP_2, 4500
-	buffermovename STR_VAR_2, MOVE_SHADOW_BALL
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
-	end
+    setvar VAR_TEMP_1, ITEM_POISON_MEMORY
+    setvar VAR_TEMP_2, 2250
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM35::
-	setvar VAR_TEMP_1, ITEM_TM35
-	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_FLAMETHROWER
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
-	end
+    setvar VAR_TEMP_1, ITEM_PSYCHIC_MEMORY
+    setvar VAR_TEMP_2, 2000
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM::
-	msgbox CeladonCity_GameCorner_PrizeRoom_Text_YouWantTM, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_TryGivePrize
-	end
+    bufferitemname STR_VAR_1, VAR_TEMP_1
+    msgbox CeladonCity_GameCorner_PrizeRoom_Text_YouWantPrize, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+    goto CeladonCity_GameCorner_PrizeRoom_EventScript_TryGivePrize
+    end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem::
 	bufferitemname STR_VAR_1, VAR_TEMP_1

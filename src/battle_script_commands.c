@@ -10017,6 +10017,15 @@ static void Cmd_handleballthrow(void)
     else
     {
         gBallToDisplay = gLastThrownBall = gLastUsedItem;
+
+        // Safari Ball: fixed 90% capture chance.
+        if (gLastUsedItem == ITEM_SAFARI_BALL
+         && RandomUniform(RNG_BALLTHROW_SHAKE, 0, 99) < 90)
+        {
+            FinalizeCapture();
+            return;
+        }
+
         u32 odds = ComputeCaptureOdds(gBattlerTarget, gBattlerAttacker);
         if (gTestRunnerEnabled)
             TestRunner_Battle_RecordCatchChance(odds);

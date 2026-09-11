@@ -309,3 +309,48 @@ FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair::
 	.string "You don't have any reasons for\n"
 	.string "bugging me. Leave me alone!$"
 
+FiveIsland_RocketWarehouse_EventScript_GiveGen4Starters::
+    lock
+    goto_if_set FLAG_GOT_GEN4_STARTERS, FiveIsland_RocketWarehouse_EventScript_Gen4AlreadyReceived
+    msgbox FiveIsland_RocketWarehouse_Text_GiveGen4Starters
+    givemon SPECIES_CHIMCHAR, 5
+    givemon SPECIES_PIPLUP, 5
+    givemon SPECIES_TURTWIG, 5
+    setflag FLAG_GOT_GEN4_STARTERS
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_Gen4AlreadyReceived::
+    msgbox FiveIsland_RocketWarehouse_Text_EmptyBag
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_GiveGen8Starters::
+    lock
+    goto_if_set FLAG_GOT_GEN8_STARTERS, FiveIsland_RocketWarehouse_EventScript_Gen8AlreadyReceived
+    msgbox FiveIsland_RocketWarehouse_Text_GiveGen8Starters
+    givemon SPECIES_GROOKEY, 5
+    givemon SPECIES_SCORBUNNY, 5
+    givemon SPECIES_SOBBLE, 5
+    setflag FLAG_GOT_GEN8_STARTERS
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_Gen8AlreadyReceived::
+    msgbox FiveIsland_RocketWarehouse_Text_EmptyBag
+    release
+    end
+
+FiveIsland_RocketWarehouse_Text_GiveGen4Starters:
+    .string "Inside the bag are three Pokémon!\n"
+    .string "You received CHIMCHAR, PIPLUP,\n"
+    .string "and TURTWIG!$"
+
+FiveIsland_RocketWarehouse_Text_GiveGen8Starters:
+    .string "Inside the bag are three Pokémon!\n"
+    .string "You received GROOKEY, SCORBUNNY,\n"
+    .string "and SOBBLE!$"
+
+FiveIsland_RocketWarehouse_Text_EmptyBag:
+    .string "The bag is empty.$"
+

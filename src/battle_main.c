@@ -6015,6 +6015,72 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     return TYPE_NONE;
 }
 
+enum Type GetLegendPlateJudgmentType(enum BattlerId battler)
+{
+    enum Type targetTypes[3];
+    u32 i;
+    u32 bestCandidates = 0;
+    uq4_12_t bestOffense = UQ_4_12(0.0);
+
+    GetBattlerTypes(gBattlerTarget, FALSE, targetTypes);
+
+    // Legend Plate:
+    // choose the type that gives Judgment the highest
+    // type effectiveness against the current target.
+    for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
+    {
+        uq4_12_t offense = UQ_4_12(1.0);
+
+        offense = uq4_12_multiply(
+            offense,
+            GetTypeModifier(i, targetTypes[0]));
+
+        if (targetTypes[1] != targetTypes[0])
+        {
+            offense = uq4_12_multiply(
+                offense,
+                GetTypeModifier(i, targetTypes[1]));
+        }
+
+        if (targetTypes[2] != TYPE_MYSTERY
+         && targetTypes[2] != targetTypes[0]
+         && targetTypes[2] != targetTypes[1])
+        {
+            offense = uq4_12_multiply(
+                offense,
+                GetTypeModifier(i, targetTypes[2]));
+        }
+
+        if (bestCandidates == 0 || offense > bestOffense)
+        {
+            bestOffense = offense;
+            bestCandidates = 1u << i;
+        }
+        else if (offense == bestOffense)
+        {
+            bestCandidates |= 1u << i;
+        }
+    }
+
+    // If Arceus already has one of the best offensive types,
+    // keep it to avoid unnecessary type changes.
+    for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
+    {
+        if ((bestCandidates & (1u << i))
+         && IS_BATTLER_OF_TYPE(battler, i))
+            return i;
+    }
+
+    // Deterministic tie-break.
+    for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
+    {
+        if (bestCandidates & (1u << i))
+            return i;
+    }
+
+    return TYPE_NONE;
+}
+
 void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler)
 {
     enum Type moveType;
@@ -6025,13 +6091,31 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler)
     gBattleStruct->battlerState[battler].ateBoost = FALSE;
     gSpecialStatuses[battler].gemBoost = FALSE;
 
-    moveType = GetDynamicMoveType(GetBattlerMon(battler),
-                                  move,
-                                  battler,
-                                  MON_IN_BATTLE);
+    // Legend Plate prototype:
+    // Judgment chooses one Conversion 2-style resistance.
+    // The same type is applied to both Arceus and Judgment.
+    if (move == MOVE_JUDGMENT
+     && gBattleMons[battler].item == ITEM_TM100
+     && GetBattlerAbility(battler) == ABILITY_MULTITYPE)
+    {
+        moveType = GetLegendPlateJudgmentType(battler);
 
-    if (moveType != TYPE_NONE)
-        gBattleStruct->dynamicMoveType = moveType | F_DYNAMIC_TYPE_SET;
+        if (moveType != TYPE_NONE)
+        {
+            SET_BATTLER_TYPE(battler, moveType);
+            gBattleStruct->dynamicMoveType = moveType | F_DYNAMIC_TYPE_SET;
+        }
+    }
+    else
+    {
+        moveType = GetDynamicMoveType(GetBattlerMon(battler),
+                                      move,
+                                      battler,
+                                      MON_IN_BATTLE);
+
+        if (moveType != TYPE_NONE)
+            gBattleStruct->dynamicMoveType = moveType | F_DYNAMIC_TYPE_SET;
+    }
 
     moveType = GetBattleMoveType(move);
     if ((gFieldStatuses & STATUS_FIELD_ION_DELUGE && moveType == TYPE_NORMAL)

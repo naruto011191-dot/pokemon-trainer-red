@@ -50,13 +50,23 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
 
 	.align 2
 CeladonCity_DepartmentStore_2F_TMs::
-	.2byte ITEM_TM05
-	.2byte ITEM_TM15
-	.2byte ITEM_TM28
-	.2byte ITEM_TM31
-	.2byte ITEM_TM43
-	.2byte ITEM_TM45
-	.2byte ITEM_NONE
+	.2byte ITEM_DOUSE_DRIVE
+	.2byte ITEM_SHOCK_DRIVE
+	.2byte ITEM_BURN_DRIVE
+	.2byte ITEM_CHILL_DRIVE
+	.2byte ITEM_FIRE_MEMORY
+	.2byte ITEM_WATER_MEMORY
+	     .2byte ITEM_LINKING_CORD
+     .2byte ITEM_AUSPICIOUS_ARMOR
+     .2byte ITEM_MALICIOUS_ARMOR
+     .2byte ITEM_BLACK_AUGURITE
+     .2byte ITEM_CRACKED_POT
+     .2byte ITEM_GALARICA_CUFF
+     .2byte ITEM_GALARICA_WREATH
+     .2byte ITEM_METAL_ALLOY
+     .2byte ITEM_PEAT_BLOCK
+     .2byte ITEM_UNREMARKABLE_TEACUP
+     .2byte ITEM_NONE
 	release
 	end
 

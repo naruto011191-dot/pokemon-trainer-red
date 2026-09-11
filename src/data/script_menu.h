@@ -925,11 +925,11 @@ static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
 };
 
 static const struct MenuAction sMultichoiceList_GameCornerTMPrizes[] = {
-    {COMPOUND_STRING("TM13{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
-    {COMPOUND_STRING("TM23{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
-    {COMPOUND_STRING("TM24{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
-    {COMPOUND_STRING("TM30{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
-    {COMPOUND_STRING("TM35{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
+    {COMPOUND_STRING("BUG MEMORY{CLEAR_TO 104}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("GRASS MEMORY{CLEAR_TO 104}{FONT_SMALL}1,750 COINS")},
+    {COMPOUND_STRING("ELECTRIC MEMORY{CLEAR_TO 120}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("POISON MEMORY{CLEAR_TO 104}{FONT_SMALL}2,250 COINS")},
+    {COMPOUND_STRING("PSYCHIC MEMORY{CLEAR_TO 112}{FONT_SMALL}2,000 COINS")},
     {sText_NoThanks}
 };
 
@@ -1058,6 +1058,27 @@ static const struct MenuAction sMultichoiceList_Mushrooms[] = {
     {COMPOUND_STRING("1 BIG MUSHROOM")}
 };
 
+static const struct MenuAction sMultichoiceList_PppTerminal[] = {
+    {COMPOUND_STRING("ACCESS ANOMALY")},
+    {COMPOUND_STRING("SYSTEM STATUS")},
+    {COMPOUND_STRING("PROF. TURO")},
+    {COMPOUND_STRING("DISCONNECT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies[] = {
+    {COMPOUND_STRING("REGIGIGAS")},
+    {COMPOUND_STRING("REGIDRAGO")},
+    {COMPOUND_STRING("REGIELEKI")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies2[] = {
+    {COMPOUND_STRING("ZERAORA")},
+    {COMPOUND_STRING("MELOETTA")},
+    {COMPOUND_STRING("JIRACHI")},
+    {COMPOUND_STRING("EXIT")}
+};
+
 static const struct MenuAction sMultichoiceList_RooftopB1F[] = {
     {gText_Rooftop},
     {gText_B1F},
@@ -1125,6 +1146,18 @@ static const struct MenuAction sMultichoiceList_HOF_Eggs_Victories_Quit[] = {
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
+};
+
+
+static const struct MenuAction sMultichoiceList_CosplayPikachu[] =
+{
+    {COMPOUND_STRING("COSPLAY")},
+    {COMPOUND_STRING("ROCK STAR")},
+    {COMPOUND_STRING("BELLE")},
+    {COMPOUND_STRING("POP STAR")},
+    {COMPOUND_STRING("PHD")},
+    {COMPOUND_STRING("LIBRE")},
+    {COMPOUND_STRING("CANCEL")},
 };
 
 struct MultichoiceListStruct
@@ -1294,6 +1327,10 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_COSPLAY_PIKACHU]                          = MULTICHOICE(sMultichoiceList_CosplayPikachu),
+    [MULTI_PPP_TERMINAL]                              = MULTICHOICE(sMultichoiceList_PppTerminal),
+    [MULTI_PPP_ANOMALIES]                             = MULTICHOICE(sMultichoiceList_PppAnomalies),
+    [MULTI_PPP_ANOMALIES_2]                           = MULTICHOICE(sMultichoiceList_PppAnomalies2),
 };
 
 const u8 *const gStdStrings[] =

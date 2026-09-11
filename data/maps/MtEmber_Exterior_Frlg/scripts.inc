@@ -6,7 +6,12 @@ MtEmber_Exterior_Frlg_MapScripts::
 MtEmber_Exterior_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_MT_EMBER_EXTERIOR
 	call_if_eq VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 2, MtEmber_Exterior_EventScript_RocketsFaceDown
+        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, MtEmber_Exterior_EventScript_HideGroudon
 	end
+
+MtEmber_Exterior_EventScript_HideGroudon::
+        removeobject LOCALID_GROUDON
+        return
 
 MtEmber_Exterior_EventScript_RocketsFaceDown::
 	setobjectmovementtype LOCALID_MT_EMBER_GRUNT1, MOVEMENT_TYPE_FACE_DOWN
@@ -245,3 +250,42 @@ MtEmber_Exterior_Text_JocelynPostBattle::
 	.string "The way you battle, it reminds me\n"
 	.string "of the guy who dumped me…$"
 
+
+MtEmber_Exterior_EventScript_Groudon::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
+        message MtEmber_Exterior_Text_Groudon
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_GROUDON, 70, ITEM_RED_ORB
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtEmber_Exterior_EventScript_GroudonGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, MtEmber_Exterior_EventScript_GroudonGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtEmber_Exterior_EventScript_GroudonRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Exterior_EventScript_GroudonRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, MtEmber_Exterior_EventScript_GroudonRan
+        setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        release
+        end
+
+MtEmber_Exterior_EventScript_GroudonGone::
+        setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        goto EventScript_RemoveStaticMon
+        end
+
+MtEmber_Exterior_EventScript_GroudonRan::
+        setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        setvar VAR_0x8004, SPECIES_GROUDON
+        goto EventScript_MonFlewAway
+        end
+
+MtEmber_Exterior_Text_Groudon::
+        .string "Groudon!$"

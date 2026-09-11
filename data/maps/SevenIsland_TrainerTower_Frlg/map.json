@@ -3,7 +3,6 @@
   "name": "SevenIsland_TrainerTower_Frlg",
   "layout": "LAYOUT_SEVEN_ISLAND_TRAINER_TOWER",
   "music": "MUS_RG_SEVII_ROUTE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_TRAINER_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -49,6 +48,36 @@
       "trainer_sight_or_berry_tree_id": "1",
       "script": "SevenIsland_TrainerTower_EventScript_Rodette",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_KUBFU_GIVER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "x": 60,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SevenIsland_TrainerTower_EventScript_KubfuGiver",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_GIGAMAX_FACTOR",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 60,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SevenIsland_TrainerTower_GigaFactor",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -60,9 +89,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",
@@ -110,5 +137,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SevenIsland_TrainerTower_EventScript_TrainerTowerAheadSign"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

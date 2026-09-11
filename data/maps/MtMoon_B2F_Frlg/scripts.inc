@@ -225,3 +225,29 @@ MtMoon_B2F_Text_ObtainedHelixFossil::
 MtMoon_B2F_Text_ObtainedDomeFossil::
 	.string "Obtained the DOME FOSSIL!$"
 
+
+
+MtMoon_B2F_EventScript_SailFossil::
+     giveitem ITEM_SAIL_FOSSIL
+     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+     setflag FLAG_GOT_SAIL_FOSSIL_MT_MOON
+     closemessage
+     removeobject LOCALID_AMAURA
+     end
+
+MtMoon_B2F_EventScript_JawFossil::
+     giveitem ITEM_JAW_FOSSIL
+     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+     setflag FLAG_GOT_JAW_FOSSIL_MT_MOON
+     closemessage
+     removeobject LOCALID_TYRUNT
+     end
+
+MtMoon_B2F_EventScript_PlumeFossil::
+     giveitem ITEM_PLUME_FOSSIL
+     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+     setflag FLAG_GOT_PLUME_FOSSIL_MT_MOON
+     closemessage
+     removeobject LOCALID_ARCHEN
+     end
+

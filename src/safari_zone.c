@@ -59,7 +59,7 @@ void EnterSafariMode(void)
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 30;
     if (IS_FRLG)
-        gSafariZoneStepCounter = 600;
+        gSafariZoneStepCounter = 999;
     else
         gSafariZoneStepCounter = 500;
     sSafariZoneCaughtMons = 0;
@@ -83,12 +83,8 @@ bool8 SafariZoneTakeStep(void)
     }
 
     DecrementFeederStepCounters();
-    gSafariZoneStepCounter--;
-    if (gSafariZoneStepCounter == 0)
-    {
-        ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
-        return TRUE;
-    }
+
+    // Infinite Safari Zone: walking no longer ends the session.
     return FALSE;
 }
 

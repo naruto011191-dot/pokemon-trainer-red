@@ -71,3 +71,35 @@ Route5_PokemonDayCare_Text_WantMeToTakeALookAtYours::
 Route5_PokemonDayCare_Text_CantAcceptMonWithHM::
 	.string "わるいけど　ひでんのわざを　もった\n"
 	.string "ポケモンは　あずかれないなぁ$"
+
+Route5_PokemonDayCare_EventScript_LegendaryShop::
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart Route5_PokemonDayCare_LegendaryItems
+        msgbox gText_PleaseComeAgain
+        release
+        end
+
+        .align 2
+Route5_PokemonDayCare_LegendaryItems::
+        .2byte ITEM_SOUL_DEW
+        .2byte ITEM_ADAMANT_ORB
+        .2byte ITEM_LUSTROUS_ORB
+        .2byte ITEM_GRISEOUS_ORB
+        .2byte ITEM_ADAMANT_CRYSTAL
+        .2byte ITEM_GRISEOUS_CORE
+        .2byte ITEM_LUSTROUS_GLOBE
+        .2byte ITEM_NONE
+
+Route5_PokemonDayCare_EventScript_Kangaskhan::
+        lock
+        faceplayer
+        msgbox Route5_PokemonDayCare_Text_Kangaskhan, MSGBOX_DEFAULT
+        release
+        end
+
+Route5_PokemonDayCare_Text_Kangaskhan::
+        .string "KANGASKHAN: Kanga! Kanga!$"
+

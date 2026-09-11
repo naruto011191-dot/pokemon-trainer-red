@@ -15,7 +15,17 @@ MtEmber_Summit_EventScript_TryRemoveMoltres::
 
 MtEmber_Summit_OnTransition::
 	call_if_unset FLAG_FOUGHT_MOLTRES, MtEmber_Summit_EventScript_ShowMoltres
+	call MtEmber_Summit_EventScript_UpdateMoltresGalar
 	end
+
+MtEmber_Summit_EventScript_UpdateMoltresGalar::
+	setflag FLAG_HIDE_MOLTRES_GALAR
+	goto_if_unset FLAG_FOUGHT_MOLTRES, MtEmber_Summit_EventScript_UpdateMoltresGalarReturn
+	goto_if_set FLAG_FOUGHT_MOLTRES_GALAR, MtEmber_Summit_EventScript_UpdateMoltresGalarReturn
+	clearflag FLAG_HIDE_MOLTRES_GALAR
+
+MtEmber_Summit_EventScript_UpdateMoltresGalarReturn::
+	return
 
 MtEmber_Summit_EventScript_ShowMoltres::
 	clearflag FLAG_HIDE_MOLTRES
@@ -53,3 +63,41 @@ MtEmber_Summit_EventScript_RanFromMoltres::
 	setvar VAR_0x8004, SPECIES_MOLTRES
 	goto EventScript_MonFlewAway
 	end
+
+MtEmber_Summit_EventScript_MoltresGalar::
+        lock
+        faceplayer
+        setwildbattle SPECIES_MOLTRES_GALAR, 70
+        waitse
+        playmoncry SPECIES_MOLTRES_GALAR, CRY_MODE_ENCOUNTER
+        message MtEmber_Summit_Text_MoltresGalar
+        waitmessage
+        waitmoncry
+        delay 10
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtEmber_Summit_EventScript_DefeatedMoltresGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, MtEmber_Summit_EventScript_DefeatedMoltresGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtEmber_Summit_EventScript_RanFromMoltresGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Summit_EventScript_RanFromMoltresGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, MtEmber_Summit_EventScript_RanFromMoltresGalar
+        release
+        end
+
+MtEmber_Summit_EventScript_DefeatedMoltresGalar::
+        setflag FLAG_FOUGHT_MOLTRES_GALAR
+        setflag FLAG_HIDE_MOLTRES_GALAR
+        goto EventScript_RemoveStaticMon
+        end
+
+MtEmber_Summit_EventScript_RanFromMoltresGalar::
+        setvar VAR_0x8004, SPECIES_MOLTRES_GALAR
+        goto EventScript_MonFlewAway
+        end
+
+MtEmber_Summit_Text_MoltresGalar::
+        .string "Moltres!$"

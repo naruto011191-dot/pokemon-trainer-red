@@ -12,3 +12,13 @@ SixIsland_House_Text_GoodPlaceForNatureAndHistory::
 	.string "of nature and history.\p"
 	.string "Relax and enjoy your stay.$"
 
+SixIsland_House_EventScript_MysteryGiftHint::
+    lockall
+    msgbox SixIsland_House_Text_MysteryGiftHint, MSGBOX_DEFAULT
+    releaseall
+    end
+
+SixIsland_House_Text_MysteryGiftHint::
+    .string "SHOP TICKET BONUS:\n"
+    .string "LINK TOGETHER WITH ALL$"
+

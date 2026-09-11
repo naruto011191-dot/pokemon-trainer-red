@@ -3725,6 +3725,24 @@ static enum MoveEndResult MoveEndColorChange(struct BattleCalcValues *cv)
     }
 
     gBattleStruct->eventState.moveEndBattler = 0;
+
+    if (cv->move == MOVE_JUDGMENT
+     && cv->abilities[cv->battlerAtk] == ABILITY_MULTITYPE
+     && gBattleMons[cv->battlerAtk].item == ITEM_TM100)
+    {
+        enum Type types[3];
+
+        GetBattlerTypes(cv->battlerAtk, FALSE, types);
+        PREPARE_TYPE_BUFFER(gBattleTextBuff1, types[0]);
+
+        PrepareStringBattle(STRINGID_EMPTYSTRING3, cv->battlerAtk);
+        gBattleCommunication[MSG_DISPLAY] = 1;
+
+        gBattleScripting.moveendState++;
+        BattleScriptCall(BattleScript_LegendPlateTypeChange);
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    }
+
     gBattleScripting.moveendState++;
     return MOVEEND_RESULT_CONTINUE;
 }

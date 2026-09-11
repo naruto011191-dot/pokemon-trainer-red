@@ -3,7 +3,6 @@
   "name": "SixIsland_House_Frlg",
   "layout": "LAYOUT_HOUSE3_FRLG",
   "music": "MUS_RG_SEVII_67",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_SIX_ISLAND",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -29,6 +28,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_House_EventScript_OldMan",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MYSTERY_GIFT_HINT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLIPBOARD",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_House_EventScript_MysteryGiftHint",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -41,5 +55,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

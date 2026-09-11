@@ -17,3 +17,7 @@ CeladonCity_PokemonCenter_2F_EventScript_TradeCenter::
 CeladonCity_PokemonCenter_2F_EventScript_RecordCorner::
 	call CableClub_EventScript_RecordCorner_Frlg
 	end
+
+CeladonCity_PokemonCenter_2F_EventScript_TrainerSelector::
+        special Debug_ShowTrainerBattleMenu
+        end

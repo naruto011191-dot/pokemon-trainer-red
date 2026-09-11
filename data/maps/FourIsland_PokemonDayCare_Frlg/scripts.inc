@@ -185,3 +185,67 @@ FourIsland_PokemonDayCare_EventScript_UnusedRetrieveMon::
 	msgbox DayCare_Text_ComeAgain
 	release
 	end
+
+FourIsland_PokemonDayCare_EventScript_GiveTorchic::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_TORCHIC_GIFT, FourIsland_PokemonDayCare_EventScript_TorchicAlreadyReceived
+    msgbox FourIsland_PokemonDayCare_Text_GiveTorchic
+    givemon SPECIES_TORCHIC, 5
+    setflag FLAG_GOT_TORCHIC_GIFT
+    release
+    end
+
+FourIsland_PokemonDayCare_EventScript_TorchicAlreadyReceived::
+    msgbox FourIsland_PokemonDayCare_Text_TorchicAlreadyReceived
+    release
+    end
+
+FourIsland_PokemonDayCare_EventScript_GiveTreecko::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_TREECKO_GIFT, FourIsland_PokemonDayCare_EventScript_TreeckoAlreadyReceived
+    msgbox FourIsland_PokemonDayCare_Text_GiveTreecko
+    givemon SPECIES_TREECKO, 5
+    setflag FLAG_GOT_TREECKO_GIFT
+    release
+    end
+
+FourIsland_PokemonDayCare_EventScript_TreeckoAlreadyReceived::
+    msgbox FourIsland_PokemonDayCare_Text_TreeckoAlreadyReceived
+    release
+    end
+
+FourIsland_PokemonDayCare_EventScript_GiveMudkip::
+    lock
+    faceplayer
+    goto_if_set FLAG_GOT_MUDKIP_GIFT, FourIsland_PokemonDayCare_EventScript_MudkipAlreadyReceived
+    msgbox FourIsland_PokemonDayCare_Text_GiveMudkip
+    givemon SPECIES_MUDKIP, 5
+    setflag FLAG_GOT_MUDKIP_GIFT
+    release
+    end
+
+FourIsland_PokemonDayCare_EventScript_MudkipAlreadyReceived::
+    msgbox FourIsland_PokemonDayCare_Text_MudkipAlreadyReceived
+    release
+    end
+
+FourIsland_PokemonDayCare_Text_GiveTorchic:
+    .string "Take good care of this TORCHIC!$"
+
+FourIsland_PokemonDayCare_Text_TorchicAlreadyReceived:
+    .string "Take good care of TORCHIC!$"
+
+FourIsland_PokemonDayCare_Text_GiveTreecko:
+    .string "Take good care of this TREECKO!$"
+
+FourIsland_PokemonDayCare_Text_TreeckoAlreadyReceived:
+    .string "Take good care of TREECKO!$"
+
+FourIsland_PokemonDayCare_Text_GiveMudkip:
+    .string "Take good care of this MUDKIP!$"
+
+FourIsland_PokemonDayCare_Text_MudkipAlreadyReceived:
+    .string "Take good care of MUDKIP!$"
+

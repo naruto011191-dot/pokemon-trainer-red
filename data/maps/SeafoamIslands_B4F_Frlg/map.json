@@ -3,7 +3,6 @@
   "name": "SeafoamIslands_B4F_Frlg",
   "layout": "LAYOUT_SEAFOAM_ISLANDS_B4F",
   "music": "MUS_RG_VIRIDIAN_FOREST",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_SEAFOAM_ISLANDS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -71,6 +70,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SeafoamIslands_B4F_EventScript_ItemUltraBall",
       "flag": "FLAG_HIDE_SEAFOAM_ISLANDS_B4F_ULTRA_BALL"
+    },
+    {
+      "local_id": "LOCALID_ARTICUNO_GALAR",
+      "type": "object",
+      "graphics_id": "(982+OBJ_EVENT_MON)",
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeafoamIslands_B4F_Frlg_EventScript_ArticunoGalar",
+      "flag": "FLAG_HIDE_ARTICUNO_GALAR"
     }
   ],
   "warp_events": [
@@ -159,5 +173,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SeafoamIslands_B4F_EventScript_BoulderHintSign"
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

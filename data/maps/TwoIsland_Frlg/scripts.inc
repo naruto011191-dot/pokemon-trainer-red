@@ -301,3 +301,169 @@ TwoIsland_Text_HaveYouTriedJumpingGame::
 	.string "Did you know that?\n"
 	.string "Boing!$"
 
+TwoIsland_EventScript_StarterGiver::
+    lock
+    faceplayer
+
+    goto_if_set FLAG_GOT_TWO_ISLAND_SECOND_STARTER, TwoIsland_EventScript_StarterGiverFinished
+    goto_if_set FLAG_GOT_TWO_ISLAND_FIRST_STARTER, TwoIsland_EventScript_StarterGiverCheckRainbowPass
+
+    msgbox TwoIsland_Text_StarterGiverOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, TwoIsland_EventScript_StarterGiverChooseSnivy
+
+@ YES = Tepig
+TwoIsland_EventScript_StarterGiverChooseTepig::
+    bufferspeciesname STR_VAR_1, SPECIES_TEPIG
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TEPIG
+    givemon SPECIES_TEPIG, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, TwoIsland_EventScript_GotTepig
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, TwoIsland_EventScript_GotTepigPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+TwoIsland_EventScript_GotTepig::
+    setflag FLAG_GOT_TWO_ISLAND_FIRST_STARTER
+    setflag FLAG_TWO_ISLAND_CHOSE_TEPIG
+    message TwoIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+TwoIsland_EventScript_GotTepigPC::
+    setflag FLAG_GOT_TWO_ISLAND_FIRST_STARTER
+    setflag FLAG_TWO_ISLAND_CHOSE_TEPIG
+    message TwoIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+@ NO = Snivy
+TwoIsland_EventScript_StarterGiverChooseSnivy::
+    bufferspeciesname STR_VAR_1, SPECIES_SNIVY
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SNIVY
+    givemon SPECIES_SNIVY, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, TwoIsland_EventScript_GotSnivy
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, TwoIsland_EventScript_GotSnivyPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+TwoIsland_EventScript_GotSnivy::
+    setflag FLAG_GOT_TWO_ISLAND_FIRST_STARTER
+    message TwoIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+TwoIsland_EventScript_GotSnivyPC::
+    setflag FLAG_GOT_TWO_ISLAND_FIRST_STARTER
+    message TwoIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+TwoIsland_EventScript_StarterGiverCheckRainbowPass::
+    goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, TwoIsland_EventScript_StarterGiverGiveSecond
+    msgbox TwoIsland_Text_StarterGiverWait, MSGBOX_DEFAULT
+    release
+    end
+
+TwoIsland_EventScript_StarterGiverGiveSecond::
+    goto_if_set FLAG_TWO_ISLAND_CHOSE_TEPIG, TwoIsland_EventScript_GiveSnivySecond
+
+@ If CHOSE_TEPIG is not set, the first starter was Snivy.
+TwoIsland_EventScript_GiveTepigSecond::
+    bufferspeciesname STR_VAR_1, SPECIES_TEPIG
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TEPIG
+    givemon SPECIES_TEPIG, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, TwoIsland_EventScript_GotSecondStarter
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, TwoIsland_EventScript_GotSecondStarterPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+TwoIsland_EventScript_GiveSnivySecond::
+    bufferspeciesname STR_VAR_1, SPECIES_SNIVY
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SNIVY
+    givemon SPECIES_SNIVY, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, TwoIsland_EventScript_GotSecondStarter
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, TwoIsland_EventScript_GotSecondStarterPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+TwoIsland_EventScript_GotSecondStarter::
+    setflag FLAG_GOT_TWO_ISLAND_SECOND_STARTER
+    message TwoIsland_Text_StarterGiverSecondReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+TwoIsland_EventScript_GotSecondStarterPC::
+    setflag FLAG_GOT_TWO_ISLAND_SECOND_STARTER
+    message TwoIsland_Text_StarterGiverSecondReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+TwoIsland_EventScript_StarterGiverFinished::
+    msgbox TwoIsland_Text_StarterGiverFinished, MSGBOX_DEFAULT
+    release
+    end
+
+
+TwoIsland_Text_StarterGiverOffer::
+    .string "I have two very special POKéMON.\p"
+    .string "Would you like TEPIG?\n"
+    .string "If not, I'll give you SNIVY.$"
+
+TwoIsland_Text_StarterGiverReceived::
+    .string "You received {STR_VAR_1}!\p"
+    .string "Take good care of it.$"
+
+TwoIsland_Text_StarterGiverWait::
+    .string "Take good care of the POKéMON\n"
+    .string "I entrusted to you.\p"
+    .string "Maybe one day I'll be able to entrust\n"
+    .string "the other one to you, too.$"
+
+TwoIsland_Text_StarterGiverSecondReceived::
+    .string "Congratulations! You've proven\n"
+    .string "yourself to be a fine TRAINER.\p"
+    .string "Here! I'll entrust {STR_VAR_1}\n"
+    .string "to you as well.$"
+
+TwoIsland_Text_StarterGiverFinished::
+    .string "Now both of those POKéMON are\n"
+    .string "in your care.\p"
+    .string "Keep taking good care of them.$"
+
+TwoIsland_EventScript_FruitShop::
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart TwoIsland_Items_FruitShop
+        msgbox gText_PleaseComeAgain
+        release
+        end
+
+        .align 2
+TwoIsland_Items_FruitShop::
+        .2byte ITEM_SWEET_APPLE
+        .2byte ITEM_SYRUPY_APPLE
+        .2byte ITEM_TART_APPLE
+        .2byte ITEM_STRAWBERRY_SWEET
+        .2byte ITEM_LOVE_SWEET
+        .2byte ITEM_FLOWER_SWEET
+        .2byte ITEM_STAR_SWEET
+        .2byte ITEM_RIBBON_SWEET
+        .2byte ITEM_NONE
+        release
+        end

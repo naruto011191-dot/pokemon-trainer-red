@@ -645,7 +645,8 @@
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      636
+#define TRAINER_GIOVANNI_ISLE_CLEAR               636
+#define TRAINERS_COUNT_FRLG                      637
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

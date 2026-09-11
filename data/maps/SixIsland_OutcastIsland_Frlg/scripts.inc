@@ -91,3 +91,82 @@ SixIsland_OutcastIsland_Text_GebNotEnoughMons::
 	.string "GEB: Please battle against me and\n"
 	.string "my sister!\p"
 	.string "…Oh, you don't have two POKéMON?$"
+
+
+SixIsland_OutcastIsland_EventScript_HybridFossilGiver::
+     lock
+     faceplayer
+     goto_if_set FLAG_HYBRID_FOSSILS_COMPLETE, SixIsland_OutcastIsland_EventScript_HybridComplete
+     checkflag FLAG_TEMP_5
+     goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_HybridComeBackLater
+
+     goto_if_set FLAG_HYBRID_FOSSIL_STAGE_3, SixIsland_OutcastIsland_EventScript_GiveArctozolt
+     goto_if_set FLAG_HYBRID_FOSSIL_STAGE_2, SixIsland_OutcastIsland_EventScript_GiveDracovish
+     goto_if_set FLAG_HYBRID_FOSSIL_STAGE_1, SixIsland_OutcastIsland_EventScript_GiveArctovish
+     goto SixIsland_OutcastIsland_EventScript_GiveDracozolt
+
+SixIsland_OutcastIsland_EventScript_GiveDracozolt::
+     bufferspeciesname STR_VAR_1, SPECIES_DRACOZOLT
+     msgbox SixIsland_OutcastIsland_Text_HybridFossilGift
+     givemon SPECIES_DRACOZOLT, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     setflag FLAG_HYBRID_FOSSIL_STAGE_1
+     setflag FLAG_TEMP_5
+     release
+     end
+
+SixIsland_OutcastIsland_EventScript_GiveArctovish::
+     bufferspeciesname STR_VAR_1, SPECIES_ARCTOVISH
+     msgbox SixIsland_OutcastIsland_Text_HybridFossilGift
+     givemon SPECIES_ARCTOVISH, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     setflag FLAG_HYBRID_FOSSIL_STAGE_2
+     setflag FLAG_TEMP_5
+     release
+     end
+
+SixIsland_OutcastIsland_EventScript_GiveDracovish::
+     bufferspeciesname STR_VAR_1, SPECIES_DRACOVISH
+     msgbox SixIsland_OutcastIsland_Text_HybridFossilGift
+     givemon SPECIES_DRACOVISH, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     setflag FLAG_HYBRID_FOSSIL_STAGE_3
+     setflag FLAG_TEMP_5
+     release
+     end
+
+SixIsland_OutcastIsland_EventScript_GiveArctozolt::
+     bufferspeciesname STR_VAR_1, SPECIES_ARCTOZOLT
+     msgbox SixIsland_OutcastIsland_Text_HybridFossilGift
+     givemon SPECIES_ARCTOZOLT, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+
+     setflag FLAG_HYBRID_FOSSILS_COMPLETE
+     setflag FLAG_TEMP_5
+     release
+     end
+
+SixIsland_OutcastIsland_EventScript_HybridComplete::
+     msgbox SixIsland_OutcastIsland_Text_HybridComplete
+     release
+     end
+
+SixIsland_OutcastIsland_EventScript_HybridComeBackLater::
+     msgbox SixIsland_OutcastIsland_Text_HybridComeBackLater
+     release
+     end
+
+SixIsland_OutcastIsland_Text_HybridFossilGift:
+     .string "I've reconstructed an ancient\n"
+     .string "Pokémon for you!\p"
+     .string "Take this {STR_VAR_1}!$"
+
+SixIsland_OutcastIsland_Text_HybridComeBackLater:
+     .string "That's all I can reconstruct\n"
+     .string "for now.\p"
+     .string "Come back later!$"
+
+
+SixIsland_OutcastIsland_Text_HybridComplete:
+     .string "I've reconstructed every ancient\n"
+     .string "Pokémon I could find!$"

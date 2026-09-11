@@ -3,7 +3,6 @@
   "name": "NavelRock_Fork_Frlg",
   "layout": "LAYOUT_NAVEL_ROCK_FORK_FRLG",
   "music": "MUS_RG_SEVII_CAVE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_NAVEL_ROCK_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -14,9 +13,53 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
-
+    {
+      "local_id": "LOCALID_ENTEI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ENTEI",
+      "x": 14,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Fork_EventScript_Entei",
+      "flag": "FLAG_FOUGHT_NAVEL_ROCK_ENTEI"
+    },
+    {
+      "local_id": "LOCALID_SUICUNE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SUICUNE",
+      "x": 25,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Fork_EventScript_Suicune",
+      "flag": "FLAG_FOUGHT_NAVEL_ROCK_SUICUNE"
+    },
+    {
+      "local_id": "LOCALID_RAIKOU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_RAIKOU",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Fork_EventScript_Raikou",
+      "flag": "FLAG_FOUGHT_NAVEL_ROCK_RAIKOU"
+    }
   ],
   "warp_events": [
     {
@@ -41,10 +84,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

@@ -1,23 +1,109 @@
 CeladonCity_GameCorner_EventScript_PhotoPrinter::
-	lockall
-	showmoneybox 0, 0
-	msgbox CeladonCity_GameCorner_Text_TryPokemonPrinter, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_EventScript_DeclinePhoto
-	checkmoney 50
-	goto_if_eq VAR_RESULT, FALSE, CeladonCity_GameCorner_EventScript_NotEnoughMoneyForPhoto
-	playse SE_SHOP
-	removemoney 50
-	updatemoneybox
-	waitse
-	message CeladonCity_GameCorner_Text_ChoosePrintType
-	waitmessage
-	multichoice 21, 0, MULTI_TRAINER_CARD_ICON_TINT, TRUE
-	switch VAR_RESULT
-	case 0, CeladonCity_GameCorner_EventScript_PrintTypeNormal
-	case 1, CeladonCity_GameCorner_EventScript_PrintTypeBlack
-	case 2, CeladonCity_GameCorner_EventScript_PrintTypePink
-	case 3, CeladonCity_GameCorner_EventScript_PrintTypeSepia
-	end
+        lockall
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart CeladonCity_GameCorner_MegaStoneMart
+        msgbox gText_PleaseComeAgain
+        releaseall
+        end
+
+        .align 2
+CeladonCity_GameCorner_MegaStoneMart::
+        .2byte ITEM_VENUSAURITE
+        .2byte ITEM_CHARIZARDITE_X
+        .2byte ITEM_CHARIZARDITE_Y
+        .2byte ITEM_BLASTOISINITE
+        .2byte ITEM_BEEDRILLITE
+        .2byte ITEM_PIDGEOTITE
+        .2byte ITEM_ALAKAZITE
+        .2byte ITEM_SLOWBRONITE
+        .2byte ITEM_GENGARITE
+        .2byte ITEM_KANGASKHANITE
+        .2byte ITEM_PINSIRITE
+        .2byte ITEM_GYARADOSITE
+        .2byte ITEM_AERODACTYLITE
+        .2byte ITEM_MEWTWONITE_X
+        .2byte ITEM_MEWTWONITE_Y
+        .2byte ITEM_AMPHAROSITE
+        .2byte ITEM_STEELIXITE
+        .2byte ITEM_SCIZORITE
+        .2byte ITEM_HERACRONITE
+        .2byte ITEM_HOUNDOOMINITE
+        .2byte ITEM_TYRANITARITE
+        .2byte ITEM_SCEPTILITE
+        .2byte ITEM_BLAZIKENITE
+        .2byte ITEM_SWAMPERTITE
+        .2byte ITEM_GARDEVOIRITE
+        .2byte ITEM_SABLENITE
+        .2byte ITEM_MAWILITE
+        .2byte ITEM_AGGRONITE
+        .2byte ITEM_MEDICHAMITE
+        .2byte ITEM_MANECTITE
+        .2byte ITEM_SHARPEDONITE
+        .2byte ITEM_CAMERUPTITE
+        .2byte ITEM_ALTARIANITE
+        .2byte ITEM_BANETTITE
+        .2byte ITEM_ABSOLITE
+        .2byte ITEM_GLALITITE
+        .2byte ITEM_SALAMENCITE
+        .2byte ITEM_METAGROSSITE
+        .2byte ITEM_LATIASITE
+        .2byte ITEM_LATIOSITE
+        .2byte ITEM_LOPUNNITE
+        .2byte ITEM_GARCHOMPITE
+        .2byte ITEM_LUCARIONITE
+        .2byte ITEM_ABOMASITE
+        .2byte ITEM_GALLADITE
+        .2byte ITEM_AUDINITE
+        .2byte ITEM_DIANCITE
+
+        @ Mega Stones aggiuntive
+        .2byte ITEM_CLEFABLITE
+        .2byte ITEM_VICTREEBELITE
+        .2byte ITEM_STARMINITE
+        .2byte ITEM_DRAGONINITE
+        .2byte ITEM_MEGANIUMITE
+        .2byte ITEM_FERALIGITE
+        .2byte ITEM_SKARMORITE
+        .2byte ITEM_FROSLASSITE
+        .2byte ITEM_EMBOARITE
+        .2byte ITEM_EXCADRITE
+        .2byte ITEM_SCOLIPITE
+        .2byte ITEM_SCRAFTINITE
+        .2byte ITEM_EELEKTROSSITE
+        .2byte ITEM_CHANDELURITE
+        .2byte ITEM_CHESNAUGHTITE
+        .2byte ITEM_DELPHOXITE
+        .2byte ITEM_GRENINJITE
+        .2byte ITEM_PYROARITE
+        .2byte ITEM_FLOETTITE
+        .2byte ITEM_MALAMARITE
+        .2byte ITEM_BARBARACITE
+        .2byte ITEM_DRAGALGITE
+        .2byte ITEM_HAWLUCHANITE
+        .2byte ITEM_ZYGARDITE
+        .2byte ITEM_DRAMPANITE
+        .2byte ITEM_FALINKSITE
+        .2byte ITEM_HEATRANITE
+        .2byte ITEM_DARKRANITE
+        .2byte ITEM_ZERAORITE
+        .2byte ITEM_RAICHUNITE_X
+        .2byte ITEM_RAICHUNITE_Y
+        .2byte ITEM_CHIMECHITE
+        .2byte ITEM_ABSOLITE_Z
+        .2byte ITEM_STARAPTITE
+        .2byte ITEM_GARCHOMPITE_Z
+        .2byte ITEM_LUCARIONITE_Z
+        .2byte ITEM_GOLURKITE
+        .2byte ITEM_MEOWSTICITE
+        .2byte ITEM_CRABOMINITE
+        .2byte ITEM_GOLISOPITE
+        .2byte ITEM_MAGEARNITE
+        .2byte ITEM_SCOVILLAINITE
+        .2byte ITEM_BAXCALIBRITE
+        .2byte ITEM_TATSUGIRINITE
+        .2byte ITEM_GLIMMORANITE
+        .2byte ITEM_NONE
 
 CeladonCity_GameCorner_EventScript_PrintTypeNormal::
 	setvar VAR_0x8004, MON_ICON_TINT_NORMAL

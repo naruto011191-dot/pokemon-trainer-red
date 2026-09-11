@@ -25,16 +25,26 @@ CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::
 
 	.align 2
 CeladonCity_DepartmentStore_5F_XItems::
-	.2byte ITEM_X_ATTACK
-	.2byte ITEM_X_DEFEND
-	.2byte ITEM_X_SPEED
-	.2byte ITEM_X_SPECIAL
-	.2byte ITEM_X_ACCURACY
-	.2byte ITEM_GUARD_SPEC
-	.2byte ITEM_DIRE_HIT
-	.2byte ITEM_NONE
-	release
-	end
+        .2byte ITEM_DEEP_SEA_SCALE
+        .2byte ITEM_DEEP_SEA_TOOTH
+        .2byte ITEM_DRAGON_SCALE
+        .2byte ITEM_UPGRADE
+        .2byte ITEM_DUBIOUS_DISC
+        .2byte ITEM_ELECTIRIZER
+        .2byte ITEM_KINGS_ROCK
+        .2byte ITEM_MAGMARIZER
+        .2byte ITEM_METAL_COAT
+        .2byte ITEM_OVAL_STONE
+        .2byte ITEM_PRISM_SCALE
+        .2byte ITEM_PROTECTOR
+        .2byte ITEM_RAZOR_CLAW
+        .2byte ITEM_RAZOR_FANG
+        .2byte ITEM_REAPER_CLOTH
+        .2byte ITEM_SACHET
+        .2byte ITEM_WHIPPED_DREAM
+        .2byte ITEM_NONE
+        release
+        end
 
 CeladonCity_DepartmentStore_5F_EventScript_ClerkVitamins::
 	lock

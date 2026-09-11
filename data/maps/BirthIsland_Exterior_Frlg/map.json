@@ -3,7 +3,6 @@
   "name": "BirthIsland_Exterior_Frlg",
   "layout": "LAYOUT_BIRTH_ISLAND_EXTERIOR_FRLG",
   "music": "MUS_NONE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_BIRTH_ISLAND_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -14,7 +13,7 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "local_id": "LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK",
@@ -45,6 +44,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_DEOXYS"
+    },
+    {
+      "local_id": "LOCALID_LATIOS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LATIOS",
+      "x": 4,
+      "y": 15,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_FOUGHT_BIRTH_ISLAND_LATIOS"
+    },
+    {
+      "local_id": "LOCALID_LATIAS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LATIAS",
+      "x": 26,
+      "y": 15,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_FOUGHT_BIRTH_ISLAND_LATIAS"
     }
   ],
   "warp_events": [
@@ -57,9 +86,25 @@
     }
   ],
   "coord_events": [
-
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "BirthIsland_Exterior_Frlg_EventScript_LatiosTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "BirthIsland_Exterior_Frlg_EventScript_LatiasTrigger"
+    }
   ],
-  "bg_events": [
-
-  ]
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

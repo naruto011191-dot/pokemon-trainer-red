@@ -71,3 +71,31 @@ FourIsland_PokemonCenter_1F_Text_NewPokemonJournalHasntArrived::
 	.string "The new POKéMON JOURNAL hasn't\n"
 	.string "arrived on this island?$"
 
+FourIsland_PokemonCenter_1F_EventScript_DynamaxBand::
+    lock
+    faceplayer
+    checkitem ITEM_DYNAMAX_BAND
+    goto_if_eq VAR_RESULT, TRUE, FourIsland_PokemonCenter_1F_EventScript_AlreadyHasDynamaxBand
+    msgbox FourIsland_PokemonCenter_1F_Text_GiveDynamaxBand
+    additem ITEM_DYNAMAX_BAND
+    msgreceiveditem FourIsland_PokemonCenter_1F_Text_ReceivedDynamaxBand, ITEM_DYNAMAX_BAND
+    release
+    end
+
+FourIsland_PokemonCenter_1F_EventScript_AlreadyHasDynamaxBand::
+    msgbox FourIsland_PokemonCenter_1F_Text_AlreadyHasDynamaxBand
+    release
+    end
+
+FourIsland_PokemonCenter_1F_Text_GiveDynamaxBand::
+    .string "Your bond with your POKéMON...\n"
+    .string "I can feel its power.\p"
+    .string "Take this DYNAMAX BAND.$"
+
+FourIsland_PokemonCenter_1F_Text_ReceivedDynamaxBand::
+    .string "{PLAYER} received the DYNAMAX BAND!$"
+
+FourIsland_PokemonCenter_1F_Text_AlreadyHasDynamaxBand::
+    .string "That DYNAMAX BAND will let your\n"
+    .string "POKéMON unleash enormous power.$"
+

@@ -122,13 +122,53 @@ TwoIsland_JoyfulGameCorner_Movement_BikerLookAround::
 	step_end
 
 TwoIsland_JoyfulGameCorner_EventScript_InfoMan::
-	lock
-	faceplayer
-	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 4, JoyfulGameCorner_EventScript_InfoMan2_Frlg
-	goto_if_set FLAG_RESCUED_LOSTELLE, TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon
-	msgbox TwoIsland_JoyfulGameCorner_Text_NotRunningAnyGamesToday
-	release
-	end
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart TwoIsland_JoyfulGameCorner_ZCrystalMart
+        msgbox gText_PleaseComeAgain
+        release
+        end
+
+        .align 2
+TwoIsland_JoyfulGameCorner_ZCrystalMart::
+        .2byte ITEM_NORMALIUM_Z
+        .2byte ITEM_FIRIUM_Z
+        .2byte ITEM_WATERIUM_Z
+        .2byte ITEM_ELECTRIUM_Z
+        .2byte ITEM_GRASSIUM_Z
+        .2byte ITEM_ICIUM_Z
+        .2byte ITEM_FIGHTINIUM_Z
+        .2byte ITEM_POISONIUM_Z
+        .2byte ITEM_GROUNDIUM_Z
+        .2byte ITEM_FLYINIUM_Z
+        .2byte ITEM_PSYCHIUM_Z
+        .2byte ITEM_BUGINIUM_Z
+        .2byte ITEM_ROCKIUM_Z
+        .2byte ITEM_GHOSTIUM_Z
+        .2byte ITEM_DRAGONIUM_Z
+        .2byte ITEM_DARKINIUM_Z
+        .2byte ITEM_STEELIUM_Z
+        .2byte ITEM_FAIRIUM_Z
+        .2byte ITEM_PIKANIUM_Z
+        .2byte ITEM_EEVIUM_Z
+        .2byte ITEM_SNORLIUM_Z
+        .2byte ITEM_MEWNIUM_Z
+        .2byte ITEM_DECIDIUM_Z
+        .2byte ITEM_INCINIUM_Z
+        .2byte ITEM_PRIMARIUM_Z
+        .2byte ITEM_LYCANIUM_Z
+        .2byte ITEM_MIMIKIUM_Z
+        .2byte ITEM_KOMMONIUM_Z
+        .2byte ITEM_TAPUNIUM_Z
+        .2byte ITEM_SOLGANIUM_Z
+        .2byte ITEM_LUNALIUM_Z
+        .2byte ITEM_MARSHADIUM_Z
+        .2byte ITEM_ALORAICHIUM_Z
+        .2byte ITEM_PIKASHUNIUM_Z
+        .2byte ITEM_ULTRANECROZIUM_Z
+        .2byte ITEM_NONE
 
 TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon::
 	msgbox TwoIsland_JoyfulGameCorner_Text_GetGamesGoingSoon
@@ -139,15 +179,14 @@ TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon::
 TwoIsland_JoyfulGameCorner_EventScript_LostellesDaddy::
 	lock
 	faceplayer
-	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 4, JoyfulGameCorner_EventScript_MinigameAttendant_Frlg
-	goto_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning
+	goto_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_TeraShardShop
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 3, TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite
 	msgbox TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland
 	release
 	end
 
 TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite::
-	goto_if_set FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE, TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
+	goto_if_set FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE, TwoIsland_JoyfulGameCorner_EventScript_ReceiveZPowerRing
 	msgbox TwoIsland_JoyfulGameCorner_Text_ThisIsForMe
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 2
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -156,19 +195,49 @@ TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite::
 	waitmessage
 	waitfanfare
 	call EventScript_RestorePrevTextColor
-	removeitem ITEM_METEORITE
 	msgbox TwoIsland_JoyfulGameCorner_Text_OhThisIsFromBill
-	goto TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
+	goto TwoIsland_JoyfulGameCorner_EventScript_ReceiveZPowerRing
 	end
 
-TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone::
-	checkitemspace ITEM_MOON_STONE
+TwoIsland_JoyfulGameCorner_EventScript_ReceiveZPowerRing::
+	checkitemspace ITEM_Z_POWER_RING
 	goto_if_eq VAR_RESULT, FALSE, TwoIsland_JoyfulGameCorner_EventScript_NoRoomForMoonStone
-	additem ITEM_MOON_STONE
+	additem ITEM_Z_POWER_RING
 	setflag FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER
-	msgreceiveditem TwoIsland_JoyfulGameCorner_Text_ReceivedMoonStoneFromLostellesDaddy, ITEM_MOON_STONE
+	msgreceiveditem TwoIsland_JoyfulGameCorner_Text_ReceivedMoonStoneFromLostellesDaddy, ITEM_Z_POWER_RING
 	release
 	end
+
+TwoIsland_JoyfulGameCorner_EventScript_TeraShardShop::
+    message gText_HowMayIServeYou
+    waitmessage
+    pokemart TwoIsland_JoyfulGameCorner_TeraShardMart
+    msgbox gText_PleaseComeAgain
+    release
+    end
+
+    .align 2
+TwoIsland_JoyfulGameCorner_TeraShardMart::
+    .2byte ITEM_BUG_TERA_SHARD
+    .2byte ITEM_DARK_TERA_SHARD
+    .2byte ITEM_DRAGON_TERA_SHARD
+    .2byte ITEM_ELECTRIC_TERA_SHARD
+    .2byte ITEM_FAIRY_TERA_SHARD
+    .2byte ITEM_FIGHTING_TERA_SHARD
+    .2byte ITEM_FIRE_TERA_SHARD
+    .2byte ITEM_FLYING_TERA_SHARD
+    .2byte ITEM_GHOST_TERA_SHARD
+    .2byte ITEM_GRASS_TERA_SHARD
+    .2byte ITEM_GROUND_TERA_SHARD
+    .2byte ITEM_ICE_TERA_SHARD
+    .2byte ITEM_NORMAL_TERA_SHARD
+    .2byte ITEM_POISON_TERA_SHARD
+    .2byte ITEM_PSYCHIC_TERA_SHARD
+    .2byte ITEM_ROCK_TERA_SHARD
+    .2byte ITEM_STEEL_TERA_SHARD
+    .2byte ITEM_WATER_TERA_SHARD
+    .2byte ITEM_STELLAR_TERA_SHARD
+    .2byte ITEM_NONE
 
 TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning::
 	msgbox TwoIsland_JoyfulGameCorner_Text_IllGetGameCornerRunning
@@ -265,26 +334,24 @@ TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
 	.string "I got to be friends with {PLAYER}!$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::
-	.string "Oh, what's that?\n"
-	.string "You're saying that this is for me?\p"
-	.string "How did you know that I love rare\n"
-	.string "rocks and gems?\p"
-	.string "You sure know how to make a guy\n"
-	.string "happy.$"
+    .string "Oh, what's that?\n"
+    .string "That METEORITE...\p"
+    .string "I recognize it!\n"
+    .string "BILL sent this, didn't he?$"
 
 TwoIsland_JoyfulGameCorner_Text_HandedMeteoriteToLostellesDaddy::
-	.string "{PLAYER} handed the METEORITE\n"
-	.string "to LOSTELLE's daddy.$"
+    .string "{PLAYER} showed the METEORITE\n"
+    .string "to LOSTELLE's daddy.$"
 
 TwoIsland_JoyfulGameCorner_Text_OhThisIsFromBill::
-	.string "Oh, I see, this is from BILL!\n"
-	.string "You have to thank him for me!\p"
-	.string "You know, you've been fantastic.\n"
-	.string "I want you to have this.$"
+    .string "I knew it! This is from BILL!\n"
+    .string "Please thank him for me.\p"
+    .string "And you've helped LOSTELLE so much...\n"
+    .string "I want you to have this.$"
 
 TwoIsland_JoyfulGameCorner_Text_ReceivedMoonStoneFromLostellesDaddy::
-	.string "{PLAYER} received a MOON STONE\n"
-	.string "from LOSTELLE's daddy.$"
+    .string "{PLAYER} received the Z-POWER RING\n"
+    .string "from LOSTELLE's daddy.$"
 
 TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag::
 	.string "Your BAG's not going to fit another\n"

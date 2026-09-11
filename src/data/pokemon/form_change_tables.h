@@ -2003,6 +2003,16 @@ static const struct FormChange sZamazentaFormChangeTable[] =
 };
 #endif //P_FAMILY_ZAMAZENTA
 
+#if P_FAMILY_ETERNATUS
+static const struct FormChange sEternatusFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_ETERNATUS_ETERNAMAX},
+    {FORM_CHANGE_FAINT,             SPECIES_ETERNATUS},
+    {FORM_CHANGE_END_BATTLE,        SPECIES_ETERNATUS},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_ETERNATUS
+
 #if P_FAMILY_KUBFU
 static const struct FormChange sUrshifuSingleStrikeFormChangeTable[] =
 {

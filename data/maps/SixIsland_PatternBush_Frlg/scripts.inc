@@ -4,6 +4,7 @@ SixIsland_PatternBush_Frlg_MapScripts::
 
 SixIsland_PatternBush_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_SIX_ISLAND_PATTERN_BUSH
+	call_if_unset FLAG_UNLOCKED_PATTERN_BUSH_CELEBI, SixIsland_PatternBush_EventScript_HideCelebi
 	getplayerxy VAR_TEMP_1, VAR_TEMP_2
 	call_if_ge VAR_TEMP_1, 50, SixIsland_PatternBush_EventScript_SetEscapeRightExit
 	call_if_le VAR_TEMP_1, 49, SixIsland_PatternBush_EventScript_SetEscapeLeftExit
@@ -233,3 +234,46 @@ SixIsland_PatternBush_Text_LaytonPostBattle::
 	.string "What could be the cause of such\n"
 	.string "a phenomenon?$"
 
+
+SixIsland_PatternBush_EventScript_HideCelebi::
+        removeobject LOCALID_CELEBI
+        return
+
+SixIsland_PatternBush_EventScript_Celebi::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
+        message SixIsland_PatternBush_Text_Celebi
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_CELEBI, 50
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SixIsland_PatternBush_EventScript_CelebiGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SixIsland_PatternBush_EventScript_CelebiGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SixIsland_PatternBush_EventScript_CelebiRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SixIsland_PatternBush_EventScript_CelebiRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, SixIsland_PatternBush_EventScript_CelebiRan
+        setflag FLAG_FOUGHT_PATTERN_BUSH_CELEBI
+        release
+        end
+
+SixIsland_PatternBush_EventScript_CelebiGone::
+        setflag FLAG_FOUGHT_PATTERN_BUSH_CELEBI
+        goto EventScript_RemoveStaticMon
+        end
+
+SixIsland_PatternBush_EventScript_CelebiRan::
+        setflag FLAG_FOUGHT_PATTERN_BUSH_CELEBI
+        setvar VAR_0x8004, SPECIES_CELEBI
+        goto EventScript_MonFlewAway
+        end
+
+SixIsland_PatternBush_Text_Celebi::
+        .string "Celebi!$"

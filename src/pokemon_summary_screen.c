@@ -4356,6 +4356,10 @@ void SetTypeSpritePosAndPal(enum Type typeId, u8 x, u8 y, u8 spriteArrayId)
 static void SetMonTypeIcons(void)
 {
     struct PokeSummary *summary = &sMonSummaryScreen->summary;
+    enum Type types[3];
+    bool32 useBattleTypes = FALSE;
+    enum BattlerId battler = B_BATTLER_0;
+
     if (summary->isEgg)
     {
         SetTypeSpritePosAndPal(TYPE_MYSTERY, 120, 48, SPRITE_ARR_ID_TYPE);
@@ -4363,16 +4367,47 @@ static void SetMonTypeIcons(void)
     }
     else
     {
-        SetTypeSpritePosAndPal(GetSpeciesType(summary->species, 0), 120, 48, SPRITE_ARR_ID_TYPE);
-        if (GetSpeciesType(summary->species, 0) != GetSpeciesType(summary->species, 1))
+        // While viewing an active Pokémon during battle, show its
+        // current battle types instead of its species' base types.
+        if (gBattleStruct != NULL)
         {
-            SetTypeSpritePosAndPal(GetSpeciesType(summary->species, 1), 160, 48, SPRITE_ARR_ID_TYPE + 1);
+            for (enum BattlerId i = B_BATTLER_0; i < gBattlersCount; i++)
+            {
+                if (!IsOnPlayerSide(i))
+                    continue;
+
+                if (gBattlerPartyIndexes[i] == sMonSummaryScreen->curMonIndex)
+                {
+                    battler = i;
+                    useBattleTypes = TRUE;
+                    break;
+                }
+            }
+        }
+
+        if (useBattleTypes)
+        {
+            GetBattlerTypes(battler, FALSE, types);
+        }
+        else
+        {
+            types[0] = GetSpeciesType(summary->species, 0);
+            types[1] = GetSpeciesType(summary->species, 1);
+            types[2] = TYPE_MYSTERY;
+        }
+
+        SetTypeSpritePosAndPal(types[0], 120, 48, SPRITE_ARR_ID_TYPE);
+
+        if (types[1] != types[0])
+        {
+            SetTypeSpritePosAndPal(types[1], 160, 48, SPRITE_ARR_ID_TYPE + 1);
             SetSpriteInvisibility(SPRITE_ARR_ID_TYPE + 1, FALSE);
         }
         else
         {
             SetSpriteInvisibility(SPRITE_ARR_ID_TYPE + 1, TRUE);
         }
+
         if (P_SHOW_TERA_TYPE >= GEN_9)
         {
             SetTypeSpritePosAndPal(summary->teraType, 200, 48, SPRITE_ARR_ID_TYPE + 2);
@@ -4404,11 +4439,22 @@ static enum Type SummaryScreen_GetDynamicMoveType(struct Pokemon *mon, enum Move
 
     u32 partyIndex = sMonSummaryScreen->curMonIndex;
     bool32 isDouble = IsDoubleBattle();
+    enum BattlerId battler = GetCurrentBattlerFromSumIndex(sMonSummaryScreen->curMonIndex);
+
+    // Legend Plate Judgment has no fixed visible type.
+    // Check this before the normal party-index fallback.
+    if (move == MOVE_JUDGMENT
+     && gBattlerPartyIndexes[battler] == partyIndex
+     && gBattleMons[battler].item == ITEM_TM100
+     && GetBattlerAbility(battler) == ABILITY_MULTITYPE)
+    {
+        return TYPE_MYSTERY;
+    }
 
     if ((isDouble && partyIndex > 1) || (!isDouble && partyIndex > 0))
         return CheckDynamicMoveType(mon, move, 0, MON_OUTSIDE_BATTLE);
 
-    return CheckDynamicMoveType(mon, move, GetCurrentBattlerFromSumIndex(sMonSummaryScreen->curMonIndex), MON_IN_BATTLE);
+    return CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
 }
 
 static void SetMoveTypeIcons(void)

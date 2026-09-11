@@ -7173,6 +7173,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sEternatusLevelUpLearnset,
         .teachableLearnset = sEternatusTeachableLearnset,
         .formSpeciesIdTable = sEternatusFormSpeciesIdTable,
+        .formChangeTable = sEternatusFormChangeTable,
     },
 
     [SPECIES_ETERNATUS_ETERNAMAX] =
@@ -7232,6 +7233,8 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sEternatusLevelUpLearnset,
         .teachableLearnset = sEternatusTeachableLearnset,
         .formSpeciesIdTable = sEternatusFormSpeciesIdTable,
+        .formChangeTable = sEternatusFormChangeTable,
+        .isGigantamax = TRUE,
     },
 #endif //P_FAMILY_ETERNATUS
 

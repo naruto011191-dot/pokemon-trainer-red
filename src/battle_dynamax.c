@@ -79,18 +79,20 @@ bool32 CanDynamax(enum BattlerId battler)
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && !IsOnPlayerSide(battler))
         return FALSE;
 
-    // Check if Player has a Dynamax Band.
-    if (!TESTING && (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT
-        || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)))
-    {
-        if (!CheckBagHasItem(ITEM_DYNAMAX_BAND, 1))
-            return FALSE;
-    }
+    // Check if Player has a Dynamax Band and Dynamax is enabled.
+if (!TESTING && (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT
+    || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)))
+{
+    if (!CheckBagHasItem(ITEM_DYNAMAX_BAND, 1))
+        return FALSE;
+
+    if (!FlagGet(B_FLAG_DYNAMAX_BATTLE))
+        return FALSE;
+}
 
     // Check if species isn't allowed to Dynamax.
     if (GET_BASE_SPECIES_ID(species) == SPECIES_ZACIAN
-        || GET_BASE_SPECIES_ID(species) == SPECIES_ZAMAZENTA
-        || GET_BASE_SPECIES_ID(species) == SPECIES_ETERNATUS)
+        || GET_BASE_SPECIES_ID(species) == SPECIES_ZAMAZENTA)
         return FALSE;
 
     // Check if Trainer has already Dynamaxed.

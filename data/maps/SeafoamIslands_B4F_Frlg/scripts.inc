@@ -20,9 +20,19 @@ SeafoamIslands_B4F_EventScript_TryRemoveArticuno::
 
 SeafoamIslands_B4F_OnTransition::
 	call_if_unset FLAG_FOUGHT_ARTICUNO, SeafoamIslands_B4F_EventScript_ShowArticuno
+	call SeafoamIslands_B4F_EventScript_UpdateArticunoGalar
 	call_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_CheckStoppedCurrent
 	call_if_set FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_SetNoCurrentLayout
 	end
+
+SeafoamIslands_B4F_EventScript_UpdateArticunoGalar::
+	setflag FLAG_HIDE_ARTICUNO_GALAR
+	goto_if_unset FLAG_FOUGHT_ARTICUNO, SeafoamIslands_B4F_EventScript_UpdateArticunoGalarReturn
+	goto_if_set FLAG_FOUGHT_ARTICUNO_GALAR, SeafoamIslands_B4F_EventScript_UpdateArticunoGalarReturn
+	clearflag FLAG_HIDE_ARTICUNO_GALAR
+
+SeafoamIslands_B4F_EventScript_UpdateArticunoGalarReturn::
+	return
 
 SeafoamIslands_B4F_EventScript_CheckStoppedCurrent::
 	setvar NUM_BOULDERS_PRESENT, 0
@@ -221,3 +231,42 @@ SeafoamIslands_B4F_Text_DangerFastCurrent::
 	.string "DANGER\n"
 	.string "Fast current!$"
 
+
+
+SeafoamIslands_B4F_Frlg_EventScript_ArticunoGalar::
+        lock
+        faceplayer
+        setwildbattle SPECIES_ARTICUNO_GALAR, 70
+        waitse
+        playmoncry SPECIES_ARTICUNO_GALAR, CRY_MODE_ENCOUNTER
+        message SeafoamIslands_B4F_Text_ArticunoGalar
+        waitmessage
+        waitmoncry
+        delay 10
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SeafoamIslands_B4F_EventScript_DefeatedArticunoGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SeafoamIslands_B4F_EventScript_DefeatedArticunoGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SeafoamIslands_B4F_EventScript_RanFromArticunoGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SeafoamIslands_B4F_EventScript_RanFromArticunoGalar
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, SeafoamIslands_B4F_EventScript_RanFromArticunoGalar
+        release
+        end
+
+SeafoamIslands_B4F_EventScript_DefeatedArticunoGalar::
+        setflag FLAG_FOUGHT_ARTICUNO_GALAR
+        setflag FLAG_HIDE_ARTICUNO_GALAR
+        goto EventScript_RemoveStaticMon
+        end
+
+SeafoamIslands_B4F_EventScript_RanFromArticunoGalar::
+        setvar VAR_0x8004, SPECIES_ARTICUNO_GALAR
+        goto EventScript_MonFlewAway
+        end
+
+SeafoamIslands_B4F_Text_ArticunoGalar::
+        .string "Articuno!$"

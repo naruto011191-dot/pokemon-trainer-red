@@ -40,6 +40,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "script_pokemon_util.h"
 
 /*
  * Main menu state machine
@@ -1013,11 +1014,6 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 break;
             case 2:
                 action = ACTION_MYSTERY_GIFT;
-                if (!wirelessAdapterConnected)
-                {
-                    action = ACTION_INVALID;
-                    gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-                }
                 break;
             case 3:
                 action = ACTION_OPTION;
@@ -1105,7 +1101,16 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             DestroyTask(taskId);
             break;
         case ACTION_MYSTERY_GIFT:
-            SetMainCallback2(CB2_InitMysteryGift);
+            ScriptGiveMon(SPECIES_UXIE, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_MESPRIT, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_AZELF, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_DIALGA, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_PALKIA, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_GIRATINA, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_CRESSELIA, 50, ITEM_NONE);
+            ScriptGiveMon(SPECIES_DARKRAI, 50, ITEM_NONE);
+
+            SetMainCallback2(CB2_ReinitMainMenu);
             DestroyTask(taskId);
             break;
         case ACTION_MYSTERY_EVENTS:

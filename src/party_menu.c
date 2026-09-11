@@ -4287,7 +4287,7 @@ bool32 SetUpFieldMove_Surf(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF))
         return FALSE;
 
-    if (PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
+    if (IsPlayerFacingSurfableFishableWater() == TRUE)
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Surf;
@@ -5026,6 +5026,96 @@ void Task_AbilityCapsule(u8 taskId)
         gTasks[taskId].func = Task_ClosePartyMenu;
         break;
     }
+}
+
+
+static enum Type GetTeraTypeFromShard(u16 itemId)
+{
+    switch (itemId)
+    {
+    case ITEM_BUG_TERA_SHARD:
+        return TYPE_BUG;
+    case ITEM_DARK_TERA_SHARD:
+        return TYPE_DARK;
+    case ITEM_DRAGON_TERA_SHARD:
+        return TYPE_DRAGON;
+    case ITEM_ELECTRIC_TERA_SHARD:
+        return TYPE_ELECTRIC;
+    case ITEM_FAIRY_TERA_SHARD:
+        return TYPE_FAIRY;
+    case ITEM_FIGHTING_TERA_SHARD:
+        return TYPE_FIGHTING;
+    case ITEM_FIRE_TERA_SHARD:
+        return TYPE_FIRE;
+    case ITEM_FLYING_TERA_SHARD:
+        return TYPE_FLYING;
+    case ITEM_GHOST_TERA_SHARD:
+        return TYPE_GHOST;
+    case ITEM_GRASS_TERA_SHARD:
+        return TYPE_GRASS;
+    case ITEM_GROUND_TERA_SHARD:
+        return TYPE_GROUND;
+    case ITEM_ICE_TERA_SHARD:
+        return TYPE_ICE;
+    case ITEM_NORMAL_TERA_SHARD:
+        return TYPE_NORMAL;
+    case ITEM_POISON_TERA_SHARD:
+        return TYPE_POISON;
+    case ITEM_PSYCHIC_TERA_SHARD:
+        return TYPE_PSYCHIC;
+    case ITEM_ROCK_TERA_SHARD:
+        return TYPE_ROCK;
+    case ITEM_STEEL_TERA_SHARD:
+        return TYPE_STEEL;
+    case ITEM_WATER_TERA_SHARD:
+        return TYPE_WATER;
+    case ITEM_STELLAR_TERA_SHARD:
+        return TYPE_STELLAR;
+    default:
+        return TYPE_NONE;
+    }
+}
+
+static void Task_TeraShard(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    enum Type teraType = GetTeraTypeFromShard(gSpecialVar_ItemId);
+    enum Type currentType = GetMonData(
+        &gParties[B_TRAINER_PLAYER][tMonId],
+        MON_DATA_TERA_TYPE
+    );
+
+    if (teraType == TYPE_NONE || currentType == teraType)
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+        return;
+    }
+
+    gPartyMenuUseExitCallback = TRUE;
+
+    PlaySE(SE_USE_ITEM);
+
+    SetMonData(
+        &gParties[B_TRAINER_PLAYER][tMonId],
+        MON_DATA_TERA_TYPE,
+        &teraType
+    );
+
+    RemoveBagItem(gSpecialVar_ItemId, 1);
+    gTasks[taskId].func = Task_ClosePartyMenu;
+}
+
+void ItemUseCB_TeraShard(u8 taskId, TaskFunc task)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tMonId = gPartyMenu.slotId;
+    SetWordTaskArg(taskId, tOldFunc, (uintptr_t)(gTasks[taskId].func));
+    gTasks[taskId].func = Task_TeraShard;
 }
 
 void ItemUseCB_AbilityCapsule(u8 taskId, TaskFunc task)

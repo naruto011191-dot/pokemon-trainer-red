@@ -42,17 +42,32 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded::
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	lock
 	faceplayer
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
-	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
-	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 2, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon
-	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving
-	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList
-	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelix
-	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddDomeFossilToList
-	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDome
-	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
-	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber
+     goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 2, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon
+     goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving
+
+     checkitem ITEM_HELIX_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil
+     checkitem ITEM_DOME_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil
+     checkitem ITEM_OLD_AMBER
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber
+
+     checkitem ITEM_ROOT_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowRootFossil
+     checkitem ITEM_CLAW_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowClawFossil
+     checkitem ITEM_SKULL_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowSkullFossil
+     checkitem ITEM_ARMOR_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowArmorFossil
+     checkitem ITEM_PLUME_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowPlumeFossil
+     checkitem ITEM_JAW_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowJawFossil
+     checkitem ITEM_SAIL_FOSSIL
+     goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowSailFossil
+
+
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
 	goto CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
 	end
@@ -146,7 +161,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil::
 	removeitem ITEM_HELIX_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
-	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, HELIX_FOSSIL
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_HELIX_FOSSIL
 	release
 	end
 
@@ -160,7 +175,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil::
 	removeitem ITEM_DOME_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
-	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, DOME_FOSSIL
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_DOME_FOSSIL
 	release
 	end
 
@@ -174,9 +189,107 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber::
 	removeitem ITEM_OLD_AMBER
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
-	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, OLD_AMBER
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_OLD_AMBER
 	release
 	end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowRootFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_LILEEP
+     bufferitemname STR_VAR_2, ITEM_ROOT_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_ROOT_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_ROOT_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowClawFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_ANORITH
+     bufferitemname STR_VAR_2, ITEM_CLAW_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_CLAW_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_CLAW_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowSkullFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_CRANIDOS
+     bufferitemname STR_VAR_2, ITEM_SKULL_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_SKULL_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_SKULL_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowArmorFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_SHIELDON
+     bufferitemname STR_VAR_2, ITEM_ARMOR_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_ARMOR_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_ARMOR_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowPlumeFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_ARCHEN
+     bufferitemname STR_VAR_2, ITEM_PLUME_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_PLUME_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_PLUME_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowJawFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_TYRUNT
+     bufferitemname STR_VAR_2, ITEM_JAW_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_JAW_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_JAW_FOSSIL
+     release
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowSailFossil::
+     bufferspeciesname STR_VAR_1, SPECIES_AMAURA
+     bufferitemname STR_VAR_2, ITEM_SAIL_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+     goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+     textcolor NPC_TEXT_COLOR_MALE
+     removeitem ITEM_SAIL_FOSSIL
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+     setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_SAIL_FOSSIL
+     release
+     end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil::
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouComeAgain
@@ -189,10 +302,87 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving::
 	end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon::
-	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, HELIX_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte
-	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, DOME_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveKabuto
-	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, OLD_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_ROOT_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveLileep
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_CLAW_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAnorith
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_SKULL_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveCranidos
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_ARMOR_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveShieldon
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_PLUME_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveArchen
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_JAW_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveTyrunt
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_SAIL_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAmaura
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_HELIX_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_DOME_FOSSIL, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveKabuto
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_OLD_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl
 	end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveLileep::
+     setvar VAR_TEMP_1, SPECIES_LILEEP
+     bufferspeciesname STR_VAR_1, SPECIES_LILEEP
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_LILEEP, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAnorith::
+     setvar VAR_TEMP_1, SPECIES_ANORITH
+     bufferspeciesname STR_VAR_1, SPECIES_ANORITH
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_ANORITH, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveCranidos::
+     setvar VAR_TEMP_1, SPECIES_CRANIDOS
+     bufferspeciesname STR_VAR_1, SPECIES_CRANIDOS
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_CRANIDOS, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveShieldon::
+     setvar VAR_TEMP_1, SPECIES_SHIELDON
+     bufferspeciesname STR_VAR_1, SPECIES_SHIELDON
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_SHIELDON, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveArchen::
+     setvar VAR_TEMP_1, SPECIES_ARCHEN
+     bufferspeciesname STR_VAR_1, SPECIES_ARCHEN
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_ARCHEN, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveTyrunt::
+     setvar VAR_TEMP_1, SPECIES_TYRUNT
+     bufferspeciesname STR_VAR_1, SPECIES_TYRUNT
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_TYRUNT, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
+
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAmaura::
+     setvar VAR_TEMP_1, SPECIES_AMAURA
+     bufferspeciesname STR_VAR_1, SPECIES_AMAURA
+     msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+     givemon SPECIES_AMAURA, 5
+     goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+     goto_if_eq VAR_RESULT, 0, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+     goto_if_eq VAR_RESULT, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+     end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte::
 	setvar VAR_TEMP_1, SPECIES_OMANYTE

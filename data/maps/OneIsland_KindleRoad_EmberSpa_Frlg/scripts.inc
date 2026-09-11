@@ -30,7 +30,7 @@ OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan::
 	faceplayer
 	goto_if_set FLAG_GOT_HM06, OneIsland_KindleRoad_EmberSpa_EventScript_AlreadyGotHM06
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa
-	giveitem ITEM_HM06
+	giveitem ITEM_PRISON_BOTTLE
 	setflag FLAG_GOT_HM06
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06
 	release
@@ -104,4 +104,22 @@ OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa::
 OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06::
 	.string "That shatters boulders as if they\n"
 	.string "were made of crackers.$"
+
+
+
+OneIsland_KindleRoad_EmberSpa_EventScript_ClawFossil::
+     giveitem ITEM_CLAW_FOSSIL
+     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+     setflag FLAG_GOT_CLAW_FOSSIL_EMBER_SPA
+     closemessage
+     removeobject LOCALID_ANORITH
+     end
+
+OneIsland_KindleRoad_EmberSpa_EventScript_RootFossil::
+     giveitem ITEM_ROOT_FOSSIL
+     goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+     setflag FLAG_GOT_ROOT_FOSSIL_EMBER_SPA
+     closemessage
+     removeobject LOCALID_LILEEP
+     end
 

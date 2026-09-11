@@ -3,7 +3,6 @@
   "name": "SixIsland_AlteringCave_Frlg",
   "layout": "LAYOUT_SIX_ISLAND_ALTERING_CAVE",
   "music": "MUS_RG_SEVII_CAVE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_ALTERING_CAVE_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -14,9 +13,68 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
-
+    {
+      "local_id": "LOCALID_REGISTEEL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_REGISTEEL",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_AlteringCave_EventScript_Registeel",
+      "flag": "FLAG_HIDE_ALTERING_CAVE_REGISTEEL"
+    },
+    {
+      "local_id": "LOCALID_REGIROCK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_REGIROCK",
+      "x": 5,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_AlteringCave_EventScript_Regirock",
+      "flag": "FLAG_HIDE_ALTERING_CAVE_REGIROCK"
+    },
+    {
+      "local_id": "LOCALID_REGICE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_REGICE",
+      "x": 27,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_AlteringCave_EventScript_Regice",
+      "flag": "FLAG_HIDE_ALTERING_CAVE_REGICE"
+    },
+    {
+      "local_id": "LOCALID_GIOVANNI_ISLE_CLEAR",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
+      "x": 18,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_AlteringCave_EventScript_Giovanni",
+      "flag": "FLAG_HIDE_ALTERING_CAVE_GIOVANNI"
+    }
   ],
   "warp_events": [
     {
@@ -27,10 +85,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

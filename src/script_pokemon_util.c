@@ -663,3 +663,39 @@ void Script_GiveRandomBerry(struct ScriptContext *ctx)
 
     gSpecialVar_Result = BerryTypeToItemId(RandomUniform(RNG_RANDOM_BERRY, loBerry, hiBerry));
 }
+
+void GiveGigantamaxFactor(struct ScriptContext *ctx)
+{
+    u32 partyIndex = VarGet(ScriptReadHalfword(ctx));
+    enum Species species;
+    bool32 gigantamaxFactor = TRUE;
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+
+    gSpecialVar_Result = FALSE;
+
+    if (partyIndex >= PARTY_SIZE)
+        return;
+
+    species = GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return;
+
+    if (GetGMaxTargetSpecies(species) == species)
+        return;
+
+    if (GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_GIGANTAMAX_FACTOR))
+    {
+        gSpecialVar_Result = 2;
+        return;
+    }
+
+    SetMonData(
+        &gParties[B_TRAINER_PLAYER][partyIndex],
+        MON_DATA_GIGANTAMAX_FACTOR,
+        &gigantamaxFactor
+    );
+
+    gSpecialVar_Result = TRUE;
+}

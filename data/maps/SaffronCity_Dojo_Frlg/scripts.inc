@@ -18,88 +18,25 @@ SaffronCity_Dojo_EventScript_TriggerMasterBattleRight::
 	end
 
 SaffronCity_Dojo_EventScript_HitmonleeBall::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_AlreadyGotHitmon
-	showmonpic SPECIES_HITMONLEE, 10, 3
-	setvar VAR_TEMP_1, SPECIES_HITMONLEE
-	applymovement LOCALID_KARATE_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	textcolor NPC_TEXT_COLOR_MALE
-	msgbox SaffronCity_Dojo_Text_YouWantHitmonlee, MSGBOX_YESNO
-	call EventScript_RestorePrevTextColor
-	goto_if_eq VAR_RESULT, YES, SaffronCity_Dojo_EventScript_GiveHitmon
-	hidemonpic
-	release
-	end
-
-SaffronCity_Dojo_EventScript_AlreadyGotHitmon::
-	msgbox SaffronCity_Dojo_Text_BetterNotGetGreedy
-	release
-	end
+        lock
+        faceplayer
+        giveitem ITEM_SCROLL_OF_DARKNESS
+        goto_if_eq VAR_RESULT, FALSE, SaffronCity_Dojo_EventScript_ScrollBagFull
+        setflag FLAG_HIDE_DOJO_HITMONLEE_BALL
+        removeobject VAR_LAST_TALKED
+        release
+        end
 
 SaffronCity_Dojo_EventScript_HitmonchanBall::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_AlreadyGotHitmon
-	showmonpic SPECIES_HITMONCHAN, 10, 3
-	setvar VAR_TEMP_1, SPECIES_HITMONCHAN
-	applymovement LOCALID_KARATE_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	textcolor NPC_TEXT_COLOR_MALE
-	msgbox SaffronCity_Dojo_Text_YouWantHitmonchan, MSGBOX_YESNO
-	call EventScript_RestorePrevTextColor
-	goto_if_eq VAR_RESULT, YES, SaffronCity_Dojo_EventScript_GiveHitmon
-	hidemonpic
-	release
-	end
+        lock
+        faceplayer
+        goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_KubfuBallAlreadyTaken
+        goto SaffronCity_Dojo_EventScript_GiveKubfu
+        end
 
-SaffronCity_Dojo_EventScript_GiveHitmon::
-	hidemonpic
-	givemon VAR_TEMP_1, 25
-	goto_if_eq VAR_RESULT, 0, SaffronCity_Dojo_EventScript_ReceivedHitmonParty
-	goto_if_eq VAR_RESULT, 1, SaffronCity_Dojo_EventScript_ReceivedHitmonPC
-	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
-	release
-	end
-
-SaffronCity_Dojo_EventScript_ReceivedHitmonParty::
-	removeobject VAR_LAST_TALKED
-	bufferspeciesname STR_VAR_1, VAR_TEMP_1
-	playfanfare MUS_LEVEL_UP
-	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
-	waitmessage
-	waitfanfare
-	setflag FLAG_GOT_HITMON_FROM_DOJO
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SaffronCity_Dojo_EventScript_EndGiveMon
-	call Common_EventScript_GetGiftMonPartySlot
-	call Common_EventScript_NameReceivedPartyMon
-	goto SaffronCity_Dojo_EventScript_EndGiveMon
-	end
-
-SaffronCity_Dojo_EventScript_ReceivedHitmonPC::
-	removeobject VAR_LAST_TALKED
-	bufferspeciesname STR_VAR_1, VAR_TEMP_1
-	playfanfare MUS_LEVEL_UP
-	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
-	waitmessage
-	waitfanfare
-	setflag FLAG_GOT_HITMON_FROM_DOJO
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SaffronCity_Dojo_EventScript_TransferredHitmonToPC
-	call Common_EventScript_NameReceivedBoxMon
-	goto SaffronCity_Dojo_EventScript_TransferredHitmonToPC
-	end
-
-SaffronCity_Dojo_EventScript_TransferredHitmonToPC::
-	call Common_EventScript_TransferredToPC
-	goto SaffronCity_Dojo_EventScript_EndGiveMon
-	end
-
-SaffronCity_Dojo_EventScript_EndGiveMon::
-	release
-	end
+SaffronCity_Dojo_EventScript_ScrollBagFull::
+        goto EventScript_BagIsFull
+        end
 
 SaffronCity_Dojo_EventScript_Statue::
 	msgbox SaffronCity_Dojo_Text_FightingDojo, MSGBOX_SIGN
@@ -134,20 +71,63 @@ SaffronCity_Dojo_EventScript_Mike::
 	end
 
 SaffronCity_Dojo_EventScript_MasterKoichi::
-	trainerbattle_single TRAINER_BLACK_BELT_KOICHI, SaffronCity_Dojo_Text_MasterKoichiIntro, SaffronCity_Dojo_Text_MasterKoichiDefeat, SaffronCity_Dojo_EventScript_DefeatedMasterKoichi
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon
-	msgbox SaffronCity_Dojo_Text_ChoosePrizedFightingMon, MSGBOX_AUTOCLOSE
-	end
-
-SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon::
-	msgbox SaffronCity_Dojo_Text_StayAndTrainWithUs
-	release
-	end
+        trainerbattle_single TRAINER_BLACK_BELT_KOICHI, SaffronCity_Dojo_Text_MasterKoichiIntro, SaffronCity_Dojo_Text_MasterKoichiDefeat, SaffronCity_Dojo_EventScript_DefeatedMasterKoichi
+        msgbox SaffronCity_Dojo_Text_ChoosePrizedFightingMon, MSGBOX_AUTOCLOSE
+        end
 
 SaffronCity_Dojo_EventScript_DefeatedMasterKoichi::
-	setvar VAR_MAP_SCENE_SAFFRON_CITY_DOJO, 1
-	release
-	end
+        setvar VAR_MAP_SCENE_SAFFRON_CITY_DOJO, 1
+        msgbox SaffronCity_Dojo_Text_ChoosePrizedFightingMon, MSGBOX_AUTOCLOSE
+        end
+
+SaffronCity_Dojo_EventScript_GiveKubfu::
+        msgbox SaffronCity_Dojo_Text_GiveKubfu
+        givemon SPECIES_KUBFU, 25
+        goto_if_eq VAR_RESULT, 0, SaffronCity_Dojo_EventScript_ReceivedKubfuParty
+        goto_if_eq VAR_RESULT, 1, SaffronCity_Dojo_EventScript_ReceivedKubfuPC
+        goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+        release
+        end
+
+SaffronCity_Dojo_EventScript_ReceivedKubfuParty::
+        bufferspeciesname STR_VAR_1, SPECIES_KUBFU
+        playfanfare MUS_LEVEL_UP
+        message SaffronCity_Dojo_Text_ReceivedKubfu
+        waitmessage
+        waitfanfare
+        setflag FLAG_GOT_HITMON_FROM_DOJO
+        setflag FLAG_HIDE_DOJO_HITMONCHAN_BALL
+        removeobject VAR_LAST_TALKED
+        msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, SaffronCity_Dojo_EventScript_EndGiveKubfu
+        call Common_EventScript_GetGiftMonPartySlot
+        call Common_EventScript_NameReceivedPartyMon
+        goto SaffronCity_Dojo_EventScript_EndGiveKubfu
+        end
+
+SaffronCity_Dojo_EventScript_ReceivedKubfuPC::
+        bufferspeciesname STR_VAR_1, SPECIES_KUBFU
+        playfanfare MUS_LEVEL_UP
+        message SaffronCity_Dojo_Text_ReceivedKubfu
+        waitmessage
+        waitfanfare
+        setflag FLAG_GOT_HITMON_FROM_DOJO
+        setflag FLAG_HIDE_DOJO_HITMONCHAN_BALL
+        removeobject VAR_LAST_TALKED
+        msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, SaffronCity_Dojo_EventScript_TransferredKubfuToPC
+        call Common_EventScript_NameReceivedBoxMon
+        goto SaffronCity_Dojo_EventScript_TransferredKubfuToPC
+        end
+
+SaffronCity_Dojo_EventScript_TransferredKubfuToPC::
+        call Common_EventScript_TransferredToPC
+        goto SaffronCity_Dojo_EventScript_EndGiveKubfu
+        end
+
+SaffronCity_Dojo_EventScript_EndGiveKubfu::
+        release
+        end
 
 SaffronCity_Dojo_Text_MasterKoichiIntro::
 	.string "Grunt!\p"
@@ -172,6 +152,16 @@ SaffronCity_Dojo_Text_ChoosePrizedFightingMon::
 SaffronCity_Dojo_Text_StayAndTrainWithUs::
 	.string "Grunt!\n"
 	.string "Stay and train at karate with us!$"
+
+SaffronCity_Dojo_Text_GiveKubfu::
+        .string "Indeed, I have lost!\p"
+        .string "Your fighting spirit is worthy of\n"
+        .string "this POKéMON.\p"
+        .string "Train it well!$"
+
+SaffronCity_Dojo_Text_ReceivedKubfu::
+        .string "{PLAYER} received {STR_VAR_1}\n"
+        .string "from the KARATE MASTER!$"
 
 SaffronCity_Dojo_Text_MikeIntro::
 	.string "Hoargh!\n"
@@ -251,3 +241,9 @@ SaffronCity_Dojo_Text_GoesAroundComesAround::
 SaffronCity_Dojo_Text_FightingDojo::
 	.string "FIGHTING DOJO$"
 
+
+SaffronCity_Dojo_EventScript_KubfuBallAlreadyTaken::
+        setflag FLAG_HIDE_DOJO_HITMONCHAN_BALL
+        removeobject VAR_LAST_TALKED
+        release
+        end

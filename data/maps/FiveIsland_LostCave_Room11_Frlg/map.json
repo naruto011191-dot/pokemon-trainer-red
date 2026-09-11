@@ -3,7 +3,6 @@
   "name": "FiveIsland_LostCave_Room11_Frlg",
   "layout": "LAYOUT_FIVE_ISLAND_LOST_CAVE_ROOM11",
   "music": "MUS_RG_SEVII_CAVE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_LOST_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_FOG_HORIZONTAL",
@@ -29,6 +28,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FiveIsland_LostCave_Room11_EventScript_ItemLaxIncense",
       "flag": "FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM11_LAX_INCENSE"
+    },
+    {
+      "local_id": "LOCALID_IRON_B",
+      "type": "object",
+      "graphics_id": "(1429+OBJ_EVENT_MON)",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_LostCave_Room11_EventScript_Iron_Boulder",
+      "flag": "FLAG_DEFEATED_IRON_BOULDER"
+    },
+    {
+      "local_id": "LOCALID_IRON_C",
+      "type": "object",
+      "graphics_id": "(1430+OBJ_EVENT_MON)",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_LostCave_Room11_EventScript_Iron_Crown",
+      "flag": "FLAG_DEFEATED_IRON_CROWN"
     }
   ],
   "warp_events": [
@@ -41,5 +70,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

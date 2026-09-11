@@ -14754,3 +14754,80 @@ Ability: Sturdy
 - Volt Switch
 - Thunder Wave
 
+=== TRAINER_GIOVANNI_ISLE_CLEAR ===
+Name: GIOVANNI
+Class: Boss Frlg
+Pic: Leader Giovanni Frlg
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Persian @ Life Orb
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Technician
+- Fake Out
+- Knock Off
+- Play Rough
+- U-turn
+
+Krookodile @ Leftovers
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Earthquake
+- Crunch
+- Stone Edge
+- Knock Off
+
+Nidoqueen @ Black Sludge
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 HP / 6 Spe
+Ability: Sheer Force
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Rhyperior @ Assault Vest
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 SpD
+Ability: Solid Rock
+- Earthquake
+- Stone Edge
+- Megahorn
+- Crunch
+
+Nidoking @ Life Orb
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sheer Force
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Kangaskhan @ Sitrus Berry
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Scrappy
+Dynamax Level: 10
+- Fake Out
+- Double-Edge
+- Earthquake
+- Crunch
+

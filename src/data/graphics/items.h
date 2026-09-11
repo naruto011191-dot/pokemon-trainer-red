@@ -642,6 +642,7 @@ const u16 gItemIconPalette_PurpleNectar[] = INCGFX_U16("graphics/items/icon_pale
 // Plates
 
 const u32 gItemIcon_Plate[] = INCGFX_U32("graphics/items/icons/plate.png", ".4bpp.smol");
+const u32 gItemIcon_LegendPlate[] = INCGFX_U32("graphics/items/icons/legend_plate.png", ".4bpp.smol");
 const u16 gItemIconPalette_FlamePlate[] = INCGFX_U16("graphics/items/icon_palettes/flame_plate.pal", ".gbapal");
 const u16 gItemIconPalette_SplashPlate[] = INCGFX_U16("graphics/items/icon_palettes/splash_plate.pal", ".gbapal");
 const u16 gItemIconPalette_ZapPlate[] = INCGFX_U16("graphics/items/icon_palettes/zap_plate.pal", ".gbapal");
@@ -659,6 +660,7 @@ const u16 gItemIconPalette_DracoPlate[] = INCGFX_U16("graphics/items/icon_palett
 const u16 gItemIconPalette_DreadPlate[] = INCGFX_U16("graphics/items/icon_palettes/dread_plate.pal", ".gbapal");
 const u16 gItemIconPalette_IronPlate[] = INCGFX_U16("graphics/items/icon_palettes/iron_plate.pal", ".gbapal");
 const u16 gItemIconPalette_PixiePlate[] = INCGFX_U16("graphics/items/icon_palettes/pixie_plate.pal", ".gbapal");
+const u16 gItemIconPalette_LegendPlate[] = INCGFX_U16("graphics/items/icon_palettes/legend_plate.pal", ".gbapal");
 
 // Drives
 

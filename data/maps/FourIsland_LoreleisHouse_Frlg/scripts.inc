@@ -61,3 +61,34 @@ FourIsland_LoreleisHouse_Text_WillDoWhatICanHereAndNow::
 FourIsland_LoreleisHouse_Text_StuffedMonDollsGalore::
 	.string "Stuffed POKéMON dolls galore!$"
 
+FourIsland_LoreleisHouse_EventScript_EventTickets::
+    lock
+    faceplayer
+    setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+    setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+    checkitem ITEM_MYSTIC_TICKET
+    goto_if_eq VAR_RESULT, FALSE, FourIsland_LoreleisHouse_EventScript_GiveEventTickets
+    checkitem ITEM_AURORA_TICKET
+    goto_if_eq VAR_RESULT, FALSE, FourIsland_LoreleisHouse_EventScript_GiveEventTickets
+    msgbox FourIsland_LoreleisHouse_Text_AlreadyHasEventTickets
+    release
+    end
+
+FourIsland_LoreleisHouse_EventScript_GiveEventTickets::
+    msgbox FourIsland_LoreleisHouse_Text_EventTicketsIntro
+    additem ITEM_MYSTIC_TICKET
+    additem ITEM_AURORA_TICKET
+    msgbox FourIsland_LoreleisHouse_Text_ReceivedEventTickets
+    release
+    end
+
+FourIsland_LoreleisHouse_Text_EventTicketsIntro::
+    .string "You found two very unusual tickets.$"
+
+FourIsland_LoreleisHouse_Text_ReceivedEventTickets::
+    .string "{PLAYER} obtained the MYSTIC TICKET\n"
+    .string "and the AURORA TICKET!$"
+
+FourIsland_LoreleisHouse_Text_AlreadyHasEventTickets::
+    .string "There are no more tickets here.$"
+

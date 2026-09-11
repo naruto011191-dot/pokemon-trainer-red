@@ -290,3 +290,69 @@ PalletTown_RivalsHouse_Text_LovelyAndSweetClefairy::
 	.string "“The lovely and sweet\n"
 	.string "CLEFAIRY”$"
 
+PalletTown_RivalsHouse_EventScript_GiveRivalStarter::
+    lock
+    faceplayer
+    goto_if_unset FLAG_SYS_GAME_CLEAR, PalletTown_RivalsHouse_EventScript_RivalStarterTooEarly
+    goto_if_set FLAG_GOT_RIVAL_STARTER, PalletTown_RivalsHouse_EventScript_RivalStarterAlreadyReceived
+
+    setvar VAR_0x8004, SPECIES_PIKACHU_STARTER
+    specialvar VAR_RESULT, DoesPlayerPartyContainSpecies
+    goto_if_eq VAR_RESULT, TRUE, PalletTown_RivalsHouse_EventScript_GiveEeveeStarter
+
+    setvar VAR_0x8004, SPECIES_EEVEE_STARTER
+    specialvar VAR_RESULT, DoesPlayerPartyContainSpecies
+    goto_if_eq VAR_RESULT, TRUE, PalletTown_RivalsHouse_EventScript_GivePikachuStarter
+
+    msgbox PalletTown_RivalsHouse_Text_BringPartner
+    release
+    end
+
+PalletTown_RivalsHouse_EventScript_GiveEeveeStarter::
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterGift
+    givemon SPECIES_EEVEE_STARTER, 5
+    setflag FLAG_GOT_RIVAL_STARTER
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterReceived
+    release
+    end
+
+PalletTown_RivalsHouse_EventScript_GivePikachuStarter::
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterGift
+    givemon SPECIES_PIKACHU_STARTER, 5
+    setflag FLAG_GOT_RIVAL_STARTER
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterReceived
+    release
+    end
+
+PalletTown_RivalsHouse_EventScript_RivalStarterAlreadyReceived::
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterAlreadyReceived
+    release
+    end
+
+PalletTown_RivalsHouse_EventScript_RivalStarterTooEarly::
+    msgbox PalletTown_RivalsHouse_Text_RivalStarterTooEarly
+    release
+    end
+
+PalletTown_RivalsHouse_Text_RivalStarterGift::
+    .string "You've come such a long way.\p"
+    .string "There's a special POKéMON here\n"
+    .string "that I'd like you to take.$"
+
+PalletTown_RivalsHouse_Text_RivalStarterReceived::
+    .string "{PLAYER} received the POKéMON!$"
+
+PalletTown_RivalsHouse_Text_RivalStarterTooEarly::
+    .string "Come visit again after you've\n"
+    .string "explored the SEVII ISLANDS.$"
+
+
+
+PalletTown_RivalsHouse_Text_RivalStarterAlreadyReceived::
+    .string "Take good care of that POKéMON.\n"
+    .string "It seems very happy with you.$"
+
+
+PalletTown_RivalsHouse_Text_BringPartner::
+    .string "Come back with your partner POKéMON\n"
+    .string "in your party.$"

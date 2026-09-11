@@ -1386,6 +1386,15 @@ static void ChangeBagPocketId(u8 *bagPocketId, s8 deltaBagPocketId)
         *bagPocketId = POCKETS_COUNT - 1;
     else
         *bagPocketId += deltaBagPocketId;
+
+    // TM/HM pocket is intentionally hidden from the Bag.
+    if (*bagPocketId == POCKET_TM_HM)
+    {
+        if (deltaBagPocketId == MENU_CURSOR_DELTA_RIGHT)
+            *bagPocketId = POCKET_BERRIES;
+        else
+            *bagPocketId = POCKET_POKE_BALLS;
+    }
 }
 
 static void SwitchBagPocket(u8 taskId, s16 deltaBagPocketId, bool16 skipEraseList)

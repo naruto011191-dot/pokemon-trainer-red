@@ -1,8 +1,18 @@
 PokemonLeague_ChampionsRoom_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PokemonLeague_ChampionsRoom_OnWarp
-	map_script MAP_SCRIPT_ON_RESUME, PokemonLeague_ChampionsRoom_OnResume
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, PokemonLeague_ChampionsRoom_OnFrame
-	.byte 0
+        map_script MAP_SCRIPT_ON_LOAD, PokemonLeague_ChampionsRoom_OnLoad
+        map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PokemonLeague_ChampionsRoom_OnWarp
+        map_script MAP_SCRIPT_ON_RESUME, PokemonLeague_ChampionsRoom_OnResume
+        map_script MAP_SCRIPT_ON_FRAME_TABLE, PokemonLeague_ChampionsRoom_OnFrame
+        .byte 0
+
+PokemonLeague_ChampionsRoom_OnLoad::
+        goto_if_set FLAG_SYS_GAME_CLEAR, PokemonLeague_ChampionsRoom_OnLoadTitleDefense
+        setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BLUE
+        end
+
+PokemonLeague_ChampionsRoom_OnLoadTitleDefense::
+        special TitleDefense_SelectChallenger
+        end
 
 PokemonLeague_ChampionsRoom_OnResume::
 	setvar VAR_0x8004, 4
@@ -74,6 +84,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	specialvar VAR_RESULT, GetStarterPokemon
 	bufferspeciesname STR_VAR_1, VAR_RESULT
 	msgbox PokemonLeague_ChampionsRoom_Text_OakCongratulations
+        goto_if_set FLAG_SYS_GAME_CLEAR, PokemonLeague_ChampionsRoom_EventScript_OakPostgame
 	applymovement LOCALID_CHAMPIONS_ROOM_PROF_OAK, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_KANTO_CHAMPIONS_ROOM_RIVAL, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
@@ -84,6 +95,8 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	delay 20
 	msgbox PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe
 	closemessage
+
+PokemonLeague_ChampionsRoom_EventScript_OakExit::
 	delay 13
 	applymovement LOCALID_CHAMPIONS_ROOM_PROF_OAK, PokemonLeague_ChampionsRoom_Movement_OakExit
 	applymovement LOCALID_PLAYER, PokemonLeague_ChampionsRoom_Movement_PlayerExit
@@ -93,6 +106,11 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	waitstate
 	releaseall
 	end
+
+PokemonLeague_ChampionsRoom_EventScript_OakPostgame::
+        msgbox PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe
+        closemessage
+        goto PokemonLeague_ChampionsRoom_EventScript_OakExit
 
 PokemonLeague_ChampionsRoom_EventScript_QuestLogEnd::
 	call PokemonLeague_ChampionsRoom_EventScript_StopSceneTrigger
@@ -106,7 +124,6 @@ PokemonLeague_ChampionsRoom_EventScript_Battle::
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_Rematch::
-        special TitleDefense_SelectChallenger
         special TitleDefense_ShowIntro
         special TitleDefense_PrepareBattle
         dotrainerbattle

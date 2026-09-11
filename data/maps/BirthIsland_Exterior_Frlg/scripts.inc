@@ -109,3 +109,41 @@ Movement_DeoxysApproach:
 	walk_slow_down
 	walk_slow_down
 	step_end
+
+BirthIsland_Exterior_Frlg_EventScript_LatiosTrigger::
+        lockall
+        goto_if_set FLAG_FOUGHT_BIRTH_ISLAND_LATIOS, BirthIsland_Exterior_Frlg_EventScript_LatiTriggerEnd
+        applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+        waitmovement 0
+        waitse
+        playmoncry SPECIES_LATIOS, CRY_MODE_ENCOUNTER
+        delay 20
+        waitmoncry
+        setwildbattle SPECIES_LATIOS, 50
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        setflag FLAG_FOUGHT_BIRTH_ISLAND_LATIOS
+        removeobject LOCALID_LATIOS
+        releaseall
+        end
+
+BirthIsland_Exterior_Frlg_EventScript_LatiasTrigger::
+        lockall
+        goto_if_set FLAG_FOUGHT_BIRTH_ISLAND_LATIAS, BirthIsland_Exterior_Frlg_EventScript_LatiTriggerEnd
+        applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+        waitmovement 0
+        waitse
+        playmoncry SPECIES_LATIAS, CRY_MODE_ENCOUNTER
+        delay 20
+        waitmoncry
+        setwildbattle SPECIES_LATIAS, 50
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        setflag FLAG_FOUGHT_BIRTH_ISLAND_LATIAS
+        removeobject LOCALID_LATIAS
+        releaseall
+        end
+
+BirthIsland_Exterior_Frlg_EventScript_LatiTriggerEnd::
+        releaseall
+        end

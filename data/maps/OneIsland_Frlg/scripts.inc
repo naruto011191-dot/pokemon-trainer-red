@@ -167,3 +167,147 @@ OneIsland_Text_IsntWarmClimateHereGreat::
 	.string "Hi, sight-seeing, are you?\n"
 	.string "Isn't the warm climate here great?$"
 
+OneIsland_EventScript_StarterGiver::
+    lock
+    faceplayer
+
+    goto_if_set FLAG_GOT_ONE_ISLAND_SECOND_STARTER, OneIsland_EventScript_StarterGiverFinished
+    goto_if_set FLAG_GOT_ONE_ISLAND_FIRST_STARTER, OneIsland_EventScript_StarterGiverCheckRainbowPass
+
+    msgbox OneIsland_Text_StarterGiverOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, OneIsland_EventScript_StarterGiverChooseTotodile
+
+@ YES = Chikorita
+OneIsland_EventScript_StarterGiverChooseChikorita::
+    bufferspeciesname STR_VAR_1, SPECIES_CHIKORITA
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHIKORITA
+    givemon SPECIES_CHIKORITA, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, OneIsland_EventScript_GotChikorita
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, OneIsland_EventScript_GotChikoritaPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+OneIsland_EventScript_GotChikorita::
+    setflag FLAG_GOT_ONE_ISLAND_FIRST_STARTER
+    setflag FLAG_ONE_ISLAND_CHOSE_CHIKORITA
+    message OneIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+OneIsland_EventScript_GotChikoritaPC::
+    setflag FLAG_GOT_ONE_ISLAND_FIRST_STARTER
+    setflag FLAG_ONE_ISLAND_CHOSE_CHIKORITA
+    message OneIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+@ NO = Totodile
+OneIsland_EventScript_StarterGiverChooseTotodile::
+    bufferspeciesname STR_VAR_1, SPECIES_TOTODILE
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TOTODILE
+    givemon SPECIES_TOTODILE, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, OneIsland_EventScript_GotTotodile
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, OneIsland_EventScript_GotTotodilePC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+OneIsland_EventScript_GotTotodile::
+    setflag FLAG_GOT_ONE_ISLAND_FIRST_STARTER
+    message OneIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+OneIsland_EventScript_GotTotodilePC::
+    setflag FLAG_GOT_ONE_ISLAND_FIRST_STARTER
+    message OneIsland_Text_StarterGiverReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+@ Primo starter già ricevuto.
+OneIsland_EventScript_StarterGiverCheckRainbowPass::
+    goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, OneIsland_EventScript_StarterGiverGiveSecond
+    msgbox OneIsland_Text_StarterGiverWait, MSGBOX_DEFAULT
+    release
+    end
+
+@ Rainbow Pass ottenuto: consegna automaticamente quello non scelto.
+OneIsland_EventScript_StarterGiverGiveSecond::
+    goto_if_set FLAG_ONE_ISLAND_CHOSE_CHIKORITA, OneIsland_EventScript_GiveTotodileSecond
+
+@ Se CHOSE_CHIKORITA non è settata, il primo era Totodile.
+OneIsland_EventScript_GiveChikoritaSecond::
+    bufferspeciesname STR_VAR_1, SPECIES_CHIKORITA
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHIKORITA
+    givemon SPECIES_CHIKORITA, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, OneIsland_EventScript_GotSecondStarter
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, OneIsland_EventScript_GotSecondStarterPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+OneIsland_EventScript_GiveTotodileSecond::
+    bufferspeciesname STR_VAR_1, SPECIES_TOTODILE
+    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TOTODILE
+    givemon SPECIES_TOTODILE, 10
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, OneIsland_EventScript_GotSecondStarter
+    goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, OneIsland_EventScript_GotSecondStarterPC
+    goto Common_EventScript_NoMoreRoomForPokemon
+    end
+
+OneIsland_EventScript_GotSecondStarter::
+    setflag FLAG_GOT_ONE_ISLAND_SECOND_STARTER
+    message OneIsland_Text_StarterGiverSecondReceived
+    waitmessage
+    waitfanfare
+    release
+    end
+
+OneIsland_EventScript_GotSecondStarterPC::
+    setflag FLAG_GOT_ONE_ISLAND_SECOND_STARTER
+    message OneIsland_Text_StarterGiverSecondReceived
+    waitmessage
+    waitfanfare
+    call Common_EventScript_TransferredToPC
+    release
+    end
+
+OneIsland_EventScript_StarterGiverFinished::
+    msgbox OneIsland_Text_StarterGiverFinished, MSGBOX_DEFAULT
+    release
+    end
+
+
+OneIsland_Text_StarterGiverOffer::
+    .string "I have two very special POKéMON.\p"
+    .string "Would you like CHIKORITA?\n"
+    .string "If not, I'll give you TOTODILE.$"
+
+OneIsland_Text_StarterGiverReceived::
+    .string "You received {STR_VAR_1}!\p"
+    .string "Take good care of it.$"
+
+OneIsland_Text_StarterGiverWait::
+    .string "Take good care of the POKéMON\n"
+    .string "I entrusted to you.\p"
+    .string "Maybe one day I'll be able to entrust\n"
+    .string "the other one to you, too.$"
+
+OneIsland_Text_StarterGiverSecondReceived::
+    .string "Congratulations! You've proven\n"
+    .string "yourself to be a fine TRAINER.\p"
+    .string "Here! I'll entrust {STR_VAR_1}\n"
+    .string "to you as well.$"
+
+OneIsland_Text_StarterGiverFinished::
+    .string "Now both of those POKéMON are\n"
+    .string "in your care.\p"
+    .string "Keep taking good care of them.$"

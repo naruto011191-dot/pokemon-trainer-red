@@ -1727,6 +1727,16 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
         || (IsGimmickSelected(battler, GIMMICK_TERA) && speciesId == SPECIES_TERAPAGOS_TERASTAL))
             type = TYPE_STELLAR;
     }
+    else if (move == MOVE_JUDGMENT
+          && gBattleMons[battler].item == ITEM_TM100
+          && GetBattlerAbility(battler) == ABILITY_MULTITYPE)
+    {
+        // Legend Plate: show Judgment's predicted dynamic battle type.
+        type = GetLegendPlateJudgmentType(battler);
+
+        if (type == TYPE_NONE)
+            type = TYPE_NORMAL;
+    }
     else if (P_SHOW_DYNAMIC_TYPES) // Non-vanilla changes to battle UI showing dynamic types
     {
         struct Pokemon *mon = GetBattlerMon(battler);
