@@ -124,3 +124,26 @@ FiveIsland_WaterLabyrinth_Text_AlizeDefeat::
 FiveIsland_WaterLabyrinth_Text_AlizePostBattle::
 	.string "You know, I think you have the\n"
 	.string "talent to be a good BREEDER.$"
+
+FiveIsland_WaterLabyrinth_EventScript_Manaphy::
+        lock
+        faceplayer
+        goto_if_set FLAG_GOT_WATER_LABYRINTH_MANAPHY, FiveIsland_WaterLabyrinth_EventScript_ManaphyAlreadyReceived
+        msgbox FiveIsland_WaterLabyrinth_Text_GiveManaphy
+        givemon SPECIES_MANAPHY, 50
+        setflag FLAG_GOT_WATER_LABYRINTH_MANAPHY
+        release
+        end
+
+FiveIsland_WaterLabyrinth_EventScript_ManaphyAlreadyReceived::
+        msgbox FiveIsland_WaterLabyrinth_Text_ManaphyAlreadyReceived
+        release
+        end
+
+FiveIsland_WaterLabyrinth_Text_GiveManaphy::
+        .string "I found this mysterious POKéMON\n"
+        .string "drifting through the sea.\p"
+        .string "Please take good care of MANAPHY!$"
+
+FiveIsland_WaterLabyrinth_Text_ManaphyAlreadyReceived::
+        .string "Take good care of MANAPHY!$"

@@ -3,9 +3,20 @@ ThreeIsland_BerryForest_Frlg_MapScripts::
 	.byte 0
 
 ThreeIsland_BerryForest_OnTransition::
+        call ThreeIsland_BerryForest_EventScript_UpdateTapuKoko
 	setworldmapflag FLAG_WORLD_MAP_THREE_ISLAND_BERRY_FOREST
 	setescapewarp MAP_THREE_ISLAND_BOND_BRIDGE, 12, 6
 	end
+
+
+ThreeIsland_BerryForest_EventScript_UpdateTapuKoko::
+        setflag FLAG_HIDE_BERRY_FOREST_TAPU_KOKO
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, ThreeIsland_BerryForest_EventScript_UpdateTapuKokoReturn
+        goto_if_set FLAG_DEFEATED_TAPU_KOKO, ThreeIsland_BerryForest_EventScript_UpdateTapuKokoReturn
+        clearflag FLAG_HIDE_BERRY_FOREST_TAPU_KOKO
+
+ThreeIsland_BerryForest_EventScript_UpdateTapuKokoReturn::
+        return
 
 ThreeIsland_BerryForest_EventScript_Lostelle::
 	lock
@@ -102,3 +113,46 @@ ThreeIsland_BerryForest_Text_BewareWildBerryLovingMons::
 	.string "Beware of wild, BERRY-loving\n"
 	.string "POKéMON!$"
 
+
+
+ThreeIsland_BerryForest_EventScript_TapuKoko::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_TAPU_KOKO, CRY_MODE_ENCOUNTER
+        message ThreeIsland_BerryForest_Text_TapuKoko
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_TAPU_KOKO, 70
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, ThreeIsland_BerryForest_EventScript_TapuKokoGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, ThreeIsland_BerryForest_EventScript_TapuKokoGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, ThreeIsland_BerryForest_EventScript_TapuKokoRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, ThreeIsland_BerryForest_EventScript_TapuKokoRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, ThreeIsland_BerryForest_EventScript_TapuKokoRan
+        setflag FLAG_DEFEATED_TAPU_KOKO
+        setflag FLAG_HIDE_BERRY_FOREST_TAPU_KOKO
+        release
+        end
+
+ThreeIsland_BerryForest_EventScript_TapuKokoGone::
+        setflag FLAG_DEFEATED_TAPU_KOKO
+        setflag FLAG_HIDE_BERRY_FOREST_TAPU_KOKO
+        goto EventScript_RemoveStaticMon
+        end
+
+ThreeIsland_BerryForest_EventScript_TapuKokoRan::
+        setflag FLAG_DEFEATED_TAPU_KOKO
+        setflag FLAG_HIDE_BERRY_FOREST_TAPU_KOKO
+        setvar VAR_0x8004, SPECIES_TAPU_KOKO
+        goto EventScript_MonFlewAway
+        end
+
+ThreeIsland_BerryForest_Text_TapuKoko::
+        .string "Tapu Koko!$"

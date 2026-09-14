@@ -117,6 +117,21 @@
       "y": -2,
       "target_local_id": "LOCALID_SWORDS_DANCE_TUTOR",
       "target_map": "MAP_SEVEN_ISLAND"
+    },
+    {
+      "local_id": "LOCALID_TAPU_LELE",
+      "type": "object",
+      "graphics_id": "(786+OBJ_EVENT_MON)",
+      "x": 6,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLele",
+      "flag": "0"
     }
   ],
   "warp_events": [],

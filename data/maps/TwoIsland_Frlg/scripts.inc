@@ -6,7 +6,17 @@ TwoIsland_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_TWO_ISLAND
 	setflag FLAG_VISITED_TWO_ISLAND
 	call TwoIsland_EventScript_SetShopState
-	end
+	call TwoIsland_EventScript_UpdateOgerpon
+        end
+
+TwoIsland_EventScript_UpdateOgerpon::
+        setflag FLAG_HIDE_TWO_ISLAND_OGERPON
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, TwoIsland_EventScript_UpdateOgerponReturn
+        goto_if_set FLAG_DEFEATED_OGERPON, TwoIsland_EventScript_UpdateOgerponReturn
+        clearflag FLAG_HIDE_TWO_ISLAND_OGERPON
+
+TwoIsland_EventScript_UpdateOgerponReturn::
+        return
 
 TwoIsland_EventScript_SetShopState::
 	goto_if_set FLAG_IS_CHAMPION, TwoIsland_EventScript_SetShopStateAfterHoennLink
@@ -467,3 +477,34 @@ TwoIsland_Items_FruitShop::
         .2byte ITEM_NONE
         release
         end
+
+
+TwoIsland_EventScript_Ogerpon::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_OGERPON, CRY_MODE_ENCOUNTER
+        message TwoIsland_Text_Ogerpon
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_OGERPON, 80
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, TwoIsland_EventScript_OgerponGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TwoIsland_EventScript_OgerponGone
+        release
+        end
+
+TwoIsland_EventScript_OgerponGone::
+        setflag FLAG_DEFEATED_OGERPON
+        setflag FLAG_HIDE_TWO_ISLAND_OGERPON
+        goto EventScript_RemoveStaticMon
+        end
+
+TwoIsland_Text_Ogerpon::
+        .string "Ogerpon!$"

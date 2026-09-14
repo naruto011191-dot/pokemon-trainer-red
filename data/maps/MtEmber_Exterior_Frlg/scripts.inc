@@ -7,7 +7,12 @@ MtEmber_Exterior_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_MT_EMBER_EXTERIOR
 	call_if_eq VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 2, MtEmber_Exterior_EventScript_RocketsFaceDown
         call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, MtEmber_Exterior_EventScript_HideGroudon
+        call_if_unset FLAG_FOUGHT_MT_EMBER_HEATRAN, MtEmber_Exterior_EventScript_HideVolcanion
 	end
+
+MtEmber_Exterior_EventScript_HideVolcanion::
+        removeobject LOCALID_VOLCANION
+        return
 
 MtEmber_Exterior_EventScript_HideGroudon::
         removeobject LOCALID_GROUDON
@@ -250,6 +255,46 @@ MtEmber_Exterior_Text_JocelynPostBattle::
 	.string "The way you battle, it reminds me\n"
 	.string "of the guy who dumped me…$"
 
+
+MtEmber_Exterior_EventScript_Volcanion::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_VOLCANION, CRY_MODE_ENCOUNTER
+        message MtEmber_Exterior_Text_Volcanion
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_VOLCANION, 70, ITEM_NONE
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtEmber_Exterior_EventScript_VolcanionGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, MtEmber_Exterior_EventScript_VolcanionGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtEmber_Exterior_EventScript_VolcanionRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Exterior_EventScript_VolcanionRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, MtEmber_Exterior_EventScript_VolcanionRan
+        setflag FLAG_FOUGHT_MT_EMBER_VOLCANION
+        release
+        end
+
+MtEmber_Exterior_EventScript_VolcanionGone::
+        setflag FLAG_FOUGHT_MT_EMBER_VOLCANION
+        goto EventScript_RemoveStaticMon
+        end
+
+MtEmber_Exterior_EventScript_VolcanionRan::
+        setflag FLAG_FOUGHT_MT_EMBER_VOLCANION
+        setvar VAR_0x8004, SPECIES_VOLCANION
+        goto EventScript_MonFlewAway
+        end
+
+MtEmber_Exterior_Text_Volcanion::
+        .string "VOLCANION released a blast of\n"
+        .string "scalding steam!$"
 
 MtEmber_Exterior_EventScript_Groudon::
         lock

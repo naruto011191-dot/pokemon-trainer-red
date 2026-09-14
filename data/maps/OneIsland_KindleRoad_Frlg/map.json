@@ -426,6 +426,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_KindleRoad_EventScript_ItemCarbos",
       "flag": "FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS"
+    },
+    {
+      "local_id": "LOCALID_TAPU_BULU",
+      "type": "object",
+      "graphics_id": "(787+OBJ_EVENT_MON)",
+      "x": 15,
+      "y": 71,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EventScript_TapuBulu",
+      "flag": "0"
     }
   ],
   "warp_events": [

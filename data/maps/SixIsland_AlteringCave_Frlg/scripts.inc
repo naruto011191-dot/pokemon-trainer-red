@@ -6,6 +6,7 @@ SixIsland_AlteringCave_OnTransition::
         setworldmapflag FLAG_WORLD_MAP_SIX_ISLAND_ALTERING_CAVE
 
         call SixIsland_AlteringCave_EventScript_UpdateGiovanni
+        call SixIsland_AlteringCave_EventScript_UpdateRainbowScene
 
         goto_if_unset FLAG_SYS_GAME_CLEAR, SixIsland_AlteringCave_EventScript_HideRegis
         goto_if_unset FLAG_RECOVERED_SAPPHIRE, SixIsland_AlteringCave_EventScript_HideRegis
@@ -20,6 +21,15 @@ SixIsland_AlteringCave_EventScript_HideRegis::
         setflag FLAG_HIDE_ALTERING_CAVE_REGICE
         setflag FLAG_HIDE_ALTERING_CAVE_REGISTEEL
         end
+
+SixIsland_AlteringCave_EventScript_UpdateRainbowScene::
+        setflag FLAG_HIDE_RAINBOW_CAVE_SCENE
+        goto_if_unset FLAG_GOT_COSMOG_FROM_OAK_GREEN_PATH, SixIsland_AlteringCave_EventScript_UpdateRainbowSceneReturn
+        goto_if_set FLAG_DEFEATED_RAINBOW_CAVE_DUO, SixIsland_AlteringCave_EventScript_UpdateRainbowSceneReturn
+        clearflag FLAG_HIDE_RAINBOW_CAVE_SCENE
+
+SixIsland_AlteringCave_EventScript_UpdateRainbowSceneReturn::
+        return
 
 SixIsland_AlteringCave_EventScript_UpdateGiovanni::
         setflag FLAG_HIDE_ALTERING_CAVE_GIOVANNI
@@ -216,3 +226,76 @@ SixIsland_AlteringCave_Text_GiovanniAfterBattle::
         .string "TEAM ROCKET is finished.\p"
         .string "This time, I leave KANTO\n"
         .string "in your hands.$"
+
+
+@ ============================================================
+@ TEAM RAINBOW - AQUA + MAGMA
+@ ============================================================
+
+SixIsland_AlteringCave_EventScript_RainbowDuo::
+        goto_if_unset FLAG_GOT_COSMOG_FROM_OAK_GREEN_PATH, SixIsland_AlteringCave_EventScript_RainbowDuoEnd
+        goto_if_set FLAG_DEFEATED_RAINBOW_CAVE_DUO, SixIsland_AlteringCave_EventScript_RainbowDuoEnd
+        lockall
+        msgbox SixIsland_AlteringCave_Text_RainbowDuoIntro, MSGBOX_DEFAULT
+        trainerbattle_two_trainers TRAINER_RAINBOW_MAGMA, SixIsland_AlteringCave_Text_RainbowMagmaDefeat, TRAINER_RAINBOW_AQUA, SixIsland_AlteringCave_Text_RainbowAquaDefeat
+        setflag FLAG_DEFEATED_RAINBOW_CAVE_DUO
+        msgbox SixIsland_AlteringCave_Text_RainbowAfterBattle, MSGBOX_DEFAULT
+        removeobject LOCALID_RAINBOW_MAGMA
+        removeobject LOCALID_RAINBOW_AQUA
+        msgbox SixIsland_AlteringCave_Text_BirchFreed, MSGBOX_DEFAULT
+        setflag FLAG_HIDE_RAINBOW_CAVE_SCENE
+        removeobject LOCALID_SAVE_BIRCH
+        releaseall
+        end
+
+SixIsland_AlteringCave_EventScript_RainbowDuoEnd::
+        end
+
+SixIsland_AlteringCave_EventScript_BirchCaptured::
+        lock
+        faceplayer
+        msgbox SixIsland_AlteringCave_Text_BirchCaptured
+        release
+        end
+
+SixIsland_AlteringCave_Text_RainbowDuoIntro::
+        .string "Hey! What are you doing here?\p"
+        .string "Aren't you supposed to be\n"
+        .string "in KANTO?$"
+
+SixIsland_AlteringCave_Text_RainbowMagmaDefeat::
+        .string "No way...$"
+
+SixIsland_AlteringCave_Text_RainbowAquaDefeat::
+        .string "How did we lose?!$"
+
+SixIsland_AlteringCave_Text_RainbowDuoDefeat::
+        .string "This wasn't part of the plan!$"
+
+SixIsland_AlteringCave_Text_RainbowNeedTwoMons::
+        .string "Come back when you have two\n"
+        .string "POKéMON able to battle!$"
+
+SixIsland_AlteringCave_Text_BirchCaptured::
+        .string "BIRCH: Mmph! Mmph!$"
+
+SixIsland_AlteringCave_Text_BirchFreed::
+        .string "BIRCH: Thank you!\p"
+        .string "You must be RED.\p"
+        .string "Those people appeared out of\n"
+        .string "nowhere.\p"
+        .string "They were talking about some kind\n"
+        .string "of plan...\p"
+        .string "About you, OAK...\n"
+        .string "and someone named COLRESS.$"
+
+
+
+SixIsland_AlteringCave_EventScript_RainbowTriggerSafe::
+        end
+
+
+SixIsland_AlteringCave_Text_RainbowAfterBattle::
+        .string "Damn it...\p"
+        .string "If you're here, that means\n"
+        .string "OAK is alone!$"

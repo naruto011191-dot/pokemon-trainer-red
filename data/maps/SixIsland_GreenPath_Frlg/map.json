@@ -39,6 +39,21 @@
       "trainer_sight_or_berry_tree_id": "2",
       "script": "SixIsland_GreenPath_EventScript_Jaclyn",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_OAK_COSMOG",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 39,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_GreenPath_EventScript_OakCosmog",
+      "flag": "FLAG_HIDE_OAK_COSMOG_GREEN_PATH"
     }
   ],
   "warp_events": [
@@ -71,7 +86,26 @@
       "dest_warp_id": "4"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "SixIsland_GreenPath_EventScript_OakCosmogTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "SixIsland_GreenPath_EventScript_OakCosmogTrigger"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

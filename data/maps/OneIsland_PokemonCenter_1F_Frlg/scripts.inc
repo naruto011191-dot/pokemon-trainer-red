@@ -196,8 +196,32 @@ OneIsland_PokemonCenter_1F_EventScript_BillGoTakeStroll::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_Celio::
-	lock
-	faceplayer
+    lock
+    faceplayer
+    goto_if_unset FLAG_DEFEATED_GIOVANNI_ISLE_CLEAR, OneIsland_PokemonCenter_1F_EventScript_CelioVanilla
+    goto_if_unset FLAG_SEEN_TURO_PPP_INTRO, OneIsland_PokemonCenter_1F_EventScript_CelioVanilla
+    goto_if_set FLAG_DEFEATED_NECROZMA_DAWN, OneIsland_PokemonCenter_1F_EventScript_CelioPostNecrozma
+    goto_if_set FLAG_DEFEATED_BLUE_VIRIDIAN_LORE, OneIsland_PokemonCenter_1F_EventScript_CelioThreeIslandReminder
+    goto_if_set FLAG_CELIO_SENT_TO_BLUE, OneIsland_PokemonCenter_1F_EventScript_CelioBlueReminder
+    goto_if_set FLAG_DEFEATED_RAINBOW_CAVE_DUO, OneIsland_PokemonCenter_1F_EventScript_CelioOakMissing
+    goto_if_set FLAG_SENT_TO_ALTERING_CAVE_BY_CELIO, OneIsland_PokemonCenter_1F_EventScript_CelioAlteringCaveReminder
+    goto OneIsland_PokemonCenter_1F_EventScript_CelioTypeNull
+
+OneIsland_PokemonCenter_1F_EventScript_CelioPostNecrozma::
+    goto_if_set FLAG_GOT_N_SOLARIZER_FROM_CELIO, OneIsland_PokemonCenter_1F_EventScript_CelioPostNecrozmaDone
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaCongratulations
+    giveitem_msg OneIsland_PokemonCenter_1F_Text_ReceivedNSolarizerFromCelio, ITEM_N_SOLARIZER, 1, MUS_RG_OBTAIN_KEY_ITEM
+    setflag FLAG_GOT_N_SOLARIZER_FROM_CELIO
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaSolarizer
+    release
+    end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioPostNecrozmaDone::
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaDone
+    release
+    end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioVanilla::
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 7, OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6, OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire
 	goto_if_set FLAG_RECOVERED_SAPPHIRE, OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire
@@ -213,6 +237,36 @@ OneIsland_PokemonCenter_1F_EventScript_Celio::
 	waitmovement 0
 	release
 	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioTypeNull::
+      msgbox OneIsland_PokemonCenter_1F_Text_CelioWhatHappened
+      givemon SPECIES_TYPE_NULL, 50
+      setflag FLAG_GOT_TYPE_NULL_FROM_CELIO
+      msgbox OneIsland_PokemonCenter_1F_Text_CelioReturnToAlteringCave
+      setflag FLAG_SENT_TO_ALTERING_CAVE_BY_CELIO
+      release
+      end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioOakMissing::
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioOakMissing
+    setflag FLAG_CELIO_SENT_TO_BLUE
+    release
+    end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioBlueReminder::
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioBlueReminder
+    release
+    end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioThreeIslandReminder::
+    msgbox OneIsland_PokemonCenter_1F_Text_CelioThreeIslandReminder
+    release
+    end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioAlteringCaveReminder::
+      msgbox OneIsland_PokemonCenter_1F_Text_CelioAlteringCaveReminder
+      release
+      end
 
 OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact::
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou
@@ -1638,6 +1692,22 @@ OneIsland_PokemonCenter_1F_Movement_BillExit::
 	walk_down
 	step_end
 
+OneIsland_PokemonCenter_1F_Text_CelioWhatHappened::
+      .string "CELIO: What happened?!\n"
+      .string "Did you see that?\p"
+      .string "There's no time to waste.\n"
+      .string "Take this!$"
+
+OneIsland_PokemonCenter_1F_Text_CelioReturnToAlteringCave::
+      .string "CELIO: Go back to ALTERING CAVE.\p"
+      .string "Something is happening there.\n"
+      .string "Hurry!$"
+
+OneIsland_PokemonCenter_1F_Text_CelioAlteringCaveReminder::
+      .string "CELIO: There's no time to waste!\p"
+      .string "Go back to ALTERING CAVE.\n"
+      .string "Something is happening there!$"
+
 OneIsland_PokemonCenter_1F_Text_BillHeyThereCelio::
 	.string "BILL: Hey, there!\n"
 	.string "CELIO!$"
@@ -1994,3 +2064,53 @@ OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn::
 
 OneIsland_PokemonCenter_1F_Text_ObtainedTriPass::
 	.string "Obtained the TRI-PASS!$"
+
+
+OneIsland_PokemonCenter_1F_Text_CelioOakMissing::
+    .string "CELIO: RED! Professor OAK is\n"
+    .string "missing!\p"
+    .string "I've tried contacting him, but\n"
+    .string "there's been no response.\p"
+    .string "His grandson BLUE is in\n"
+    .string "VIRIDIAN CITY.\p"
+    .string "The LEAGUE asked him to take over\n"
+    .string "the GYM there.\p"
+    .string "Please, go talk to him.$"
+
+OneIsland_PokemonCenter_1F_Text_CelioBlueReminder::
+    .string "CELIO: Please find BLUE at the\n"
+    .string "VIRIDIAN GYM.\p"
+    .string "He may know where Professor OAK\n"
+    .string "went.$"
+
+OneIsland_PokemonCenter_1F_Text_CelioThreeIslandReminder::
+    .string "CELIO: Professor OAK was last seen\n"
+    .string "on THREE ISLAND.\p"
+    .string "Please find out what happened.$"
+
+
+OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaCongratulations::
+    .string "CELIO: RED!\n"
+    .string "I heard what happened.\p"
+    .string "You stopped GIOVANNI once again...\n"
+    .string "And this time, for good.\p"
+    .string "After everything you've done for\n"
+    .string "the SEVII ISLANDS...\p"
+    .string "I think this belongs with you.$"
+
+OneIsland_PokemonCenter_1F_Text_ReceivedNSolarizerFromCelio::
+    .string "{PLAYER} received the\n"
+    .string "N-SOLARIZER!$"
+
+OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaSolarizer::
+    .string "CELIO: I found it while studying\n"
+    .string "the strange energy around here.\p"
+    .string "I don't know what you'll discover\n"
+    .string "with it...\p"
+    .string "But if anyone should have it,\n"
+    .string "it's you.$"
+
+OneIsland_PokemonCenter_1F_Text_CelioPostNecrozmaDone::
+    .string "CELIO: It's finally over, RED.\p"
+    .string "You've done more for these islands\n"
+    .string "than I could ever repay.$"

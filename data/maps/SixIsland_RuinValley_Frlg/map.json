@@ -259,6 +259,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_ItemSunStone",
       "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
+    },
+    {
+      "local_id": "LOCALID_ETERNATUS",
+      "type": "object",
+      "graphics_id": "(890+OBJ_EVENT_MON)",
+      "x": 24,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_Eternatus",
+      "flag": "FLAG_HIDE_ETERNATUS_RUIN_VALLEY"
     }
   ],
   "warp_events": [

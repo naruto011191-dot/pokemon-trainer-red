@@ -110,3 +110,76 @@ ThreeIsland_BondBridge_Text_BondBridgeSign::
 	.string "Please be quiet when crossing.\p"
 	.string "BERRY FOREST AHEAD$"
 
+
+
+ThreeIsland_BondBridge_EventScript_RedSave::
+        lockall
+        faceplayer
+        goto_if_set FLAG_DEFEATED_ALT_RED_BOND_BRIDGE, ThreeIsland_BondBridge_EventScript_RedSaveEnd
+        msgbox ThreeIsland_BondBridge_Text_OakThanksAltRed
+        msgbox ThreeIsland_BondBridge_Text_AltRedSilent
+        msgbox ThreeIsland_BondBridge_Text_OakConfused
+        trainerbattle_no_intro TRAINER_ALT_RED_BOND_BRIDGE, ThreeIsland_BondBridge_Text_AltRedDefeat
+        setflag FLAG_DEFEATED_ALT_RED_BOND_BRIDGE
+        setflag FLAG_HIDE_ALT_RED_BOND_BRIDGE
+        removeobject LOCALID_RED_SAVE
+        msgbox ThreeIsland_BondBridge_Text_OakAfterAltRed
+        releaseall
+        end
+
+ThreeIsland_BondBridge_EventScript_RedSaveEnd::
+        releaseall
+        end
+
+ThreeIsland_BondBridge_EventScript_SavedOak::
+        lock
+        faceplayer
+        goto_if_unset FLAG_DEFEATED_ALT_RED_BOND_BRIDGE, ThreeIsland_BondBridge_EventScript_SavedOakBeforeBattle
+        goto_if_set FLAG_GOT_PIKACHU_KALOS_FROM_OAK, ThreeIsland_BondBridge_EventScript_SavedOakDone
+        msgbox ThreeIsland_BondBridge_Text_OakPikachu
+        givemon SPECIES_PIKACHU_KALOS, 70
+        setflag FLAG_GOT_PIKACHU_KALOS_FROM_OAK
+        setflag FLAG_HIDE_OAK_BOND_BRIDGE
+        removeobject LOCALID_SAVED_OAK
+        release
+        end
+
+ThreeIsland_BondBridge_EventScript_SavedOakBeforeBattle::
+        msgbox ThreeIsland_BondBridge_Text_OakBeforeBattle
+        release
+        end
+
+ThreeIsland_BondBridge_EventScript_SavedOakDone::
+        release
+        end
+
+ThreeIsland_BondBridge_Text_OakThanksAltRed::
+        .string "OAK: Thank you...\p"
+        .string "But...?$"
+
+ThreeIsland_BondBridge_Text_AltRedSilent::
+        .string "...$"
+
+ThreeIsland_BondBridge_Text_OakConfused::
+        .string "OAK: What...?$"
+
+ThreeIsland_BondBridge_Text_AltRedDefeat::
+        .string "...$"
+
+ThreeIsland_BondBridge_Text_OakAfterAltRed::
+        .string "OAK: What?!\p"
+        .string "He just... disappeared.$"
+
+ThreeIsland_BondBridge_Text_OakBeforeBattle::
+        .string "OAK: Something is wrong...\p"
+        .string "That Trainer looks exactly like\n"
+        .string "you.$"
+
+ThreeIsland_BondBridge_Text_OakPikachu::
+        .string "OAK: Wait... look!\p"
+        .string "That PIKACHU is still here.\p"
+        .string "Pikachu...?\p"
+        .string "And this...\n"
+        .string "It's wearing its Trainer's cap.\p"
+        .string "You should take care of it.\p"
+        .string "I think it belongs with you now.$"

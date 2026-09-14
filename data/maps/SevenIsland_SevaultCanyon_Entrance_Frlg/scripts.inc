@@ -1,5 +1,20 @@
 SevenIsland_SevaultCanyon_Entrance_Frlg_MapScripts::
+        map_script MAP_SCRIPT_ON_TRANSITION, SevenIsland_SevaultCanyon_Entrance_OnTransition
 	.byte 0
+
+SevenIsland_SevaultCanyon_Entrance_OnTransition::
+        call SevenIsland_SevaultCanyon_Entrance_EventScript_UpdateTapuLele
+        end
+
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_UpdateTapuLele::
+        setflag FLAG_HIDE_SEVAULT_ENTRANCE_TAPU_LELE
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, SevenIsland_SevaultCanyon_Entrance_EventScript_UpdateTapuLeleReturn
+        goto_if_set FLAG_DEFEATED_TAPU_LELE, SevenIsland_SevaultCanyon_Entrance_EventScript_UpdateTapuLeleReturn
+        clearflag FLAG_HIDE_SEVAULT_ENTRANCE_TAPU_LELE
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_UpdateTapuLeleReturn::
+        return
 
 SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign::
 	msgbox SevenIsland_SevaultCanyon_Entrance_Text_RouteSign, MSGBOX_SIGN
@@ -98,3 +113,46 @@ SevenIsland_SevaultCanyon_Entrance_Text_RouteSign::
 	.string "TRAINERS are asked to refrain from\n"
 	.string "damaging plants in the CANYON.$"
 
+
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLele::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_TAPU_LELE, CRY_MODE_ENCOUNTER
+        message SevenIsland_SevaultCanyon_Entrance_Text_TapuLele
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_TAPU_LELE, 70
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleRan
+        setflag FLAG_DEFEATED_TAPU_LELE
+        setflag FLAG_HIDE_SEVAULT_ENTRANCE_TAPU_LELE
+        release
+        end
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleGone::
+        setflag FLAG_DEFEATED_TAPU_LELE
+        setflag FLAG_HIDE_SEVAULT_ENTRANCE_TAPU_LELE
+        goto EventScript_RemoveStaticMon
+        end
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_TapuLeleRan::
+        setflag FLAG_DEFEATED_TAPU_LELE
+        setflag FLAG_HIDE_SEVAULT_ENTRANCE_TAPU_LELE
+        setvar VAR_0x8004, SPECIES_TAPU_LELE
+        goto EventScript_MonFlewAway
+        end
+
+SevenIsland_SevaultCanyon_Entrance_Text_TapuLele::
+        .string "Tapu Lele!$"

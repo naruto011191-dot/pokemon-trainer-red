@@ -8,7 +8,12 @@ FiveIsland_RocketWarehouse_Frlg_MapScripts::
 
 FiveIsland_RocketWarehouse_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_FIVE_ISLAND_ROCKET_WAREHOUSE
+        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_RocketWarehouse_EventScript_HideGenesect
 	end
+
+FiveIsland_RocketWarehouse_EventScript_HideGenesect::
+        removeobject LOCALID_GENESECT
+        return
 
 FiveIsland_RocketWarehouse_OnLoad::
 	call_if_defeated TRAINER_TEAM_ROCKET_ADMIN, FiveIsland_RocketWarehouse_EventScript_SetArrowsForReEntry
@@ -18,6 +23,45 @@ FiveIsland_RocketWarehouse_EventScript_SetArrowsForReEntry::
 	setmetatile 26, 20, METATILE_SilphCo_Arrow_Up, 0
 	setmetatile 27, 20, METATILE_SilphCo_Arrow_Up, 0
 	return
+
+FiveIsland_RocketWarehouse_Genesect::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_GENESECT, CRY_MODE_ENCOUNTER
+        message FiveIsland_RocketWarehouse_Text_Genesect
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_GENESECT, 70, ITEM_NONE
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_RocketWarehouse_EventScript_GenesectGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, FiveIsland_RocketWarehouse_EventScript_GenesectGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FiveIsland_RocketWarehouse_EventScript_GenesectRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FiveIsland_RocketWarehouse_EventScript_GenesectRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FiveIsland_RocketWarehouse_EventScript_GenesectRan
+        setflag FLAG_FOUGHT_ROCKET_WAREHOUSE_GENESECT
+        release
+        end
+
+FiveIsland_RocketWarehouse_EventScript_GenesectGone::
+        setflag FLAG_FOUGHT_ROCKET_WAREHOUSE_GENESECT
+        goto EventScript_RemoveStaticMon
+        end
+
+FiveIsland_RocketWarehouse_EventScript_GenesectRan::
+        setflag FLAG_FOUGHT_ROCKET_WAREHOUSE_GENESECT
+        setvar VAR_0x8004, SPECIES_GENESECT
+        goto EventScript_MonFlewAway
+        end
+
+FiveIsland_RocketWarehouse_Text_Genesect::
+        .string "GENESECT emitted a metallic cry!$"
 
 FiveIsland_RocketWarehouse_EventScript_Cage::
 	lockall
@@ -309,6 +353,51 @@ FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair::
 	.string "You don't have any reasons for\n"
 	.string "bugging me. Leave me alone!$"
 
+
+FiveIsland_RocketWarehouse_EventScript_CageChespin::
+    lock
+    goto_if_set FLAG_GOT_CHESPIN_GIFT, FiveIsland_RocketWarehouse_EventScript_CageAlreadyEmpty
+    msgbox FiveIsland_RocketWarehouse_Text_FreeChespin
+    givemon SPECIES_CHESPIN, 5
+    setflag FLAG_GOT_CHESPIN_GIFT
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_CageFennekin::
+    lock
+    goto_if_set FLAG_GOT_FENNEKIN_GIFT, FiveIsland_RocketWarehouse_EventScript_CageAlreadyEmpty
+    msgbox FiveIsland_RocketWarehouse_Text_FreeFennekin
+    givemon SPECIES_FENNEKIN, 5
+    setflag FLAG_GOT_FENNEKIN_GIFT
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_CageFroakie::
+    lock
+    goto_if_set FLAG_GOT_FROAKIE_GIFT, FiveIsland_RocketWarehouse_EventScript_CageAlreadyEmpty
+    msgbox FiveIsland_RocketWarehouse_Text_FreeFroakie
+    givemon SPECIES_FROAKIE, 5
+    setflag FLAG_GOT_FROAKIE_GIFT
+    release
+    end
+
+FiveIsland_RocketWarehouse_EventScript_CageAlreadyEmpty::
+    msgbox FiveIsland_RocketWarehouse_Text_EmptyCage
+    release
+    end
+
+FiveIsland_RocketWarehouse_Text_FreeChespin::
+    .string "You opened the cage!\p"
+    .string "CHESPIN decided to come with you!$"
+
+FiveIsland_RocketWarehouse_Text_FreeFennekin::
+    .string "You opened the cage!\p"
+    .string "FENNEKIN decided to come with you!$"
+
+FiveIsland_RocketWarehouse_Text_FreeFroakie::
+    .string "You opened the cage!\p"
+    .string "FROAKIE decided to come with you!$"
+
 FiveIsland_RocketWarehouse_EventScript_GiveGen4Starters::
     lock
     goto_if_set FLAG_GOT_GEN4_STARTERS, FiveIsland_RocketWarehouse_EventScript_Gen4AlreadyReceived
@@ -321,7 +410,7 @@ FiveIsland_RocketWarehouse_EventScript_GiveGen4Starters::
     end
 
 FiveIsland_RocketWarehouse_EventScript_Gen4AlreadyReceived::
-    msgbox FiveIsland_RocketWarehouse_Text_EmptyBag
+    msgbox FiveIsland_RocketWarehouse_Text_EmptyCage
     release
     end
 
@@ -337,20 +426,19 @@ FiveIsland_RocketWarehouse_EventScript_GiveGen8Starters::
     end
 
 FiveIsland_RocketWarehouse_EventScript_Gen8AlreadyReceived::
-    msgbox FiveIsland_RocketWarehouse_Text_EmptyBag
+    msgbox FiveIsland_RocketWarehouse_Text_EmptyCage
     release
     end
 
 FiveIsland_RocketWarehouse_Text_GiveGen4Starters:
-    .string "Inside the bag are three Pokémon!\n"
-    .string "You received CHIMCHAR, PIPLUP,\n"
-    .string "and TURTWIG!$"
+    .string "You opened the cage!\p"
+    .string "CHIMCHAR, PIPLUP, and TURTWIG\n"
+    .string "decided to come with you!$"
 
 FiveIsland_RocketWarehouse_Text_GiveGen8Starters:
-    .string "Inside the bag are three Pokémon!\n"
-    .string "You received GROOKEY, SCORBUNNY,\n"
-    .string "and SOBBLE!$"
+    .string "You opened the cage!\p"
+    .string "GROOKEY, SCORBUNNY, and SOBBLE\n"
+    .string "decided to come with you!$"
 
-FiveIsland_RocketWarehouse_Text_EmptyBag:
-    .string "The bag is empty.$"
-
+FiveIsland_RocketWarehouse_Text_EmptyCage:
+    .string "The cage is empty.$"

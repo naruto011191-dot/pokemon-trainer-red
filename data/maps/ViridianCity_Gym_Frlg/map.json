@@ -3,7 +3,6 @@
   "name": "ViridianCity_Gym_Frlg",
   "layout": "LAYOUT_VIRIDIAN_CITY_GYM",
   "music": "MUS_RG_GYM",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_VIRIDIAN_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -156,6 +155,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ViridianCity_Gym_EventScript_GymGuy",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BLUE_GYM_LEADER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 2,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_Gym_EventScript_Blue",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -209,5 +223,6 @@
       "quantity": 1,
       "underfoot": true
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

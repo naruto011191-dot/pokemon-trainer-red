@@ -89,51 +89,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TrainerTower_Lobby_EventScript_BaldingMan",
       "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_CHESPIN_GIVER",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 18,
-      "y": 12,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerTower_Lobby_EventScript_GiveChespin",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_FROAKIE_GIVER",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
-      "x": 18,
-      "y": 13,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerTower_Lobby_EventScript_GiveFroakie",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_FENNEKIN_GIVER",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 18,
-      "y": 11,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerTower_Lobby_EventScript_GiveFennekin",
-      "flag": "0"
     }
   ],
   "warp_events": [

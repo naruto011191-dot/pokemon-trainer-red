@@ -56,3 +56,24 @@ Text_FeelRejuvenated::
 	.string "you, I felt so much relief.\p"
 	.string "In fact, I feel rejuvenated,\n"
 	.string "as if I were younger again!$"
+
+TwoIsland_CapeBrink_House_EventScript_RuinTreasure::
+        lock
+        goto_if_set FLAG_GOT_RUINOUS_QUARTET, TwoIsland_CapeBrink_House_EventScript_RuinTreasureEnd
+        msgbox TwoIsland_CapeBrink_House_Text_RuinTreasureAwakens
+        givemon SPECIES_WO_CHIEN, 70
+        givemon SPECIES_CHIEN_PAO, 70
+        givemon SPECIES_TING_LU, 70
+        givemon SPECIES_CHI_YU, 70
+        setflag FLAG_GOT_RUINOUS_QUARTET
+        removeobject LOCALID_RUIN_TREASURE
+        release
+        end
+
+TwoIsland_CapeBrink_House_EventScript_RuinTreasureEnd::
+        release
+        end
+
+TwoIsland_CapeBrink_House_Text_RuinTreasureAwakens::
+        .string "The ancient objects are coming\n"
+        .string "to life as POKéMON!$"

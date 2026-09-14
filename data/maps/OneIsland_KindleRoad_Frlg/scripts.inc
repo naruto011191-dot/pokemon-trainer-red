@@ -1,5 +1,20 @@
 OneIsland_KindleRoad_Frlg_MapScripts::
+        map_script MAP_SCRIPT_ON_TRANSITION, OneIsland_KindleRoad_OnTransition
 	.byte 0
+
+OneIsland_KindleRoad_OnTransition::
+        call OneIsland_KindleRoad_EventScript_UpdateTapuBulu
+        end
+
+
+OneIsland_KindleRoad_EventScript_UpdateTapuBulu::
+        setflag FLAG_HIDE_KINDLE_ROAD_TAPU_BULU
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, OneIsland_KindleRoad_EventScript_UpdateTapuBuluReturn
+        goto_if_set FLAG_DEFEATED_TAPU_BULU, OneIsland_KindleRoad_EventScript_UpdateTapuBuluReturn
+        clearflag FLAG_HIDE_KINDLE_ROAD_TAPU_BULU
+
+OneIsland_KindleRoad_EventScript_UpdateTapuBuluReturn::
+        return
 
 OneIsland_KindleRoad_EventScript_RouteSign::
 	msgbox OneIsland_KindleRoad_Text_RouteSign, MSGBOX_SIGN
@@ -173,3 +188,46 @@ OneIsland_KindleRoad_Text_EmberSpaSign::
 	.string "Light the Fire in Your Heart!\n"
 	.string "EMBER SPA$"
 
+
+
+OneIsland_KindleRoad_EventScript_TapuBulu::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_TAPU_BULU, CRY_MODE_ENCOUNTER
+        message OneIsland_KindleRoad_Text_TapuBulu
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_TAPU_BULU, 70
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_KindleRoad_EventScript_TapuBuluGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_KindleRoad_EventScript_TapuBuluGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, OneIsland_KindleRoad_EventScript_TapuBuluRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, OneIsland_KindleRoad_EventScript_TapuBuluRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, OneIsland_KindleRoad_EventScript_TapuBuluRan
+        setflag FLAG_DEFEATED_TAPU_BULU
+        setflag FLAG_HIDE_KINDLE_ROAD_TAPU_BULU
+        release
+        end
+
+OneIsland_KindleRoad_EventScript_TapuBuluGone::
+        setflag FLAG_DEFEATED_TAPU_BULU
+        setflag FLAG_HIDE_KINDLE_ROAD_TAPU_BULU
+        goto EventScript_RemoveStaticMon
+        end
+
+OneIsland_KindleRoad_EventScript_TapuBuluRan::
+        setflag FLAG_DEFEATED_TAPU_BULU
+        setflag FLAG_HIDE_KINDLE_ROAD_TAPU_BULU
+        setvar VAR_0x8004, SPECIES_TAPU_BULU
+        goto EventScript_MonFlewAway
+        end
+
+OneIsland_KindleRoad_Text_TapuBulu::
+        .string "Tapu Bulu!$"

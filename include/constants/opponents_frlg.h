@@ -646,7 +646,13 @@
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
 #define TRAINER_GIOVANNI_ISLE_CLEAR               636
-#define TRAINERS_COUNT_FRLG                      637
+#define TRAINER_RAINBOW_MAGMA                      637
+#define TRAINER_RAINBOW_AQUA                       638
+#define TRAINER_BLUE_VIRIDIAN_SQUIRTLE             639
+#define TRAINER_BLUE_VIRIDIAN_BULBASAUR            640
+#define TRAINER_BLUE_VIRIDIAN_CHARMANDER            641
+#define TRAINER_ALT_RED_BOND_BRIDGE                642
+#define TRAINERS_COUNT_FRLG                         643
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

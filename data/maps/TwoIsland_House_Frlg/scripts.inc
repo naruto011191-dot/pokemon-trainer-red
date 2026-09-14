@@ -7,113 +7,43 @@ TwoIsland_House_Frlg_MapScripts::
 	.byte 0
 
 TwoIsland_House_EventScript_MoveManiac::
-	lock
-	faceplayer
-	clearflag HAS_BIG_MUSHROOM
-	clearflag HAS_TINY_MUSHROOMS
-	clearflag HAS_BOTH_MUSHROOMS
-	goto_if_set CHECKED_MUSHROOMS, TwoIsland_House_EventScript_CheckPlayerHasMushrooms
-	msgbox TwoIsland_House_Text_TeachMonMoveForMushroom
-	setflag CHECKED_MUSHROOMS
-	goto TwoIsland_House_EventScript_CheckPlayerHasMushrooms
-	end
+        lock
+        faceplayer
+        goto_if_set FLAG_RECEIVED_OGERPON_MASKS, TwoIsland_House_EventScript_OgerponMasksAlreadyReceived
 
-TwoIsland_House_EventScript_CheckPlayerHasMushrooms::
-	checkitem ITEM_BIG_MUSHROOM
-	call_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_SetHasBigMushroom
-	checkitem ITEM_TINY_MUSHROOM, 2
-	call_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_SetHasTinyMushrooms
-	goto_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_CheckAlsoHasTinyMushrooms
-	goto_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_CheckAlsoHasBigMushroom
-	goto TwoIsland_House_EventScript_EndTutorMove
-	end
+        msgbox TwoIsland_House_Text_OgerponMasksIntro, MSGBOX_DEFAULT
 
-TwoIsland_House_EventScript_CheckAlsoHasTinyMushrooms::
-	call_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_SetHasBothMushrooms
-	goto TwoIsland_House_EventScript_AskTutorMon
-	end
+        giveitem_msg TwoIsland_House_Text_ReceivedOgerponMask, ITEM_CORNERSTONE_MASK, 1
+        giveitem_msg TwoIsland_House_Text_ReceivedOgerponMask, ITEM_WELLSPRING_MASK, 1
+        giveitem_msg TwoIsland_House_Text_ReceivedOgerponMask, ITEM_HEARTHFLAME_MASK, 1
 
-TwoIsland_House_EventScript_CheckAlsoHasBigMushroom::
-	call_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_SetHasBothMushrooms
-	goto TwoIsland_House_EventScript_AskTutorMon
-	end
+        setflag FLAG_RECEIVED_OGERPON_MASKS
+        msgbox TwoIsland_House_Text_OgerponMasksAllGiven, MSGBOX_DEFAULT
+        release
+        end
 
-TwoIsland_House_EventScript_AskTutorMon::
-	msgbox TwoIsland_House_Text_WantMeToTeachMove, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, TwoIsland_House_EventScript_EndTutorMove
-	goto TwoIsland_House_EventScript_ChooseMonToTutor
-	end
+TwoIsland_House_EventScript_OgerponMasksAlreadyReceived::
+        msgbox TwoIsland_House_Text_OgerponMasksAlreadyReceived, MSGBOX_DEFAULT
+        release
+        end
 
-TwoIsland_House_EventScript_ChooseMonToTutor::
-	msgbox TwoIsland_House_Text_TutorWhichMon
-	special ChooseMonForMoveRelearner
-	goto_if_ge VAR_0x8004, PARTY_SIZE, TwoIsland_House_EventScript_EndTutorMove
-	special IsSelectedMonEgg
-	goto_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_CantTutorEgg
-	goto_if_eq VAR_0x8005, 0, TwoIsland_House_EventScript_NoMoveToTutorMon
-	goto TwoIsland_House_EventScript_ChooseMoveToTeach
-	end
+TwoIsland_House_Text_OgerponMasksIntro::
+        .string "I've collected some unusual\n"
+        .string "masks during my travels.\p"
+        .string "Take them. I think you'll find\n"
+        .string "a better use for them.$"
 
-TwoIsland_House_EventScript_ChooseMoveToTeach::
-	msgbox TwoIsland_House_Text_TeachWhichMove
-	special TeachMoveRelearnerMove
-	goto_if_eq VAR_0x8004, 0, TwoIsland_House_EventScript_ChooseMonToTutor
-	goto_if_set HAS_BOTH_MUSHROOMS, TwoIsland_House_EventScript_ChooseMushroom
-	goto_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_GiveBigMushroom
-	goto_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_GiveTinyMushrooms
-	end
+TwoIsland_House_Text_ReceivedOgerponMask::
+        .string "You received a mysterious mask!$"
 
-TwoIsland_House_EventScript_GiveBigMushroom::
-	removeitem ITEM_BIG_MUSHROOM
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	msgbox TwoIsland_House_Text_HandedOverOneBigMushroom
-	call EventScript_RestorePrevTextColor
-	goto TwoIsland_House_EventScript_EndTutorMove
-	end
+TwoIsland_House_Text_OgerponMasksAllGiven::
+        .string "Those masks are unlike anything\n"
+        .string "I've ever seen.\p"
+        .string "Take good care of them.$"
 
-TwoIsland_House_EventScript_GiveTinyMushrooms::
-	removeitem ITEM_TINY_MUSHROOM, 2
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	msgbox TwoIsland_House_Text_HandedOverTwoTinyMushrooms
-	call EventScript_RestorePrevTextColor
-	goto TwoIsland_House_EventScript_EndTutorMove
-	end
-
-TwoIsland_House_EventScript_ChooseMushroom::
-	message TwoIsland_House_Text_IllNeedMushroomOrTwo
-	waitmessage
-	multichoice 0, 0, MULTI_MUSHROOMS, TRUE
-	switch VAR_RESULT
-	case 0, TwoIsland_House_EventScript_GiveTinyMushrooms
-	case 1, TwoIsland_House_EventScript_GiveBigMushroom
-	end
-
-TwoIsland_House_EventScript_NoMoveToTutorMon::
-	msgbox TwoIsland_House_Text_NoMoveICanTeachThatMon
-	goto TwoIsland_House_EventScript_ChooseMonToTutor
-	end
-
-TwoIsland_House_EventScript_CantTutorEgg::
-	msgbox TwoIsland_House_Text_CantTeachAnEgg
-	goto TwoIsland_House_EventScript_ChooseMonToTutor
-	end
-
-TwoIsland_House_EventScript_EndTutorMove::
-	msgbox TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove
-	release
-	end
-
-TwoIsland_House_EventScript_SetHasBigMushroom::
-	setflag HAS_BIG_MUSHROOM
-	return
-
-TwoIsland_House_EventScript_SetHasTinyMushrooms::
-	setflag HAS_TINY_MUSHROOMS
-	return
-
-TwoIsland_House_EventScript_SetHasBothMushrooms::
-	setflag HAS_BOTH_MUSHROOMS
-	return
+TwoIsland_House_Text_OgerponMasksAlreadyReceived::
+        .string "I already gave you those strange\n"
+        .string "masks I collected.$"
 
 TwoIsland_House_Text_TeachMonMoveForMushroom::
 	.string "I'm the POKéMON MOVE MANIAC.\p"

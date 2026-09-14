@@ -1,7 +1,16 @@
 SixIsland_RuinValley_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, SixIsland_RuinValley_OnLoad
-	.byte 0
+        map_script MAP_SCRIPT_ON_LOAD, SixIsland_RuinValley_OnLoad
+        map_script MAP_SCRIPT_ON_TRANSITION, SixIsland_RuinValley_OnTransition
+        .byte 0
 
+SixIsland_RuinValley_OnTransition::
+        setflag FLAG_HIDE_ETERNATUS_RUIN_VALLEY
+        goto_if_unset FLAG_UNLOCKED_ETERNATUS_RUIN_VALLEY, SixIsland_RuinValley_OnTransitionReturn
+        goto_if_set FLAG_DEFEATED_ETERNATUS_RUIN_VALLEY, SixIsland_RuinValley_OnTransitionReturn
+        clearflag FLAG_HIDE_ETERNATUS_RUIN_VALLEY
+
+SixIsland_RuinValley_OnTransitionReturn::
+        end
 SixIsland_RuinValley_OnLoad::
 	call_if_set FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE, SixIsland_RuinValley_EventScript_OpenDottedHoleDoor
 	end
@@ -128,3 +137,34 @@ SixIsland_RuinValley_Text_HectorPostBattle::
 	.string "engraved on the outside.\p"
 	.string "I don't know what they mean,\n"
 	.string "though.$"
+
+
+SixIsland_RuinValley_EventScript_Eternatus::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_ETERNATUS, CRY_MODE_ENCOUNTER
+        message SixIsland_RuinValley_Text_Eternatus
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_ETERNATUS, 80
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SixIsland_RuinValley_EventScript_EternatusGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SixIsland_RuinValley_EventScript_EternatusGone
+        release
+        end
+
+SixIsland_RuinValley_EventScript_EternatusGone::
+        setflag FLAG_DEFEATED_ETERNATUS_RUIN_VALLEY
+        setflag FLAG_HIDE_ETERNATUS_RUIN_VALLEY
+        goto EventScript_RemoveStaticMon
+        end
+
+SixIsland_RuinValley_Text_Eternatus::
+        .string "Eternatus!$"

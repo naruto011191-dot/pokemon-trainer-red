@@ -279,3 +279,91 @@ ViridianCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+
+
+ViridianCity_Gym_EventScript_Blue::
+        lock
+        faceplayer
+        goto_if_unset FLAG_CELIO_SENT_TO_BLUE, ViridianCity_Gym_EventScript_BlueBeforeLore
+        goto_if_set FLAG_DEFEATED_BLUE_VIRIDIAN_LORE, ViridianCity_Gym_EventScript_BlueRematch
+        msgbox ViridianCity_Gym_Text_BlueFirstIntro
+        goto ViridianCity_Gym_EventScript_BlueChooseBattle
+
+ViridianCity_Gym_EventScript_BlueBeforeLore::
+        msgbox ViridianCity_Gym_Text_BlueBeforeLore
+        release
+        end
+
+ViridianCity_Gym_EventScript_BlueRematch::
+        msgbox ViridianCity_Gym_Text_BlueRematchIntro
+        goto ViridianCity_Gym_EventScript_BlueChooseBattle
+
+ViridianCity_Gym_EventScript_BlueChooseBattle::
+        goto_if_eq VAR_STARTER_MON, 2, ViridianCity_Gym_EventScript_BlueBattleSquirtle
+        goto_if_eq VAR_STARTER_MON, 1, ViridianCity_Gym_EventScript_BlueBattleBulbasaur
+        goto ViridianCity_Gym_EventScript_BlueBattleCharmander
+
+ViridianCity_Gym_EventScript_BlueBattleSquirtle::
+        cleartrainerflag TRAINER_BLUE_VIRIDIAN_SQUIRTLE
+        trainerbattle_no_intro TRAINER_BLUE_VIRIDIAN_SQUIRTLE, ViridianCity_Gym_Text_BlueDefeat
+        goto ViridianCity_Gym_EventScript_BlueAfterBattle
+
+ViridianCity_Gym_EventScript_BlueBattleBulbasaur::
+        cleartrainerflag TRAINER_BLUE_VIRIDIAN_BULBASAUR
+        trainerbattle_no_intro TRAINER_BLUE_VIRIDIAN_BULBASAUR, ViridianCity_Gym_Text_BlueDefeat
+        goto ViridianCity_Gym_EventScript_BlueAfterBattle
+
+ViridianCity_Gym_EventScript_BlueBattleCharmander::
+        cleartrainerflag TRAINER_BLUE_VIRIDIAN_CHARMANDER
+        trainerbattle_no_intro TRAINER_BLUE_VIRIDIAN_CHARMANDER, ViridianCity_Gym_Text_BlueDefeat
+        goto ViridianCity_Gym_EventScript_BlueAfterBattle
+
+ViridianCity_Gym_EventScript_BlueAfterBattle::
+        goto_if_set FLAG_DEFEATED_BLUE_VIRIDIAN_LORE, ViridianCity_Gym_EventScript_BlueRematchVictory
+        setflag FLAG_DEFEATED_BLUE_VIRIDIAN_LORE
+        msgbox ViridianCity_Gym_Text_BlueOakThreeIsland
+        release
+        end
+
+ViridianCity_Gym_EventScript_BlueRematchVictory::
+        msgbox ViridianCity_Gym_Text_BlueRematchAfter
+        release
+        end
+
+ViridianCity_Gym_Text_BlueBeforeLore::
+        .string "BLUE: Hey, RED.\p"
+        .string "The LEAGUE asked me to take over\n"
+        .string "this GYM.\p"
+        .string "Looks like I'll be here for a\n"
+        .string "while.$"
+
+ViridianCity_Gym_Text_BlueFirstIntro::
+        .string "BLUE: Hey, RED.\n"
+        .string "Been a while.\p"
+        .string "The POKéMON LEAGUE asked me to\n"
+        .string "take over this GYM.\p"
+        .string "Guess somebody had to fill the\n"
+        .string "old man's shoes.\p"
+        .string "But since you're here...\n"
+        .string "How about a rematch?$"
+
+ViridianCity_Gym_Text_BlueDefeat::
+        .string "Heh...\n"
+        .string "You're still tough.$"
+
+ViridianCity_Gym_Text_BlueOakThreeIsland::
+        .string "BLUE: Heh...\n"
+        .string "You're still you.\p"
+        .string "About Gramps...\n"
+        .string "I've been looking for him too.\p"
+        .string "He was last seen on THREE ISLAND.\p"
+        .string "I can't leave the GYM right now.\p"
+        .string "Can you check it out for me?$"
+
+ViridianCity_Gym_Text_BlueRematchIntro::
+        .string "BLUE: Back for another round?\p"
+        .string "All right, RED. Let's go!$"
+
+ViridianCity_Gym_Text_BlueRematchAfter::
+        .string "BLUE: Not bad.\p"
+        .string "Come back whenever you want.$"
