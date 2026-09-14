@@ -15,7 +15,17 @@ SevenIsland_SevaultCanyon_TanobyKey_OnTransition::
 	setvar VAR_TEMP_6, 0
 	setvar VAR_TEMP_7, 0
 	setvar NUM_SWITCHES_PRESSED, 0
+        call SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogi
 	end
+
+SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogi::
+        removeobject LOCALID_OKIDOGI
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn
+        goto_if_set FLAG_DEFEATED_OKIDOGI, SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn
+        addobject LOCALID_OKIDOGI
+
+SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn::
+        return
 
 SevenIsland_SevaultCanyon_TanobyKey_EventScript_MoveBouldersToSolvedPos::
 	setobjectxyperm LOCALID_TANOBY_KEY_BOULDER1, 7, 2
@@ -133,3 +143,34 @@ SevenIsland_SevaultCanyon_TanobyKey_Text_MysteriousRumbleFarAway::
 	.string "A mysterious rumble echoed\n"
 	.string "somewhere far away.$"
 
+
+
+SevenIsland_SevaultCanyon_TanobyKey_EventScript_Okidogi::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_OKIDOGI, CRY_MODE_ENCOUNTER
+        message SevenIsland_SevaultCanyon_TanobyKey_Text_Okidogi
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_OKIDOGI, 80
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SevenIsland_SevaultCanyon_TanobyKey_EventScript_OkidogiGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SevenIsland_SevaultCanyon_TanobyKey_EventScript_OkidogiGone
+        release
+        end
+
+SevenIsland_SevaultCanyon_TanobyKey_EventScript_OkidogiGone::
+        setflag FLAG_DEFEATED_OKIDOGI
+        removeobject LOCALID_OKIDOGI
+        release
+        end
+
+SevenIsland_SevaultCanyon_TanobyKey_Text_Okidogi::
+        .string "Okidogi!$"

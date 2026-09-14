@@ -4,7 +4,31 @@ FiveIsland_MemorialPillar_Frlg_MapScripts::
 
 FiveIsland_MemorialPillar_OnTransition::
         setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+        goto_if_unset FLAG_SYS_GAME_CLEAR, FiveIsland_MemorialPillar_OnTransitionEnd
+        goto_if_unset FLAG_RECOVERED_SAPPHIRE, FiveIsland_MemorialPillar_OnTransitionEnd
+        goto_if_set FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA, FiveIsland_MemorialPillar_OnTransitionEnd
+        clearflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
+FiveIsland_MemorialPillar_OnTransitionEnd::
+        call FiveIsland_MemorialPillar_EventScript_UpdateFezandipiti
         end
+
+FiveIsland_MemorialPillar_EventScript_UpdateFezandipiti::
+        removeobject LOCALID_FEZANDIPITI
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn
+        goto_if_set FLAG_DEFEATED_FEZANDIPITI, FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn
+        addobject LOCALID_FEZANDIPITI
+
+FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn::
+        return
+
+FiveIsland_MemorialPillar_EventScript_UpdateTapuFini::
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, FiveIsland_MemorialPillar_EventScript_UpdateTapuFiniReturn
+        goto_if_set FLAG_DEFEATED_TAPU_FINI, FiveIsland_MemorialPillar_EventScript_UpdateTapuFiniReturn
+        clearflag FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI
+
+FiveIsland_MemorialPillar_EventScript_UpdateTapuFiniReturn::
+        return
 
 FiveIsland_MemorialPillar_EventScript_MemorialMan::
 	lock
@@ -188,10 +212,9 @@ FiveIsland_MemorialPillar_Text_HereLiesTectonix::
 
 FiveIsland_MemorialPillar_EventScript_RayquazaTrigger::
         lockall
-        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
+        goto_if_unset FLAG_SYS_GAME_CLEAR, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
+        goto_if_unset FLAG_RECOVERED_SAPPHIRE, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
         goto_if_set FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
-        clearflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
-        addobject LOCALID_RAYQUAZA
         applymovement LOCALID_PLAYER, Common_Movement_FaceUp
         waitmovement 0
         delay 20
@@ -239,3 +262,77 @@ FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd::
 
 FiveIsland_MemorialPillar_Text_Rayquaza::
         .string "Rayquaza!$"
+
+
+FiveIsland_MemorialPillar_EventScript_TapuFini::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_TAPU_FINI, CRY_MODE_ENCOUNTER
+        message FiveIsland_MemorialPillar_Text_TapuFini
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_TAPU_FINI, 70
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_MemorialPillar_EventScript_TapuFiniGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, FiveIsland_MemorialPillar_EventScript_TapuFiniGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FiveIsland_MemorialPillar_EventScript_TapuFiniRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FiveIsland_MemorialPillar_EventScript_TapuFiniRan
+        goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FiveIsland_MemorialPillar_EventScript_TapuFiniRan
+        setflag FLAG_DEFEATED_TAPU_FINI
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI
+        release
+        end
+
+FiveIsland_MemorialPillar_EventScript_TapuFiniGone::
+        setflag FLAG_DEFEATED_TAPU_FINI
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI
+        goto EventScript_RemoveStaticMon
+        end
+
+FiveIsland_MemorialPillar_EventScript_TapuFiniRan::
+        setflag FLAG_DEFEATED_TAPU_FINI
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI
+        setvar VAR_0x8004, SPECIES_TAPU_FINI
+        goto EventScript_MonFlewAway
+        end
+
+FiveIsland_MemorialPillar_Text_TapuFini::
+        .string "Tapu Fini!$"
+
+
+FiveIsland_MemorialPillar_EventScript_Fezandipiti::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_FEZANDIPITI, CRY_MODE_ENCOUNTER
+        message FiveIsland_MemorialPillar_Text_Fezandipiti
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_FEZANDIPITI, 80
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_MemorialPillar_EventScript_FezandipitiGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, FiveIsland_MemorialPillar_EventScript_FezandipitiGone
+        release
+        end
+
+FiveIsland_MemorialPillar_EventScript_FezandipitiGone::
+        setflag FLAG_DEFEATED_FEZANDIPITI
+        removeobject LOCALID_FEZANDIPITI
+        release
+        end
+
+FiveIsland_MemorialPillar_Text_Fezandipiti::
+        .string "Fezandipiti!$"

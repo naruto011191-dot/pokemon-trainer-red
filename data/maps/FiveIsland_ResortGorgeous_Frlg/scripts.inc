@@ -136,3 +136,53 @@ FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow::
 FiveIsland_ResortGorgeous_Text_SelphysHouse::
 	.string "SELPHY'S HOUSE$"
 
+
+
+FiveIsland_ResortGorgeous_EventScript_Shaymin::
+        lock
+        faceplayer
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, FiveIsland_ResortGorgeous_EventScript_ShayminBeforeFinal
+        goto_if_set FLAG_GOT_SHAYMIN_RESORT_GORGEOUS, FiveIsland_ResortGorgeous_EventScript_ShayminAfterGift
+
+        msgbox FiveIsland_ResortGorgeous_Text_ShayminIntro
+        giveitem_msg FiveIsland_ResortGorgeous_Text_ReceivedGracidea, ITEM_GRACIDEA, 1, MUS_RG_OBTAIN_KEY_ITEM
+        givemon SPECIES_SHAYMIN, 70
+        setflag FLAG_GOT_SHAYMIN_RESORT_GORGEOUS
+        msgbox FiveIsland_ResortGorgeous_Text_ShayminTakeCare
+        release
+        end
+
+FiveIsland_ResortGorgeous_EventScript_ShayminBeforeFinal::
+        msgbox FiveIsland_ResortGorgeous_Text_ShayminBeforeFinal
+        release
+        end
+
+FiveIsland_ResortGorgeous_EventScript_ShayminAfterGift::
+        msgbox FiveIsland_ResortGorgeous_Text_ShayminAfterGift
+        release
+        end
+
+FiveIsland_ResortGorgeous_Text_ShayminBeforeFinal::
+        .string "The flowers around here have been\n"
+        .string "behaving strangely lately...\p"
+        .string "Almost as if they're waiting for\n"
+        .string "something.$"
+
+FiveIsland_ResortGorgeous_Text_ShayminIntro::
+        .string "I found a little POKéMON resting\n"
+        .string "among the flowers.\p"
+        .string "It seems to trust you.\p"
+        .string "Please, take good care of it.$"
+
+FiveIsland_ResortGorgeous_Text_ReceivedGracidea::
+        .string "You received the GRACIDEA!$"
+
+FiveIsland_ResortGorgeous_Text_ShayminTakeCare::
+        .string "SHAYMIN seems happy with you.\p"
+        .string "That GRACIDEA has a special\n"
+        .string "connection to it.$"
+
+FiveIsland_ResortGorgeous_Text_ShayminAfterGift::
+        .string "Take good care of SHAYMIN.\p"
+        .string "I'm sure the flowers will bloom\n"
+        .string "wherever you travel together.$"

@@ -454,6 +454,12 @@ OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet1::
         end
 
 OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2::
+        goto_if_unset FLAG_DEFEATED_PPP_ZERAORA, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2Menu
+        goto_if_unset FLAG_DEFEATED_PPP_MELOETTA, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2Menu
+        goto_if_unset FLAG_DEFEATED_PPP_JIRACHI, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2Menu::
         message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet2
         waitmessage
         multichoice 0, 0, MULTI_PPP_ANOMALIES_2, TRUE
@@ -462,6 +468,763 @@ OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet2::
         case 1, OneIsland_PokemonCenter_1F_EventScript_PPPMeloetta
         case 2, OneIsland_PokemonCenter_1F_EventScript_PPPJirachi
         case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3::
+        goto_if_unset FLAG_DEFEATED_PPP_TORNADUS, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3Menu
+        goto_if_unset FLAG_DEFEATED_PPP_THUNDURUS, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3Menu
+        goto_if_unset FLAG_DEFEATED_PPP_LANDORUS, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet3
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_3, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPTornadus
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPThundurus
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPLandorus
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4::
+        goto_if_unset FLAG_DEFEATED_PPP_RESHIRAM, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4Menu
+        goto_if_unset FLAG_DEFEATED_PPP_ZEKROM, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4Menu
+        goto_if_unset FLAG_DEFEATED_PPP_VICTINI, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet4
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_4, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPReshiram
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPZekrom
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPVictini
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5::
+        goto_if_unset FLAG_DEFEATED_PPP_COBALION, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5Menu
+        goto_if_unset FLAG_DEFEATED_PPP_TERRAKION, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5Menu
+        goto_if_unset FLAG_DEFEATED_PPP_VIRIZION, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet5
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_5, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPCobalion
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPTerrakion
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPVirizion
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6::
+        goto_if_unset FLAG_DEFEATED_PPP_XERNEAS, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6Menu
+        goto_if_unset FLAG_DEFEATED_PPP_YVELTAL, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6Menu
+        goto_if_unset FLAG_DEFEATED_PPP_ZYGARDE, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet6
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_6, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPXerneas
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPYveltal
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPZygarde
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7::
+        goto_if_unset FLAG_DEFEATED_PPP_MARSHADOW, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7Menu
+        goto_if_unset FLAG_DEFEATED_PPP_DIANCIE, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7Menu
+        goto_if_unset FLAG_DEFEATED_PPP_MAGEARNA, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet7
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_7, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPMarshadow
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPDiancie
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPMagearna
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8::
+        goto_if_unset FLAG_DEFEATED_PPP_CALYREX, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8Menu
+        goto_if_unset FLAG_DEFEATED_PPP_GLASTRIER, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8Menu
+        goto_if_unset FLAG_DEFEATED_PPP_SPECTRIER, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet8
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_8, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPCalyrex
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPGlastrier
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPSpectrier
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9::
+        goto_if_unset FLAG_DEFEATED_PPP_ZACIAN, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9Menu
+        goto_if_unset FLAG_DEFEATED_PPP_ZAMAZENTA, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9Menu
+        goto_if_unset FLAG_DEFEATED_PPP_KELDEO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet9
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_9, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPZacian
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPZamazenta
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPKeldeo
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10::
+        goto_if_unset FLAG_DEFEATED_PPP_KYUREM, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10Menu
+        goto_if_unset FLAG_DEFEATED_PPP_HOOPA, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet10
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_10, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPKyurem
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPHoopa
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11::
+        goto_if_unset FLAG_DEFEATED_PPP_ARCEUS, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11Menu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraBreach
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11Menu::
+        message OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet11
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ANOMALIES_11, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPArceus
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraBreach::
+        goto_if_set FLAG_SEEN_PPP_ULTRA_BREACH, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPTemporalPolice1
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPTemporalPolice2
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPTuroUltraResponse
+        setflag FLAG_SEEN_PPP_ULTRA_BREACH
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu::
+        message OneIsland_PokemonCenter_1F_Text_PPPUltraDatabase
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ULTRA_MAIN, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPUltraBeastBalls
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPUltraBody
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMind
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPUltraFlex
+        case 4, OneIsland_PokemonCenter_1F_EventScript_PPPUltraSmile
+        case 5, OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+
+// ============================================================
+// BEAST BALL
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraBeastBalls::
+        checkitemspace ITEM_BEAST_BALL, 10
+        goto_if_eq VAR_RESULT, FALSE, OneIsland_PokemonCenter_1F_EventScript_PPPUltraNoBallSpace
+        giveitem ITEM_BEAST_BALL, 10
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPUltraBeastBallsReceived
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraNoBallSpace::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPUltraNoBallSpace
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+
+
+// ============================================================
+// BODY
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraBody::
+        message OneIsland_PokemonCenter_1F_Text_PPPUltraBody
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ULTRA_BODY, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPBuzzwole
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPPheromosa
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPGuzzlord
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+        end
+
+
+// ============================================================
+// MIND
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraMind::
+        message OneIsland_PokemonCenter_1F_Text_PPPUltraMind
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ULTRA_MIND, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPCelesteela
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPKartana
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPXurkitree
+        case 3, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+        end
+
+
+// ============================================================
+// FLEX
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraFlex::
+        message OneIsland_PokemonCenter_1F_Text_PPPUltraFlex
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ULTRA_FLEX, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPStakataka
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPBlacephalon
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+        end
+
+
+// ============================================================
+// BODY ENCOUNTERS
+// Nessun flag: sempre ripetibili
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPUltraSmile::
+        message OneIsland_PokemonCenter_1F_Text_PPPUltraSmile
+        waitmessage
+        multichoice 0, 0, MULTI_PPP_ULTRA_SMILE, TRUE
+        switch VAR_RESULT
+        case 0, OneIsland_PokemonCenter_1F_EventScript_PPPPoipole
+        case 1, OneIsland_PokemonCenter_1F_EventScript_PPPNihilego
+        case 2, OneIsland_PokemonCenter_1F_EventScript_PPPUltraMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPBuzzwole::
+        setwildbattle SPECIES_BUZZWOLE, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraBody
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPPheromosa::
+        setwildbattle SPECIES_PHEROMOSA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraBody
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPGuzzlord::
+        setwildbattle SPECIES_GUZZLORD, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraBody
+        end
+
+
+// ============================================================
+// MIND ENCOUNTERS
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCelesteela::
+        setwildbattle SPECIES_CELESTEELA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMind
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPKartana::
+        setwildbattle SPECIES_KARTANA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMind
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPXurkitree::
+        setwildbattle SPECIES_XURKITREE, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraMind
+        end
+
+
+// ============================================================
+// FLEX ENCOUNTERS
+// ============================================================
+
+OneIsland_PokemonCenter_1F_EventScript_PPPStakataka::
+        setwildbattle SPECIES_STAKATAKA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraFlex
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPBlacephalon::
+        setwildbattle SPECIES_BLACEPHALON, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraFlex
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPPoipole::
+        setwildbattle SPECIES_POIPOLE, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraSmile
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPNihilego::
+        setwildbattle SPECIES_NIHILEGO, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPUltraSmile
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPArceus::
+        goto_if_set FLAG_DEFEATED_PPP_ARCEUS, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet11
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPArceusSignal, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11
+        setwildbattle SPECIES_ARCEUS, 100, ITEM_TM100
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteArceus
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteArceus
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteArceus::
+        setflag FLAG_DEFEATED_PPP_ARCEUS
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet11::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet11
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPKyurem::
+        goto_if_set FLAG_DEFEATED_PPP_KYUREM, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet10
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10
+        setwildbattle SPECIES_KYUREM, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKyurem
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKyurem
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPHoopa::
+        goto_if_set FLAG_DEFEATED_PPP_HOOPA, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet10
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10
+        setwildbattle SPECIES_HOOPA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteHoopa
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteHoopa
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKyurem::
+        setflag FLAG_DEFEATED_PPP_KYUREM
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteHoopa::
+        setflag FLAG_DEFEATED_PPP_HOOPA
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet10::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet10
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPZacian::
+        goto_if_set FLAG_DEFEATED_PPP_ZACIAN, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet9
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9
+        setwildbattle SPECIES_ZACIAN, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZacian
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZacian
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPZamazenta::
+        goto_if_set FLAG_DEFEATED_PPP_ZAMAZENTA, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet9
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9
+        setwildbattle SPECIES_ZAMAZENTA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZamazenta
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZamazenta
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPKeldeo::
+        goto_if_set FLAG_DEFEATED_PPP_KELDEO, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet9
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9
+        setwildbattle SPECIES_KELDEO, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKeldeo
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKeldeo
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZacian::
+        setflag FLAG_DEFEATED_PPP_ZACIAN
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZamazenta::
+        setflag FLAG_DEFEATED_PPP_ZAMAZENTA
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteKeldeo::
+        setflag FLAG_DEFEATED_PPP_KELDEO
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet9::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet9
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCalyrex::
+        goto_if_set FLAG_DEFEATED_PPP_CALYREX, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet8
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8
+        setwildbattle SPECIES_CALYREX, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCalyrex
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCalyrex
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPGlastrier::
+        goto_if_set FLAG_DEFEATED_PPP_GLASTRIER, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet8
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8
+        setwildbattle SPECIES_GLASTRIER, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteGlastrier
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteGlastrier
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPSpectrier::
+        goto_if_set FLAG_DEFEATED_PPP_SPECTRIER, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet8
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8
+        setwildbattle SPECIES_SPECTRIER, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteSpectrier
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteSpectrier
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCalyrex::
+        setflag FLAG_DEFEATED_PPP_CALYREX
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteGlastrier::
+        setflag FLAG_DEFEATED_PPP_GLASTRIER
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteSpectrier::
+        setflag FLAG_DEFEATED_PPP_SPECTRIER
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet8::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet8
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPMarshadow::
+        goto_if_set FLAG_DEFEATED_PPP_MARSHADOW, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet7
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7
+        setwildbattle SPECIES_MARSHADOW, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMarshadow
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMarshadow
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPDiancie::
+        goto_if_set FLAG_DEFEATED_PPP_DIANCIE, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet7
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7
+        setwildbattle SPECIES_DIANCIE, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteDiancie
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteDiancie
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPMagearna::
+        goto_if_set FLAG_DEFEATED_PPP_MAGEARNA, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet7
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7
+        setwildbattle SPECIES_MAGEARNA, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMagearna
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMagearna
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMarshadow::
+        setflag FLAG_DEFEATED_PPP_MARSHADOW
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteDiancie::
+        setflag FLAG_DEFEATED_PPP_DIANCIE
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteMagearna::
+        setflag FLAG_DEFEATED_PPP_MAGEARNA
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet7::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet7
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPXerneas::
+        goto_if_set FLAG_DEFEATED_PPP_XERNEAS, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet6
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6
+        setwildbattle SPECIES_XERNEAS, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteXerneas
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteXerneas
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPYveltal::
+        goto_if_set FLAG_DEFEATED_PPP_YVELTAL, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet6
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6
+        setwildbattle SPECIES_YVELTAL, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteYveltal
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteYveltal
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPZygarde::
+        goto_if_set FLAG_DEFEATED_PPP_ZYGARDE, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet6
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6
+        setwildbattle SPECIES_ZYGARDE, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZygarde
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZygarde
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteXerneas::
+        setflag FLAG_DEFEATED_PPP_XERNEAS
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteYveltal::
+        setflag FLAG_DEFEATED_PPP_YVELTAL
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZygarde::
+        setflag FLAG_DEFEATED_PPP_ZYGARDE
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet6::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet6
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCobalion::
+        goto_if_set FLAG_DEFEATED_PPP_COBALION, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet5
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5
+        setwildbattle SPECIES_COBALION, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCobalion
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCobalion
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPTerrakion::
+        goto_if_set FLAG_DEFEATED_PPP_TERRAKION, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet5
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5
+        setwildbattle SPECIES_TERRAKION, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTerrakion
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTerrakion
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPVirizion::
+        goto_if_set FLAG_DEFEATED_PPP_VIRIZION, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet5
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5
+        setwildbattle SPECIES_VIRIZION, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVirizion
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVirizion
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteCobalion::
+        setflag FLAG_DEFEATED_PPP_COBALION
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTerrakion::
+        setflag FLAG_DEFEATED_PPP_TERRAKION
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVirizion::
+        setflag FLAG_DEFEATED_PPP_VIRIZION
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet5::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet5
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPReshiram::
+        goto_if_set FLAG_DEFEATED_PPP_RESHIRAM, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet4
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4
+        setwildbattle SPECIES_RESHIRAM, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteReshiram
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteReshiram
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPZekrom::
+        goto_if_set FLAG_DEFEATED_PPP_ZEKROM, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet4
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4
+        setwildbattle SPECIES_ZEKROM, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZekrom
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZekrom
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPVictini::
+        goto_if_set FLAG_DEFEATED_PPP_VICTINI, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet4
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4
+        setwildbattle SPECIES_VICTINI, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVictini
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVictini
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteReshiram::
+        setflag FLAG_DEFEATED_PPP_RESHIRAM
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteZekrom::
+        setflag FLAG_DEFEATED_PPP_ZEKROM
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteVictini::
+        setflag FLAG_DEFEATED_PPP_VICTINI
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet4::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet4
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPTornadus::
+        goto_if_set FLAG_DEFEATED_PPP_TORNADUS, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet3
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3
+        setwildbattle SPECIES_TORNADUS, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTornadus
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTornadus
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPThundurus::
+        goto_if_set FLAG_DEFEATED_PPP_THUNDURUS, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet3
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3
+        setwildbattle SPECIES_THUNDURUS, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteThundurus
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteThundurus
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPLandorus::
+        goto_if_set FLAG_DEFEATED_PPP_LANDORUS, OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet3
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPSignalLocked, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3
+        setwildbattle SPECIES_LANDORUS, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteLandorus
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, OneIsland_PokemonCenter_1F_EventScript_PPPCompleteLandorus
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPMenu
+        end
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteTornadus::
+        setflag FLAG_DEFEATED_PPP_TORNADUS
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteThundurus::
+        setflag FLAG_DEFEATED_PPP_THUNDURUS
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPCompleteLandorus::
+        setflag FLAG_DEFEATED_PPP_LANDORUS
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPEncounterResolved
+
+OneIsland_PokemonCenter_1F_EventScript_PPPAlreadyResolvedSet3::
+        msgbox OneIsland_PokemonCenter_1F_Text_PPPAlreadyResolved
+        goto OneIsland_PokemonCenter_1F_EventScript_PPPAnomaliesSet3
         end
 
 OneIsland_PokemonCenter_1F_EventScript_PPPZeraora::
@@ -605,6 +1368,81 @@ OneIsland_PokemonCenter_1F_Text_PPPConnected::
 
 OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabase::
         .string "PPP ANOMALY DATABASE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPTemporalPolice1::
+        .string "TEMPORAL POLICE: WHO ARE YOU?\n"
+        .string "WHAT ARE YOU DOING HERE?$"
+
+OneIsland_PokemonCenter_1F_Text_PPPTemporalPolice2::
+        .string "...THERE'S NO TIME.\p"
+        .string "THE ULTRA BEASTS ARE COMING!$"
+
+OneIsland_PokemonCenter_1F_Text_PPPTuroUltraResponse::
+        .string "TURO: WHAT?\p"
+        .string "...OH. ALL RIGHT.$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraDatabase::
+        .string "ULTRA BREACH DATABASE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraBody::
+        .string "ULTRA SIGNAL: BODY$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraMind::
+        .string "ULTRA SIGNAL: MIND$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraFlex::
+        .string "ULTRA SIGNAL: FLEX$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraSmile::
+        .string "ULTRA SIGNAL: SMILE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraBeastBallsReceived::
+        .string "10 BEAST BALLS RECEIVED.$"
+
+OneIsland_PokemonCenter_1F_Text_PPPUltraNoBallSpace::
+        .string "NOT ENOUGH BAG SPACE.$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet11::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "FINAL SIGNAL: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPArceusSignal::
+        .string "PPP: UNKNOWN SIGNAL.\p"
+        .string "TEMPORAL COORDINATES CANNOT\n"
+        .string "BE IDENTIFIED.\p"
+        .string "ESTABLISH CONNECTION?$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet10::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 10: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet9::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 09: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet8::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 08: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet7::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 07: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet6::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 06: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet5::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 05: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet4::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 04: ACTIVE$"
+
+OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet3::
+        .string "PPP ANOMALY DATABASE\p"
+        .string "SIGNAL GROUP 03: ACTIVE$"
 
 OneIsland_PokemonCenter_1F_Text_PPPAnomalyDatabaseSet2::
         .string "PPP ANOMALY DATABASE\p"

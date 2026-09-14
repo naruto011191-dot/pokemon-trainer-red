@@ -106,6 +106,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA"
+    },
+    {
+      "local_id": "LOCALID_TAPU_FINI",
+      "type": "object",
+      "graphics_id": "(788+OBJ_EVENT_MON)",
+      "x": 6,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_MemorialPillar_EventScript_TapuFini",
+      "flag": "FLAG_HIDE_MEMORIAL_PILLAR_TAPU_FINI"
+    },
+    {
+      "local_id": "LOCALID_FEZANDIPITI",
+      "type": "object",
+      "graphics_id": "(1415+OBJ_EVENT_MON)",
+      "x": 19,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_MemorialPillar_EventScript_Fezandipiti",
+      "flag": "0"
     }
   ],
   "warp_events": [],

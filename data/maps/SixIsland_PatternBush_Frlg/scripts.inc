@@ -7,8 +7,19 @@ SixIsland_PatternBush_OnTransition::
 	call_if_unset FLAG_UNLOCKED_PATTERN_BUSH_CELEBI, SixIsland_PatternBush_EventScript_HideCelebi
 	getplayerxy VAR_TEMP_1, VAR_TEMP_2
 	call_if_ge VAR_TEMP_1, 50, SixIsland_PatternBush_EventScript_SetEscapeRightExit
-	call_if_le VAR_TEMP_1, 49, SixIsland_PatternBush_EventScript_SetEscapeLeftExit
+        call_if_le VAR_TEMP_1, 49, SixIsland_PatternBush_EventScript_SetEscapeLeftExit
+        call SixIsland_PatternBush_EventScript_UpdateMunkidori
+
 	end
+
+SixIsland_PatternBush_EventScript_UpdateMunkidori::
+        removeobject LOCALID_MUNKIDORI
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn
+        goto_if_set FLAG_DEFEATED_MUNKIDORI, SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn
+        addobject LOCALID_MUNKIDORI
+
+SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn::
+        return
 
 SixIsland_PatternBush_EventScript_SetEscapeRightExit::
 	setescapewarp MAP_SIX_ISLAND_GREEN_PATH, 255, 64, 10
@@ -277,3 +288,34 @@ SixIsland_PatternBush_EventScript_CelebiRan::
 
 SixIsland_PatternBush_Text_Celebi::
         .string "Celebi!$"
+
+
+SixIsland_PatternBush_EventScript_Munkidori::
+        lock
+        faceplayer
+        waitse
+        playmoncry SPECIES_MUNKIDORI, CRY_MODE_ENCOUNTER
+        message SixIsland_PatternBush_Text_Munkidori
+        waitmessage
+        waitmoncry
+        delay 20
+        playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+        waitbuttonpress
+        setwildbattle SPECIES_MUNKIDORI, 80
+        setflag FLAG_SYS_CTRL_OBJ_DELETE
+        special BattleSetup_StartLegendaryBattle
+        clearflag FLAG_SYS_CTRL_OBJ_DELETE
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, SixIsland_PatternBush_EventScript_MunkidoriGone
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SixIsland_PatternBush_EventScript_MunkidoriGone
+        release
+        end
+
+SixIsland_PatternBush_EventScript_MunkidoriGone::
+        setflag FLAG_DEFEATED_MUNKIDORI
+        removeobject LOCALID_MUNKIDORI
+        release
+        end
+
+SixIsland_PatternBush_Text_Munkidori::
+        .string "Munkidori!$"

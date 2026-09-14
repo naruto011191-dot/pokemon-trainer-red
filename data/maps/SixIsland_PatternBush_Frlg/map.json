@@ -197,6 +197,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_PatternBush_EventScript_Celebi",
       "flag": "FLAG_FOUGHT_PATTERN_BUSH_CELEBI"
+    },
+    {
+      "local_id": "LOCALID_MUNKIDORI",
+      "type": "object",
+      "graphics_id": "(1414+OBJ_EVENT_MON)",
+      "x": 17,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
+      "movement_range_x": 10,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_PatternBush_EventScript_Munkidori",
+      "flag": "0"
     }
   ],
   "warp_events": [

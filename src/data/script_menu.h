@@ -1079,6 +1079,101 @@ static const struct MenuAction sMultichoiceList_PppAnomalies2[] = {
     {COMPOUND_STRING("EXIT")}
 };
 
+static const struct MenuAction sMultichoiceList_PppAnomalies3[] = {
+    {COMPOUND_STRING("TORNADUS")},
+    {COMPOUND_STRING("THUNDURUS")},
+    {COMPOUND_STRING("LANDORUS")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies4[] = {
+    {COMPOUND_STRING("RESHIRAM")},
+    {COMPOUND_STRING("ZEKROM")},
+    {COMPOUND_STRING("VICTINI")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies5[] = {
+    {COMPOUND_STRING("COBALION")},
+    {COMPOUND_STRING("TERRAKION")},
+    {COMPOUND_STRING("VIRIZION")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies6[] = {
+    {COMPOUND_STRING("XERNEAS")},
+    {COMPOUND_STRING("YVELTAL")},
+    {COMPOUND_STRING("ZYGARDE")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies7[] = {
+    {COMPOUND_STRING("MARSHADOW")},
+    {COMPOUND_STRING("DIANCIE")},
+    {COMPOUND_STRING("MAGEARNA")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies8[] = {
+    {COMPOUND_STRING("CALYREX")},
+    {COMPOUND_STRING("GLASTRIER")},
+    {COMPOUND_STRING("SPECTRIER")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies9[] = {
+    {COMPOUND_STRING("ZACIAN")},
+    {COMPOUND_STRING("ZAMAZENTA")},
+    {COMPOUND_STRING("KELDEO")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies10[] = {
+    {COMPOUND_STRING("KYUREM")},
+    {COMPOUND_STRING("HOOPA")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppAnomalies11[] = {
+    {COMPOUND_STRING("ARCEUS")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppUltraMain[] = {
+    {COMPOUND_STRING("BEAST BALL")},
+    {COMPOUND_STRING("BODY")},
+    {COMPOUND_STRING("MIND")},
+    {COMPOUND_STRING("FLEX")},
+    {COMPOUND_STRING("SMILE")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppUltraBody[] = {
+    {COMPOUND_STRING("BUZZWOLE")},
+    {COMPOUND_STRING("PHEROMOSA")},
+    {COMPOUND_STRING("GUZZLORD")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppUltraMind[] = {
+    {COMPOUND_STRING("CELESTEELA")},
+    {COMPOUND_STRING("KARTANA")},
+    {COMPOUND_STRING("XURKITREE")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppUltraFlex[] = {
+    {COMPOUND_STRING("STAKATAKA")},
+    {COMPOUND_STRING("BLACEPHALON")},
+    {COMPOUND_STRING("EXIT")}
+};
+
+static const struct MenuAction sMultichoiceList_PppUltraSmile[] = {
+    {COMPOUND_STRING("POIPOLE")},
+    {COMPOUND_STRING("NIHILEGO")},
+    {COMPOUND_STRING("EXIT")}
+};
+
 static const struct MenuAction sMultichoiceList_RooftopB1F[] = {
     {gText_Rooftop},
     {gText_B1F},
@@ -1331,6 +1426,20 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_PPP_TERMINAL]                              = MULTICHOICE(sMultichoiceList_PppTerminal),
     [MULTI_PPP_ANOMALIES]                             = MULTICHOICE(sMultichoiceList_PppAnomalies),
     [MULTI_PPP_ANOMALIES_2]                           = MULTICHOICE(sMultichoiceList_PppAnomalies2),
+    [MULTI_PPP_ANOMALIES_3]                           = MULTICHOICE(sMultichoiceList_PppAnomalies3),
+    [MULTI_PPP_ANOMALIES_4]                           = MULTICHOICE(sMultichoiceList_PppAnomalies4),
+    [MULTI_PPP_ANOMALIES_5]                           = MULTICHOICE(sMultichoiceList_PppAnomalies5),
+    [MULTI_PPP_ANOMALIES_6]                           = MULTICHOICE(sMultichoiceList_PppAnomalies6),
+    [MULTI_PPP_ANOMALIES_7]                           = MULTICHOICE(sMultichoiceList_PppAnomalies7),
+    [MULTI_PPP_ANOMALIES_8]                           = MULTICHOICE(sMultichoiceList_PppAnomalies8),
+    [MULTI_PPP_ANOMALIES_9]                           = MULTICHOICE(sMultichoiceList_PppAnomalies9),
+    [MULTI_PPP_ANOMALIES_10]                          = MULTICHOICE(sMultichoiceList_PppAnomalies10),
+    [MULTI_PPP_ANOMALIES_11]                          = MULTICHOICE(sMultichoiceList_PppAnomalies11),
+    [MULTI_PPP_ULTRA_MAIN]                            = MULTICHOICE(sMultichoiceList_PppUltraMain),
+    [MULTI_PPP_ULTRA_BODY]                            = MULTICHOICE(sMultichoiceList_PppUltraBody),
+    [MULTI_PPP_ULTRA_MIND]                            = MULTICHOICE(sMultichoiceList_PppUltraMind),
+    [MULTI_PPP_ULTRA_FLEX]                            = MULTICHOICE(sMultichoiceList_PppUltraFlex),
+    [MULTI_PPP_ULTRA_SMILE]                           = MULTICHOICE(sMultichoiceList_PppUltraSmile),
 };
 
 const u8 *const gStdStrings[] =
