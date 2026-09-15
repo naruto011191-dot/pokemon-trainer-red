@@ -76,3 +76,22 @@ CeladonCity_Restaurant_Text_ThoughtIdWinItBack::
 	.string "I always thought I was going to\n"
 	.string "win it back…$"
 
+CeladonCity_Restaurant_EventScript_SweetsShop::
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart CeladonCity_Restaurant_Sweets
+        msgbox gText_PleaseComeAgain
+        release
+        end
+
+        .align 2
+CeladonCity_Restaurant_Sweets::
+        .2byte ITEM_BIG_MALASADA
+        .2byte ITEM_SWEET_HEART
+        .2byte ITEM_MOOMOO_MILK
+        .2byte ITEM_BERRY_JUICE
+        .2byte ITEM_ENERGY_ROOT
+        .2byte ITEM_NONE
+

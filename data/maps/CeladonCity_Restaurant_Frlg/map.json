@@ -3,7 +3,6 @@
   "name": "CeladonCity_Restaurant_Frlg",
   "layout": "LAYOUT_CELADON_CITY_RESTAURANT",
   "music": "MUS_RG_CELADON",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_CELADON_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -85,6 +84,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CeladonCity_Restaurant_EventScript_WorkerM",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_CHEF_SHOP",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Restaurant_EventScript_SweetsShop",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -111,5 +125,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

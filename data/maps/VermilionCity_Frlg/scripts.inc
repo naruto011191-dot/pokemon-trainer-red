@@ -23,7 +23,16 @@ VermilionCity_Movement_ExitSSAnne::
 VermilionCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VERMILION_CITY
 	call_if_set FLAG_TALKED_TO_OAKS_AIDE_IN_VERMILION, VermilionCity_EventScript_HideOaksAide
+        call VermilionCity_EventScript_UpdateFutureMan
 	end
+
+VermilionCity_EventScript_UpdateFutureMan::
+        setflag FLAG_HIDE_FUTURE_MAN_COLOSSEUM
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, VermilionCity_EventScript_UpdateFutureManReturn
+        clearflag FLAG_HIDE_FUTURE_MAN_COLOSSEUM
+
+VermilionCity_EventScript_UpdateFutureManReturn::
+        return
 
 VermilionCity_EventScript_HideOaksAide::
 	setflag FLAG_HIDE_VERMILION_CITY_OAKS_AIDE
@@ -476,3 +485,51 @@ VermilionCity_Text_ReceivedSquirtle::
 
 VermilionCity_Text_JennySquirtleTakeCare::
     .string "Please take good care of SQUIRTLE.$"
+
+VermilionCity_EventScript_FutureMan::
+    lock
+    faceplayer
+    goto_if_set FLAG_DEFEATED_NECROZMA_DAWN, VermilionCity_FutureMan_Endgame
+    msgbox VermilionCity_Text_FutureManTest, MSGBOX_DEFAULT
+    checkitem ITEM_FAME_CHECKER, 1
+    goto_if_eq VAR_RESULT, TRUE, VermilionCity_FutureMan_AlreadyGiven
+    giveitem ITEM_FAME_CHECKER, 1
+    release
+    end
+
+VermilionCity_FutureMan_AlreadyGiven::
+    msgbox VermilionCity_Text_FutureManAlreadyGiven, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_FutureMan_Endgame::
+    goto_if_ne VAR_TIME_CAPSULE_STATE, 0, VermilionCity_FutureMan_EndgameWaiting
+    msgbox VermilionCity_Text_FutureManReveal, MSGBOX_DEFAULT
+    setvar VAR_TIME_CAPSULE_STATE, 1
+    release
+    end
+
+VermilionCity_FutureMan_EndgameWaiting::
+    msgbox VermilionCity_Text_FutureManEndgameWaiting, MSGBOX_DEFAULT
+    release
+    end
+
+VermilionCity_Text_FutureManAlreadyGiven::
+    .string "You already have the FAME CHECKER.$"
+
+VermilionCity_Text_FutureManTest::
+    .string "Hello, RED! This is for you.$"
+
+VermilionCity_Text_FutureManReveal::
+    .string "RED... I think it's finally time\n"
+    .string "I told you the truth.\p"
+    .string "I'm an assistant of BILL...\n"
+    .string "but not the BILL of this time.\p"
+    .string "I came here from the future.\p"
+    .string "This building will one day become\n"
+    .string "the basis of the TIME CAPSULE.$"
+
+VermilionCity_Text_FutureManEndgameWaiting::
+    .string "BILL and I still have work to do\n"
+    .string "on the TIME CAPSULE prototype.\p"
+    .string "We'll need the CHAMPION's help.$"

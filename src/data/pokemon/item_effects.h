@@ -48,6 +48,23 @@ const u8 gItemEffect_FullHeal[6] = {
     [3] = ITEM3_STATUS_ALL,
 };
 
+const u8 gItemEffect_SweetHeart[10] = {
+    [4] = ITEM4_HEAL_HP,
+    [5] = ITEM5_FRIENDSHIP_ALL,
+    [6] = 20, // Amount of HP to recover
+    [7] = 5,  // Friendship change, low
+    [8] = 5,  // Friendship change, mid
+    [9] = 5,  // Friendship change, high
+};
+
+const u8 gItemEffect_BigMalasada[9] = {
+    [3] = ITEM3_STATUS_ALL,
+    [5] = ITEM5_FRIENDSHIP_ALL,
+    [6] = 5, // Friendship change, low
+    [7] = 5, // Friendship change, mid
+    [8] = 5, // Friendship change, high
+};
+
 const u8 gItemEffect_Revive[7] = {
     [4] = ITEM4_REVIVE | ITEM4_HEAL_HP,
     [6] = ITEM6_HEAL_HP_HALF,

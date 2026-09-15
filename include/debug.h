@@ -3,6 +3,7 @@
 
 void Debug_ShowMainMenu(void);
 void Debug_ShowTrainerBattleMenu(void);
+void Debug_ShowChampionEmblemMenu(void);
 extern const u8 Debug_FlagsAndVarNotSetBattleConfigMessage[];
 const u8 *GetWeatherName(u32 weatherId);
 const struct Trainer* GetDebugAiTrainer(void);

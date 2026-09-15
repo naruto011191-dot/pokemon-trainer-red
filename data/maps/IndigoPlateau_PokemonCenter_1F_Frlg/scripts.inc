@@ -55,6 +55,12 @@ IndigoPlateau_PokemonCenter_1F_Items::
 	.2byte ITEM_REVIVE
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_QUICK_BALL
+	.2byte ITEM_LURE_BALL
+	.2byte ITEM_FRIEND_BALL
+	.2byte ITEM_LEVEL_BALL
 	.2byte ITEM_NONE
 	release
 	end

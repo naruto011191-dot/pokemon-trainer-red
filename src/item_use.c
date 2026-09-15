@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_use.h"
+#include "debug.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -1655,6 +1656,28 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
     else
     {
         gTasks[taskId].func = ItemUseOnFieldCB_TownMap;
+    }
+}
+
+static void ItemUseOnFieldCB_ChampionEmblem(u8 taskId)
+{
+    LockPlayerFieldControls();
+    Debug_ShowChampionEmblemMenu();
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_ChampionEmblem(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_ChampionEmblem;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_ChampionEmblem;
     }
 }
 

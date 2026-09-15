@@ -302,9 +302,9 @@
 #define FLAG_GOT_SHAYMIN_RESORT_GORGEOUS                         0x145
 #define FLAG_GOT_REINS_OF_UNITY_FUCHSIA                         0x146
 #define FLAG_FOLLOWER_TOGGLE                                      0x147
-#define FLAG_0x148               0x148
-#define FLAG_0x149               0x149
-#define FLAG_0x14A               0x14A
+#define FLAG_DEFEATED_ROUTE22_ETERNAL_FLOETTE                    0x148
+#define FLAG_HIDE_ROUTE22_ETERNAL_FLOETTE                        0x149
+#define FLAG_HIDE_FUTURE_MAN_COLOSSEUM 0x14A
 #define FLAG_0x14B               0x14B
 #define FLAG_0x14C               0x14C
 #define FLAG_0x14D               0x14D

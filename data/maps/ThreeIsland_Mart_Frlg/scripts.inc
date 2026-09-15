@@ -24,6 +24,10 @@ ThreeIsland_Mart_Items::
 	.2byte ITEM_RED_NECTAR
 	.2byte ITEM_YELLOW_NECTAR
 	.2byte ITEM_DYNAMAX_CANDY
+	.2byte ITEM_LURE
+	.2byte ITEM_SUPER_LURE
+	.2byte ITEM_MAX_LURE
+	.2byte ITEM_MAX_HONEY
 	.2byte ITEM_NONE
 	release
 	end

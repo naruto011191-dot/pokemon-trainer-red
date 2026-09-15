@@ -1,5 +1,21 @@
 Route22_Frlg_MapScripts::
+        map_script MAP_SCRIPT_ON_TRANSITION, Route22_OnTransition
 	.byte 0
+
+Route22_OnTransition::
+        call Route22_EventScript_UpdateEternalFloette
+        end
+
+
+
+Route22_EventScript_UpdateEternalFloette::
+        setflag FLAG_HIDE_ROUTE22_ETERNAL_FLOETTE
+        goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, Route22_EventScript_UpdateEternalFloetteReturn
+        goto_if_set FLAG_DEFEATED_ROUTE22_ETERNAL_FLOETTE, Route22_EventScript_UpdateEternalFloetteReturn
+        clearflag FLAG_HIDE_ROUTE22_ETERNAL_FLOETTE
+
+Route22_EventScript_UpdateEternalFloetteReturn::
+        return
 
 Route22_EventScript_EarlyRivalTriggerTop::
 	lockall
@@ -233,6 +249,29 @@ Route22_EventScript_LeagueGateSign::
 	msgbox Route22_Text_LeagueGateSign, MSGBOX_SIGN
 	end
 
+Route22_EventScript_EternalFloette::
+        lock
+        faceplayer
+        msgbox Route22_Text_EternalFloette, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, Route22_EventScript_EternalFloetteEnd
+        setwildbattle SPECIES_FLOETTE_ETERNAL, 70
+        special BattleSetup_StartLegendaryBattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route22_EventScript_EternalFloetteDefeated
+        goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route22_EventScript_EternalFloetteDefeated
+        goto Route22_EventScript_EternalFloetteEnd
+
+Route22_EventScript_EternalFloetteDefeated::
+        setflag FLAG_DEFEATED_ROUTE22_ETERNAL_FLOETTE
+        setflag FLAG_HIDE_ROUTE22_ETERNAL_FLOETTE
+        removeobject LOCALID_ETERNAL_FLOETTE
+        release
+        end
+
+Route22_EventScript_EternalFloetteEnd::
+        release
+        end
+
 Route22_Text_EarlyRivalIntro::
 	.string "{RIVAL}: Hey! {PLAYER}!\p"
 	.string "You're off to the POKéMON LEAGUE?\n"
@@ -299,3 +338,8 @@ Route22_Text_LeagueGateSign::
 	.string "POKéMON LEAGUE\n"
 	.string "Front Gate$"
 
+
+Route22_Text_EternalFloette::
+        .string "The FLOWER POKéMON watches you\n"
+        .string "without moving.\p"
+        .string "Approach it?$"
