@@ -301,7 +301,7 @@
 #define FLAG_DEFEATED_FEZANDIPITI                                  0x144
 #define FLAG_GOT_SHAYMIN_RESORT_GORGEOUS                         0x145
 #define FLAG_GOT_REINS_OF_UNITY_FUCHSIA                         0x146
-#define FLAG_0x147               0x147
+#define FLAG_FOLLOWER_TOGGLE                                      0x147
 #define FLAG_0x148               0x148
 #define FLAG_0x149               0x149
 #define FLAG_0x14A               0x14A
