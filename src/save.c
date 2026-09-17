@@ -85,7 +85,18 @@ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLO
 #define PKMN_STORAGE_BASE_SIZE (SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1))
 #define PKMN_STORAGE_EXT_SECTOR_SIZE (SECTOR_SIZE - sizeof(u32))
 
-STATIC_ASSERT(sizeof(struct PokemonStorage) <= PKMN_STORAGE_BASE_SIZE + PKMN_STORAGE_EXT_SECTOR_SIZE * 2, PokemonStorageFreeSpace);
+// Fixed logical anchor inside SaveBlock2's save sector.
+// Everything from this offset to the end of sector data is reserved
+// for the Pokemon Storage satellite on disk.
+#define PKMN_STORAGE_SB2_ANCHOR 0x624
+#define PKMN_STORAGE_SB2_SIZE   (SECTOR_DATA_SIZE - PKMN_STORAGE_SB2_ANCHOR)
+
+#define PKMN_STORAGE_EXT_TOTAL_SIZE     (PKMN_STORAGE_EXT_SECTOR_SIZE * 2)
+#define PKMN_STORAGE_SB2_SOURCE_OFFSET  (PKMN_STORAGE_BASE_SIZE + PKMN_STORAGE_EXT_TOTAL_SIZE)
+#define PKMN_STORAGE_TOTAL_CAPACITY     (PKMN_STORAGE_SB2_SOURCE_OFFSET + PKMN_STORAGE_SB2_SIZE)
+
+STATIC_ASSERT(offsetof(struct SaveBlock2, contestLinkResults) == PKMN_STORAGE_SB2_ANCHOR, PokemonStorageSaveBlock2AnchorMoved);
+STATIC_ASSERT(sizeof(struct PokemonStorage) <= PKMN_STORAGE_TOTAL_CAPACITY, PokemonStorageFreeSpace);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -179,21 +190,63 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
     return status;
 }
 
+static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation *locations)
+{
+    u8 *data = locations[sectorId].data;
+    u16 size = locations[sectorId].size;
+    u16 i;
+
+    if (sectorId == SECTOR_ID_SAVEBLOCK2)
+    {
+        u32 storageOffset = PKMN_STORAGE_SB2_SOURCE_OFFSET;
+        u32 remaining = 0;
+
+        // Only the persistent prefix of SaveBlock2 is written to flash.
+        memcpy(gReadWriteSector->data, data, PKMN_STORAGE_SB2_ANCHOR);
+
+        // The rest of logical sector 0 belongs to the Pokemon Storage satellite.
+        memset(gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
+               0,
+               PKMN_STORAGE_SB2_SIZE);
+
+        if (sizeof(struct PokemonStorage) > storageOffset)
+            remaining = sizeof(struct PokemonStorage) - storageOffset;
+
+        if (remaining > PKMN_STORAGE_SB2_SIZE)
+            remaining = PKMN_STORAGE_SB2_SIZE;
+
+        if (remaining != 0)
+        {
+            memcpy(gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
+                   (u8 *)gPokemonStoragePtr + storageOffset,
+                   remaining);
+        }
+    }
+    else
+    {
+        for (i = 0; i < size; i++)
+            gReadWriteSector->data[i] = data[i];
+    }
+}
+
+static u16 CalculateSaveSectorChecksum(u16 sectorId, const struct SaveSectorLocation *locations)
+{
+    if (sectorId == SECTOR_ID_SAVEBLOCK2)
+        return CalculateChecksum(gReadWriteSector->data, SECTOR_DATA_SIZE);
+
+    return CalculateChecksum(locations[sectorId].data, locations[sectorId].size);
+}
+
 static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locations)
 {
     u16 i;
     u16 sector;
-    u8 *data;
-    u16 size;
 
     // Adjust sector id for current save slot
     sector = sectorId + gLastWrittenSector;
     sector %= NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
 
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
 
     // Clear temp save sector
     for (i = 0; i < SECTOR_SIZE; i++)
@@ -204,13 +257,12 @@ static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locat
     gReadWriteSector->signature = SECTOR_SIGNATURE;
     gReadWriteSector->counter = gSaveCounter;
 
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
+    // Prepare sector payload. SaveBlock2 contains the fixed PC satellite.
+    PrepareSaveSectorData(sectorId, locations);
 
     CopyFromSaveBlock3(sectorId, gReadWriteSector);
 
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    gReadWriteSector->checksum = CalculateSaveSectorChecksum(sectorId, locations);
 
     return TryWriteSector(sector, gReadWriteSector->data);
 }
@@ -318,8 +370,6 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 {
     u16 i;
     u16 sector;
-    u8 *data;
-    u16 size;
     u8 status;
 
     // Adjust sector id for current save slot
@@ -327,9 +377,6 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
     sector %= NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
 
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
 
     // Clear temp save sector.
     for (i = 0; i < SECTOR_SIZE; i++)
@@ -340,13 +387,12 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
     gReadWriteSector->signature = SECTOR_SIGNATURE;
     gReadWriteSector->counter = gSaveCounter;
 
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
+    // Prepare sector payload. SaveBlock2 contains the fixed PC satellite.
+    PrepareSaveSectorData(sectorId, locations);
 
     CopyFromSaveBlock3(sectorId, gReadWriteSector);
 
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    gReadWriteSector->checksum = CalculateSaveSectorChecksum(sectorId, locations);
 
     // Erase old save data
     EraseFlashSector(sector);
@@ -507,14 +553,48 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
         if (id == 0)
             gLastWrittenSector = i;
 
-        checksum = CalculateChecksum(gReadWriteSector->data, locations[id].size);
+        checksum = CalculateChecksum(
+            gReadWriteSector->data,
+            id == SECTOR_ID_SAVEBLOCK2 ? SECTOR_DATA_SIZE : locations[id].size);
 
         // Only copy data for sectors whose signature and checksum fields are correct
         if (gReadWriteSector->signature == SECTOR_SIGNATURE && gReadWriteSector->checksum == checksum)
         {
             u16 j;
-            for (j = 0; j < locations[id].size; j++)
-                ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
+
+            if (id == SECTOR_ID_SAVEBLOCK2)
+            {
+                u32 storageOffset = PKMN_STORAGE_SB2_SOURCE_OFFSET;
+                u32 remaining = 0;
+
+                // Runtime-only SaveBlock2 tail must never receive the PC satellite.
+                memset((u8 *)locations[id].data + PKMN_STORAGE_SB2_ANCHOR,
+                       0,
+                       locations[id].size - PKMN_STORAGE_SB2_ANCHOR);
+
+                memcpy(locations[id].data,
+                       gReadWriteSector->data,
+                       PKMN_STORAGE_SB2_ANCHOR);
+
+                if (sizeof(struct PokemonStorage) > storageOffset)
+                    remaining = sizeof(struct PokemonStorage) - storageOffset;
+
+                if (remaining > PKMN_STORAGE_SB2_SIZE)
+                    remaining = PKMN_STORAGE_SB2_SIZE;
+
+                if (remaining != 0)
+                {
+                    memcpy((u8 *)gPokemonStoragePtr + storageOffset,
+                           gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
+                           remaining);
+                }
+            }
+            else
+            {
+                for (j = 0; j < locations[id].size; j++)
+                    ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
+            }
+
             CopyToSaveBlock3(id, gReadWriteSector);
         }
     }
@@ -540,7 +620,11 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
         if (gReadWriteSector->signature == SECTOR_SIGNATURE)
         {
             signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
+            checksum = CalculateChecksum(
+                gReadWriteSector->data,
+                gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                    ? SECTOR_DATA_SIZE
+                    : locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
             {
                 saveSlot1Counter = gReadWriteSector->counter;
@@ -572,7 +656,11 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
         if (gReadWriteSector->signature == SECTOR_SIGNATURE)
         {
             signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
+            checksum = CalculateChecksum(
+                gReadWriteSector->data,
+                gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                    ? SECTOR_DATA_SIZE
+                    : locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
             {
                 saveSlot2Counter = gReadWriteSector->counter;
@@ -758,6 +846,7 @@ static u8 SavePokemonStorageExtension(void)
     u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
     u16 size;
 
+    // Sector 30
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
     if (WritePokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, src, size) != SAVE_STATUS_OK)
         return SAVE_STATUS_ERROR;
@@ -765,9 +854,11 @@ static u8 SavePokemonStorageExtension(void)
     src += size;
     remaining -= size;
 
-    if (remaining != 0)
+    // Sector 31. Anything beyond this belongs to the SaveBlock2 satellite.
+    size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
+    if (size != 0)
     {
-        if (WritePokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, src, remaining) != SAVE_STATUS_OK)
+        if (WritePokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, src, size) != SAVE_STATUS_OK)
             return SAVE_STATUS_ERROR;
     }
 
@@ -780,6 +871,7 @@ static u8 LoadPokemonStorageExtension(void)
     u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
     u16 size;
 
+    // Sector 30
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
     if (ReadPokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, dst, size) != SAVE_STATUS_OK)
         return SAVE_STATUS_ERROR;
@@ -787,9 +879,11 @@ static u8 LoadPokemonStorageExtension(void)
     dst += size;
     remaining -= size;
 
-    if (remaining != 0)
+    // Sector 31. The remaining tail is loaded from the SaveBlock2 satellite.
+    size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
+    if (size != 0)
     {
-        if (ReadPokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, dst, remaining) != SAVE_STATUS_OK)
+        if (ReadPokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, dst, size) != SAVE_STATUS_OK)
             return SAVE_STATUS_ERROR;
     }
 
