@@ -191,6 +191,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TwoIsland_EventScript_Ogerpon",
       "flag": "FLAG_HIDE_TWO_ISLAND_OGERPON"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_KIRLIA",
+      "x": 45,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WINGULL",
+      "x": 44,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND_OWE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
     }
   ],
   "warp_events": [

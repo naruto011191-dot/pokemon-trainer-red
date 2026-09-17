@@ -522,12 +522,20 @@ static void UIEndTask(u8 taskId)
     if (gSpecialVar_Result == TRUE)
     {
         DestroyListMenuTask(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerScrollState.listOffset, &sMoveRelearnerScrollState.listRow);
+
         CreateLearnableMovesList();
-        if (sMoveRelearnerScrollState.listOffset + sMoveRelearnerScrollState.listRow >= sMoveRelearnerStruct->numMenuChoices)
+        // Keep the visible ListMenu window inside the rebuilt list.
+        // After learning a move the list may shrink by one item while
+        // retaining the previous scroll offset.
+        if (sMoveRelearnerScrollState.listOffset >
+            sMoveRelearnerStruct->numMenuChoices - sMoveRelearnerStruct->numToShowAtOnce)
         {
-            sMoveRelearnerScrollState.listOffset = 0;
-            sMoveRelearnerScrollState.listRow = 0;
+            sMoveRelearnerScrollState.listOffset =
+                sMoveRelearnerStruct->numMenuChoices - sMoveRelearnerStruct->numToShowAtOnce;
         }
+
+        if (sMoveRelearnerScrollState.listRow >= sMoveRelearnerStruct->numToShowAtOnce)
+            sMoveRelearnerScrollState.listRow = sMoveRelearnerStruct->numToShowAtOnce - 1;
         sMoveRelearnerStruct->moveListMenuTask = ListMenuInit(&gMultiuseListMenuTemplate, sMoveRelearnerScrollState.listOffset, sMoveRelearnerScrollState.listRow);
     }
     ShowTeachMoveText();
@@ -712,7 +720,14 @@ static void CreateLearnableMovesList(void)
 {
     s32 i;
 
+    // The list can be rebuilt after teaching a move.
+    // Always discard the previous menu count before rebuilding it,
+    // otherwise an old CANCEL entry may survive and a second one
+    // gets appended below it.
+    sMoveRelearnerStruct->numMenuChoices = 0;
+
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
+
     if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
         sMoveRelearnerStruct->numMenuChoices = sRelearnTypes[gMoveRelearnerState].getMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
 

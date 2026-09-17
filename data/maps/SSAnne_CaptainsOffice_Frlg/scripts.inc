@@ -58,27 +58,22 @@ SSAnne_CaptainsOffice_Text_RubbedCaptainsBack::
 	.string "Rub-rub…$"
 
 SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut::
-	.string "CAPTAIN: Whew! Thank you!\n"
-	.string "I'm feeling much better now.\p"
-	.string "You want to see my hidden CUT\n"
-	.string "technique?\p"
-	.string "I could show you my prized CUT\n"
-	.string "technique if I weren't so ill…\p"
-	.string "I know! You can have this!\n"
-	.string "This HIDDEN MACHINE!\p"
-	.string "Teach CUT to your POKéMON, and\n"
-	.string "you can see it CUT anytime!$"
-
+        .string "CAPTAIN: Whew! Thank you!\n"
+        .string "I'm feeling much better now.\p"
+        .string "I've sailed to many strange places\n"
+        .string "during my travels.\p"
+        .string "I found this mysterious CUBE on\n"
+        .string "one of those journeys.\p"
+        .string "I think a TRAINER like you could\n"
+        .string "make better use of it!$"
 SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain::
-	.string "{PLAYER} obtained HM01\n"
-	.string "from the CAPTAIN!$"
-
+        .string "{PLAYER} obtained the ZYGARDE CUBE\n"
+        .string "from the CAPTAIN!$"
 SSAnne_CaptainsOffice_Text_ExplainCut::
-	.string "Using CUT, you can chop down\n"
-	.string "small trees.\p"
-	.string "Why not try it with the trees\n"
-	.string "around VERMILION CITY?$"
-
+        .string "CAPTAIN: They say that strange CUBE\n"
+        .string "is connected to ZYGARDE.\p"
+        .string "Perhaps your journey will reveal\n"
+        .string "its true purpose.$"
 SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
 	.string "CAPTAIN: …Whew!\p"
 	.string "Now that I'm not sick anymore,\n"

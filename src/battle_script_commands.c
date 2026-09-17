@@ -11950,7 +11950,7 @@ static void UpdatePokeFlutePartyStatus(struct Pokemon* party, enum BattlerPositi
         status = GetMonData(&party[i], MON_DATA_STATUS);
         if (species != SPECIES_NONE
             && species != SPECIES_EGG
-            && status & AILMENT_FNT
+            && (status & STATUS1_SLEEP)
             && GetAbilityBySpecies(species, abilityNum) != ABILITY_SOUNDPROOF)
             monToCheck |= (1 << i);
     }
@@ -11980,7 +11980,14 @@ void BS_CheckPokeFlute(void)
 
     for (enum BattlerPosition position = B_POSITION_PLAYER_LEFT; position < MAX_POSITION_COUNT; position++)
     {
-        enum BattleTrainer trainer = GetBattlerTrainer(GetBattlerAtPosition(position));
+        enum BattlerId battler = GetBattlerAtPosition(position);
+
+        // GetBattlerAtPosition returns gBattlersCount if this position
+        // does not exist, e.g. the right-side slots in a single battle.
+        if (battler >= gBattlersCount || (gAbsentBattlerFlags & (1u << battler)))
+            continue;
+
+        enum BattleTrainer trainer = GetBattlerTrainer(battler);
         UpdatePokeFlutePartyStatus(gParties[trainer], position);
     }
 

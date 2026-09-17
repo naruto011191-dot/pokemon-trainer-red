@@ -3,6 +3,7 @@ SixIsland_AlteringCave_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_AlteringCave_OnTransition::
+        clearflag FLAG_HYBRID_FOSSILS_WAITING
         setworldmapflag FLAG_WORLD_MAP_SIX_ISLAND_ALTERING_CAVE
 
         call SixIsland_AlteringCave_EventScript_UpdateGiovanni

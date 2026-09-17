@@ -97,7 +97,7 @@ SixIsland_OutcastIsland_EventScript_HybridFossilGiver::
      lock
      faceplayer
      goto_if_set FLAG_HYBRID_FOSSILS_COMPLETE, SixIsland_OutcastIsland_EventScript_HybridComplete
-     checkflag FLAG_TEMP_5
+     checkflag FLAG_HYBRID_FOSSILS_WAITING
      goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_HybridComeBackLater
 
      goto_if_set FLAG_HYBRID_FOSSIL_STAGE_3, SixIsland_OutcastIsland_EventScript_GiveArctozolt
@@ -111,7 +111,7 @@ SixIsland_OutcastIsland_EventScript_GiveDracozolt::
      givemon SPECIES_DRACOZOLT, 5
      goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
      setflag FLAG_HYBRID_FOSSIL_STAGE_1
-     setflag FLAG_TEMP_5
+     setflag FLAG_HYBRID_FOSSILS_WAITING
      release
      end
 
@@ -121,7 +121,7 @@ SixIsland_OutcastIsland_EventScript_GiveArctovish::
      givemon SPECIES_ARCTOVISH, 5
      goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
      setflag FLAG_HYBRID_FOSSIL_STAGE_2
-     setflag FLAG_TEMP_5
+     setflag FLAG_HYBRID_FOSSILS_WAITING
      release
      end
 
@@ -131,7 +131,7 @@ SixIsland_OutcastIsland_EventScript_GiveDracovish::
      givemon SPECIES_DRACOVISH, 5
      goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
      setflag FLAG_HYBRID_FOSSIL_STAGE_3
-     setflag FLAG_TEMP_5
+     setflag FLAG_HYBRID_FOSSILS_WAITING
      release
      end
 
@@ -142,7 +142,7 @@ SixIsland_OutcastIsland_EventScript_GiveArctozolt::
      goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
 
      setflag FLAG_HYBRID_FOSSILS_COMPLETE
-     setflag FLAG_TEMP_5
+     setflag FLAG_HYBRID_FOSSILS_WAITING
      release
      end
 

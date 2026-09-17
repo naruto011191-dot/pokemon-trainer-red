@@ -124,15 +124,14 @@ FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
 	.string "Take this, too!$"
 
 FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
-	.string "{PLAYER} received TM06\n"
-	.string "from KOGA.$"
-
+ .string "{PLAYER} received the ICE MEMORY\n"
+ .string "from KOGA.$"
 FuchsiaCity_Gym_Text_KogaExplainTM06::
-	.string "Sealed within that TM06 lies\n"
-	.string "TOXIC!\p"
-	.string "It is a secret technique dating\n"
-	.string "back some four hundred years.$"
-
+ .string "TOXIC is an ancient technique.\p"
+ .string "Its poison grows stronger with every\n"
+ .string "passing turn.\p"
+ .string "The technique dates back some four\n"
+ .string "hundred years.$"
 FuchsiaCity_Gym_Text_MakeSpaceForThis::
 	.string "Make space for this, child!$"
 

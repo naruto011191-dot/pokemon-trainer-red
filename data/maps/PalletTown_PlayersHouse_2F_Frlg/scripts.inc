@@ -62,6 +62,11 @@ PalletTown_PlayersHouse_2F_EventScript_Sign::
 	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
 	end
 
+PalletTown_PlayersHouse_2F_EventScript_Doll::
+        msgbox PalletTown_PlayersHouse_2F_Text_Doll
+        release
+        end
+
 PalletTown_PlayersHouse_2F_Text_Meltan::
         .string "Meltan is staring curiously at you.\p"
         .string "Approach it?$"
@@ -72,7 +77,9 @@ PalletTown_PlayersHouse_2F_Text_PlayedWithNES::
 	.string "It's time to go!$"
 
 PalletTown_PlayersHouse_2F_Text_PressLRForHelp::
-	.string "It's a posted notice…\p"
-	.string "If you're confused, ask for HELP!\n"
-	.string "Press the L or R Button!$"
+	.string "It's a clipboard notice…\p"
+	.string "If you want a pokemon to follow you…\n"
+	.string "Press the L for toggle mode!$"
 
+PalletTown_PlayersHouse_2F_Text_Doll::
+        .string "Just a doll!$"

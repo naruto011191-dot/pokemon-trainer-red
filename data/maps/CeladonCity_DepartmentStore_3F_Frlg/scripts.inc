@@ -2,8 +2,90 @@ CeladonCity_DepartmentStore_3F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_DepartmentStore_3F_EventScript_CounterTutor::
-	goto EventScript_CounterTutor
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	msgbox CeladonCity_DepartmentStore_3F_Text_LuxuryBallService, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_3F_EventScript_LuxuryDecline
+	checkmoney 10000
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_3F_EventScript_LuxuryNoMoney
+	hidemoneybox
+	msgbox CeladonCity_DepartmentStore_3F_Text_ChooseLuxuryMon
+	special ChoosePartyMon
+	lock
+	faceplayer
+	goto_if_ge VAR_0x8004, PARTY_SIZE, CeladonCity_DepartmentStore_3F_EventScript_LuxuryCancel
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, CeladonCity_DepartmentStore_3F_EventScript_LuxuryEgg
+	specialvar VAR_RESULT, GetSelectedMonPokeBall
+	goto_if_eq VAR_RESULT, BALL_LUXURY, CeladonCity_DepartmentStore_3F_EventScript_AlreadyLuxury
+	showmoneybox 0, 0
+	removemoney 10000
+	updatemoneybox
+	playse SE_SHOP
+	special SetSelectedMonLuxuryBall
+	special BufferMonNickname
+	msgbox CeladonCity_DepartmentStore_3F_Text_LuxuryComplete
+	hidemoneybox
+	release
 	end
+
+CeladonCity_DepartmentStore_3F_EventScript_LuxuryNoMoney::
+	msgbox CeladonCity_DepartmentStore_3F_Text_LuxuryNoMoney
+	hidemoneybox
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_EventScript_LuxuryDecline::
+	msgbox CeladonCity_DepartmentStore_3F_Text_LuxuryDecline
+	hidemoneybox
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_EventScript_LuxuryCancel::
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_EventScript_LuxuryEgg::
+	msgbox CeladonCity_DepartmentStore_3F_Text_LuxuryEgg
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_EventScript_AlreadyLuxury::
+	msgbox CeladonCity_DepartmentStore_3F_Text_AlreadyLuxury
+	release
+	end
+
+CeladonCity_DepartmentStore_3F_Text_LuxuryBallService::
+	.string "Welcome to our LUXURY BALL\n"
+	.string "conversion service!\p"
+	.string "For 10,000, I can replace a\n"
+	.string "POKéMON's current BALL.\p"
+	.string "Would you like the service?$"
+
+CeladonCity_DepartmentStore_3F_Text_ChooseLuxuryMon::
+	.string "Which POKéMON should receive our\n"
+	.string "luxury treatment?$"
+
+CeladonCity_DepartmentStore_3F_Text_LuxuryComplete::
+	.string "{STR_VAR_1} was transferred into\n"
+	.string "a beautiful LUXURY BALL!$"
+
+CeladonCity_DepartmentStore_3F_Text_LuxuryNoMoney::
+	.string "You don't have enough money\n"
+	.string "for the service.$"
+
+CeladonCity_DepartmentStore_3F_Text_LuxuryDecline::
+	.string "Of course. Luxury should never\n"
+	.string "be rushed.$"
+
+CeladonCity_DepartmentStore_3F_Text_LuxuryEgg::
+	.string "An EGG can't undergo a BALL\n"
+	.string "conversion.$"
+
+CeladonCity_DepartmentStore_3F_Text_AlreadyLuxury::
+	.string "That POKéMON already resides in\n"
+	.string "a LUXURY BALL.$"
 
 CeladonCity_DepartmentStore_3F_EventScript_GBAKid1::
 	msgbox CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer, MSGBOX_NPC

@@ -184,7 +184,7 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
-    EnableNationalPokedex();
+    FlagSet(FLAG_SYS_B_DASH);
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();

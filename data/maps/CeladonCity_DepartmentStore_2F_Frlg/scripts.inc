@@ -40,6 +40,7 @@ CeladonCity_DepartmentStore_2F_Items::
 	.2byte ITEM_LURE_BALL
 	.2byte ITEM_FRIEND_BALL
 	.2byte ITEM_LEVEL_BALL
+	.2byte ITEM_TIMER_BALL
 	.2byte ITEM_NONE
 	release
 	end

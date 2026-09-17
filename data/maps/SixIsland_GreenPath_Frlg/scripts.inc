@@ -3,6 +3,7 @@ SixIsland_GreenPath_Frlg_MapScripts::
         .byte 0
 
 SixIsland_GreenPath_OnTransition::
+        clearflag FLAG_HYBRID_FOSSILS_WAITING
         setflag FLAG_HIDE_OAK_COSMOG_GREEN_PATH
         goto_if_unset FLAG_SENT_TO_ALTERING_CAVE_BY_CELIO, SixIsland_GreenPath_OnTransitionReturn
         goto_if_set FLAG_GOT_COSMOG_FROM_OAK_GREEN_PATH, SixIsland_GreenPath_OnTransitionReturn

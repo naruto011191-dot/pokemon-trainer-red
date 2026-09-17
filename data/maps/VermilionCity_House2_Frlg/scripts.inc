@@ -35,6 +35,21 @@ VermilionCity_House2_EventScript_AlreadyTraded::
 	release
 	end
 
+VermilionCity_House2_EventScript_ShinyCharm::
+        lock
+        checkitemspace ITEM_SHINY_CHARM
+        goto_if_eq VAR_RESULT, FALSE, VermilionCity_House2_EventScript_ShinyCharmNoRoom
+        giveitem ITEM_SHINY_CHARM
+        setflag FLAG_HIDE_VERMILION_SHINY_CHARM
+        removeobject LOCALID_SHINY_CHARM
+        release
+        end
+
+VermilionCity_House2_EventScript_ShinyCharmNoRoom::
+        msgbox VermilionCity_House2_Text_ShinyCharmNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
 VermilionCity_House2_Text_DoYouHaveMonWantToTradeForMyMon::
 	.string "Hi!\n"
 	.string "Do you have a {STR_VAR_1}?\p"
@@ -55,3 +70,6 @@ VermilionCity_House2_Text_ThankYou::
 VermilionCity_House2_Text_HowIsMyOldMon::
 	.string "How is my old {STR_VAR_2}?\p"
 	.string "My {STR_VAR_1} is doing great!$"
+
+VermilionCity_House2_Text_ShinyCharmNoRoom::
+        .string "There's no room for this item.$"

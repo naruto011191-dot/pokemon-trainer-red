@@ -51,7 +51,56 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(POUNCE) \
+    F(CHILLING_WATER) \
+    F(TRAILBLAZE) \
+    F(SNOWSCAPE) \
+    F(BREAKING_SWIPE) \
+    F(SKITTER_SMACK) \
+    F(BURNING_JEALOUSY) \
+    F(SCALE_SHOT) \
+    F(DUAL_WINGBEAT) \
+    F(FLIP_TURN) \
+    F(GRASSY_GLIDE) \
+    F(EXPANDING_FORCE) \
+    F(COACHING) \
+    F(DRAGON_CHEER) \
+    F(BODY_PRESS) \
+    F(SCORCHING_SANDS) \
+    F(LASH_OUT) \
+    F(ALLURING_VOICE) \
+    F(ICE_SPINNER) \
+    F(PSYCHIC_NOISE) \
+    F(UPPER_HAND) \
+    F(TEMPER_FLARE) \
+    F(HARD_PRESS) \
+    F(MISTY_EXPLOSION) \
+    F(SUPERCELL_SLAM) \
+    F(TRIPLE_AXEL) \
+    F(POLTERGEIST) \
+    F(METEOR_BEAM) \
+    F(STEEL_BEAM) \
+    F(TERA_BLAST) \
+    F(FOCUS_BLAST) \
+    F(ENERGY_BALL) \
+    F(DRAGON_PULSE) \
+    F(DRAIN_PUNCH) \
+    F(SCALD) \
+    F(SHADOW_CLAW) \
+    F(GIGA_IMPACT) \
+    F(STONE_EDGE) \
+    F(SMART_STRIKE) \
+    F(GYRO_BALL) \
+    F(SWORDS_DANCE) \
+    F(STEALTH_ROCK) \
+    F(DARK_PULSE) \
+    F(ROCK_SLIDE) \
+    F(X_SCISSOR) \
+    F(POISON_JAB) \
+    F(U_TURN) \
+    F(FLASH_CANNON) \
+    F(VOLT_SWITCH)
 
 #define FOREACH_HM(F) \
     F(CUT) \

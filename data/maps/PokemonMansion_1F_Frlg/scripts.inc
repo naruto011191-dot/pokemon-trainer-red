@@ -31,6 +31,21 @@ PokemonMansion_1F_EventScript_Johnson::
 	msgbox PokemonMansion_1F_Text_JohnsonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+PokemonMansion_1F_EventScript_CatchingCharm::
+        lock
+        checkitemspace ITEM_CATCHING_CHARM
+        goto_if_eq VAR_RESULT, FALSE, PokemonMansion_1F_EventScript_CatchingCharmNoRoom
+        giveitem ITEM_CATCHING_CHARM
+        setflag FLAG_HIDE_MANSION_CATCHING_CHARM
+        removeobject LOCALID_CATCHING_CHARM
+        release
+        end
+
+PokemonMansion_1F_EventScript_CatchingCharmNoRoom::
+        msgbox PokemonMansion_1F_Text_CatchingCharmNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
 PokemonMansion_1F_Text_TedIntro::
 	.string "Who are you?\n"
 	.string "There shouldn't be anyone here.$"
@@ -55,3 +70,6 @@ PokemonMansion_1F_Text_JohnsonPostBattle::
 	.string "but I feel spooked.\p"
 	.string "I ought to go soon.$"
 
+
+PokemonMansion_1F_Text_CatchingCharmNoRoom::
+        .string "There's no room for this item.$"

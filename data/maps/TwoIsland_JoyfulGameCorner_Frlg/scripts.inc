@@ -121,6 +121,9 @@ TwoIsland_JoyfulGameCorner_Movement_BikerLookAround::
 	walk_in_place_faster_up
 	step_end
 
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipCare::
+        goto Route5_PokemonDayCare_EventScript_DaycareMan
+
 TwoIsland_JoyfulGameCorner_EventScript_InfoMan::
         lock
         faceplayer

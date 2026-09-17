@@ -29,6 +29,7 @@
 #include "wild_encounter.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
+#include "constants/pokeball.h"
 #include "constants/battle_frontier.h"
 
 static void CB2_ReturnFromChooseHalfParty(void);
@@ -62,6 +63,31 @@ static void HealPlayerBoxes(void)
                 HealBoxPokemon(boxMon);
         }
     }
+}
+
+u16 GetSelectedMonPokeBall(void)
+{
+    if (gSpecialVar_0x8004 >= gPartiesCount[B_TRAINER_PLAYER])
+        return BALL_STRANGE;
+
+    return GetMonData(
+        &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004],
+        MON_DATA_POKEBALL
+    );
+}
+
+void SetSelectedMonLuxuryBall(void)
+{
+    enum PokeBall ball = BALL_LUXURY;
+
+    if (gSpecialVar_0x8004 >= gPartiesCount[B_TRAINER_PLAYER])
+        return;
+
+    SetMonData(
+        &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004],
+        MON_DATA_POKEBALL,
+        &ball
+    );
 }
 
 u8 ScriptGiveEgg(enum Species species)

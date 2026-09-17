@@ -230,8 +230,8 @@ TwoIsland_Text_IslandSign::
 	.string "Boon Island for Two$"
 
 TwoIsland_Text_JoyfulGameCornerSign::
-	.string "Skip & Chomp!\n"
-	.string "Joyful GAME CORNER$"
+	.string "Welcome!\n"
+	.string "The POKE RESORT$"
 
 TwoIsland_Text_DangerFastCurrent::
 	.string "DANGER! FAST CURRENT!\n"
@@ -276,7 +276,7 @@ TwoIsland_Text_FellowMovedFromCeladonCity::
 
 TwoIsland_Text_ShopkeepersBrotherWorksGameCorner::
 	.string "The shopkeeper's brother took\n"
-	.string "a job at the GAME CORNER.\p"
+	.string "a job at the POKE RESORT.\p"
 	.string "He's trying to pull together money\n"
 	.string "so they can buy more merchandise.$"
 

@@ -99,18 +99,15 @@ FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething::
 	.string "trouble.$"
 
 FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden::
-	.string "{PLAYER} received HM04\n"
-	.string "from the WARDEN.$"
-
+        .string "{PLAYER} received the RUSTED SWORD\n"
+        .string "from the WARDEN.$"
 FuchsiaCity_WardensHouse_Text_ExplainStrength::
-	.string "WARDEN: Inside HM04 you'll find\n"
-	.string "STRENGTH.\p"
-	.string "It lets POKéMON move boulders when\n"
-	.string "you're outside of battle.\p"
-	.string "Oh yes, did you find the SECRET\n"
-	.string "HOUSE in the SAFARI ZONE?$"
-
-@ Unused
+        .string "WARDEN: I found that old SWORD\n"
+        .string "years ago during my travels.\p"
+        .string "They say it once belonged to a\n"
+        .string "legendary hero.\p"
+        .string "Oh yes, did you find the SECRET\n"
+        .string "HOUSE in the SAFARI ZONE?$"
 FuchsiaCity_WardensHouse_Text_YouHaveTooMuchStuff::
 	.string "なんや　にもつ\n"
 	.string "いっぱいやんけ！$"

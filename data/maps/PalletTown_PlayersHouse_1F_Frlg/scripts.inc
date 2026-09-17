@@ -38,6 +38,11 @@ PalletTown_PlayersHouse_1F_EventScript_TV::
 	releaseall
 	end
 
+PalletTown_PlayersHouse_1F_EventScript_Skitty::
+        msgbox PalletTown_PlayersHouse_1F_Text_Skitty
+        release
+        end
+
 PalletTown_PlayersHouse_1F_EventScript_TVScreen::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_TVScreenMale
@@ -90,3 +95,6 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
 	.string "Oops, wrong side…$"
+
+PalletTown_PlayersHouse_1F_Text_Skitty::
+        .string "Skitty, ski…$"

@@ -185,7 +185,9 @@ gSpecials::
 	def_special ChooseStarter, waitstate=1
 	def_special StartWallyTutorialBattle, waitstate=1
 	def_special ChangePokemonNickname, waitstate=1
-	def_special ChoosePartyMon, waitstate=1
+        def_special ChoosePartyMon, waitstate=1
+        def_special GetSelectedMonPokeBall
+        def_special SetSelectedMonLuxuryBall
 	def_special GetFirstFreePokeblockSlot
 	def_special DoBerryBlending, waitstate=1
 	def_special PlayRoulette, waitstate=1

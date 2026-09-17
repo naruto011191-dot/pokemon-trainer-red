@@ -311,13 +311,12 @@ VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis::
 	.string "Take this!$"
 
 VermilionCity_Gym_Text_ReceivedTM34FromLtSurge::
-	.string "{PLAYER} received TM34\n"
-	.string "from LT. SURGE.$"
-
+       .string "{PLAYER} received a RARE CANDY\n"
+       .string "from LT. SURGE.$"
 VermilionCity_Gym_Text_ExplainTM34::
-	.string "TM34 contains SHOCK WAVE!\p"
-	.string "Teach it to an ELECTRIC POKéMON!$"
-
+       .string "SHOCK WAVE is an ELECTRIC technique\n"
+       .string "that never misses its target!\p"
+       .string "Remember that, kid!$"
 VermilionCity_Gym_Text_MakeRoomInYourBag::
 	.string "Yo, kid, make room in your BAG!$"
 

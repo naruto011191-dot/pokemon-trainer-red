@@ -71,6 +71,21 @@ CeruleanCity_House1_EventScript_StopDescribingBadges::
 	release
 	end
 
+CeruleanCity_House1_EventScript_ExpCharm::
+        lock
+        checkitemspace ITEM_EXP_CHARM
+        goto_if_eq VAR_RESULT, FALSE, CeruleanCity_House1_EventScript_ExpCharmNoRoom
+        giveitem ITEM_EXP_CHARM
+        setflag FLAG_HIDE_CERULEAN_EXP_CHARM
+        removeobject LOCALID_EXP_CHARM
+        release
+        end
+
+CeruleanCity_House1_EventScript_ExpCharmNoRoom::
+        msgbox CeruleanCity_House1_Text_ExpCharmNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
 CeruleanCity_House1_Text_BadgesHaveAmazingSecrets::
 	.string "Only skilled TRAINERS can collect\n"
 	.string "POKéMON BADGES.\p"
@@ -143,3 +158,6 @@ CeruleanCity_House1_Text_SpStatsWaterfall::
 CeruleanCity_House1_Text_AllMonsWillObeyYou::
 	.string "All POKéMON will obey you!$"
 
+
+CeruleanCity_House1_Text_ExpCharmNoRoom::
+        .string "There's no room for this item.$"

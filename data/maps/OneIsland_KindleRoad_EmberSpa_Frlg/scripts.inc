@@ -92,21 +92,19 @@ OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion::
 	.string "his own and his POKéMON's.$"
 
 OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa::
-	.string "Hot springs go hand-in-hand with\n"
-	.string "volcanoes.\p"
-	.string "The EMBER SPA here, well,\n"
-	.string "I made it years ago.\p"
-	.string "I hewed the pool right out of a\n"
-	.string "gigantic boulder by hand.\p"
-	.string "I was using this at the time.\n"
-	.string "I suppose I can part with it.$"
-
+        .string "Hot springs go hand-in-hand with\n"
+        .string "volcanoes.\p"
+        .string "The EMBER SPA here, well,\n"
+        .string "I made it years ago.\p"
+        .string "While digging through the rock, I\n"
+        .string "found this strange old BOTTLE.\p"
+        .string "I've kept it ever since, but I think\n"
+        .string "you should have it now.$"
 OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06::
-	.string "That shatters boulders as if they\n"
-	.string "were made of crackers.$"
-
-
-
+        .string "I've heard legends that the BOTTLE\n"
+        .string "has some connection to HOOPA.\p"
+        .string "Perhaps you'll discover the truth\n"
+        .string "behind it someday.$"
 OneIsland_KindleRoad_EmberSpa_EventScript_ClawFossil::
      giveitem ITEM_CLAW_FOSSIL
      goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull

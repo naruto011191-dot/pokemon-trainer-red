@@ -274,7 +274,6 @@ CeruleanCity_House5_Berries::
         .2byte ITEM_HONDEW_BERRY
         .2byte ITEM_GREPA_BERRY
         .2byte ITEM_TAMATO_BERRY
-        .2byte ITEM_CORNN_BERRY
         .2byte ITEM_CHILAN_BERRY
         .2byte ITEM_OCCA_BERRY
         .2byte ITEM_PASSHO_BERRY

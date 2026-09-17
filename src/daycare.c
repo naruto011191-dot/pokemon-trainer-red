@@ -1618,13 +1618,36 @@ void PutMonInRoute5Daycare(void)
 #endif
 }
 
+static u8 GetFriendshipGainedForRoute5DaycareMon(void)
+{
+#if IS_FRLG
+    u32 gain = gSaveBlock1Ptr->route5DayCareMon.steps / 128;
+    u32 friendship = GetBoxMonData(
+        &gSaveBlock1Ptr->route5DayCareMon.mon,
+        MON_DATA_FRIENDSHIP
+    );
+
+    if (gain > MAX_FRIENDSHIP - friendship)
+        gain = MAX_FRIENDSHIP - friendship;
+
+    return gain;
+#else
+    return 0;
+#endif
+}
+
 void GetCostToWithdrawRoute5DaycareMon(void)
 {
 #if IS_FRLG
-    u16 cost = PrepareDaycareCostStringForSelectedMon(&gSaveBlock1Ptr->route5DayCareMon);
+    u32 gain = GetFriendshipGainedForRoute5DaycareMon();
+    u32 cost = 100 + (100 * gain);
+
+    GetBoxMonNickname(&gSaveBlock1Ptr->route5DayCareMon.mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, cost, STR_CONV_MODE_LEFT_ALIGN, 5);
 #else
-    u16 cost = 100;
+    u32 cost = 100;
 #endif
+
     gSpecialVar_0x8005 = cost;
 }
 
@@ -1641,7 +1664,12 @@ bool8 IsThereMonInRoute5Daycare(void)
 u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 {
 #if IS_FRLG
-    return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->route5DayCareMon);
+    u8 gain = GetFriendshipGainedForRoute5DaycareMon();
+
+    GetBoxMonNickname(&gSaveBlock1Ptr->route5DayCareMon.mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, gain, STR_CONV_MODE_LEFT_ALIGN, 3);
+
+    return gain;
 #else
     return 0;
 #endif
@@ -1650,7 +1678,44 @@ u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 u16 TakePokemonFromRoute5Daycare(void)
 {
 #if IS_FRLG
-    return TakeSelectedPokemonFromDaycare(&gSaveBlock1Ptr->route5DayCareMon);
+    struct DaycareMon *daycareMon = &gSaveBlock1Ptr->route5DayCareMon;
+    struct Pokemon pokemon;
+    u32 friendship;
+    u32 gain;
+
+    GetBoxMonNickname(&daycareMon->mon, gStringVar1);
+    BoxMonToMon(&daycareMon->mon, &pokemon);
+
+    TryFormChange(&pokemon, FORM_CHANGE_WITHDRAW, B_TRAINER_PLAYER);
+
+    friendship = GetMonData(&pokemon, MON_DATA_FRIENDSHIP);
+    gain = daycareMon->steps / 128;
+
+    if (gain > MAX_FRIENDSHIP - friendship)
+        friendship = MAX_FRIENDSHIP;
+    else
+        friendship += gain;
+
+    SetMonData(&pokemon, MON_DATA_FRIENDSHIP, &friendship);
+
+    gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1] = pokemon;
+
+    if (daycareMon->mail.message.itemId)
+    {
+        GiveMailToMon(
+            &gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1],
+            &daycareMon->mail.message
+        );
+        ClearDaycareMonMail(&daycareMon->mail);
+    }
+
+    ZeroBoxMonData(&daycareMon->mon);
+    daycareMon->steps = 0;
+
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+
+    return GetMonData(&pokemon, MON_DATA_SPECIES);
 #else
     return SPECIES_NONE;
 #endif
