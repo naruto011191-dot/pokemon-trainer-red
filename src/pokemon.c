@@ -2046,6 +2046,258 @@ static ALWAYS_INLINE struct PokemonSubstruct3 *GetSubstruct3(struct BoxPokemon *
     return &(GetSubstruct(boxMon, boxMon->personality, SUBSTRUCT_TYPE_3)->type3);
 }
 
+
+#define PACKED_BOX_MON_BITS 525
+
+struct BoxMonBitWriter
+{
+    u8 *data;
+    u16 bitPos;
+};
+
+struct BoxMonBitReader
+{
+    const u8 *data;
+    u16 bitPos;
+};
+
+static void BoxMonWriteBits(struct BoxMonBitWriter *writer, u32 value, u8 count)
+{
+    u8 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if ((value >> i) & 1)
+            writer->data[writer->bitPos >> 3] |= 1 << (writer->bitPos & 7);
+
+        writer->bitPos++;
+    }
+}
+
+static u32 BoxMonReadBits(struct BoxMonBitReader *reader, u8 count)
+{
+    u32 value = 0;
+    u8 i;
+
+    for (i = 0; i < count; i++)
+    {
+        value |= ((u32)((reader->data[reader->bitPos >> 3] >> (reader->bitPos & 7)) & 1)) << i;
+        reader->bitPos++;
+    }
+
+    return value;
+}
+
+void PackBoxMon(struct BoxPokemon *boxMon, u8 *dst)
+{
+    struct BoxMonBitWriter writer = {dst, 0};
+    struct PokemonSubstruct0 *substruct0;
+    struct PokemonSubstruct1 *substruct1;
+    struct PokemonSubstruct2 *substruct2;
+    struct PokemonSubstruct3 *substruct3;
+    u32 i;
+
+    memset(dst, 0, PACKED_BOX_MON_SIZE);
+
+    DecryptBoxMon(boxMon);
+
+    substruct0 = GetSubstruct0(boxMon);
+    substruct1 = GetSubstruct1(boxMon);
+    substruct2 = GetSubstruct2(boxMon);
+    substruct3 = GetSubstruct3(boxMon);
+
+    // BoxPokemon header.
+    BoxMonWriteBits(&writer, boxMon->personality, 32);
+    BoxMonWriteBits(&writer, boxMon->otId, 32);
+
+    for (i = 0; i < sizeof(boxMon->nickname); i++)
+        BoxMonWriteBits(&writer, boxMon->nickname[i], 8);
+
+    BoxMonWriteBits(&writer, boxMon->language, 3);
+    BoxMonWriteBits(&writer, boxMon->hiddenNatureModifier, 5);
+
+    // isEgg is stored only once. On unpack it is restored both here and in substruct3.
+    BoxMonWriteBits(&writer, boxMon->isEgg, 1);
+    BoxMonWriteBits(&writer, boxMon->daysSinceFormChange, 3);
+
+    for (i = 0; i < sizeof(boxMon->otName); i++)
+        BoxMonWriteBits(&writer, boxMon->otName[i], 8);
+
+    BoxMonWriteBits(&writer, boxMon->markings, 4);
+    BoxMonWriteBits(&writer, boxMon->compressedStatus, 4);
+    BoxMonWriteBits(&writer, boxMon->hpLost, 14);
+    BoxMonWriteBits(&writer, boxMon->shinyModifier, 1);
+
+    // Substruct 0.
+    BoxMonWriteBits(&writer, substruct0->species, 11);
+    BoxMonWriteBits(&writer, substruct0->teraType, 5);
+    BoxMonWriteBits(&writer, substruct0->heldItem, 10);
+    BoxMonWriteBits(&writer, substruct0->experience, 21);
+    BoxMonWriteBits(&writer, substruct0->nickname11, 8);
+    BoxMonWriteBits(&writer, substruct0->ppBonuses, 8);
+    BoxMonWriteBits(&writer, substruct0->friendship, 8);
+    BoxMonWriteBits(&writer, substruct0->pokeball, 6);
+    BoxMonWriteBits(&writer, substruct0->nickname12, 8);
+
+    // Substruct 1.
+    BoxMonWriteBits(&writer, substruct1->move1, 11);
+    BoxMonWriteBits(&writer, substruct1->evolutionTracker1, 5);
+    BoxMonWriteBits(&writer, substruct1->move2, 11);
+    BoxMonWriteBits(&writer, substruct1->evolutionTracker2, 5);
+    BoxMonWriteBits(&writer, substruct1->move3, 11);
+    BoxMonWriteBits(&writer, substruct1->move4, 11);
+
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedHP, 1);
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedAttack, 1);
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedDefense, 1);
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedSpeed, 1);
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedSpAttack, 1);
+    BoxMonWriteBits(&writer, substruct1->hyperTrainedSpDefense, 1);
+
+    BoxMonWriteBits(&writer, substruct1->pp1, 7);
+    BoxMonWriteBits(&writer, substruct1->pp2, 7);
+    BoxMonWriteBits(&writer, substruct1->pp3, 7);
+    BoxMonWriteBits(&writer, substruct1->pp4, 7);
+
+    // Substruct 2. Contest conditions are intentionally not persisted.
+    BoxMonWriteBits(&writer, substruct2->hpEV, 8);
+    BoxMonWriteBits(&writer, substruct2->attackEV, 8);
+    BoxMonWriteBits(&writer, substruct2->defenseEV, 8);
+    BoxMonWriteBits(&writer, substruct2->speedEV, 8);
+    BoxMonWriteBits(&writer, substruct2->spAttackEV, 8);
+    BoxMonWriteBits(&writer, substruct2->spDefenseEV, 8);
+
+    // Substruct 3.
+    BoxMonWriteBits(&writer, substruct3->pokerus, 8);
+    BoxMonWriteBits(&writer, substruct3->metLocation, 8);
+    BoxMonWriteBits(&writer, substruct3->metLevel, 7);
+    BoxMonWriteBits(&writer, substruct3->metGame, 4);
+    BoxMonWriteBits(&writer, substruct3->dynamaxLevel, 4);
+    BoxMonWriteBits(&writer, substruct3->otGender, 1);
+
+    BoxMonWriteBits(&writer, substruct3->hpIV, 5);
+    BoxMonWriteBits(&writer, substruct3->attackIV, 5);
+    BoxMonWriteBits(&writer, substruct3->defenseIV, 5);
+    BoxMonWriteBits(&writer, substruct3->speedIV, 5);
+    BoxMonWriteBits(&writer, substruct3->spAttackIV, 5);
+    BoxMonWriteBits(&writer, substruct3->spDefenseIV, 5);
+
+    BoxMonWriteBits(&writer, substruct3->gigantamaxFactor, 1);
+    BoxMonWriteBits(&writer, substruct3->championRibbon, 1);
+    BoxMonWriteBits(&writer, substruct3->effortRibbon, 1);
+    BoxMonWriteBits(&writer, substruct3->isShadow, 1);
+    BoxMonWriteBits(&writer, substruct3->abilityNum, 2);
+    BoxMonWriteBits(&writer, substruct3->modernFatefulEncounter, 1);
+
+    EncryptBoxMon(boxMon);
+}
+
+void UnpackBoxMon(const u8 *src, struct BoxPokemon *boxMon)
+{
+    struct BoxMonBitReader reader = {src, 0};
+    struct PokemonSubstruct0 *substruct0;
+    struct PokemonSubstruct1 *substruct1;
+    struct PokemonSubstruct2 *substruct2;
+    struct PokemonSubstruct3 *substruct3;
+    u32 i;
+
+    ZeroBoxMonData(boxMon);
+
+    boxMon->personality = BoxMonReadBits(&reader, 32);
+    boxMon->otId = BoxMonReadBits(&reader, 32);
+
+    for (i = 0; i < sizeof(boxMon->nickname); i++)
+        boxMon->nickname[i] = BoxMonReadBits(&reader, 8);
+
+    boxMon->language = BoxMonReadBits(&reader, 3);
+    boxMon->hiddenNatureModifier = BoxMonReadBits(&reader, 5);
+    boxMon->isEgg = BoxMonReadBits(&reader, 1);
+    boxMon->daysSinceFormChange = BoxMonReadBits(&reader, 3);
+
+    for (i = 0; i < sizeof(boxMon->otName); i++)
+        boxMon->otName[i] = BoxMonReadBits(&reader, 8);
+
+    boxMon->markings = BoxMonReadBits(&reader, 4);
+    boxMon->compressedStatus = BoxMonReadBits(&reader, 4);
+    boxMon->hpLost = BoxMonReadBits(&reader, 14);
+    boxMon->shinyModifier = BoxMonReadBits(&reader, 1);
+
+    // secure[] is currently zero/plaintext, so the logical substruct pointers are safe to use.
+    substruct0 = GetSubstruct0(boxMon);
+    substruct1 = GetSubstruct1(boxMon);
+    substruct2 = GetSubstruct2(boxMon);
+    substruct3 = GetSubstruct3(boxMon);
+
+    substruct0->species = BoxMonReadBits(&reader, 11);
+    substruct0->teraType = BoxMonReadBits(&reader, 5);
+    substruct0->heldItem = BoxMonReadBits(&reader, 10);
+    substruct0->experience = BoxMonReadBits(&reader, 21);
+    substruct0->nickname11 = BoxMonReadBits(&reader, 8);
+    substruct0->ppBonuses = BoxMonReadBits(&reader, 8);
+    substruct0->friendship = BoxMonReadBits(&reader, 8);
+    substruct0->pokeball = BoxMonReadBits(&reader, 6);
+    substruct0->nickname12 = BoxMonReadBits(&reader, 8);
+
+    substruct1->move1 = BoxMonReadBits(&reader, 11);
+    substruct1->evolutionTracker1 = BoxMonReadBits(&reader, 5);
+    substruct1->move2 = BoxMonReadBits(&reader, 11);
+    substruct1->evolutionTracker2 = BoxMonReadBits(&reader, 5);
+    substruct1->move3 = BoxMonReadBits(&reader, 11);
+    substruct1->move4 = BoxMonReadBits(&reader, 11);
+
+    substruct1->hyperTrainedHP = BoxMonReadBits(&reader, 1);
+    substruct1->hyperTrainedAttack = BoxMonReadBits(&reader, 1);
+    substruct1->hyperTrainedDefense = BoxMonReadBits(&reader, 1);
+    substruct1->hyperTrainedSpeed = BoxMonReadBits(&reader, 1);
+    substruct1->hyperTrainedSpAttack = BoxMonReadBits(&reader, 1);
+    substruct1->hyperTrainedSpDefense = BoxMonReadBits(&reader, 1);
+
+    substruct1->pp1 = BoxMonReadBits(&reader, 7);
+    substruct1->pp2 = BoxMonReadBits(&reader, 7);
+    substruct1->pp3 = BoxMonReadBits(&reader, 7);
+    substruct1->pp4 = BoxMonReadBits(&reader, 7);
+
+    substruct2->hpEV = BoxMonReadBits(&reader, 8);
+    substruct2->attackEV = BoxMonReadBits(&reader, 8);
+    substruct2->defenseEV = BoxMonReadBits(&reader, 8);
+    substruct2->speedEV = BoxMonReadBits(&reader, 8);
+    substruct2->spAttackEV = BoxMonReadBits(&reader, 8);
+    substruct2->spDefenseEV = BoxMonReadBits(&reader, 8);
+
+    // Contest condition bytes stay zero.
+    substruct3->pokerus = BoxMonReadBits(&reader, 8);
+    substruct3->metLocation = BoxMonReadBits(&reader, 8);
+    substruct3->metLevel = BoxMonReadBits(&reader, 7);
+    substruct3->metGame = BoxMonReadBits(&reader, 4);
+    substruct3->dynamaxLevel = BoxMonReadBits(&reader, 4);
+    substruct3->otGender = BoxMonReadBits(&reader, 1);
+
+    substruct3->hpIV = BoxMonReadBits(&reader, 5);
+    substruct3->attackIV = BoxMonReadBits(&reader, 5);
+    substruct3->defenseIV = BoxMonReadBits(&reader, 5);
+    substruct3->speedIV = BoxMonReadBits(&reader, 5);
+    substruct3->spAttackIV = BoxMonReadBits(&reader, 5);
+    substruct3->spDefenseIV = BoxMonReadBits(&reader, 5);
+
+    substruct3->isEgg = boxMon->isEgg;
+    substruct3->gigantamaxFactor = BoxMonReadBits(&reader, 1);
+    substruct3->championRibbon = BoxMonReadBits(&reader, 1);
+    substruct3->effortRibbon = BoxMonReadBits(&reader, 1);
+    substruct3->isShadow = BoxMonReadBits(&reader, 1);
+    substruct3->abilityNum = BoxMonReadBits(&reader, 2);
+    substruct3->modernFatefulEncounter = BoxMonReadBits(&reader, 1);
+
+    // Fields intentionally not persisted.
+    boxMon->isBadEgg = FALSE;
+    boxMon->hasSpecies = (substruct0->species != SPECIES_NONE);
+    boxMon->blockBoxRS = FALSE;
+
+    boxMon->checksum = CalculateBoxMonChecksum(boxMon);
+    EncryptBoxMon(boxMon);
+}
+
+STATIC_ASSERT(PACKED_BOX_MON_BITS <= PACKED_BOX_MON_SIZE * 8, PackedBoxMonFits);
+
 static bool32 IsBadEgg(struct BoxPokemon *boxMon)
 {
     if (boxMon->isBadEgg)

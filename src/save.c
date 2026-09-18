@@ -95,8 +95,155 @@ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLO
 #define PKMN_STORAGE_SB2_SOURCE_OFFSET  (PKMN_STORAGE_BASE_SIZE + PKMN_STORAGE_EXT_TOTAL_SIZE)
 #define PKMN_STORAGE_TOTAL_CAPACITY     (PKMN_STORAGE_SB2_SOURCE_OFFSET + PKMN_STORAGE_SB2_SIZE)
 
+#define PKMN_STORAGE_PACKED_BOXES_SIZE \
+    (TOTAL_BOXES_COUNT * IN_BOX_COUNT * PACKED_BOX_MON_SIZE)
+
+#define PKMN_STORAGE_PACKED_NAMES_SIZE \
+    (TOTAL_BOXES_COUNT * (BOX_NAME_LENGTH + 1))
+
+#define PKMN_STORAGE_PACKED_WALLPAPERS_SIZE \
+    (TOTAL_BOXES_COUNT)
+
+#define PKMN_STORAGE_PACKED_FUSIONS_SIZE \
+    (MAX_FUSION_STORAGE * sizeof(struct Pokemon))
+
+#define PKMN_STORAGE_PACKED_SIZE \
+    (1 \
+     + PKMN_STORAGE_PACKED_BOXES_SIZE \
+     + PKMN_STORAGE_PACKED_NAMES_SIZE \
+     + PKMN_STORAGE_PACKED_WALLPAPERS_SIZE \
+     + PKMN_STORAGE_PACKED_FUSIONS_SIZE)
+
 STATIC_ASSERT(offsetof(struct SaveBlock2, contestLinkResults) == PKMN_STORAGE_SB2_ANCHOR, PokemonStorageSaveBlock2AnchorMoved);
-STATIC_ASSERT(sizeof(struct PokemonStorage) <= PKMN_STORAGE_TOTAL_CAPACITY, PokemonStorageFreeSpace);
+STATIC_ASSERT(sizeof(struct Pokemon) == 100, PokemonSizeChanged);
+STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE == 46171, PokemonStoragePackedSizeChanged);
+STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE <= PKMN_STORAGE_TOTAL_CAPACITY, PokemonStoragePackedFreeSpace);
+
+
+#define PKMN_STORAGE_PACKED_CURRENT_BOX_OFFSET  0
+#define PKMN_STORAGE_PACKED_BOXES_OFFSET        1
+#define PKMN_STORAGE_PACKED_NAMES_OFFSET        (PKMN_STORAGE_PACKED_BOXES_OFFSET + PKMN_STORAGE_PACKED_BOXES_SIZE)
+#define PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET   (PKMN_STORAGE_PACKED_NAMES_OFFSET + PKMN_STORAGE_PACKED_NAMES_SIZE)
+#define PKMN_STORAGE_PACKED_FUSIONS_OFFSET      (PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET + PKMN_STORAGE_PACKED_WALLPAPERS_SIZE)
+
+static void PackPokemonStorageRange(u8 *dst, u32 offset, u32 size)
+{
+    u8 packedMon[PACKED_BOX_MON_SIZE];
+
+    while (size != 0)
+    {
+        if (offset == PKMN_STORAGE_PACKED_CURRENT_BOX_OFFSET)
+        {
+            *dst++ = gPokemonStoragePtr->currentBox;
+            offset++;
+            size--;
+        }
+        else if (offset < PKMN_STORAGE_PACKED_NAMES_OFFSET)
+        {
+            u32 relative = offset - PKMN_STORAGE_PACKED_BOXES_OFFSET;
+            u32 monIndex = relative / PACKED_BOX_MON_SIZE;
+            u32 monOffset = relative % PACKED_BOX_MON_SIZE;
+            u32 boxId = monIndex / IN_BOX_COUNT;
+            u32 boxPosition = monIndex % IN_BOX_COUNT;
+            u32 copySize = min(size, PACKED_BOX_MON_SIZE - monOffset);
+
+            PackBoxMon(&gPokemonStoragePtr->boxes[boxId][boxPosition], packedMon);
+            memcpy(dst, packedMon + monOffset, copySize);
+
+            dst += copySize;
+            offset += copySize;
+            size -= copySize;
+        }
+        else if (offset < PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET)
+        {
+            u32 relative = offset - PKMN_STORAGE_PACKED_NAMES_OFFSET;
+            u32 copySize = min(size, PKMN_STORAGE_PACKED_NAMES_SIZE - relative);
+
+            memcpy(dst, (u8 *)gPokemonStoragePtr->boxNames + relative, copySize);
+
+            dst += copySize;
+            offset += copySize;
+            size -= copySize;
+        }
+        else if (offset < PKMN_STORAGE_PACKED_FUSIONS_OFFSET)
+        {
+            u32 relative = offset - PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET;
+            u32 copySize = min(size, PKMN_STORAGE_PACKED_WALLPAPERS_SIZE - relative);
+
+            memcpy(dst, (u8 *)gPokemonStoragePtr->boxWallpapers + relative, copySize);
+
+            dst += copySize;
+            offset += copySize;
+            size -= copySize;
+        }
+        else
+        {
+            u32 relative = offset - PKMN_STORAGE_PACKED_FUSIONS_OFFSET;
+            u32 copySize = min(size, PKMN_STORAGE_PACKED_FUSIONS_SIZE - relative);
+
+            memcpy(dst, (u8 *)gPokemonStoragePtr->fusions + relative, copySize);
+
+            dst += copySize;
+            offset += copySize;
+            size -= copySize;
+        }
+    }
+}
+
+
+
+static void UnpackPokemonStorageInPlace(void)
+{
+    u8 *packedStorage = (u8 *)gPokemonStoragePtr;
+    u8 packedMon[PACKED_BOX_MON_SIZE];
+    u8 currentBox = packedStorage[PKMN_STORAGE_PACKED_CURRENT_BOX_OFFSET];
+    s32 monIndex;
+
+    // Move metadata to its final runtime positions first.
+    // Their destinations are above the packed stream, so they cannot
+    // destroy packed Pokemon records that still have to be expanded.
+    memmove(
+        gPokemonStoragePtr->fusions,
+        packedStorage + PKMN_STORAGE_PACKED_FUSIONS_OFFSET,
+        PKMN_STORAGE_PACKED_FUSIONS_SIZE);
+
+    memmove(
+        gPokemonStoragePtr->boxWallpapers,
+        packedStorage + PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET,
+        PKMN_STORAGE_PACKED_WALLPAPERS_SIZE);
+
+    memmove(
+        gPokemonStoragePtr->boxNames,
+        packedStorage + PKMN_STORAGE_PACKED_NAMES_OFFSET,
+        PKMN_STORAGE_PACKED_NAMES_SIZE);
+
+    // Expand backwards: 66-byte persistent records become
+    // 80-byte runtime BoxPokemon records.
+    //
+    // Copy each packed record locally first because the source and
+    // destination overlap for the first few Pokemon.
+    for (monIndex = TOTAL_BOXES_COUNT * IN_BOX_COUNT - 1;
+         monIndex >= 0;
+         monIndex--)
+    {
+        u32 boxId = monIndex / IN_BOX_COUNT;
+        u32 boxPosition = monIndex % IN_BOX_COUNT;
+        u32 packedOffset =
+            PKMN_STORAGE_PACKED_BOXES_OFFSET
+            + monIndex * PACKED_BOX_MON_SIZE;
+
+        memcpy(
+            packedMon,
+            packedStorage + packedOffset,
+            PACKED_BOX_MON_SIZE);
+
+        UnpackBoxMon(
+            packedMon,
+            &gPokemonStoragePtr->boxes[boxId][boxPosition]);
+    }
+
+    gPokemonStoragePtr->currentBox = currentBox;
+}
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -204,23 +351,35 @@ static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation 
         // Only the persistent prefix of SaveBlock2 is written to flash.
         memcpy(gReadWriteSector->data, data, PKMN_STORAGE_SB2_ANCHOR);
 
-        // The rest of logical sector 0 belongs to the Pokemon Storage satellite.
+        // The rest of logical sector 0 belongs to the packed Pokemon Storage satellite.
         memset(gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
                0,
                PKMN_STORAGE_SB2_SIZE);
 
-        if (sizeof(struct PokemonStorage) > storageOffset)
-            remaining = sizeof(struct PokemonStorage) - storageOffset;
+        if (PKMN_STORAGE_PACKED_SIZE > storageOffset)
+            remaining = PKMN_STORAGE_PACKED_SIZE - storageOffset;
 
         if (remaining > PKMN_STORAGE_SB2_SIZE)
             remaining = PKMN_STORAGE_SB2_SIZE;
 
         if (remaining != 0)
         {
-            memcpy(gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
-                   (u8 *)gPokemonStoragePtr + storageOffset,
-                   remaining);
+            PackPokemonStorageRange(
+                gReadWriteSector->data + PKMN_STORAGE_SB2_ANCHOR,
+                storageOffset,
+                remaining);
         }
+    }
+    else if (sectorId >= SECTOR_ID_PKMN_STORAGE_START
+          && sectorId <= SECTOR_ID_PKMN_STORAGE_END)
+    {
+        u32 storageOffset =
+            (sectorId - SECTOR_ID_PKMN_STORAGE_START) * SECTOR_DATA_SIZE;
+        u32 remaining = PKMN_STORAGE_PACKED_SIZE - storageOffset;
+        u32 copySize = min(remaining, SECTOR_DATA_SIZE);
+
+        memset(gReadWriteSector->data, 0, SECTOR_DATA_SIZE);
+        PackPokemonStorageRange(gReadWriteSector->data, storageOffset, copySize);
     }
     else
     {
@@ -231,7 +390,9 @@ static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation 
 
 static u16 CalculateSaveSectorChecksum(u16 sectorId, const struct SaveSectorLocation *locations)
 {
-    if (sectorId == SECTOR_ID_SAVEBLOCK2)
+    if (sectorId == SECTOR_ID_SAVEBLOCK2
+     || (sectorId >= SECTOR_ID_PKMN_STORAGE_START
+      && sectorId <= SECTOR_ID_PKMN_STORAGE_END))
         return CalculateChecksum(gReadWriteSector->data, SECTOR_DATA_SIZE);
 
     return CalculateChecksum(locations[sectorId].data, locations[sectorId].size);
@@ -576,8 +737,8 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
                        gReadWriteSector->data,
                        PKMN_STORAGE_SB2_ANCHOR);
 
-                if (sizeof(struct PokemonStorage) > storageOffset)
-                    remaining = sizeof(struct PokemonStorage) - storageOffset;
+                if (PKMN_STORAGE_PACKED_SIZE > storageOffset)
+                    remaining = PKMN_STORAGE_PACKED_SIZE - storageOffset;
 
                 if (remaining > PKMN_STORAGE_SB2_SIZE)
                     remaining = PKMN_STORAGE_SB2_SIZE;
@@ -803,7 +964,7 @@ static void UpdateSaveAddresses(void)
     }
 }
 
-static u8 WritePokemonStorageExtensionSector(u8 sectorId, const u8 *src, u16 size)
+static u8 WritePokemonStorageExtensionSector(u8 sectorId, u32 storageOffset, u16 size)
 {
     u8 *buffer = (u8 *)&gSaveDataBuffer;
 
@@ -812,7 +973,11 @@ static u8 WritePokemonStorageExtensionSector(u8 sectorId, const u8 *src, u16 siz
 
     memset(buffer, 0, SECTOR_SIZE);
     *(u32 *)buffer = SPECIAL_SECTOR_SENTINEL;
-    memcpy(buffer + sizeof(u32), src, size);
+
+    PackPokemonStorageRange(
+        buffer + sizeof(u32),
+        storageOffset,
+        size);
 
     if (ProgramFlashSectorAndVerify(sectorId, buffer))
     {
@@ -842,23 +1007,29 @@ static u8 ReadPokemonStorageExtensionSector(u8 sectorId, u8 *dst, u16 size)
 
 static u8 SavePokemonStorageExtension(void)
 {
-    u8 *src = (u8 *)gPokemonStoragePtr + PKMN_STORAGE_BASE_SIZE;
-    u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
+    u32 storageOffset = PKMN_STORAGE_BASE_SIZE;
+    u32 remaining = PKMN_STORAGE_PACKED_SIZE - storageOffset;
     u16 size;
 
-    // Sector 30
+    // Sector 30.
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
-    if (WritePokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, src, size) != SAVE_STATUS_OK)
+    if (WritePokemonStorageExtensionSector(
+            SECTOR_ID_TRAINER_HILL,
+            storageOffset,
+            size) != SAVE_STATUS_OK)
         return SAVE_STATUS_ERROR;
 
-    src += size;
+    storageOffset += size;
     remaining -= size;
 
     // Sector 31. Anything beyond this belongs to the SaveBlock2 satellite.
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
     if (size != 0)
     {
-        if (WritePokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, src, size) != SAVE_STATUS_OK)
+        if (WritePokemonStorageExtensionSector(
+                SECTOR_ID_RECORDED_BATTLE,
+                storageOffset,
+                size) != SAVE_STATUS_OK)
             return SAVE_STATUS_ERROR;
     }
 
@@ -868,22 +1039,29 @@ static u8 SavePokemonStorageExtension(void)
 static u8 LoadPokemonStorageExtension(void)
 {
     u8 *dst = (u8 *)gPokemonStoragePtr + PKMN_STORAGE_BASE_SIZE;
-    u32 remaining = sizeof(struct PokemonStorage) - PKMN_STORAGE_BASE_SIZE;
+    u32 remaining = PKMN_STORAGE_PACKED_SIZE - PKMN_STORAGE_BASE_SIZE;
     u16 size;
 
-    // Sector 30
+    // Sector 30.
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
-    if (ReadPokemonStorageExtensionSector(SECTOR_ID_TRAINER_HILL, dst, size) != SAVE_STATUS_OK)
+    if (ReadPokemonStorageExtensionSector(
+            SECTOR_ID_TRAINER_HILL,
+            dst,
+            size) != SAVE_STATUS_OK)
         return SAVE_STATUS_ERROR;
 
     dst += size;
     remaining -= size;
 
-    // Sector 31. The remaining tail is loaded from the SaveBlock2 satellite.
+    // Sector 31. The remaining tail was already loaded
+    // from the SaveBlock2 satellite by CopySaveSlotData().
     size = min(remaining, PKMN_STORAGE_EXT_SECTOR_SIZE);
     if (size != 0)
     {
-        if (ReadPokemonStorageExtensionSector(SECTOR_ID_RECORDED_BATTLE, dst, size) != SAVE_STATUS_OK)
+        if (ReadPokemonStorageExtensionSector(
+                SECTOR_ID_RECORDED_BATTLE,
+                dst,
+                size) != SAVE_STATUS_OK)
             return SAVE_STATUS_ERROR;
     }
 
@@ -1075,8 +1253,15 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
-        if (status == SAVE_STATUS_OK && LoadPokemonStorageExtension() != SAVE_STATUS_OK)
-            status = SAVE_STATUS_ERROR;
+
+        if (status == SAVE_STATUS_OK)
+        {
+            if (LoadPokemonStorageExtension() != SAVE_STATUS_OK)
+                status = SAVE_STATUS_ERROR;
+            else
+                UnpackPokemonStorageInPlace();
+        }
+
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

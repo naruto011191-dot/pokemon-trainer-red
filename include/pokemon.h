@@ -735,6 +735,11 @@ extern const struct AbilityInfo gAbilitiesInfo[];
 extern const struct NatureInfo gNaturesInfo[];
 extern const struct BehaviorOWE gOWESpeciesBehavior[OWE_SPECIES_BEHAVIOR_COUNT];
 
+#define PACKED_BOX_MON_SIZE 66
+
+void PackBoxMon(struct BoxPokemon *boxMon, u8 *dst);
+void UnpackBoxMon(const u8 *src, struct BoxPokemon *boxMon);
+
 void ZeroBoxMonData(struct BoxPokemon *boxMon);
 void ZeroMonData(struct Pokemon *mon);
 void ZeroPartyMons(struct Pokemon *party);
