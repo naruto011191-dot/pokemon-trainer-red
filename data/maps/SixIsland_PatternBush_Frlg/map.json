@@ -211,7 +211,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_PatternBush_EventScript_Munkidori",
-      "flag": "0"
+      "flag": "FLAG_HIDE_PATTERN_BUSH_MUNKIDORI"
     }
   ],
   "warp_events": [

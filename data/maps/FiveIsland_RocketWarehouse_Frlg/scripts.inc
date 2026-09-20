@@ -8,7 +8,7 @@ FiveIsland_RocketWarehouse_Frlg_MapScripts::
 
 FiveIsland_RocketWarehouse_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_FIVE_ISLAND_ROCKET_WAREHOUSE
-        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_RocketWarehouse_EventScript_HideGenesect
+        call_if_unset FLAG_RECOVERED_SAPPHIRE, FiveIsland_RocketWarehouse_EventScript_HideGenesect
 	end
 
 FiveIsland_RocketWarehouse_EventScript_HideGenesect::

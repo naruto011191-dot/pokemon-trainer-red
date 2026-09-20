@@ -169,7 +169,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ViridianCity_Gym_EventScript_Blue",
-      "flag": "0"
+      "flag": "FLAG_HIDE_BLUE_VIRIDIAN_GYM_LORE"
     }
   ],
   "warp_events": [

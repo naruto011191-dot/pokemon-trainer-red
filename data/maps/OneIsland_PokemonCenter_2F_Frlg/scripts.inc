@@ -17,3 +17,30 @@ OneIsland_PokemonCenter_2F_EventScript_TradeCenter::
 OneIsland_PokemonCenter_2F_EventScript_RecordCorner::
 	call CableClub_EventScript_RecordCorner_Frlg
 	end
+
+
+OneIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsule::
+        lock
+        faceplayer
+        goto_if_eq VAR_TIME_CAPSULE_STATE, 0, OneIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+        msgbox OneIsland_PokemonCenter_2F_Frlg_Text_TimeCapsuleEnter, MSGBOX_DEFAULT
+        closemessage
+        setdynamicwarp MAP_ONE_ISLAND_POKEMON_CENTER_2F, 255, 9, 4
+        warp MAP_BATTLE_COLOSSEUM_2P_FRLG, 6, 8
+        waitstate
+        release
+        end
+
+OneIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked::
+        msgbox OneIsland_PokemonCenter_2F_Frlg_Text_TimeCapsuleLocked, MSGBOX_DEFAULT
+        release
+        end
+
+OneIsland_PokemonCenter_2F_Frlg_Text_TimeCapsuleEnter::
+        .string "The TIME CAPSULE is ready.\p"
+        .string "Please, step inside.$"
+
+OneIsland_PokemonCenter_2F_Frlg_Text_TimeCapsuleLocked::
+        .string "I'm sorry.\p"
+        .string "This facility isn't available\n"
+        .string "yet.$"

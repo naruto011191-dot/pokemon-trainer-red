@@ -311,9 +311,9 @@
 #define FLAG_HIDE_FOUR_ISLAND_OVAL_CHARM                      0x14E
 #define FLAG_EXP_SHARE_ENABLED                               0x14F
 #define FLAG_HYBRID_FOSSILS_WAITING               0x150
-#define FLAG_0x151               0x151
-#define FLAG_0x152               0x152
-#define FLAG_0x153               0x153
+#define FLAG_HIDE_BLUE_VIRIDIAN_GYM_LORE                         0x151
+#define FLAG_HIDE_MT_EMBER_GROUDON                              0x152
+#define FLAG_HIDE_ICEFALL_CAVE_KYOGRE                           0x153
 
 // Item ball hide/show
 #define FLAG_HIDE_ROUTE2_ETHER                                  0x154
@@ -489,9 +489,9 @@
 #define FLAG_HIDE_SILPH_CO_4F_TM41                              0x1FE
 
 // Unused?
-#define FLAG_0x1FF               0x1FF
-#define FLAG_0x200               0x200
-#define FLAG_0x201               0x201
+#define FLAG_HIDE_PATTERN_BUSH_MUNKIDORI                       0x1FF
+#define FLAG_HIDE_MEMORIAL_PILLAR_FEZANDIPITI                  0x200
+#define FLAG_HIDE_TANOBY_KEY_OKIDOGI                           0x201
 #define FLAG_0x202               0x202
 #define FLAG_0x203               0x203
 #define FLAG_0x204               0x204

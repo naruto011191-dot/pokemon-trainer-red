@@ -12,7 +12,7 @@ MtEmber_RubyPath_1F_EventScript_heatran::
         delay 20
         playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
         waitbuttonpress
-        setwildbattle SPECIES_HEATRAN, 70, ITEM_NONE
+        setwildbattle SPECIES_HEATRAN, 50, ITEM_NONE
         setflag FLAG_SYS_CTRL_OBJ_DELETE
         special BattleSetup_StartLegendaryBattle
         clearflag FLAG_SYS_CTRL_OBJ_DELETE

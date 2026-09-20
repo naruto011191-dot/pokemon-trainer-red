@@ -6,7 +6,7 @@ MtEmber_Exterior_Frlg_MapScripts::
 MtEmber_Exterior_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_MT_EMBER_EXTERIOR
 	call_if_eq VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 2, MtEmber_Exterior_EventScript_RocketsFaceDown
-        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, MtEmber_Exterior_EventScript_HideGroudon
+        call MtEmber_Exterior_EventScript_UpdateGroudon
         call_if_unset FLAG_FOUGHT_MT_EMBER_HEATRAN, MtEmber_Exterior_EventScript_HideVolcanion
 	end
 
@@ -14,8 +14,13 @@ MtEmber_Exterior_EventScript_HideVolcanion::
         removeobject LOCALID_VOLCANION
         return
 
-MtEmber_Exterior_EventScript_HideGroudon::
-        removeobject LOCALID_GROUDON
+MtEmber_Exterior_EventScript_UpdateGroudon::
+        setflag FLAG_HIDE_MT_EMBER_GROUDON
+        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, MtEmber_Exterior_EventScript_UpdateGroudonReturn
+        goto_if_set FLAG_FOUGHT_MT_EMBER_GROUDON, MtEmber_Exterior_EventScript_UpdateGroudonReturn
+        clearflag FLAG_HIDE_MT_EMBER_GROUDON
+
+MtEmber_Exterior_EventScript_UpdateGroudonReturn::
         return
 
 MtEmber_Exterior_EventScript_RocketsFaceDown::
@@ -318,16 +323,19 @@ MtEmber_Exterior_EventScript_Groudon::
         goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Exterior_EventScript_GroudonRan
         goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, MtEmber_Exterior_EventScript_GroudonRan
         setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        setflag FLAG_HIDE_MT_EMBER_GROUDON
         release
         end
 
 MtEmber_Exterior_EventScript_GroudonGone::
         setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        setflag FLAG_HIDE_MT_EMBER_GROUDON
         goto EventScript_RemoveStaticMon
         end
 
 MtEmber_Exterior_EventScript_GroudonRan::
         setflag FLAG_FOUGHT_MT_EMBER_GROUDON
+        setflag FLAG_HIDE_MT_EMBER_GROUDON
         setvar VAR_0x8004, SPECIES_GROUDON
         goto EventScript_MonFlewAway
         end

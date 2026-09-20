@@ -652,7 +652,17 @@
 #define TRAINER_BLUE_VIRIDIAN_BULBASAUR            640
 #define TRAINER_BLUE_VIRIDIAN_CHARMANDER            641
 #define TRAINER_ALT_RED_BOND_BRIDGE                642
-#define TRAINERS_COUNT_FRLG                         643
+#define TRAINER_COLOSSEUM_MAGMA_M                   643
+#define TRAINER_COLOSSEUM_MAGMA_F                   644
+#define TRAINER_COLOSSEUM_AQUA_M                    645
+#define TRAINER_COLOSSEUM_AQUA_F                    646
+#define TRAINER_COLOSSEUM_ROCKET_M                  647
+#define TRAINER_COLOSSEUM_ROCKET_F                  648
+#define TRAINER_COLOSSEUM_MAXIE                     649
+#define TRAINER_COLOSSEUM_ARCHIE                    650
+#define TRAINER_COLOSSEUM_BRENDAN                   651
+#define TRAINER_COLOSSEUM_MAY                       652
+#define TRAINERS_COUNT_FRLG                         653
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

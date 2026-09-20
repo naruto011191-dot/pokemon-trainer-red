@@ -1,5 +1,17 @@
 ViridianCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_Gym_OnTransition
 	.byte 0
+
+ViridianCity_Gym_OnTransition::
+        setflag FLAG_HIDE_BLUE_VIRIDIAN_GYM_LORE
+
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, ViridianCity_Gym_OnTransitionReturn
+        goto_if_unset FLAG_CELIO_SENT_TO_BLUE, ViridianCity_Gym_OnTransitionReturn
+
+        clearflag FLAG_HIDE_BLUE_VIRIDIAN_GYM_LORE
+
+ViridianCity_Gym_OnTransitionReturn::
+        end
 
 ViridianCity_Gym_EventScript_Giovanni::
 	famechecker FAMECHECKER_GIOVANNI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005

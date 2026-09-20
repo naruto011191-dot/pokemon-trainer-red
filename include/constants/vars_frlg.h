@@ -68,7 +68,7 @@
 #define VAR_FANCLUB_FAN_COUNTER_FRLG       0x4038
 #define VAR_FANCLUB_LOSE_FAN_TIMER_FRLG    0x4039
 #define VAR_ELEVATOR_FLOOR                 0x403A
-#define VAR_RESORT_GORGEOUS_REWARD         0x403B
+#define VAR_RESORT_GORGEOUS_REWARD         0x40DB
 #define VAR_0x403C                         0x403C // Set to 0x0302, never read
 #define VAR_HERACROSS_SIZE_RECORD          0x403D
 #define VAR_DEOXYS_INTERACTION_NUM         0x403E
@@ -261,7 +261,7 @@
 #define VAR_0x40F6                 0x40F6
 #define VAR_0x40F7                 0x40F7
 #define VAR_0x40F8                 0x40F8
-#define VAR_0x40F9                 0x40F9
+#define VAR_COLOSSEUM_CHALLENGER   0x40F9
 #define VAR_0x40FA                 0x40FA
 #define VAR_0x40FB                 0x40FB
 #define VAR_0x40FC                 0x40FC

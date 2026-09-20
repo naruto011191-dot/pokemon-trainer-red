@@ -19,10 +19,10 @@ SevenIsland_SevaultCanyon_TanobyKey_OnTransition::
 	end
 
 SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogi::
-        removeobject LOCALID_OKIDOGI
+        setflag FLAG_HIDE_TANOBY_KEY_OKIDOGI
         goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn
         goto_if_set FLAG_DEFEATED_OKIDOGI, SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn
-        addobject LOCALID_OKIDOGI
+        clearflag FLAG_HIDE_TANOBY_KEY_OKIDOGI
 
 SevenIsland_SevaultCanyon_TanobyKey_EventScript_UpdateOkidogiReturn::
         return
@@ -168,6 +168,7 @@ SevenIsland_SevaultCanyon_TanobyKey_EventScript_Okidogi::
 
 SevenIsland_SevaultCanyon_TanobyKey_EventScript_OkidogiGone::
         setflag FLAG_DEFEATED_OKIDOGI
+        setflag FLAG_HIDE_TANOBY_KEY_OKIDOGI
         removeobject LOCALID_OKIDOGI
         release
         end

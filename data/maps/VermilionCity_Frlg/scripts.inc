@@ -489,23 +489,19 @@ VermilionCity_Text_JennySquirtleTakeCare::
 VermilionCity_EventScript_FutureMan::
     lock
     faceplayer
-    goto_if_set FLAG_DEFEATED_NECROZMA_DAWN, VermilionCity_FutureMan_Endgame
-    msgbox VermilionCity_Text_FutureManTest, MSGBOX_DEFAULT
-    checkitem ITEM_FAME_CHECKER, 1
-    goto_if_eq VAR_RESULT, TRUE, VermilionCity_FutureMan_AlreadyGiven
-    giveitem ITEM_FAME_CHECKER, 1
-    release
-    end
-
-VermilionCity_FutureMan_AlreadyGiven::
-    msgbox VermilionCity_Text_FutureManAlreadyGiven, MSGBOX_DEFAULT
-    release
-    end
-
-VermilionCity_FutureMan_Endgame::
     goto_if_ne VAR_TIME_CAPSULE_STATE, 0, VermilionCity_FutureMan_EndgameWaiting
+
     msgbox VermilionCity_Text_FutureManReveal, MSGBOX_DEFAULT
+
+    checkitem ITEM_FAME_CHECKER, 1
+    goto_if_eq VAR_RESULT, TRUE, VermilionCity_FutureMan_UnlockTimeCapsule
+
+    giveitem ITEM_FAME_CHECKER, 1
+    msgbox VermilionCity_Text_FutureManEmblem, MSGBOX_DEFAULT
+
+VermilionCity_FutureMan_UnlockTimeCapsule::
     setvar VAR_TIME_CAPSULE_STATE, 1
+    msgbox VermilionCity_Text_FutureManGoTo2F, MSGBOX_DEFAULT
     release
     end
 
@@ -529,7 +525,19 @@ VermilionCity_Text_FutureManReveal::
     .string "This building will one day become\n"
     .string "the basis of the TIME CAPSULE.$"
 
+VermilionCity_Text_FutureManEmblem::
+    .string "This emblem can summon every\n"
+    .string "opponent you've faced...\p"
+    .string "Past and present.$"
+
+VermilionCity_Text_FutureManGoTo2F::
+    .string "Go to the second floor of any\n"
+    .string "POKEMON CENTER.\p"
+    .string "There, you'll find the\n"
+    .string "TIME CAPSULE.$"
+
 VermilionCity_Text_FutureManEndgameWaiting::
-    .string "BILL and I still have work to do\n"
-    .string "on the TIME CAPSULE prototype.\p"
-    .string "We'll need the CHAMPION's help.$"
+    .string "The TIME CAPSULE is waiting for\n"
+    .string "you upstairs in every POKEMON\n"
+    .string "CENTER.\p"
+    .string "Your emblem will guide you.$"

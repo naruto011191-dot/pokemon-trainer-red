@@ -61,10 +61,10 @@ TwoIsland_CapeBrink_House_EventScript_RuinTreasure::
         lock
         goto_if_set FLAG_GOT_RUINOUS_QUARTET, TwoIsland_CapeBrink_House_EventScript_RuinTreasureEnd
         msgbox TwoIsland_CapeBrink_House_Text_RuinTreasureAwakens
-        givemon SPECIES_WO_CHIEN, 70
-        givemon SPECIES_CHIEN_PAO, 70
-        givemon SPECIES_TING_LU, 70
-        givemon SPECIES_CHI_YU, 70
+        givemon SPECIES_WO_CHIEN, 40
+        givemon SPECIES_CHIEN_PAO, 40
+        givemon SPECIES_TING_LU, 40
+        givemon SPECIES_CHI_YU, 40
         setflag FLAG_GOT_RUINOUS_QUARTET
         removeobject LOCALID_RUIN_TREASURE
         release

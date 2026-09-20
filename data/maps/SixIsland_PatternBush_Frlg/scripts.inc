@@ -13,10 +13,10 @@ SixIsland_PatternBush_OnTransition::
 	end
 
 SixIsland_PatternBush_EventScript_UpdateMunkidori::
-        removeobject LOCALID_MUNKIDORI
+        setflag FLAG_HIDE_PATTERN_BUSH_MUNKIDORI
         goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn
         goto_if_set FLAG_DEFEATED_MUNKIDORI, SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn
-        addobject LOCALID_MUNKIDORI
+        clearflag FLAG_HIDE_PATTERN_BUSH_MUNKIDORI
 
 SixIsland_PatternBush_EventScript_UpdateMunkidoriReturn::
         return
@@ -313,6 +313,7 @@ SixIsland_PatternBush_EventScript_Munkidori::
 
 SixIsland_PatternBush_EventScript_MunkidoriGone::
         setflag FLAG_DEFEATED_MUNKIDORI
+        setflag FLAG_HIDE_PATTERN_BUSH_MUNKIDORI
         removeobject LOCALID_MUNKIDORI
         release
         end

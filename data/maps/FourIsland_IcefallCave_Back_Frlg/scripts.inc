@@ -4,11 +4,16 @@ FourIsland_IcefallCave_Back_Frlg_MapScripts::
 
 FourIsland_IcefallCave_Back_OnTransition::
 	call_if_eq VAR_MAP_SCENE_ICEFALL_CAVE_BACK, 1, FourIsland_IcefallCave_Back_EventScript_HideLorelei
-        call_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FourIsland_IcefallCave_Back_EventScript_HideKyogrePostgame
+        call FourIsland_IcefallCave_Back_EventScript_UpdateKyogre
 	end
 
-FourIsland_IcefallCave_Back_EventScript_HideKyogrePostgame::
-        removeobject LOCALID_KYOGRE
+FourIsland_IcefallCave_Back_EventScript_UpdateKyogre::
+        setflag FLAG_HIDE_ICEFALL_CAVE_KYOGRE
+        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FourIsland_IcefallCave_Back_EventScript_UpdateKyogreReturn
+        goto_if_set FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE, FourIsland_IcefallCave_Back_EventScript_UpdateKyogreReturn
+        clearflag FLAG_HIDE_ICEFALL_CAVE_KYOGRE
+
+FourIsland_IcefallCave_Back_EventScript_UpdateKyogreReturn::
         return
 
 FourIsland_IcefallCave_Back_EventScript_HideLorelei::
@@ -291,16 +296,19 @@ FourIsland_IcefallCave_Back_EventScript_Kyogre::
         goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FourIsland_IcefallCave_Back_EventScript_KyogreRan
         goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FourIsland_IcefallCave_Back_EventScript_KyogreRan
         setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        setflag FLAG_HIDE_ICEFALL_CAVE_KYOGRE
         release
         end
 
 FourIsland_IcefallCave_Back_EventScript_KyogreGone::
         setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        setflag FLAG_HIDE_ICEFALL_CAVE_KYOGRE
         goto EventScript_RemoveStaticMon
         end
 
 FourIsland_IcefallCave_Back_EventScript_KyogreRan::
         setflag FLAG_FOUGHT_ICEFALL_CAVE_KYOGRE
+        setflag FLAG_HIDE_ICEFALL_CAVE_KYOGRE
         setvar VAR_0x8004, SPECIES_KYOGRE
         goto EventScript_MonFlewAway
         end

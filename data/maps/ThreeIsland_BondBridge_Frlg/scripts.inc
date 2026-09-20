@@ -1,5 +1,29 @@
 ThreeIsland_BondBridge_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ThreeIsland_BondBridge_OnTransition
 	.byte 0
+
+ThreeIsland_BondBridge_OnTransition::
+        setflag FLAG_HIDE_ALT_RED_BOND_BRIDGE
+        setflag FLAG_HIDE_OAK_BOND_BRIDGE
+
+        goto_if_unset FLAG_DEFEATED_RAINBOW_CAVE_DUO, ThreeIsland_BondBridge_OnTransitionReturn
+        goto_if_unset FLAG_DEFEATED_BLUE_VIRIDIAN_LORE, ThreeIsland_BondBridge_OnTransitionReturn
+
+        goto_if_unset FLAG_DEFEATED_ALT_RED_BOND_BRIDGE, ThreeIsland_BondBridge_OnTransitionShowRedAndOak
+        goto_if_unset FLAG_GOT_PIKACHU_KALOS_FROM_OAK, ThreeIsland_BondBridge_OnTransitionShowOak
+
+        goto ThreeIsland_BondBridge_OnTransitionReturn
+
+ThreeIsland_BondBridge_OnTransitionShowRedAndOak::
+        clearflag FLAG_HIDE_ALT_RED_BOND_BRIDGE
+        clearflag FLAG_HIDE_OAK_BOND_BRIDGE
+        goto ThreeIsland_BondBridge_OnTransitionReturn
+
+ThreeIsland_BondBridge_OnTransitionShowOak::
+        clearflag FLAG_HIDE_OAK_BOND_BRIDGE
+
+ThreeIsland_BondBridge_OnTransitionReturn::
+        end
 
 ThreeIsland_BondBridge_EventScript_BerryForestSign::
 	msgbox ThreeIsland_BondBridge_Text_BerryForestAhead, MSGBOX_SIGN

@@ -5,18 +5,19 @@ FiveIsland_MemorialPillar_Frlg_MapScripts::
 FiveIsland_MemorialPillar_OnTransition::
         setflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
         goto_if_unset FLAG_SYS_GAME_CLEAR, FiveIsland_MemorialPillar_OnTransitionEnd
-        goto_if_unset FLAG_RECOVERED_SAPPHIRE, FiveIsland_MemorialPillar_OnTransitionEnd
+        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_MemorialPillar_OnTransitionEnd
         goto_if_set FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA, FiveIsland_MemorialPillar_OnTransitionEnd
         clearflag FLAG_HIDE_MEMORIAL_PILLAR_RAYQUAZA
 FiveIsland_MemorialPillar_OnTransitionEnd::
         call FiveIsland_MemorialPillar_EventScript_UpdateFezandipiti
+        call FiveIsland_MemorialPillar_EventScript_UpdateTapuFini
         end
 
 FiveIsland_MemorialPillar_EventScript_UpdateFezandipiti::
-        removeobject LOCALID_FEZANDIPITI
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_FEZANDIPITI
         goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn
         goto_if_set FLAG_DEFEATED_FEZANDIPITI, FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn
-        addobject LOCALID_FEZANDIPITI
+        clearflag FLAG_HIDE_MEMORIAL_PILLAR_FEZANDIPITI
 
 FiveIsland_MemorialPillar_EventScript_UpdateFezandipitiReturn::
         return
@@ -213,7 +214,7 @@ FiveIsland_MemorialPillar_Text_HereLiesTectonix::
 FiveIsland_MemorialPillar_EventScript_RayquazaTrigger::
         lockall
         goto_if_unset FLAG_SYS_GAME_CLEAR, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
-        goto_if_unset FLAG_RECOVERED_SAPPHIRE, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
+        goto_if_unset FLAG_UNLOCKED_WEATHER_TRIO, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
         goto_if_set FLAG_FOUGHT_MEMORIAL_PILLAR_RAYQUAZA, FiveIsland_MemorialPillar_EventScript_RayquazaTriggerEnd
         applymovement LOCALID_PLAYER, Common_Movement_FaceUp
         waitmovement 0
@@ -330,6 +331,7 @@ FiveIsland_MemorialPillar_EventScript_Fezandipiti::
 
 FiveIsland_MemorialPillar_EventScript_FezandipitiGone::
         setflag FLAG_DEFEATED_FEZANDIPITI
+        setflag FLAG_HIDE_MEMORIAL_PILLAR_FEZANDIPITI
         removeobject LOCALID_FEZANDIPITI
         release
         end
