@@ -272,9 +272,14 @@ s32 LearnMove(const struct MoveLearnUI *ui, u8 taskId)
         }
     case LEARN_MOVE:
         if (GiveMoveToBoxMon(boxmon, move) != MON_HAS_MAX_MOVES)
+        {
+            TryBoxMonFormChange(boxmon, FORM_CHANGE_MOVE);
             return LEARNED_MOVE_1;
+        }
         else
+        {
             return ASK_REPLACEMENT_1;
+        }
     case ASK_REPLACEMENT_1:
         GetBoxMonNickname(boxmon, gStringVar1);
         StringCopy(gStringVar2, GetMoveName(move));
@@ -344,6 +349,8 @@ s32 LearnMove(const struct MoveLearnUI *ui, u8 taskId)
         SetBoxMonData(boxmon, MON_DATA_MOVE1 + slot, &move);
         if (recoverPP || (pp < originalPP))
             SetBoxMonData(boxmon, MON_DATA_PP1 + slot, &pp);
+
+        TryBoxMonFormChange(boxmon, FORM_CHANGE_MOVE);
         GetBoxMonNickname(boxmon, gStringVar1);
         StringCopy(gStringVar2, GetMoveName(move));
         gSpecialVar_Result = TRUE;

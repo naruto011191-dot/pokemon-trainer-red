@@ -6272,6 +6272,9 @@ enum Species GetFormChangeTargetSpeciesBoxMon(struct BoxPokemon *boxMon, enum Fo
         .status = GetBoxMonData(boxMon, MON_DATA_STATUS),
     };
 
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        ctx.moves[i] = GetBoxMonData(boxMon, MON_DATA_MOVE1 + i);
+
     return GetFormChangeTargetSpecies_Internal(ctx);
 }
 
@@ -6349,9 +6352,24 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
             }
             break;
         case FORM_CHANGE_MOVE:
-            if (ctx.learnedMove != formChanges[i].param2)
+        {
+            bool32 knowsMove = FALSE;
+
+            for (u32 j = 0; j < MAX_MON_MOVES; j++)
+            {
+                if (ctx.moves[j] == formChanges[i].param1)
+                {
+                    knowsMove = TRUE;
+                    break;
+                }
+            }
+
+            if ((formChanges[i].param2 == WHEN_LEARNED && knowsMove)
+             || (formChanges[i].param2 == WHEN_FORGOTTEN && !knowsMove))
                 targetSpecies = formChanges[i].targetSpecies;
+
             break;
+        }
         case FORM_CHANGE_BEGIN_BATTLE:
         case FORM_CHANGE_END_BATTLE:
             if (ctx.heldItem == formChanges[i].param1 || formChanges[i].param1 == ITEM_NONE)

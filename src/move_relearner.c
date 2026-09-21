@@ -607,6 +607,7 @@ static void Task_MoveRelearner_LearnMove(u8 taskId)
 {
     if (IsTextPrinterActiveOnWindow(RELEARNERWIN_MSG))
         return;
+
     gTasks[taskId].tState = LearnMove(&sMoveLearnUI, taskId);
 }
 

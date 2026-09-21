@@ -5690,6 +5690,8 @@ static void Task_LearnedMove(u8 taskId)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     enum Item item = gSpecialVar_ItemId;
 
+    TryFormChange(mon, FORM_CHANGE_MOVE, B_TRAINER_PLAYER);
+
     if (gPartyMenu.learnMoveState == 0)
     {
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
