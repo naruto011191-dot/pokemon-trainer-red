@@ -4361,7 +4361,7 @@ Class: Black Belt Frlg
 Pic: Black Belt Frlg
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonlee @ Black Belt
@@ -4421,6 +4421,14 @@ AI: Check Bad Move
 
 Primeape @ Black Belt
 Level: 36
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Pangoro @ Black Belt
+Level: 36
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Annihilape @ Black Belt
+Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_BLACK_BELT_HITOSHI ===
