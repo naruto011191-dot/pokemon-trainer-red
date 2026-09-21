@@ -492,8 +492,8 @@
 #define FLAG_HIDE_PATTERN_BUSH_MUNKIDORI                       0x1FF
 #define FLAG_HIDE_MEMORIAL_PILLAR_FEZANDIPITI                  0x200
 #define FLAG_HIDE_TANOBY_KEY_OKIDOGI                           0x201
-#define FLAG_0x202               0x202
-#define FLAG_0x203               0x203
+#define FLAG_DEFEATED_TREASURE_BEACH_NECROZMA                    0x202
+#define FLAG_HIDE_TREASURE_BEACH_NECROZMA                     0x203
 #define FLAG_0x204               0x204
 #define FLAG_0x205               0x205
 #define FLAG_0x206               0x206

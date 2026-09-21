@@ -48,6 +48,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_TreasureBeach_EventScript_Boy",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_NECRO_FREE",
+      "type": "object",
+      "graphics_id": "(800+OBJ_EVENT_MON)",
+      "x": 10,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_TreasureBeach_EventScript_Necrozma",
+      "flag": "FLAG_HIDE_TREASURE_BEACH_NECROZMA"
     }
   ],
   "warp_events": [],

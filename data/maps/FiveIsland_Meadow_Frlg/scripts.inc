@@ -205,15 +205,16 @@ FiveIsland_Meadow_EventScript_NecrozmaDusk::
         goto FiveIsland_Meadow_EventScript_StartNecrozmaBattle
 
 FiveIsland_Meadow_EventScript_StartNecrozmaBattle::
+        msgbox FiveIsland_Meadow_Text_LunalaBreaksFree
         waitse
-        playmoncry SPECIES_NECROZMA_DAWN_WINGS, CRY_MODE_ENCOUNTER
-        message FiveIsland_Meadow_Text_NecrozmaDawn
+        playmoncry SPECIES_LUNALA, CRY_MODE_ENCOUNTER
+        message FiveIsland_Meadow_Text_LunalaCry
         waitmessage
         waitmoncry
         delay 20
         playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
         waitbuttonpress
-        setwildbattle SPECIES_NECROZMA_DAWN_WINGS, 80
+        setwildbattle SPECIES_LUNALA, 80
         setflag FLAG_SYS_CTRL_OBJ_DELETE
         special BattleSetup_StartLegendaryBattle
         clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -265,3 +266,11 @@ FiveIsland_Meadow_Text_GiovanniDefeatedByPower::
 FiveIsland_Meadow_Text_SixIslandRoar::
         .string "A tremendous roar echoes from\n"
         .string "SIX ISLAND...$"
+
+
+FiveIsland_Meadow_Text_LunalaBreaksFree::
+        .string "LUNALA breaks free from\n"
+        .string "NECROZMA's influence!$"
+
+FiveIsland_Meadow_Text_LunalaCry::
+        .string "Lunala!$"
