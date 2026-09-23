@@ -44,6 +44,12 @@ typedef union PACKED TrainerBattleParameter
 } TrainerBattleParameter;
 
 extern const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES];
+#if IS_FRLG
+extern const struct RematchTrainer gRematchTableFrlg[REMATCH_TABLE_ENTRIES];
+#define ACTIVE_REMATCH_TABLE gRematchTableFrlg
+#else
+#define ACTIVE_REMATCH_TABLE gRematchTable
+#endif
 
 extern TrainerBattleParameter gTrainerBattleParameter;
 extern u16 gPartnerTrainerId;

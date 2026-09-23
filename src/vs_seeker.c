@@ -193,7 +193,7 @@ u16 VsSeekerConvertLocalIdToTableId(u16 localId)
         if (sVsSeeker->trainerInfo[localIdIndex].localId == localId)
         {
             trainerId = sVsSeeker->trainerInfo[localIdIndex].trainerIdx;
-            return TrainerIdToRematchTableId(gRematchTable,trainerId);
+            return TrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, trainerId);
         }
     }
     return -1;
@@ -520,7 +520,7 @@ void ClearRematchMovementByTrainerId(void)
     struct ObjectEventTemplate *objectEventTemplates = gSaveBlock1Ptr->objectEventTemplates;
     struct ObjectEvent *objectEvent;
 
-    int vsSeekerDataIdx = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+    int vsSeekerDataIdx = TrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, TRAINER_BATTLE_PARAM.opponentA);
 
     if (!I_VS_SEEKER_CHARGING) return;
 
@@ -530,7 +530,7 @@ void ClearRematchMovementByTrainerId(void)
     for (i = 0; i < gMapHeader.events->objectEventCount; i++)
     {
         if (!ShouldChangeMovementForTrainerType(objectEventTemplates[i].trainerType)
-        || vsSeekerDataIdx != TrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(objectEventTemplates[i].script)))
+        || vsSeekerDataIdx != TrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, GetTrainerFlagFromScript(objectEventTemplates[i].script)))
             continue;
 
         TryGetObjectEventIdByLocalIdAndMap(objectEventTemplates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
@@ -546,12 +546,21 @@ void ClearRematchMovementByTrainerId(void)
 
 static u32 GetGameProgressFlags()
 {
+#if IS_FRLG
+    const u32 gameProgressFlags[] = {
+        FLAG_BADGE05_GET,
+        FLAG_BADGE06_GET,
+        FLAG_BADGE07_GET,
+        FLAG_BADGE08_GET
+    };
+#else
     const u32 gameProgressFlags[] = {
         FLAG_VISITED_LAVARIDGE_TOWN,
         FLAG_VISITED_FORTREE_CITY,
         FLAG_SYS_GAME_CLEAR,
         FLAG_DEFEATED_METEOR_FALLS_STEVEN
     };
+#endif
     u32 i = 0, numGameProgressFlags = 0;
     u32 maxGameProgressFlags = ARRAY_COUNT(gameProgressFlags);
 
@@ -566,27 +575,31 @@ static u32 GetGameProgressFlags()
 
 u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 {
-    u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
+    u32 tableId = FirstBattleTrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, trainerId);
     u32 rematchTrainerIdx = GetGameProgressFlags();
 
     if (!I_VS_SEEKER_CHARGING)
         return 0;
     if (tableId == -1)
         return 0;
+
+#if !IS_FRLG
     if (tableId >= REMATCH_ELITE_FOUR_ENTRIES)
         return 0;
     if (tableId >= REMATCH_SPECIAL_TRAINER_START)
         return GetCurrentGymLeaderRematchLevel();
+#endif
 
-    while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
+    if (rematchTrainerIdx == 0)
+        return 0;
+
+    while (rematchTrainerIdx > 0
+        && !HasTrainerBeenFought(ACTIVE_REMATCH_TABLE[tableId].trainerIds[rematchTrainerIdx - 1]))
     {
-        if (rematchTrainerIdx== 0)
-            break;
-
         rematchTrainerIdx--;
     }
 
-    return gRematchTable[tableId].trainerIds[rematchTrainerIdx];
+    return ACTIVE_REMATCH_TABLE[tableId].trainerIds[rematchTrainerIdx];
 }
 
 bool32 IsVsSeekerEnabled(void)

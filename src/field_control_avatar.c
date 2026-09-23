@@ -770,6 +770,9 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
 
+    if (VarGet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER) < 250)
+        VarSet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER, VarGet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER) + 1);
+
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
     #if OW_POISON_DAMAGE < GEN_5

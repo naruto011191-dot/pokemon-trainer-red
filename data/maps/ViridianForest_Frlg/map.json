@@ -168,6 +168,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ViridianForest_EventScript_ItemPotion2",
       "flag": "FLAG_HIDE_VIRIDIAN_FOREST_POTION_2"
+    },
+    {
+      "local_id": "LOCALID_ZARUDE",
+      "type": "object",
+      "graphics_id": "(893+OBJ_EVENT_MON)",
+      "x": 13,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_Zarude",
+      "flag": "FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST"
     }
   ],
   "warp_events": [

@@ -32,8 +32,8 @@
 // Wraps around at 10.
 #define VAR_ALTERING_CAVE_WILD_SET_FRLG          0x4024
 
-// Step counter set to 500 at game start. When you get
-// a massage from Daisy, it resets to 0. Caps at 500.
+// Step counter set to 250 at game start. When you get
+// a massage from Daisy, it resets to 0. Caps at 250.
 #define VAR_MASSAGE_COOLDOWN_STEP_COUNTER   0x4025
 
 // Step counter. Wraps around at 100. Used to

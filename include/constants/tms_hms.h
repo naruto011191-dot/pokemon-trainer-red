@@ -96,7 +96,7 @@
     F(STEALTH_ROCK) \
     F(DARK_PULSE) \
     F(ROCK_SLIDE) \
-    F(X_SCISSOR) \
+    F(SOLAR_BLADE) \
     F(POISON_JAB) \
     F(U_TURN) \
     F(FLASH_CANNON) \

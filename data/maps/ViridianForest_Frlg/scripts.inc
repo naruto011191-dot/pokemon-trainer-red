@@ -4,7 +4,17 @@ ViridianForest_Frlg_MapScripts::
 
 ViridianForest_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VIRIDIAN_FOREST
+	call ViridianForest_EventScript_UpdateZarude
 	end
+
+ViridianForest_EventScript_UpdateZarude::
+	setflag FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST
+	goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, ViridianForest_EventScript_UpdateZarudeReturn
+	goto_if_set FLAG_DEFEATED_ZARUDE_VIRIDIAN_FOREST, ViridianForest_EventScript_UpdateZarudeReturn
+	clearflag FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST
+
+ViridianForest_EventScript_UpdateZarudeReturn::
+	return
 
 ViridianForest_EventScript_Youngster::
 	msgbox ViridianForest_Text_FriendsItchingToBattle, MSGBOX_NPC
@@ -168,3 +178,45 @@ ViridianForest_Text_LeavingViridianForest::
 	.string "LEAVING VIRIDIAN FOREST\n"
 	.string "PEWTER CITY AHEAD$"
 
+
+ViridianForest_EventScript_Zarude::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_ZARUDE, CRY_MODE_ENCOUNTER
+	message ViridianForest_Text_Zarude
+	waitmessage
+	waitmoncry
+	delay 20
+	playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setwildbattle SPECIES_ZARUDE, 80, ITEM_NONE
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, ViridianForest_EventScript_ZarudeGone
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, ViridianForest_EventScript_ZarudeGone
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, ViridianForest_EventScript_ZarudeRan
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, ViridianForest_EventScript_ZarudeRan
+	goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, ViridianForest_EventScript_ZarudeRan
+	setflag FLAG_DEFEATED_ZARUDE_VIRIDIAN_FOREST
+	setflag FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST
+	release
+	end
+
+ViridianForest_EventScript_ZarudeGone::
+	setflag FLAG_DEFEATED_ZARUDE_VIRIDIAN_FOREST
+	setflag FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST
+	goto EventScript_RemoveStaticMon
+	end
+
+ViridianForest_EventScript_ZarudeRan::
+	setflag FLAG_DEFEATED_ZARUDE_VIRIDIAN_FOREST
+	setflag FLAG_HIDE_ZARUDE_VIRIDIAN_FOREST
+	setvar VAR_0x8004, SPECIES_ZARUDE
+	goto EventScript_MonFlewAway
+	end
+
+ViridianForest_Text_Zarude::
+	.string "Zarude!$"

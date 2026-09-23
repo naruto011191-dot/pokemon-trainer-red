@@ -108,8 +108,12 @@ SevenIsland_TrainerTower_EventScript_KubfuEnd::
 
 SevenIsland_TrainerTower_Text_KubfuGift::
         .string "You have proven your strength.\p"
-        .string "Take this KUBFU and continue\n"
-        .string "your training!$"
+        .string "My brother in SAFFRON CITY\n"
+        .string "walks a different path.\p"
+        .string "Here, I have refined the\n"
+        .string "Way of Water.\p"
+        .string "Now I entrust this URSHIFU\n"
+        .string "to you. Carry its path onward!$"
 
 SevenIsland_TrainerTower_Text_ReceivedKubfu::
         .string "{PLAYER} received {STR_VAR_1}!$"
@@ -120,8 +124,9 @@ SevenIsland_TrainerTower_Text_KubfuNotReady::
         .string "yourself.$"
 
 SevenIsland_TrainerTower_Text_KubfuAlreadyReceived::
-        .string "Train KUBFU well.\n"
-        .string "Its path is now yours to choose.$"
+        .string "URSHIFU has mastered the\n"
+        .string "Way of Water.\p"
+        .string "Its path is in your hands now.$"
 
 SevenIsland_TrainerTower_GigaFactor::
         lock
