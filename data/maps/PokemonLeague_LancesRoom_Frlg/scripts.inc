@@ -204,6 +204,6 @@ PokemonLeague_LancesRoom_Text_Defeat::
 PokemonLeague_LancesRoom_Text_PostBattle::
 	.string "I still can't believe my dragons\n"
 	.string "lost to you, {PLAYER}.\p"
-	.string "You are now the POKéMON LEAGUE\n"
-	.string "CHAMPION!\p"
-	.string "Go and defend your title!$"
+	.string "But the League isn't over!\n"
+	.string "Go on, you can do it!\p"
+	.string "Your final challenge awaits!$"
