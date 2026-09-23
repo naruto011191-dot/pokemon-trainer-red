@@ -298,6 +298,7 @@ static void SetTypeIcons(void);
 static void CreateMoveTypeIcons(void);
 static void SetMonTypeIcons(void);
 static void SetMoveTypeIcons(void);
+static u8 SummaryScreen_GetOriginalPartyIndex(u8 battleSlot);
 static void SetContestMoveTypeIcons(void);
 static void SetNewMoveTypeIcon(void);
 static void SwapMovesTypeSprites(u8, u8);
@@ -4379,7 +4380,8 @@ static void SetMonTypeIcons(void)
                 if (!IsOnPlayerSide(i))
                     continue;
 
-                if (gBattlerPartyIndexes[i] == sMonSummaryScreen->curMonIndex)
+                if (gBattlerPartyIndexes[i]
+ == SummaryScreen_GetOriginalPartyIndex(sMonSummaryScreen->curMonIndex))
                 {
                     battler = i;
                     useBattleTypes = TRUE;
@@ -4418,14 +4420,27 @@ static void SetMonTypeIcons(void)
     }
 }
 
+static u8 SummaryScreen_GetOriginalPartyIndex(u8 battleSlot)
+{
+    bool32 isOdd = battleSlot & 1;
+    u8 packed = gBattlePartyCurrentOrder[battleSlot / 2];
+
+    if (isOdd)
+        return packed & 0xF;
+    else
+        return packed >> 4;
+}
+
 static enum BattlerId GetCurrentBattlerFromSumIndex(u32 sumIndex)
 {
+    u8 partyIndex = SummaryScreen_GetOriginalPartyIndex(sumIndex);
+
     for (u32 battler = B_BATTLER_0; battler < gBattlersCount; battler++)
     {
         if (!IsOnPlayerSide(battler))
             continue;
 
-        if (gBattlerPartyIndexes[battler] == sumIndex)
+        if (gBattlerPartyIndexes[battler] == partyIndex)
             return battler;
     }
 
@@ -4440,7 +4455,9 @@ static enum Type SummaryScreen_GetDynamicMoveType(struct Pokemon *mon, enum Move
     if (gBattleStruct == NULL)
         return CheckDynamicMoveType(mon, move, 0, MON_OUTSIDE_BATTLE);
 
-    u32 partyIndex = sMonSummaryScreen->curMonIndex;
+u32 partyIndex = SummaryScreen_GetOriginalPartyIndex(
+    sMonSummaryScreen->curMonIndex
+);
     bool32 isDouble = IsDoubleBattle();
     enum BattlerId battler = GetCurrentBattlerFromSumIndex(sMonSummaryScreen->curMonIndex);
 

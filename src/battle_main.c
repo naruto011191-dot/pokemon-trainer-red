@@ -6015,14 +6015,14 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     return TYPE_NONE;
 }
 
-enum Type GetLegendPlateJudgmentType(enum BattlerId battler)
+enum Type GetLegendPlateJudgmentType(enum BattlerId battler, enum BattlerId target)
 {
     enum Type targetTypes[3];
     u32 i;
     u32 bestCandidates = 0;
     uq4_12_t bestOffense = UQ_4_12(0.0);
 
-    GetBattlerTypes(gBattlerTarget, FALSE, targetTypes);
+    GetBattlerTypes(target, FALSE, targetTypes);
 
     // Legend Plate:
     // choose the type that gives Judgment the highest
@@ -6098,7 +6098,7 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler)
      && gBattleMons[battler].item == ITEM_TM100
      && GetBattlerAbility(battler) == ABILITY_MULTITYPE)
     {
-        moveType = GetLegendPlateJudgmentType(battler);
+        moveType = GetLegendPlateJudgmentType(battler, gBattlerTarget);
 
         if (moveType != TYPE_NONE)
         {

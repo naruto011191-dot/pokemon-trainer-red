@@ -1731,8 +1731,19 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
           && gBattleMons[battler].item == ITEM_TM100
           && GetBattlerAbility(battler) == ABILITY_MULTITYPE)
     {
-        // Legend Plate: show Judgment's predicted dynamic battle type.
-        type = GetLegendPlateJudgmentType(battler);
+        // Legend Plate: predict Judgment against the opposing battler,
+        // rather than relying on gBattlerTarget while the move menu is open.
+        enum BattlerId target = GetOppositeBattler(battler);
+
+        if (IsDoubleBattle() && !IsBattlerAlive(target))
+        {
+            enum BattlerId partnerTarget = GetPartnerBattler(target);
+
+            if (IsBattlerAlive(partnerTarget))
+                target = partnerTarget;
+        }
+
+        type = GetLegendPlateJudgmentType(battler, target);
 
         if (type == TYPE_NONE)
             type = TYPE_NORMAL;

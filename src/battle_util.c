@@ -472,6 +472,10 @@ void HandleAction_UseMove(void)
             gBattleResults.lastUsedMoveOpponent = gCurrentMove;
     }
 
+    // Set the real selected target before calculating dynamic move types.
+    // Legend Plate Judgment needs the actual defender here.
+    gBattlerTarget = gBattleStruct->moveTarget[gBattlerAttacker];
+
     // Set dynamic move type.
     SetTypeBeforeUsingMove(gChosenMove, gBattlerAttacker);
     gBattleStruct->baseMove = gCurrentMove;
