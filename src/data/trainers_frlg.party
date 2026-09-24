@@ -467,6 +467,10 @@ Dustox
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+Beautifly
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
 === TRAINER_BUG_CATCHER_CONNER ===
 Name: CONNER
 Class: Bug Catcher Frlg
@@ -8918,6 +8922,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Arbok
 Level: 48
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 Obstagoon
 Level: 47
@@ -8981,6 +8986,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Seviper
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_YOUNGSTER_TIMMY_2 ===
 Name: TIMMY
@@ -9048,6 +9054,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Zangoose
 Level: 51
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_YOUNGSTER_CHAD_3 ===
 Name: CHAD
@@ -9104,7 +9111,7 @@ Pidgeotto
 Level: 28
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
-Skarmory
+Skarmory @ Skarmorite
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
@@ -9128,6 +9135,7 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Mightyena
 Level: 47
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_HIKER_FRANKLIN_2 ===
 Name: FRANKLIN
@@ -9447,6 +9455,7 @@ AI: Check Bad Move
 Grimer
 Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dynamax Level: 10
 
 === TRAINER_BUG_CATCHER_ANTHONY ===
 Name: ANTHONY
@@ -11411,6 +11420,7 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Gabite
 Level: 49
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_CAMPER_RICKY_2 ===
 Name: RICKY
@@ -11462,6 +11472,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Toxapex
 Level: 50
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_CAMPER_JEFF_2 ===
 Name: JEFF
@@ -11517,6 +11528,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Staraptor
 Level: 51
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Dynamax Level: 10
 
 === TRAINER_PICNICKER_ISABELLE_2 ===
 Name: ISABELLE
@@ -11566,7 +11578,7 @@ Class: Picnicker Frlg
 Pic: Picnicker Frlg
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Honchkrow
@@ -11581,7 +11593,7 @@ Pidgeotto
 Level: 47
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Pidgeot
+Pidgeot @ Pidgeotite
 Level: 50
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
@@ -11723,6 +11735,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Charmeleon
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 === TRAINER_PICNICKER_ALICIA_2 ===
 Name: ALICIA
@@ -11762,6 +11775,7 @@ AI: Check Bad Move
 Persian
 Level: 55
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 === TRAINER_HIKER_JEREMY_2 ===
 Name: JEREMY
@@ -12134,7 +12148,7 @@ Class: Picnicker Frlg
 Pic: Picnicker Frlg
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Pidgeot
@@ -12156,6 +12170,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Persian
 Level: 52
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 === TRAINER_BIKER_LUKAS_2 ===
 Name: LUKAS
@@ -12360,7 +12375,7 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Raichu
+Raichu @ Raichunite Y
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -13605,7 +13620,9 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
 Butterfree
 Level: 51
+Gigantamax: Yes
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 === TRAINER_SWIMMER_MALE_MATTHEW_2 ===
 Name: MATTHEW
@@ -15158,6 +15175,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Rhydon
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Take Down
 - Earthquake
 - Rock Tomb
@@ -15217,12 +15235,13 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Rhydon
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Take Down
 - Earthquake
 - Rock Tomb
 - Scary Face
 
-Gyarados
+Gyarados @ Waterium Z
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
@@ -15276,6 +15295,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Rhydon
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Take Down
 - Earthquake
 - Rock Tomb
@@ -15289,7 +15309,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sleep Powder
 - Light Screen
 
-Gyarados
+Gyarados @ Waterium Z
 Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
@@ -15314,7 +15334,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pikachu-Kalos @ Light Ball
+Pikachu-Kalos @ Pikashunium Z
 Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
@@ -15380,6 +15400,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Camerupt
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Crobat
 Level: 70
@@ -15405,6 +15426,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Camerupt
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Crobat
 Level: 70
@@ -15426,6 +15448,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Sharpedo
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Crawdaunt
 Level: 70
@@ -15455,6 +15478,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Sharpedo
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Tentacruel
 Level: 70
@@ -15484,6 +15508,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Crobat
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Weezing
 Level: 70
@@ -15509,6 +15534,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Honchkrow
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Drapion
 Level: 70
@@ -15531,7 +15557,7 @@ Crobat
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Camerupt
+Camerupt @ Cameruptite 
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15564,7 +15590,7 @@ Crobat
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Sharpedo
+Sharpedo @ Sharpedonite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15589,7 +15615,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Sceptile
+Sceptile @ Sceptilite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15622,7 +15648,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Blaziken
+Blaziken @ Blazikenite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
