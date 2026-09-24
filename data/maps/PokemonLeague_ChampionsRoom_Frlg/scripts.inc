@@ -302,10 +302,10 @@ PokemonLeague_ChampionsRoom_Text_OakPlayer::
 PokemonLeague_ChampionsRoom_Text_OakCongratulations::
 	.string "OAK: So, you've won!\n"
 	.string "Sincerely, congratulations!\p"
-	.string "You're the new POKéMON LEAGUE\n"
+	.string "You're the POKéMON LEAGUE\n"
 	.string "CHAMPION!\p"
 	.string "You've grown up so much since you\n"
-	.string "first left with {STR_VAR_1} to work\l"
+	.string "first left with your POKéMON to work\l"
 	.string "on the POKéDEX.\p"
 	.string "{PLAYER}, you have come of age!$"
 
