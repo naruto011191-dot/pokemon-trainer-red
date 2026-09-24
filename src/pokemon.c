@@ -6410,6 +6410,7 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE:
+        case FORM_CHANGE_BATTLE_ETERNAMAX:
             if (ctx.moves[0] == formChanges[i].param1
                 || ctx.moves[1] == formChanges[i].param1
                 || ctx.moves[2] == formChanges[i].param1

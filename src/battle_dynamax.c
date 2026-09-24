@@ -92,7 +92,8 @@ if (!TESTING && (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT
 
     // Check if species isn't allowed to Dynamax.
     if (GET_BASE_SPECIES_ID(species) == SPECIES_ZACIAN
-        || GET_BASE_SPECIES_ID(species) == SPECIES_ZAMAZENTA)
+        || GET_BASE_SPECIES_ID(species) == SPECIES_ZAMAZENTA
+        || GET_BASE_SPECIES_ID(species) == SPECIES_ETERNATUS)
         return FALSE;
 
     // Check if Trainer has already Dynamaxed.

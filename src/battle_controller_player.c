@@ -674,6 +674,26 @@ static bool32 CanSelectBattler(enum MoveTarget target)
     return FALSE;
 }
 
+static void UpdateEternamaxTrigger(enum BattlerId battler)
+{
+    struct ChooseMoveStruct *moveInfo =
+        (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_ETERNAMAX)
+        return;
+
+    if (moveInfo->moves[gMoveSelectionCursor[battler]] == MOVE_ETERNABEAM)
+    {
+        CreateGimmickTriggerSprite(battler);
+    }
+    else
+    {
+        // Eternamax cannot be selected on any other move.
+        gBattleStruct->gimmick.playerSelect = FALSE;
+        HideGimmickTriggerSprite();
+    }
+}
+
 void HandleInputChooseMove(enum BattlerId battler)
 {
     u32 canSelectTarget = 0;
@@ -813,6 +833,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             MoveSelectionDisplayMoveType(battler);
             TryMoveSelectionDisplayMoveDescription(battler);
             TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
+            UpdateEternamaxTrigger(battler);
         }
     }
     else if (JOY_NEW(DPAD_RIGHT) && !gBattleStruct->zmove.viewing)
@@ -830,6 +851,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             MoveSelectionDisplayMoveType(battler);
             TryMoveSelectionDisplayMoveDescription(battler);
             TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
+            UpdateEternamaxTrigger(battler);
         }
     }
     else if (JOY_NEW(DPAD_UP) && !gBattleStruct->zmove.viewing)
@@ -846,6 +868,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             MoveSelectionDisplayMoveType(battler);
             TryMoveSelectionDisplayMoveDescription(battler);
             TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
+            UpdateEternamaxTrigger(battler);
         }
     }
     else if (JOY_NEW(DPAD_DOWN) && !gBattleStruct->zmove.viewing)
@@ -863,6 +886,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             MoveSelectionDisplayMoveType(battler);
             TryMoveSelectionDisplayMoveDescription(battler);
             TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
+            UpdateEternamaxTrigger(battler);
         }
     }
     else if (B_MOVE_REARRANGEMENT_IN_BATTLE < GEN_4 && JOY_NEW(SELECT_BUTTON) && !gBattleStruct->zmove.viewing && !gBattleStruct->descriptionSubmenu)
@@ -913,7 +937,9 @@ void HandleInputChooseMove(enum BattlerId battler)
         if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
             && !HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler])
             && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE
-                 && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE))
+                 && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE)
+            && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ETERNAMAX
+                 && moveInfo->moves[gMoveSelectionCursor[battler]] != MOVE_ETERNABEAM))
         {
             gBattleStruct->gimmick.playerSelect ^= 1;
             ReloadMoveNames(battler);
@@ -2139,8 +2165,12 @@ void PlayerHandleChooseMove(enum BattlerId battler)
             gBattleStruct->gimmick.triggerSpriteId = 0xFF;
         else if (!IsGimmickTriggerSpriteMatchingBattler(battler))
             DestroyGimmickTriggerSprite();
-        if (!(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE && !gBattleStruct->zmove.viable))
+        if (!(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE && !gBattleStruct->zmove.viable)
+            && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ETERNAMAX
+                 && moveInfo->moves[gMoveSelectionCursor[battler]] != MOVE_ETERNABEAM))
+        {
             CreateGimmickTriggerSprite(battler);
+        }
 
         gBattlerControllerFuncs[battler] = HandleChooseMoveAfterDma3;
     }

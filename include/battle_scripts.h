@@ -442,6 +442,8 @@ extern const u8 BattleScript_MoveEffectSpikes[];
 extern const u8 BattleScript_BerserkGeneRet[];
 extern const u8 BattleScript_TargetFormChangeWithStringNoPopup[];
 extern const u8 BattleScript_UltraBurst[];
+extern const u8 BattleScript_Eternamax[];
+extern const u8 BattleScript_EternamaxEnds[];
 extern const u8 BattleScript_SelectingNotAllowedCurrentMove[];
 extern const u8 BattleScript_SelectingNotAllowedCurrentMoveInPalace[];
 extern const u8 BattleScript_SaltCureExtraDamage[];

@@ -8576,6 +8576,70 @@ void ActivateUltraBurst(enum BattlerId battler)
     BattleScriptPushCursorAndCallback(BattleScript_UltraBurst);
 }
 
+bool32 CanEternamax(enum BattlerId battler)
+{
+    enum BattleTrainer trainer = GetBattlerTrainer(battler);
+    u32 partyIndex = gBattlerPartyIndexes[battler];
+    enum Ability ability;
+
+    // Eternamax can only be used once by this specific Pokémon per battle.
+    if (gBattleStruct->eternamax.used[trainer] & (1u << partyIndex))
+        return FALSE;
+
+    // It cannot stack with another active gimmick.
+    if (GetActiveGimmick(battler) != GIMMICK_NONE)
+        return FALSE;
+
+    // Same safety restriction used by Mega Evolution / Ultra Burst.
+    if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
+        return FALSE;
+
+    ability = GetBattlerAbility(battler);
+
+    // The form-change table itself checks for MOVE_ETERNABEAM.
+    if (GetBattleFormChangeTargetSpecies(
+            battler,
+            FORM_CHANGE_BATTLE_ETERNAMAX,
+            ability) != gBattleMons[battler].species)
+        return TRUE;
+
+    return FALSE;
+}
+
+void ActivateEternamax(enum BattlerId battler)
+{
+    enum BattleTrainer trainer = GetBattlerTrainer(battler);
+    u32 partyIndex = gBattlerPartyIndexes[battler];
+    enum Ability ability = GetBattlerAbility(battler);
+
+    // Set this before the form change so RecalcBattlerStats
+    // applies Eternamax HP-percentage handling.
+    SetActiveGimmick(battler, GIMMICK_ETERNAMAX);
+
+    if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ETERNAMAX, ability))
+    {
+        // Consumption belongs to this specific party Pokémon.
+        gBattleStruct->eternamax.used[trainer] |= 1u << partyIndex;
+
+        // Eternamax activates after Eternabeam.
+        // The Eternabeam turn itself does not count among the four active turns:
+        // end activation turn: 5 -> 4
+        // end T1: 4 -> 3
+        // end T2: 3 -> 2
+        // end T3: 2 -> 1
+        // end T4: 1 -> 0 and revert.
+        gBattleStruct->eternamax.turns[battler] = 5;
+
+        BattleScriptPushCursorAndCallback(BattleScript_Eternamax);
+    }
+    else
+    {
+        // Safety: don't leave a failed activation marked active.
+        SetActiveGimmick(battler, GIMMICK_NONE);
+        gBattleStruct->eternamax.turns[battler] = 0;
+    }
+}
+
 bool32 IsBattlerMegaEvolved(enum BattlerId battler)
 {
     // While Transform does copy stats and visuals, it shouldn't be counted as true Mega Evolution.
@@ -8723,6 +8787,18 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
         gBattleMons[battler].species = targetSpecies;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
+
+        // Eternamax is temporary. Clear the active state after reverting,
+        // while keeping the per-party-slot 'used' bit consumed.
+        if (GetActiveGimmick(battler) == GIMMICK_ETERNAMAX
+            && (method == FORM_CHANGE_BATTLE_SWITCH_OUT
+             || method == FORM_CHANGE_FAINT
+             || method == FORM_CHANGE_END_BATTLE))
+        {
+            SetActiveGimmick(battler, GIMMICK_NONE);
+            gBattleStruct->eternamax.turns[battler] = 0;
+        }
+
         return TRUE;
     }
 
@@ -9441,6 +9517,33 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
     u32 hp = GetMonData(mon, MON_DATA_HP);
     u32 oldMaxHp = GetMonData(mon, MON_DATA_MAX_HP);
     CalculateMonStats(mon);
+
+    // Eternamax changes base HP, but must preserve the current HP percentage.
+    // This applies both when entering and leaving Eternamax.
+    if (GetActiveGimmick(battler) == GIMMICK_ETERNAMAX && oldMaxHp > 0)
+    {
+        u32 newMaxHp = GetMonData(mon, MON_DATA_MAX_HP);
+        u32 newHp;
+
+        if (hp == 0)
+        {
+            newHp = 0;
+        }
+        else
+        {
+            // Round to the nearest HP while preserving the HP ratio.
+            newHp = ((u64)hp * newMaxHp + oldMaxHp / 2) / oldMaxHp;
+
+            // A living Pokémon must not faint because of integer rounding.
+            if (newHp == 0)
+                newHp = 1;
+            if (newHp > newMaxHp)
+                newHp = newMaxHp;
+        }
+
+        SetMonData(mon, MON_DATA_HP, &newHp);
+    }
+
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && gChosenActionByBattler[battler] != B_ACTION_SWITCH)
     {
         ApplyDynamaxHPMultiplier(mon);

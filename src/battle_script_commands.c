@@ -4897,7 +4897,23 @@ static void Cmd_moveend(void)
         return;
 
     if (gBattleScripting.moveendState == MOVEEND_COUNT && result == MOVEEND_RESULT_CONTINUE)
+    {
         gBattlescriptCurrInstr = cmd->nextInstr;
+
+        // Eternamax activates only after Eternabeam has fully finished.
+        if ((gBattleStruct->eternamax.pending & (1u << gBattlerAttacker))
+            && gCurrentMove == MOVE_ETERNABEAM)
+        {
+            gBattleStruct->eternamax.pending &= ~(1u << gBattlerAttacker);
+
+            // Do not transform a battler that fainted during move resolution.
+            if (IsBattlerAlive(gBattlerAttacker))
+            {
+                gBattleScripting.battler = gBattlerAttacker;
+                ActivateEternamax(gBattlerAttacker);
+            }
+        }
+    }
 }
 
 static void Cmd_returnatktoball(void)

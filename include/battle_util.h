@@ -256,8 +256,10 @@ s32 GetStealthHazardDamage(enum TypeSideHazard hazardType, enum BattlerId battle
 s32 GetStealthHazardDamageByTypesAndHP(enum TypeSideHazard hazardType, enum Type type1, enum Type type2, u32 maxHp);
 bool32 CanMegaEvolve(enum BattlerId battler);
 bool32 CanUltraBurst(enum BattlerId battler);
+bool32 CanEternamax(enum BattlerId battler);
 void ActivateMegaEvolution(enum BattlerId battler);
 void ActivateUltraBurst(enum BattlerId battler);
+void ActivateEternamax(enum BattlerId battler);
 bool32 IsBattlerMegaEvolved(enum BattlerId battler);
 bool32 IsBattlerPrimalReverted(enum BattlerId battler);
 bool32 IsBattlerUltraBursted(enum BattlerId battler);

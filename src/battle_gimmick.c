@@ -22,8 +22,20 @@ void AssignUsableGimmicks(void)
     for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
     {
         gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
+
+        // Eternamax has priority for an eligible Eternatus.
+        // This avoids Tera or another generic gimmick masking its MAX trigger.
+        if (CanActivateGimmick(battler, GIMMICK_ETERNAMAX))
+        {
+            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_ETERNAMAX;
+            continue;
+        }
+
         for (enum Gimmick gimmick = 0; gimmick < GIMMICKS_COUNT; ++gimmick)
         {
+            if (gimmick == GIMMICK_ETERNAMAX)
+                continue;
+
             if (CanActivateGimmick(battler, gimmick))
             {
                 gBattleStruct->gimmick.usableGimmick[battler] = gimmick;

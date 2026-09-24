@@ -460,6 +460,13 @@ struct DynamaxData
     u16 lastUsedBaseMove;
 };
 
+struct EternamaxData
+{
+    u8 turns[MAX_BATTLERS_COUNT];
+    u8 used[MAX_BATTLE_TRAINERS]; // bit per party slot: Eternamax already used this battle
+    u8 pending;                   // battlers waiting to Eternamax after using Eternabeam
+};
+
 struct BattleGimmickData
 {
     u8 usableGimmick[MAX_BATTLERS_COUNT];                // first usable gimmick that can be selected for each battler
@@ -665,6 +672,7 @@ struct BattleStruct
     enum Move baseMove; // z-move / dynamax base move
     struct ZMoveData zmove;
     struct DynamaxData dynamax;
+    struct EternamaxData eternamax;
     struct BattleGimmickData gimmick;
     const u8 *trainerSlideMsg;
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];

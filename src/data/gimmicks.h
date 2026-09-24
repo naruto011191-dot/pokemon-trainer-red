@@ -50,5 +50,15 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
         .indicatorPalTag = TAG_TERA_INDICATOR_PAL,
         .CanActivate = CanTerastallize,
         .ActivateGimmick = ActivateTera,
+    },
+    [GIMMICK_ETERNAMAX] =
+    {
+        // Reuse only the Dynamax/MAX trigger graphics.
+        // Eternamax itself is NOT treated as Dynamax.
+        .triggerSheet = &sSpriteSheet_DynamaxTrigger,
+        .triggerPal = &sSpritePalette_DynamaxTrigger,
+        .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
+        .CanActivate = CanEternamax,
+        .ActivateGimmick = ActivateEternamax,
     }
 };

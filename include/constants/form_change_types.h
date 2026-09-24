@@ -120,6 +120,9 @@ enum FormChanges
     // Form change that activates when the mon Dynamaxes.
     // - No parameters
     FORM_CHANGE_BATTLE_GIGANTAMAX,
+    // Custom Eternatus form change triggered by the Eternamax gimmick.
+    // param1: move the Pokémon must know.
+    FORM_CHANGE_BATTLE_ETERNAMAX,
     // Form change that activates at a certain time of day in the overworld automatically.
     // param1: time of day to check.
     // - DAY if Form change that activates in the daytime.

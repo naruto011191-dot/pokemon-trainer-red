@@ -7234,7 +7234,6 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sEternatusTeachableLearnset,
         .formSpeciesIdTable = sEternatusFormSpeciesIdTable,
         .formChangeTable = sEternatusFormChangeTable,
-        .isGigantamax = TRUE,
     },
 #endif //P_FAMILY_ETERNATUS
 

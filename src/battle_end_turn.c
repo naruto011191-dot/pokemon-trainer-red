@@ -1547,6 +1547,33 @@ static bool32 HandleEndTurnDynamax(enum BattlerId battler)
     return effect;
 }
 
+static bool32 HandleEndTurnEternamax(enum BattlerId battler)
+{
+    bool32 effect = FALSE;
+
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (GetActiveGimmick(battler) == GIMMICK_ETERNAMAX
+        && gBattleStruct->eternamax.turns[battler] > 0)
+    {
+        if (--gBattleStruct->eternamax.turns[battler] == 0)
+        {
+            gBattleScripting.battler = battler;
+
+            if (TryBattleFormChange(
+                    battler,
+                    FORM_CHANGE_BATTLE_SWITCH_OUT,
+                    GetBattlerAbility(battler)))
+            {
+                BattleScriptCall(BattleScript_EternamaxEnds);
+                effect = TRUE;
+            }
+        }
+    }
+
+    return effect;
+}
+
 static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
 {
     [ENDTURN_ORDER] = HandleEndTurnOrder,
@@ -1604,6 +1631,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_ARENA_TURN_END] = HandleEndTurnArenaTurnEnd,
     [ENDTURN_FAINTED_MON_ACTIONS] = HandleEndTurnFaintedMonActions,
     [ENDTURN_DYNAMAX] = HandleEndTurnDynamax,
+    [ENDTURN_ETERNAMAX] = HandleEndTurnEternamax,
 };
 
 static bool32 HandleEndTurnEmergencyExit(enum BattlerId battler)

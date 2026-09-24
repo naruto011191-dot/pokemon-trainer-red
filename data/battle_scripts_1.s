@@ -3974,6 +3974,24 @@ BattleScript_UltraBurst::
 	switchinabilities BS_SCRIPTING
 	end3
 
+BattleScript_Eternamax::
+    flushtextbox
+    handleformchange BS_SCRIPTING, 0
+    playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+    waitanimation
+    handleformchange BS_SCRIPTING, 1
+    switchinabilities BS_SCRIPTING
+    end3
+
+BattleScript_EternamaxEnds::
+    flushtextbox
+    handleformchange BS_SCRIPTING, 0
+    playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+    waitanimation
+    handleformchange BS_SCRIPTING, 1
+    switchinabilities BS_SCRIPTING
+    return
+
 BattleScript_BattlerFormChange::
 	pause 5
 	call BattleScript_AbilityPopUpScripting

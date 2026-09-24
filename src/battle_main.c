@@ -3888,6 +3888,10 @@ bool32 EndTurnEvents(void) // Called from Battle Script
 {
     gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
 
+    // Any Eternamax request that did not reach the end of Eternabeam
+    // must not leak into a later turn.
+    gBattleStruct->eternamax.pending = 0;
+
     TurnValuesCleanUp(TRUE);
 
     if (DoEndTurnEffects())
@@ -4408,7 +4412,19 @@ static void HandleTurnActionSelectionState(void)
 
                             // Check to see if any gimmicks need to be prepared.
                             if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
-                                gBattleStruct->gimmick.toActivate |= 1u << battler;
+                            {
+                                if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ETERNAMAX)
+                                {
+                                    // Eternamax is triggered only by selecting Eternabeam,
+                                    // and activates after the move has finished.
+                                    if (gChosenMoveByBattler[battler] == MOVE_ETERNABEAM)
+                                        gBattleStruct->eternamax.pending |= 1u << battler;
+                                }
+                                else
+                                {
+                                    gBattleStruct->gimmick.toActivate |= 1u << battler;
+                                }
+                            }
 
                             // Max Move check
                             if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
