@@ -14182,6 +14182,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Storm Drain
+Tera Type: Ice
 - Earth Power
 - Scald
 - Recover
@@ -14193,6 +14194,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Intimidate
+Dynamax Level: 10
 - Flare Blitz
 - Extreme Speed
 - Wild Charge
@@ -14268,6 +14270,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Regenerator
+Dynamax Level: 10
 - Close Combat
 - U-turn
 - Knock Off
@@ -14279,6 +14282,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Poison Heal
+Tera Type: Ground
 - Earthquake
 - Roost
 - Toxic
@@ -14355,6 +14359,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Flash Fire
+Dynamax Level: 10
 - Shadow Ball
 - Flamethrower
 - Energy Ball
@@ -14377,6 +14382,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Magic Guard
+Tera Type: Ghost
 - Psychic
 - Shadow Ball
 - Focus Blast
@@ -14420,6 +14426,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Iron Fist
+Tera Type: Poison
 - Drain Punch
 - Knock Off
 - Mach Punch
@@ -14453,6 +14460,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Steadfast
+Dynamax Level: 10
 - Psycho Cut
 - Close Combat
 - Knock Off
@@ -14481,10 +14489,12 @@ Ability: Sturdy
 
 Toxtricity @ Leftovers
 Level: 74
+Gigantamax: Yes
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Punk Rock
+Dynamax Level: 10
 - Overdrive
 - Sludge Wave
 - Boomburst
@@ -14501,7 +14511,7 @@ Ability: Download
 - Recover
 - Thunder Wave
 
-Weezing
+Weezing @ Sitrus Berry
 Level: 76
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
@@ -14523,7 +14533,7 @@ Ability: Levitate
 - Will-O-Wisp
 - Pain Split
 
-Metagross @ Sitrus Berry
+Metagross @ Metagrossite
 Level: 79
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Timid Nature
@@ -14566,7 +14576,7 @@ Ability: Synchronize
 - Protect
 - Toxic
 
-Skarmory @ Leftovers
+Skarmory @ Skarmorite
 Level: 75
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Modest Nature
@@ -14583,12 +14593,13 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Natural Cure
+Tera Type: Poison
 - Giga Drain
 - Sludge Bomb
 - Sleep Powder
 - Spikes
 
-Flygon
+Flygon @ Leftovers
 Level: 77
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
@@ -14637,6 +14648,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Intimidate
+Tera Type: Fighting
 - Drain Punch
 - Knock Off
 - Dragon Dance
@@ -14659,6 +14671,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Guts
+Dynamax Level: 10
 - Close Combat
 - Megahorn
 - Knock Off
@@ -14713,6 +14726,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Swift Swim
+Tera Type: Ice
 - Hydro Pump
 - Giga Drain
 - Ice Beam
@@ -14746,6 +14760,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Swift Swim
+Dynamax Level: 10
 - Hydro Pump
 - Draco Meteor
 - Hurricane
@@ -14811,12 +14826,13 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Flame Body
+Dynamax Level: 10
 - Earthquake
 - Protect
 - U-turn
 - Swords Dance
 
-Garchomp
+Garchomp @ Garchompite Z
 Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
@@ -14887,6 +14903,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Magic Bounce
+Dynamax Level: 10
 - Psychic
 - Dazzling Gleam
 - Mystical Fire
@@ -14909,6 +14926,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Clear Body
+Tera Type: Ground
 - Meteor Mash
 - Zen Headbutt
 - Bullet Punch
@@ -14968,7 +14986,7 @@ Ability: Magic Guard
 - Thunder Wave
 - Flamethrower
 
-Scizor
+Scizor @ Scizorite
 Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
@@ -14985,6 +15003,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Sand Stream
+Tera Type: Dragon
 - Stone Edge
 - Crunch
 - Earthquake
@@ -15017,6 +15036,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Mold Breaker
+Dynamax Level: 10
 - Earthquake
 - Iron Head
 - Rock Slide
@@ -15028,6 +15048,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 EVs: 252 SpA / 252 Spe / 6 HP
 Ability: Levitate
+Tera Type: Fire
 - Draco Meteor
 - Dark Pulse
 - Flamethrower
