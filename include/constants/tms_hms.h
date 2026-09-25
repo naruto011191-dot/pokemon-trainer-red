@@ -92,10 +92,10 @@
     F(STONE_EDGE) \
     F(SMART_STRIKE) \
     F(GYRO_BALL) \
-    F(SWORDS_DANCE) \
+    F(DRACO_METEOR) \
     F(STEALTH_ROCK) \
     F(DARK_PULSE) \
-    F(ROCK_SLIDE) \
+    F(POLLEN_PUFF) \
     F(SOLAR_BLADE) \
     F(POISON_JAB) \
     F(U_TURN) \

@@ -222,6 +222,7 @@ AI: Check Bad Move
 Rattata
 Level: 17
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Tera Type: Stellar
 
 Ekans
 Level: 17
@@ -8980,8 +8981,9 @@ Level: 28
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
 Nidorina
-Level: 28
+Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+Tera Type: Fighting
 
 Seviper
 Level: 27
@@ -9050,6 +9052,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Golbat
 Level: 52
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Tera Type: Ghost
 
 Zangoose
 Level: 51
@@ -9127,6 +9130,7 @@ AI: Check Bad Move
 Arbok
 Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Tera Type: Poison
 
 Sandslash
 Level: 48
@@ -9267,6 +9271,7 @@ AI: Check Bad Move
 Pikachu
 Level: 48
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Tera Type: Electric
 
 Clefairy
 Level: 48
@@ -9283,7 +9288,7 @@ Pic: Pokemon Ranger M Frlg
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Weepinbell
@@ -9309,7 +9314,7 @@ Pic: Pokemon Ranger F Frlg
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Gloom
@@ -9455,7 +9460,6 @@ AI: Check Bad Move
 Grimer
 Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Dynamax Level: 10
 
 === TRAINER_BUG_CATCHER_ANTHONY ===
 Name: ANTHONY
@@ -9505,12 +9509,14 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Clefairy
-Level: 28
+Level: 38
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+Tera Type: Stellar
 
 Jigglypuff
-Level: 28
+Level: 38
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+Tera Type: Stellar
 
 === TRAINER_YOUNGSTER_JOHNSON ===
 Name: JOHNSON
@@ -12783,10 +12789,12 @@ AI: Check Bad Move
 Primeape @ Black Belt
 Level: 55
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Tera Type: Ghost
 
 Annihilape @ Black Belt
 Level: 55
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Dynamax Level: 10
 
 === TRAINER_CRUSH_GIRL_TANYA_2 ===
 Name: TANYA
@@ -12800,10 +12808,12 @@ AI: Check Bad Move
 Hitmonlee @ Black Belt
 Level: 50
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Dynamax Level: 7
 
 Hitmonchan @ Black Belt
 Level: 50
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Tera Type: Fighting
 
 === TRAINER_CRUSH_GIRL_TANYA_3 ===
 Name: TANYA
@@ -12811,16 +12821,18 @@ Class: Crush Girl Frlg
 Pic: Crush Girl Frlg
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonlee @ Black Belt
 Level: 55
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Dynamax Level: 10
 
 Hitmonchan @ Black Belt
 Level: 55
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Tera Type: Fighting
 
 === TRAINER_BLACK_BELT_SHEA_2 ===
 Name: SHEA
@@ -12888,7 +12900,9 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 
 Machamp @ Black Belt
 Level: 55
+Gigantamax: Yes
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Dynamax Level: 10
 
 === TRAINER_CRUSH_KIN_MIK_KIA_2 ===
 Name: MIK & KIA
@@ -12902,10 +12916,12 @@ AI: Check Bad Move
 Machoke @ Black Belt
 Level: 51
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Dynamax Level: 10
 
 Primeape @ Black Belt
 Level: 51
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Tera Type: Ghost
 
 === TRAINER_CRUSH_KIN_MIK_KIA_3 ===
 Name: MIK & KIA
@@ -12918,11 +12934,14 @@ AI: Check Bad Move
 
 Machamp @ Black Belt
 Level: 56
+Gigantamax: Yes
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Dynamax Level: 10
 
 Primeape @ Black Belt
 Level: 56
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Tera Type: Dragon
 
 === TRAINER_TUBER_AMIRA_2 ===
 Name: AMIRA
@@ -13268,10 +13287,10 @@ Class: Juggler Frlg
 Pic: Juggler Frlg
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Electrode
+Electrode @ Electrium Z
 Level: 52
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -13282,10 +13301,12 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Electrode
 Level: 52
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Tera Type: Electric
 
 Pineco
 Level: 52
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
 === TRAINER_PKMN_RANGER_NICOLAS_2 ===
 Name: NICOLAS
@@ -13294,10 +13315,10 @@ Pic: Pokemon Ranger M Frlg
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Victreebel
+Victreebel @ Victreebelite
 Level: 55
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Razor Leaf
@@ -13308,6 +13329,7 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 Victreebel
 Level: 55
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Tera Type: Poison
 - Razor Leaf
 - Acid
 - Sleep Powder
@@ -13320,12 +13342,13 @@ Pic: Pokemon Ranger F Frlg
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Vileplume
 Level: 55
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Tera Type: Fairy
 - Petal Dance
 - Moonlight
 - Acid
@@ -13334,6 +13357,7 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 Vileplume
 Level: 55
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Dynamax Level: 10
 - Petal Dance
 - Moonlight
 - Acid
@@ -13359,6 +13383,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Machamp @ Black Belt
 Level: 54
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Dynamax Level: 10
 
 === TRAINER_TAMER_EVAN_2 ===
 Name: EVAN
@@ -13376,10 +13401,12 @@ IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 Lickitung
 Level: 52
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
+Dynamax Level: 10
 
 Ursaring
-Level: 55
+Level: 56
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
+Tera Type: Ground
 
 === TRAINER_PKMN_RANGER_JACKSON_2 ===
 Name: JACKSON
@@ -13599,7 +13626,9 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
 Butterfree
 Level: 27
+Gigantamax: Yes
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+Dynamax Level: 6
 
 === TRAINER_BUG_CATCHER_COLTON_4 ===
 Name: COLTON
@@ -13613,6 +13642,7 @@ AI: Check Bad Move
 Butterfree
 Level: 51
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Tera Type: Psychic
 
 Beedrill
 Level: 54
@@ -13640,6 +13670,7 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Poliwrath
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_SWIMMER_MALE_TONY_2 ===
 Name: TONY
@@ -13653,10 +13684,12 @@ AI: Check Bad Move
 Seadra
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Tera Type: Dragon
 
 Seadra
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_SWIMMER_FEMALE_MELISSA_2 ===
 Name: MELISSA
@@ -13670,10 +13703,12 @@ AI: Check Bad Move
 Poliwhirl
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Tera Type: Ground
 
 Seaking
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_ELITE_FOUR_LORELEI_2 ===
 Name: LORELEI
@@ -15219,6 +15254,7 @@ Mugshot: Yellow
 Pidgeot
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Flying
 - Aerial Ace
 - Feather Dance
 - Sand Attack
@@ -15279,6 +15315,7 @@ Mugshot: Yellow
 Pidgeot
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Flying
 - Aerial Ace
 - Feather Dance
 - Sand Attack
@@ -15397,7 +15434,7 @@ Mightyena
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
@@ -15405,6 +15442,7 @@ Dynamax Level: 10
 Crobat
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Weezing
 Level: 70
@@ -15419,7 +15457,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Houndoom
+Houndoom @ Houndoominite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15454,7 +15492,7 @@ Crawdaunt
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crobat
+Gyarados @ Gyaradosite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15475,14 +15513,14 @@ Milotic
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Sharpedo
+Sharpedo @ Sharpedonite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Dynamax Level: 10
 
 Tentacruel
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 Pelipper
 Level: 70
@@ -15494,16 +15532,20 @@ Class: Team Rocket Frlg
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Raticate
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Muk
+Muk @ Poisonium Z
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Sludge Wave
+- Poison Jab
+- Sludge Bomb
 
 Crobat
 Level: 70
@@ -15520,16 +15562,20 @@ Class: Team Rocket Frlg
 Pic: Rocket Grunt F Frlg
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Persian
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Arbok
+Arbok @ Poisonium Z
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Dig
+- Crunch
+- Sludge Bomb
 
 Honchkrow
 Level: 70
@@ -15572,6 +15618,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Volcarona
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 === TRAINER_COLOSSEUM_ARCHIE ===
 Name: ARCHIE
@@ -15605,6 +15652,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Gyarados
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 === TRAINER_COLOSSEUM_BRENDAN ===
 Name: BRENDAN
@@ -15630,6 +15678,11 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Flygon
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Flying
+- Aerial Ace
+- Dragon Pulse
+- Earthquake
+- Fire Blast
 
 Milotic
 Level: 70
@@ -15638,6 +15691,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Metagross
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 
 === TRAINER_COLOSSEUM_MAY ===
 Name: MAY
@@ -15663,6 +15717,11 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Breloom
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Poison
+- Seed Bomb
+- Poison Jab
+- Dig
+- Force Palm
 
 Walrein
 Level: 70
@@ -15671,3 +15730,5 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Salamence
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
+
