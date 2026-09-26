@@ -52,18 +52,18 @@ Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale::
 Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale::
 	.string "My POKéMON's ashes are stored in\n"
 	.string "POKéMON TOWER.\p"
-	.string "You can have this TM.\n"
+	.string "You can have this plate.\n"
 	.string "I don't need it anymore…$"
 
 Route12_NorthEntrance_2F_Text_ReceivedTM27FromLittleGirl::
-	.string "{PLAYER} received TM27\n"
+	.string "{PLAYER} received PLATE\n"
 	.string "from the little girl.$"
 
 Route12_NorthEntrance_2F_Text_ExplainTM27::
-	.string "TM27 is a move called RETURN…\p"
-	.string "If you treat your POKéMON good,\n"
-	.string "it will return your love by working\l"
-	.string "its hardest in battle.$"
+	.string "This plate is the famous Icicle Plate…\p"
+	.string "Boost ice type moves,\n"
+	.string "the legend of Arceus is true\l"
+	.string "its very powerful in battle.$"
 
 Route12_NorthEntrance_2F_Text_DontHaveRoomForThis::
 	.string "You don't have room for this.$"

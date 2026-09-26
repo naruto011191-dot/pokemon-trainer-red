@@ -217,6 +217,9 @@ const u16 gTrainerPalette_MagmaAdmin[] = INCGFX_U16("graphics/trainers/front_pic
 const u32 gTrainerFrontPic_Wally[] = INCGFX_U32("graphics/trainers/front_pics/wally.png", ".4bpp.smol");
 const u16 gTrainerPalette_Wally[] = INCGFX_U16("graphics/trainers/palettes/wally.pal", ".gbapal");
 
+const u32 gTrainerFrontPic_Janine[] = INCGFX_U32("janine_import/gba_formatted_janine_battle_sprite_by_sacredgbc123_dfqqaew.png", ".4bpp.smol");
+const u16 gTrainerPalette_Janine[] = INCGFX_U16("janine_import/gba_formatted_janine_battle_sprite_by_sacredgbc123_dfqqaew.png", ".gbapal");
+
 const u32 gTrainerFrontPic_Brendan[] = INCGFX_U32("graphics/trainers/front_pics/brendan.png", ".4bpp.smol");
 const u16 gTrainerPalette_Brendan[] = INCGFX_U16("graphics/trainers/palettes/brendan.pal", ".gbapal");
 
@@ -1225,5 +1228,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_JANINE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Janine, gTrainerPalette_Janine),
     },
 };

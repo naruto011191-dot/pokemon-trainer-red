@@ -55,6 +55,66 @@ static const u8 sText_NovaIntro[] = _("NOVA: Defend your title!$");
 static const u8 sText_NovaDefeat[] = _("NOVA: Defend your title!$");
 static const u8 sText_NovaFarewell[] = _("NOVA: Defend your title!$");
 
+
+static const u8 sText_HexManiacIntro[] = _("LEAH: Defend your title!$");
+static const u8 sText_HexManiacDefeat[] = _("LEAH: Defend your title!$");
+static const u8 sText_HexManiacFarewell[] = _("LEAH: Defend your title!$");
+
+static const u8 sText_NinjaBoyIntro[] = _("YASU: Defend your title!$");
+static const u8 sText_NinjaBoyDefeat[] = _("YASU: Defend your title!$");
+static const u8 sText_NinjaBoyFarewell[] = _("YASU: Defend your title!$");
+
+static const u8 sText_DragonTamerIntro[] = _("NICOLAS: Defend your title!$");
+static const u8 sText_DragonTamerDefeat[] = _("NICOLAS: Defend your title!$");
+static const u8 sText_DragonTamerFarewell[] = _("NICOLAS: Defend your title!$");
+
+static const u8 sText_TriathleteIntro[] = _("DYLAN: Defend your title!$");
+static const u8 sText_TriathleteDefeat[] = _("DYLAN: Defend your title!$");
+static const u8 sText_TriathleteFarewell[] = _("DYLAN: Defend your title!$");
+
+static const u8 sText_AnabelIntro[] = _("ANABEL: Defend your title!$");
+static const u8 sText_AnabelDefeat[] = _("ANABEL: Defend your title!$");
+static const u8 sText_AnabelFarewell[] = _("ANABEL: Defend your title!$");
+
+static const u8 sText_TuckerIntro[] = _("TUCKER: Defend your title!$");
+static const u8 sText_TuckerDefeat[] = _("TUCKER: Defend your title!$");
+static const u8 sText_TuckerFarewell[] = _("TUCKER: Defend your title!$");
+
+static const u8 sText_SpenserIntro[] = _("SPENSER: Defend your title!$");
+static const u8 sText_SpenserDefeat[] = _("SPENSER: Defend your title!$");
+static const u8 sText_SpenserFarewell[] = _("SPENSER: Defend your title!$");
+
+static const u8 sText_GretaIntro[] = _("GRETA: Defend your title!$");
+static const u8 sText_GretaDefeat[] = _("GRETA: Defend your title!$");
+static const u8 sText_GretaFarewell[] = _("GRETA: Defend your title!$");
+
+static const u8 sText_NolandIntro[] = _("NOLAND: Defend your title!$");
+static const u8 sText_NolandDefeat[] = _("NOLAND: Defend your title!$");
+static const u8 sText_NolandFarewell[] = _("NOLAND: Defend your title!$");
+
+static const u8 sText_LucyIntro[] = _("LUCY: Defend your title!$");
+static const u8 sText_LucyDefeat[] = _("LUCY: Defend your title!$");
+static const u8 sText_LucyFarewell[] = _("LUCY: Defend your title!$");
+
+static const u8 sText_BrandonIntro[] = _("BRANDON: Defend your title!$");
+static const u8 sText_BrandonDefeat[] = _("BRANDON: Defend your title!$");
+static const u8 sText_BrandonFarewell[] = _("BRANDON: Defend your title!$");
+
+static const u8 sText_StevenIntro[] = _("STEVEN: Defend your title!$");
+static const u8 sText_StevenDefeat[] = _("STEVEN: Defend your title!$");
+static const u8 sText_StevenFarewell[] = _("STEVEN: Defend your title!$");
+
+static const u8 sText_WallaceIntro[] = _("WALLACE: Defend your title!$");
+static const u8 sText_WallaceDefeat[] = _("WALLACE: Defend your title!$");
+static const u8 sText_WallaceFarewell[] = _("WALLACE: Defend your title!$");
+
+static const u8 sText_NormanIntro[] = _("NORMAN: Defend your title!$");
+static const u8 sText_NormanDefeat[] = _("NORMAN: Defend your title!$");
+static const u8 sText_NormanFarewell[] = _("NORMAN: Defend your title!$");
+
+static const u8 sText_BrawlyIntro[] = _("BRAWLY: Defend your title!$");
+static const u8 sText_BrawlyDefeat[] = _("BRAWLY: Defend your title!$");
+static const u8 sText_BrawlyFarewell[] = _("BRAWLY: Defend your title!$");
 static const struct TitleDefenseChallenger sTitleDefenseNormalChallengers[] =
 {
     { TRAINER_TITLE_DEFENSE_ADRIAN, OBJ_EVENT_GFX_COOLTRAINER_M, sText_AdrianIntro, sText_AdrianDefeat, sText_AdrianFarewell },
@@ -65,6 +125,18 @@ static const struct TitleDefenseChallenger sTitleDefenseNormalChallengers[] =
     { TRAINER_TITLE_DEFENSE_ARTHUR, OBJ_EVENT_GFX_GENTLEMAN_FRLG, sText_ArthurIntro, sText_ArthurDefeat, sText_ArthurFarewell },
     { TRAINER_TITLE_DEFENSE_MAYA, OBJ_EVENT_GFX_CRUSH_GIRL, sText_MayaIntro, sText_MayaDefeat, sText_MayaFarewell },
     { TRAINER_TITLE_DEFENSE_IRIS, OBJ_EVENT_GFX_COOLTRAINER_F, sText_IrisIntro, sText_IrisDefeat, sText_IrisFarewell },
+
+    { TRAINER_TITLE_DEFENSE_HEX_MANIAC, OBJ_EVENT_GFX_HEX_MANIAC, sText_HexManiacIntro, sText_HexManiacDefeat, sText_HexManiacFarewell },
+    { TRAINER_TITLE_DEFENSE_NINJA_BOY, OBJ_EVENT_GFX_NINJA_BOY, sText_NinjaBoyIntro, sText_NinjaBoyDefeat, sText_NinjaBoyFarewell },
+    { TRAINER_TITLE_DEFENSE_DRAGON_TAMER, OBJ_EVENT_GFX_MAN_3, sText_DragonTamerIntro, sText_DragonTamerDefeat, sText_DragonTamerFarewell },
+    { TRAINER_TITLE_DEFENSE_TRIATHLETE, OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M, sText_TriathleteIntro, sText_TriathleteDefeat, sText_TriathleteFarewell },
+    { TRAINER_TITLE_DEFENSE_ANABEL, OBJ_EVENT_GFX_ANABEL, sText_AnabelIntro, sText_AnabelDefeat, sText_AnabelFarewell },
+    { TRAINER_TITLE_DEFENSE_TUCKER, OBJ_EVENT_GFX_TUCKER, sText_TuckerIntro, sText_TuckerDefeat, sText_TuckerFarewell },
+    { TRAINER_TITLE_DEFENSE_SPENSER, OBJ_EVENT_GFX_SPENSER, sText_SpenserIntro, sText_SpenserDefeat, sText_SpenserFarewell },
+    { TRAINER_TITLE_DEFENSE_GRETA, OBJ_EVENT_GFX_GRETA, sText_GretaIntro, sText_GretaDefeat, sText_GretaFarewell },
+    { TRAINER_TITLE_DEFENSE_NOLAND, OBJ_EVENT_GFX_NOLAND, sText_NolandIntro, sText_NolandDefeat, sText_NolandFarewell },
+    { TRAINER_TITLE_DEFENSE_LUCY, OBJ_EVENT_GFX_LUCY, sText_LucyIntro, sText_LucyDefeat, sText_LucyFarewell },
+    { TRAINER_TITLE_DEFENSE_BRANDON, OBJ_EVENT_GFX_BRANDON, sText_BrandonIntro, sText_BrandonDefeat, sText_BrandonFarewell },
 };
 
 static const struct TitleDefenseChallenger sTitleDefenseHardChallengers[] =
@@ -73,6 +145,11 @@ static const struct TitleDefenseChallenger sTitleDefenseHardChallengers[] =
     { TRAINER_TITLE_DEFENSE_SELENE, OBJ_EVENT_GFX_COOLTRAINER_F, sText_SeleneIntro, sText_SeleneDefeat, sText_SeleneFarewell },
     { TRAINER_TITLE_DEFENSE_CASSIAN, OBJ_EVENT_GFX_PSYCHIC_M, sText_CassianIntro, sText_CassianDefeat, sText_CassianFarewell },
     { TRAINER_TITLE_DEFENSE_NOVA, OBJ_EVENT_GFX_SCIENTIST, sText_NovaIntro, sText_NovaDefeat, sText_NovaFarewell },
+
+    { TRAINER_TITLE_DEFENSE_STEVEN, OBJ_EVENT_GFX_STEVEN, sText_StevenIntro, sText_StevenDefeat, sText_StevenFarewell },
+    { TRAINER_TITLE_DEFENSE_WALLACE, OBJ_EVENT_GFX_WALLACE, sText_WallaceIntro, sText_WallaceDefeat, sText_WallaceFarewell },
+    { TRAINER_TITLE_DEFENSE_NORMAN, OBJ_EVENT_GFX_NORMAN, sText_NormanIntro, sText_NormanDefeat, sText_NormanFarewell },
+    { TRAINER_TITLE_DEFENSE_BRAWLY, OBJ_EVENT_GFX_BRAWLY, sText_BrawlyIntro, sText_BrawlyDefeat, sText_BrawlyFarewell },
 };
 
 static const struct TitleDefenseChallenger *GetChallengerByPoolIndex(u32 index)

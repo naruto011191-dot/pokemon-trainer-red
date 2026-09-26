@@ -11428,6 +11428,10 @@ Level: 49
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Dynamax Level: 10
 
+Pupitar
+Level: 49
+IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
 === TRAINER_CAMPER_RICKY_2 ===
 Name: RICKY
 Class: Camper Frlg
@@ -12446,20 +12450,26 @@ Class: Biker Frlg
 Pic: Biker Frlg
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Weezing
 Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Weezing
-Level: 48
+Weezing @ Poisonium Z
+Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 Weezing
 Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+
+Garbodor
+Level: 50
+Gigantamax: Yes
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_CUE_BALL_CAMRON_2 ===
 Name: CAMRON
@@ -12467,7 +12477,7 @@ Class: Cue Ball Frlg
 Pic: Cue Ball Frlg
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Primeape
@@ -12476,6 +12486,15 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 Machoke
 Level: 49
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+
+Annihilape
+Level: 51
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
+
+Machamp @ Fightinium Z
+Level: 51
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 === TRAINER_BIKER_JAXON_2 ===
@@ -12488,12 +12507,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 49
+Level: 52
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 Muk
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_CUE_BALL_ISAIAH_2 ===
 Name: ISAIAH
@@ -12505,12 +12525,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Machoke
-Level: 49
+Level: 50
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 Machamp
-Level: 49
+Level: 53
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_CUE_BALL_COREY_2 ===
 Name: COREY
@@ -12522,12 +12543,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape
-Level: 49
+Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Tera Type: Ghost
 
 Machamp
-Level: 49
+Level: 51
+Gigantamax: Yes
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_BIRD_KEEPER_JACOB_2 ===
 Name: JACOB
@@ -12535,11 +12559,11 @@ Class: Bird Keeper Frlg
 Pic: Bird Keeper Frlg
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Fearow
-Level: 28
+Fearow @ Flyinium Z
+Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
 Spearow
@@ -12547,8 +12571,9 @@ Level: 28
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
 Fearow
-Level: 28
+Level: 30
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+Dynamax Level: 10
 
 Spearow
 Level: 28
@@ -12560,23 +12585,25 @@ Class: Bird Keeper Frlg
 Pic: Bird Keeper Frlg
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Fearow
+Level: 49
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+
+Corviknight
+Level: 47
+Gigantamax: Yes
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
+
+Bombirdier
 Level: 47
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Fearow
-Level: 47
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
-
-Fearow
-Level: 47
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
-
-Fearow
-Level: 47
+Fearow @ Flyinium Z
+Level: 50
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 === TRAINER_SWIMMER_FEMALE_ALICE_2 ===
@@ -12585,14 +12612,14 @@ Class: Swimmer F Frlg
 Pic: Swimmer F Frlg
 Gender: Male
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Seaking
-Level: 49
+Kingdra
+Level: 51
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Seaking
+Seaking @ Waterium Z
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
@@ -12606,20 +12633,22 @@ Double Battle: No
 AI: Check Bad Move
 
 Seadra
+Level: 50
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+
+Kingdra
 Level: 52
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
+
+Seaking @ Waterium Z
+Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
 Seadra
-Level: 52
+Level: 56
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
-
-Seadra
-Level: 52
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
-
-Seadra
-Level: 52
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Tera Type: Dragon
 
 === TRAINER_PICNICKER_MISSY_2 ===
 Name: MISSY
@@ -12627,14 +12656,15 @@ Class: Picnicker Frlg
 Pic: Picnicker Frlg
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Seaking
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
-Seaking
+Seaking @ Waterium Z
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
@@ -12644,14 +12674,15 @@ Class: Picnicker Frlg
 Pic: Picnicker Frlg
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Seaking
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Dynamax Level: 10
 
-Seaking
+Seaking @ Waterium Z
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -12676,7 +12707,7 @@ Poliwrath
 Level: 45
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Gyarados
+Gyarados @ Waterium Z
 Level: 42
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -12687,6 +12718,7 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Gyarados
 Level: 47
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Dynamax Level: 10
 
 === TRAINER_SWIMMER_MALE_JACK_2 ===
 Name: JACK
@@ -12697,13 +12729,14 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Starmie
+Starmie @ Waterium Z
 Level: 50
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 Seaking
 Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dynamax Level: 10
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_2 ===
 Name: LIL & IAN
@@ -12731,11 +12764,11 @@ Music: Swimmer
 Double Battle: Yes
 AI: Check Bad Move
 
-Seadra
+Seadra @ Waterium Z
 Level: 55
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-Starmie
+Starmie @ Starminite
 Level: 55
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
@@ -15087,6 +15120,1161 @@ Ability: Sturdy
 - Volt Switch
 - Thunder Wave
 
+=== TRAINER_TITLE_DEFENSE_HEX_MANIAC ===
+Name: LEAH
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mismagius @ Leftovers
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Levitate
+- Shadow Ball
+- Mystical Fire
+- Power Gem
+- Nasty Plot
+
+Chandelure @ Choice Scarf
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Flash Fire
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Psychic
+
+Spiritomb @ Leftovers
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+EVs: 252 HP / 252 SpD / 6 Def
+Ability: Pressure
+- Sucker Punch
+- Will-O-Wisp
+- Pain Split
+- Foul Play
+
+Hatterene @ Leftovers
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 Def
+Ability: Magic Bounce
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+Banette @ Banettite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Frisk
+- Shadow Claw
+- Sucker Punch
+- Knock Off
+- Will-O-Wisp
+
+Gengar
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Cursed Body
+Dynamax Level: 10
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Thunderbolt
+
+=== TRAINER_TITLE_DEFENSE_NINJA_BOY ===
+Name: YASU
+Class: Ninja Boy
+Pic: Ninja Boy
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Ninjask @ Focus Sash
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Speed Boost
+- X-Scissor
+- Acrobatics
+- Swords Dance
+- Protect
+
+Accelgor @ Life Orb
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Unburden
+- Bug Buzz
+- Sludge Bomb
+- Focus Blast
+- Energy Ball
+
+Crobat @ Black Sludge
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Shiftry @ Life Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Chlorophyll
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Swords Dance
+
+Greninja @ Waterium Z
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Protean
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Extrasensory
+
+Toxtricity
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Punk Rock
+Dynamax Level: 10
+- Overdrive
+- Sludge Bomb
+- Boomburst
+- Volt Switch
+
+=== TRAINER_TITLE_DEFENSE_DRAGON_TAMER ===
+Name: NICOLAS
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Flygon @ Life Orb
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Levitate
+- Earthquake
+- Dragon Claw
+- Stone Edge
+- U-turn
+
+Kingdra @ Scope Lens
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sniper
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Focus Energy
+
+Haxorus @ Lum Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Mold Breaker
+- Dragon Claw
+- Earthquake
+- Poison Jab
+- Dragon Dance
+
+Goodra @ Assault Vest
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 SpD
+Ability: Sap Sipper
+- Dragon Pulse
+- Flamethrower
+- Thunderbolt
+- Sludge Bomb
+
+Salamence @ Salamencite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Double-Edge
+- Dragon Claw
+- Earthquake
+- Dragon Dance
+
+Duraludon
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Stalwart
+Dynamax Level: 10
+- Draco Meteor
+- Flash Cannon
+- Thunderbolt
+- Dark Pulse
+
+=== TRAINER_TITLE_DEFENSE_TRIATHLETE ===
+Name: DYLAN
+Class: Triathlete
+Pic: Running Triathlete M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Dodrio @ Choice Band
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Early Bird
+- Brave Bird
+- Double-Edge
+- Knock Off
+- Quick Attack
+
+Floatzel @ Life Orb
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Swift Swim
+- Liquidation
+- Ice Punch
+- Crunch
+- Aqua Jet
+
+Cyclizar @ Leftovers
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Regenerator
+- Dragon Claw
+- Rapid Spin
+- U-turn
+- Knock Off
+
+Hawlucha @ Sitrus Berry
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Unburden
+- Close Combat
+- Acrobatics
+- Stone Edge
+- Swords Dance
+
+Manectric @ Manectite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Lightning Rod
+- Thunderbolt
+- Volt Switch
+- Flamethrower
+- Snarl
+
+Machamp
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Guts
+Dynamax Level: 10
+- Close Combat
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
+=== TRAINER_TITLE_DEFENSE_ANABEL ===
+Name: ANABEL
+Class: Salon Maiden
+Pic: Salon Maiden Anabel
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Espeon @ Leftovers
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Bounce
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Calm Mind
+
+Snorlax @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+EVs: 252 HP / 252 SpD / 6 Atk
+Ability: Thick Fat
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Metagross @ Assault Vest
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Manectric @ Life Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Lightning Rod
+- Thunderbolt
+- Volt Switch
+- Flamethrower
+- Snarl
+
+Alakazam @ Alakazite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Magic Guard
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Energy Ball
+
+Lapras
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 SpD
+Ability: Water Absorb
+Dynamax Level: 10
+- Hydro Pump
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+=== TRAINER_TITLE_DEFENSE_TUCKER ===
+Name: TUCKER
+Class: Dome Ace
+Pic: Dome Ace Tucker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Salamence @ Life Orb
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Dragon Claw
+- Dual Wingbeat
+- Earthquake
+- Dragon Dance
+
+Metagross @ Assault Vest
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Milotic @ Leftovers
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Marvel Scale
+- Scald
+- Ice Beam
+- Recover
+- Toxic
+
+Electivire @ Expert Belt
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Motor Drive
+- Wild Charge
+- Ice Punch
+- Earthquake
+- Cross Chop
+
+Swampert @ Swampertite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Torrent
+- Waterfall
+- Earthquake
+- Ice Punch
+- Power-Up Punch
+
+Charizard
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Blaze
+Dynamax Level: 10
+- Flamethrower
+- Air Slash
+- Solar Beam
+- Focus Blast
+
+=== TRAINER_TITLE_DEFENSE_SPENSER ===
+Name: SPENSER
+Class: Palace Maven
+Pic: Palace Maven Spenser
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Slaking @ Leftovers
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Truant
+- Body Slam
+- Earthquake
+- Shadow Claw
+- Slack Off
+
+Milotic @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Marvel Scale
+- Scald
+- Ice Beam
+- Recover
+- Toxic
+
+Arcanine @ Sitrus Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Crunch
+
+Slowking @ Leftovers
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+EVs: 252 HP / 252 SpD / 6 SpA
+Ability: Regenerator
+- Psychic
+- Surf
+- Flamethrower
+- Slack Off
+
+Venusaur @ Venusaurite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 Def
+Ability: Overgrow
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Synthesis
+
+Corviknight
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+EVs: 252 HP / 252 SpD / 6 Atk
+Ability: Mirror Armor
+Dynamax Level: 10
+- Brave Bird
+- Iron Head
+- Body Press
+- Roost
+
+=== TRAINER_TITLE_DEFENSE_GRETA ===
+Name: GRETA
+Class: Arena Tycoon
+Pic: Arena Tycoon Greta
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Heracross @ Flame Orb
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Guts
+- Close Combat
+- Megahorn
+- Knock Off
+- Facade
+
+Hawlucha @ Sitrus Berry
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Unburden
+- Close Combat
+- Acrobatics
+- Stone Edge
+- Swords Dance
+
+Mienshao @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Regenerator
+- High Jump Kick
+- Knock Off
+- U-turn
+- Poison Jab
+
+Lucario @ Expert Belt
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+- Crunch
+
+Medicham @ Medichamite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Pure Power
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Machamp
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Guts
+Dynamax Level: 10
+- Close Combat
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
+=== TRAINER_TITLE_DEFENSE_NOLAND ===
+Name: NOLAND
+Class: Factory Head
+Pic: Factory Head Noland
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Porygon-Z @ Life Orb
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Adaptability
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
+
+Rotom-Wash @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Levitate
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Thunderbolt
+
+Excadrill @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Mold Breaker
+- Earthquake
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Dragonite @ Lum Berry
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Multiscale
+- Dragon Claw
+- Earthquake
+- Extreme Speed
+- Dragon Dance
+
+Scizor @ Scizorite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 SpD
+Ability: Technician
+- Bullet Punch
+- U-turn
+- Knock Off
+- Swords Dance
+
+Orbeetle
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Frisk
+Dynamax Level: 10
+- Psychic
+- Bug Buzz
+- Energy Ball
+- Shadow Ball
+
+=== TRAINER_TITLE_DEFENSE_LUCY ===
+Name: LUCY
+Class: Pike Queen
+Pic: Pike Queen Lucy
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Seviper @ Life Orb
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Shed Skin
+- Poison Jab
+- Crunch
+- Earthquake
+- Sucker Punch
+
+Milotic @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Marvel Scale
+- Scald
+- Ice Beam
+- Recover
+- Toxic
+
+Serperior @ Leftovers
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Contrary
+- Leaf Storm
+- Dragon Pulse
+- Giga Drain
+- Glare
+
+Salazzle @ Black Sludge
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Corrosion
+- Sludge Wave
+- Flamethrower
+- Dragon Pulse
+- Toxic
+
+Steelix @ Steelixite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Sturdy
+- Heavy Slam
+- Earthquake
+- Stone Edge
+- Crunch
+
+Sandaconda
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Shed Skin
+Dynamax Level: 10
+- Earthquake
+- Stone Edge
+- Body Press
+- Coil
+
+=== TRAINER_TITLE_DEFENSE_BRANDON ===
+Name: BRANDON
+Class: Pyramid King
+Pic: Pyramid King Brandon
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Claydol @ Leftovers
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 SpD
+Ability: Levitate
+- Earth Power
+- Psychic
+- Ice Beam
+- Rapid Spin
+
+Cradily @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+EVs: 252 HP / 252 SpD / 6 Def
+Ability: Storm Drain
+- Giga Drain
+- Rock Slide
+- Recover
+- Toxic
+
+Armaldo @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Battle Armor
+- X-Scissor
+- Stone Edge
+- Earthquake
+- Aqua Jet
+
+Krookodile @ Choice Scarf
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Moxie
+- Earthquake
+- Knock Off
+- Stone Edge
+- Crunch
+
+Aerodactyl @ Aerodactylite
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Pressure
+- Stone Edge
+- Dual Wingbeat
+- Earthquake
+- Ice Fang
+
+Copperajah
+Level: 79
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Sheer Force
+Dynamax Level: 10
+- Heavy Slam
+- Earthquake
+- Power Whip
+- Rock Slide
+
+=== TRAINER_TITLE_DEFENSE_STEVEN ===
+Name: STEVEN
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Skarmory @ Leftovers
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+EVs: 252 HP / 252 Def / 6 SpD
+Ability: Sturdy
+- Brave Bird
+- Iron Head
+- Roost
+- Spikes
+
+Cradily @ Leftovers
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+EVs: 252 HP / 252 SpD / 6 Def
+Ability: Storm Drain
+- Giga Drain
+- Rock Slide
+- Recover
+- Toxic
+
+Armaldo @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 Spe
+Ability: Battle Armor
+- Stone Edge
+- X-Scissor
+- Earthquake
+- Aqua Jet
+
+Aggron @ Assault Vest
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Rock Head
+- Head Smash
+- Heavy Slam
+- Earthquake
+- Ice Punch
+
+Metagross @ Metagrossite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Duraludon
+Level: 82
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Stalwart
+Dynamax Level: 10
+- Flash Cannon
+- Draco Meteor
+- Thunderbolt
+- Dark Pulse
+
+=== TRAINER_TITLE_DEFENSE_WALLACE ===
+Name: WALLACE
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Milotic @ Leftovers
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Marvel Scale
+- Scald
+- Ice Beam
+- Recover
+- Toxic
+
+Ludicolo @ Life Orb
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Swift Swim
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Focus Blast
+
+Tentacruel @ Black Sludge
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Liquid Ooze
+- Sludge Wave
+- Scald
+- Ice Beam
+- Rapid Spin
+
+Kingdra @ Scope Lens
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Sniper
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Focus Energy
+
+Gyarados @ Gyaradosite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Waterfall
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Inteleon
+Level: 82
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Torrent
+Dynamax Level: 10
+- Snipe Shot
+- Ice Beam
+- Dark Pulse
+- Air Slash
+
+=== TRAINER_TITLE_DEFENSE_NORMAN ===
+Name: NORMAN
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Slaking @ Life Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 Spe
+Ability: Truant
+- Double-Edge
+- Earthquake
+- Knock Off
+- Slack Off
+
+Staraptor @ Choice Band
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+- Brave Bird
+- Double-Edge
+- Close Combat
+- U-turn
+
+Porygon-Z @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Adaptability
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
+
+Ursaluna @ Flame Orb
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Guts
+- Facade
+- Earthquake
+- Crunch
+- Fire Punch
+
+Lopunny @ Lopunnite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Limber
+- Return
+- Close Combat
+- Ice Punch
+- Fake Out
+
+Snorlax
+Level: 82
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Thick Fat
+Dynamax Level: 10
+- Body Slam
+- Crunch
+- Earthquake
+- Heavy Slam
+
+=== TRAINER_TITLE_DEFENSE_BRAWLY ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Breloom @ Toxic Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Poison Heal
+- Drain Punch
+- Seed Bomb
+- Mach Punch
+- Spore
+
+Hawlucha @ Sitrus Berry
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Unburden
+- Close Combat
+- Acrobatics
+- Stone Edge
+- Swords Dance
+
+Lucario @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Inner Focus
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+- Crunch
+
+Kommo-o @ Leftovers
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Bulletproof
+- Close Combat
+- Dragon Claw
+- Poison Jab
+- Dragon Dance
+
+Gallade @ Galladite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Steadfast
+- Close Combat
+- Psycho Cut
+- Knock Off
+- Swords Dance
+
+Machamp
+Level: 82
+Gigantamax: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 HP / 252 Atk / 6 SpD
+Ability: Guts
+Dynamax Level: 10
+- Close Combat
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
 === TRAINER_GIOVANNI_ISLE_CLEAR ===
 Name: GIOVANNI
 Class: Boss Frlg
@@ -15108,16 +16296,16 @@ Ability: Technician
 - Play Rough
 - U-turn
 
-Krookodile @ Leftovers
+Mewtwo @ Leftovers
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 EVs: 252 Atk / 252 Spe / 6 HP
 Ability: Intimidate
-- Earthquake
-- Crunch
-- Stone Edge
-- Knock Off
+- Hurricane
+- Psychic
+- Aura Sphere
+- Psyshock
 
 Nidoqueen @ Black Sludge
 Level: 70
@@ -15136,6 +16324,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 EVs: 252 Atk / 252 HP / 6 SpD
 Ability: Solid Rock
+Dynamax Level: 10
 - Earthquake
 - Stone Edge
 - Megahorn
@@ -15152,7 +16341,7 @@ Ability: Sheer Force
 - Ice Beam
 - Flamethrower
 
-Kangaskhan @ Sitrus Berry
+Kangaskhan @ Kangaskhanite
 Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
@@ -15163,8 +16352,6 @@ Dynamax Level: 10
 - Double-Edge
 - Earthquake
 - Crunch
-
-
 
 === TRAINER_RAINBOW_MAGMA ===
 Name: GRUNT
@@ -15199,7 +16386,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 - Ice Fang
 - Protect
-
 
 === TRAINER_BLUE_VIRIDIAN_SQUIRTLE ===
 Name: BLUE
@@ -15443,7 +16629,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 === TRAINER_COLOSSEUM_MAGMA_M ===
-Name: GRUNT
+Name: TABITHA
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -15469,8 +16655,16 @@ Weezing
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Ho-Oh
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Entei
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_MAGMA_F ===
-Name: GRUNT
+Name: COURTNEY
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -15495,8 +16689,16 @@ Magcargo
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Regirock
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Registeel
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_AQUA_M ===
-Name: GRUNT
+Name: MATT
 Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
@@ -15521,8 +16723,16 @@ Walrein
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Regieleki
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Regice
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_AQUA_F ===
-Name: GRUNT
+Name: SHELLY
 Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
@@ -15547,8 +16757,16 @@ Pelipper
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Lugia
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Suicune
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_ROCKET_M ===
-Name: GRUNT
+Name: ADMIN
 Class: Team Rocket Frlg
 Pic: Rocket Grunt M Frlg
 Gender: Male
@@ -15556,7 +16774,7 @@ Music: Aqua
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Raticate
+Skarmory @ Skarmorite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -15577,8 +16795,16 @@ Weezing
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Zapdos
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Raikou
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_ROCKET_F ===
-Name: GRUNT
+Name: ADMIN
 Class: Team Rocket Frlg
 Pic: Rocket Grunt F Frlg
 Gender: Female
@@ -15607,6 +16833,14 @@ Drapion
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Articuno
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Moltres
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 === TRAINER_COLOSSEUM_MAXIE ===
 Name: MAXIE
 Class: Team Magma
@@ -15620,16 +16854,16 @@ Mightyena
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crobat
-Level: 70
+Groudon
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Camerupt @ Cameruptite 
-Level: 70
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Houndoom
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Excadrill
@@ -15637,7 +16871,7 @@ Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Volcarona
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
 
@@ -15659,19 +16893,19 @@ Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Sharpedo @ Sharpedonite
-Level: 70
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Walrein
-Level: 70
+Kyogre
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Kingdra
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gyarados
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
 
@@ -15685,19 +16919,19 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Sceptile @ Sceptilite
-Level: 70
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Swellow
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Aggron
-Level: 70
+Latios
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Flygon
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Tera Type: Flying
 - Aerial Ace
@@ -15706,11 +16940,11 @@ Tera Type: Flying
 - Fire Blast
 
 Milotic
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Metagross
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
 
@@ -15724,15 +16958,15 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Blaziken @ Blazikenite
-Level: 70
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Altaria
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Breloom
@@ -15744,12 +16978,164 @@ Tera Type: Poison
 - Dig
 - Force Palm
 
-Walrein
-Level: 70
+Latias
+Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Salamence
-Level: 70
+Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
 
+=== TRAINER_COLOSSEUM_WALLY ===
+Name: WALLY
+Class: Pkmn Trainer 2
+Pic: Wally
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Gallade @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Sharpness
+- Sacred Sword
+- Psycho Cut
+- Night Slash
+- Leaf Blade
+
+Gardevoir @ Gardevoirite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Trace
+- Psychic
+- Moonblast
+- Mystical Fire
+- Calm Mind
+
+Roserade @ Black Sludge
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Natural Cure
+- Sludge Bomb
+- Energy Ball
+- Shadow Ball
+- Toxic Spikes
+
+Magnezone @ Leftovers
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 Def
+Ability: Sturdy
+Dynamax Level: 10
+- Thunderbolt
+- Flash Cannon
+- Body Press
+- Thunder Wave
+
+Altaria @ Heavy-Duty Boots
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Natural Cure
+- Dragon Claw
+- Dual Wingbeat
+- Earthquake
+- Dragon Dance
+
+Jirachi @ Leftovers
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Serene Grace
+- Iron Head
+- Zen Headbutt
+- Fire Punch
+- U-turn
+
+=== TRAINER_COLOSSEUM_JANINE ===
+Name: JANINE
+Class: Leader
+Pic: Janine
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Black Sludge
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Infiltrator
+Dynamax Level: 10
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Weezing @ Leftovers
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpD
+Ability: Levitate
+- Sludge Bomb
+- Will-O-Wisp
+- Flamethrower
+- Pain Split
+
+Ariados @ Focus Sash
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Insomnia
+- Poison Jab
+- Leech Life
+- Sucker Punch
+- Sticky Web
+
+Toxicroak @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Dry Skin
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Swords Dance
+
+Venusaur @ Venusaurite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 Def
+Ability: Overgrow
+- Sludge Bomb
+- Giga Drain
+- Earth Power
+- Synthesis
+
+Pecharunt @ Leftovers
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+EVs: 252 HP / 252 Def / 6 SpA
+Ability: Poison Puppeteer
+Tera Type: Ghost
+- Malignant Chain
+- Shadow Ball
+- Recover
+- Parting Shot

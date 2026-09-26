@@ -662,7 +662,24 @@
 #define TRAINER_COLOSSEUM_ARCHIE                    650
 #define TRAINER_COLOSSEUM_BRENDAN                   651
 #define TRAINER_COLOSSEUM_MAY                       652
-#define TRAINERS_COUNT_FRLG                         653
-#define MAX_TRAINERS_COUNT_FRLG                  768
+#define TRAINER_TITLE_DEFENSE_HEX_MANIAC            653
+#define TRAINER_TITLE_DEFENSE_NINJA_BOY             654
+#define TRAINER_TITLE_DEFENSE_DRAGON_TAMER          655
+#define TRAINER_TITLE_DEFENSE_TRIATHLETE            656
+#define TRAINER_TITLE_DEFENSE_ANABEL                657
+#define TRAINER_TITLE_DEFENSE_TUCKER                658
+#define TRAINER_TITLE_DEFENSE_SPENSER               659
+#define TRAINER_TITLE_DEFENSE_GRETA                 660
+#define TRAINER_TITLE_DEFENSE_NOLAND                661
+#define TRAINER_TITLE_DEFENSE_LUCY                  662
+#define TRAINER_TITLE_DEFENSE_BRANDON               663
+#define TRAINER_TITLE_DEFENSE_STEVEN                664
+#define TRAINER_TITLE_DEFENSE_WALLACE               665
+#define TRAINER_TITLE_DEFENSE_NORMAN                666
+#define TRAINER_TITLE_DEFENSE_BRAWLY                667
+#define TRAINER_COLOSSEUM_WALLY                     668
+#define TRAINER_COLOSSEUM_JANINE                    669
+#define TRAINERS_COUNT_FRLG                         670
+#define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H
