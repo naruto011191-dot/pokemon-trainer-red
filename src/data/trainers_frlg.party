@@ -17139,3 +17139,81 @@ Tera Type: Ghost
 - Shadow Ball
 - Recover
 - Parting Shot
+
+=== TRAINER_COLOSSEUM_ETHAN ===
+Name: ETHAN
+Class: Pkmn Trainer 2
+Pic: Ethan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Typhlosion @ Charcoal
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Blaze
+Dynamax Level: 10
+- Eruption
+- Flamethrower
+- Focus Blast
+- Scorching Sands
+
+Noctowl @ Leftovers
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+EVs: 252 HP / 252 SpD / 6 SpA
+Ability: Tinted Lens
+- Air Slash
+- Psychic
+- Roost
+- Hypnosis
+
+Gyarados @ Lum Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+EVs: 252 Atk / 252 Spe / 6 HP
+Ability: Intimidate
+Shiny: Yes
+- Waterfall
+- Earthquake
+- Ice Fang
+- Dragon Dance
+
+Celebi @ Leftovers
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+EVs: 252 SpA / 252 Spe / 6 HP
+Ability: Natural Cure
+Tera Type: Psychic
+- Psychic
+- Giga Drain
+- Earth Power
+- Recover
+
+Ampharos @ Ampharosite
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+EVs: 252 HP / 252 SpA / 6 SpD
+Ability: Static
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Volt Switch
+
+Scizor @ Life Orb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+EVs: 252 Atk / 252 HP / 6 SpD
+Ability: Technician
+- Bullet Punch
+- X-Scissor
+- Close Combat
+- Swords Dance

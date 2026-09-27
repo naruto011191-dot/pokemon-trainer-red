@@ -679,7 +679,8 @@
 #define TRAINER_TITLE_DEFENSE_BRAWLY                667
 #define TRAINER_COLOSSEUM_WALLY                     668
 #define TRAINER_COLOSSEUM_JANINE                    669
-#define TRAINERS_COUNT_FRLG                         670
+#define TRAINER_COLOSSEUM_ETHAN                     670
+#define TRAINERS_COUNT_FRLG                         671
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

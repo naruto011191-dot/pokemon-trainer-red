@@ -29,6 +29,7 @@ static const struct ColosseumChallenger sColosseumChallengers[] =
     { TRAINER_COLOSSEUM_MAY,      OBJ_EVENT_GFX_RIVAL_MAY_NORMAL },
     { TRAINER_COLOSSEUM_WALLY,    OBJ_EVENT_GFX_WALLY },
     { TRAINER_COLOSSEUM_JANINE,   OBJ_EVENT_GFX_LASS_FRLG },
+    { TRAINER_COLOSSEUM_ETHAN,    OBJ_EVENT_GFX_ETHAN },
 };
 
 static const struct ColosseumChallenger *GetCurrentChallenger(void)
