@@ -704,6 +704,8 @@ static const struct DebugMenuOption sChampionEmblemMenu[] =
 {
     { COMPOUND_STRING("Choose trainer from map"), ChampionEmblem_ChooseFromMap },
     { COMPOUND_STRING("Trainer 1: {STR_VAR_1}"), ChampionEmblem_ChooseFromMap },
+    { COMPOUND_STRING("Heal Party"), DebugAction_Party_HealParty },
+    { COMPOUND_STRING("Recharge VS Seeker"), DebugAction_Trainers_RechargeVsSeeker },
     { COMPOUND_STRING("Try Battle"), ChampionEmblem_TryBattle },
     { COMPOUND_STRING("Cancel"), ChampionEmblem_Cancel },
     { NULL }
