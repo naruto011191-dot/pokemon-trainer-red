@@ -66,6 +66,7 @@
 #include "constants/item_effects.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
+#include "constants/map_groups.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/regions.h"
@@ -77,6 +78,151 @@
 extern u16 gSpecialVar_ItemId;
 
 #define FRIENDSHIP_EVO_THRESHOLD ((P_FRIENDSHIP_EVO_THRESHOLD >= GEN_8) ? 160 : 220)
+
+static const u16 sGalarEvolutionMaps[] =
+{
+    MAP_MT_EMBER_RUBY_PATH_B4F,
+    MAP_MT_EMBER_EXTERIOR,
+    MAP_MT_EMBER_SUMMIT_PATH_1F,
+    MAP_MT_EMBER_SUMMIT_PATH_2F,
+    MAP_MT_EMBER_SUMMIT_PATH_3F,
+    MAP_MT_EMBER_SUMMIT,
+    MAP_MT_EMBER_RUBY_PATH_B5F,
+    MAP_MT_EMBER_RUBY_PATH_1F,
+    MAP_MT_EMBER_RUBY_PATH_B1F,
+    MAP_MT_EMBER_RUBY_PATH_B2F,
+    MAP_MT_EMBER_RUBY_PATH_B3F,
+    MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS,
+    MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS,
+    MAP_FIVE_ISLAND_ROCKET_WAREHOUSE,
+    MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM1,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM2,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM3,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM4,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM5,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM6,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM7,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM8,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM9,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM10,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM11,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM12,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM13,
+    MAP_FIVE_ISLAND_LOST_CAVE_ROOM14,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER,
+    MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY,
+    MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA,
+    MAP_ONE_ISLAND,
+    MAP_FIVE_ISLAND,
+    MAP_SEVEN_ISLAND,
+    MAP_ONE_ISLAND_KINDLE_ROAD,
+    MAP_ONE_ISLAND_TREASURE_BEACH,
+    MAP_FIVE_ISLAND_RESORT_GORGEOUS,
+    MAP_FIVE_ISLAND_WATER_LABYRINTH,
+    MAP_FIVE_ISLAND_MEADOW,
+    MAP_FIVE_ISLAND_MEMORIAL_PILLAR,
+    MAP_SEVEN_ISLAND_TRAINER_TOWER,
+    MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE,
+    MAP_SEVEN_ISLAND_SEVAULT_CANYON,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS,
+    MAP_SEVEN_ISLAND_HOUSE_ROOM1,
+    MAP_SEVEN_ISLAND_HOUSE_ROOM2,
+    MAP_SEVEN_ISLAND_MART,
+    MAP_SEVEN_ISLAND_POKEMON_CENTER_1F,
+    MAP_SEVEN_ISLAND_POKEMON_CENTER_2F,
+    MAP_SEVEN_ISLAND_HARBOR,
+    MAP_ONE_ISLAND_POKEMON_CENTER_1F,
+    MAP_ONE_ISLAND_POKEMON_CENTER_2F,
+    MAP_ONE_ISLAND_HOUSE1,
+    MAP_ONE_ISLAND_HOUSE2,
+    MAP_ONE_ISLAND_HARBOR,
+    MAP_FIVE_ISLAND_POKEMON_CENTER_1F,
+    MAP_FIVE_ISLAND_POKEMON_CENTER_2F,
+    MAP_FIVE_ISLAND_HARBOR,
+    MAP_FIVE_ISLAND_HOUSE1,
+    MAP_FIVE_ISLAND_HOUSE2,
+    MAP_FIVE_ISLAND_RESORT_GORGEOUS_HOUSE,
+    MAP_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE,
+};
+static const u16 sAlolaEvolutionMaps[] =
+{
+    MAP_THREE_ISLAND_BERRY_FOREST,
+    MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE,
+    MAP_FOUR_ISLAND_ICEFALL_CAVE_1F,
+    MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F,
+    MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK,
+    MAP_THREE_ISLAND_DUNSPARCE_TUNNEL,
+    MAP_TWO_ISLAND,
+    MAP_THREE_ISLAND,
+    MAP_FOUR_ISLAND,
+    MAP_TWO_ISLAND_CAPE_BRINK,
+    MAP_THREE_ISLAND_BOND_BRIDGE,
+    MAP_THREE_ISLAND_PORT,
+    MAP_TWO_ISLAND_JOYFUL_GAME_CORNER,
+    MAP_TWO_ISLAND_HOUSE,
+    MAP_TWO_ISLAND_POKEMON_CENTER_1F,
+    MAP_TWO_ISLAND_POKEMON_CENTER_2F,
+    MAP_TWO_ISLAND_HARBOR,
+    MAP_THREE_ISLAND_HOUSE1,
+    MAP_THREE_ISLAND_POKEMON_CENTER_1F,
+    MAP_THREE_ISLAND_POKEMON_CENTER_2F,
+    MAP_THREE_ISLAND_MART,
+    MAP_THREE_ISLAND_HOUSE2,
+    MAP_THREE_ISLAND_HOUSE3,
+    MAP_THREE_ISLAND_HOUSE4,
+    MAP_THREE_ISLAND_HOUSE5,
+    MAP_FOUR_ISLAND_POKEMON_DAY_CARE,
+    MAP_FOUR_ISLAND_POKEMON_CENTER_1F,
+    MAP_FOUR_ISLAND_POKEMON_CENTER_2F,
+    MAP_FOUR_ISLAND_HOUSE1,
+    MAP_FOUR_ISLAND_LORELEIS_HOUSE,
+    MAP_FOUR_ISLAND_HARBOR,
+    MAP_FOUR_ISLAND_HOUSE2,
+    MAP_FOUR_ISLAND_MART,
+    MAP_THREE_ISLAND_HARBOR,
+    MAP_TWO_ISLAND_CAPE_BRINK_HOUSE,
+};
+static bool32 IsCurrentEvolutionMapInList(const u16 *maps, u32 count, u16 currentMap)
+{
+    for (u32 i = 0; i < count; i++)
+    {
+        if (maps[i] == currentMap)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static enum Region GetCurrentEvolutionRegion(void)
+{
+    u16 currentMap = (u16)gSaveBlock1Ptr->location.mapNum
+                   | ((u16)gSaveBlock1Ptr->location.mapGroup << 8);
+
+    // Six Island remains Kanto, except Altering Cave.
+    if (currentMap == MAP_SIX_ISLAND_ALTERING_CAVE)
+        return REGION_HISUI;
+
+    if (IsCurrentEvolutionMapInList(
+            sGalarEvolutionMaps,
+            ARRAY_COUNT(sGalarEvolutionMaps),
+            currentMap))
+        return REGION_GALAR;
+
+    if (IsCurrentEvolutionMapInList(
+            sAlolaEvolutionMaps,
+            ARRAY_COUNT(sAlolaEvolutionMaps),
+            currentMap))
+        return REGION_ALOLA;
+
+    return GetCurrentRegion();
+}
 
 struct SpeciesItem
 {
@@ -4678,11 +4824,11 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             }
             break;
         case IF_REGION:
-            if (GetCurrentRegion() == params[i].arg1)
+            if (GetCurrentEvolutionRegion() == params[i].arg1)
                 currentCondition = TRUE;
             break;
         case IF_NOT_REGION:
-            if (GetCurrentRegion() != params[i].arg1)
+            if (GetCurrentEvolutionRegion() != params[i].arg1)
                 currentCondition = TRUE;
             break;
         case CONDITIONS_END:
