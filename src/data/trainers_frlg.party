@@ -16655,7 +16655,7 @@ Weezing
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Ho-Oh
+Magmortar
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16689,11 +16689,11 @@ Magcargo
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Regirock
+Chandelure
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Registeel
+Heatran
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16723,11 +16723,11 @@ Walrein
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Regieleki
+Floatzel
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Regice
+Raikou
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16757,7 +16757,7 @@ Pelipper
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Lugia
+Lanturn
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16795,11 +16795,11 @@ Weezing
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Zapdos
+Ho-Oh
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Raikou
+Weavile
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16833,11 +16833,11 @@ Drapion
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Articuno
+Lugia
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Moltres
+Zoroark
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
@@ -16857,6 +16857,11 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Groudon
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Drought
+- Solar Beam
+- Precipice Blades
+- Rock Tomb
+- Eruption
 
 Camerupt @ Cameruptite 
 Level: 80
@@ -16899,6 +16904,11 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Kyogre
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Drizzle
+- Water Spout
+- Origin Pulse
+- Thunder
+- Ice Beam
 
 Kingdra
 Level: 75
@@ -16919,16 +16929,31 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Sceptile @ Sceptilite
-Level: 80
+Level: 85
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Overgrow
+- Leaf Storm
+- Dragon Breath
+- X-Scissor
+- Leaf Blade
 
 Swellow
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Guts
+- Giga Impact
+- Air Slash
+- Steel Wing
+- Reversal
 
-Latios
+Latias
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Levitate
+- Dragon Pulse
+- Mist Ball
+- Recover
+- Mystical Fire
 
 Flygon
 Level: 75
@@ -16942,11 +16967,21 @@ Tera Type: Flying
 Milotic
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Cute Charm
+- Scald
+- Ice Beam
+- Alluring Voice
+- Scale Shot
 
 Metagross
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
+Ability: Clear Body
+- Psychic
+- Meteor Mash
+- Hammer Arm
+- Thunder Punch
 
 === TRAINER_COLOSSEUM_MAY ===
 Name: MAY
@@ -16958,16 +16993,31 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Blaziken @ Blazikenite
-Level: 80
+Level: 85
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Speed Boost
+- Blaze Kick
+- Bounce
+- Focus Blast
+- Knock Off
 
 Altaria
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Cloud Nine
+- Dragon Pulse
+- Brave Bird
+- Play Rough
+- Acrobatics
 
 Gardevoir
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Synchronize
+- Psycho Cut
+- Moonblast
+- Life Dew
+- Future Sight
 
 Breloom
 Level: 70
@@ -16978,14 +17028,24 @@ Tera Type: Poison
 - Dig
 - Force Palm
 
-Latias
+Latios
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Levitate
+- Dragon Breath
+- Luster Purge
+- Recover
+- Water Pulse
 
 Salamence
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Dynamax Level: 10
+Ability: Intimidate
+- Fly
+- Flamethrower
+- Outrage
+- Crunch
 
 === TRAINER_COLOSSEUM_WALLY ===
 Name: WALLY
