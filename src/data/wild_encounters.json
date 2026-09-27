@@ -27663,7 +27663,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_BARBOACH"
+                "species": "SPECIES_TIRTOUGA"
               },
               {
                 "min_level": 35,
@@ -27673,7 +27673,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TIRTOUGA"
+                "species": "SPECIES_CORPHISH"
               }
             ]
           },
@@ -28089,7 +28089,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "species": "SPECIES_CORPHISH"
               },
               {
                 "min_level": 35,
