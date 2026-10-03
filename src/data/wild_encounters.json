@@ -16307,12 +16307,12 @@
               {
                 "min_level": 50,
                 "max_level": 60,
-                "species": "SPECIES_GOLDUCK"
+                "species": "SPECIES_TATSUGIRI_CURLY"
               },
               {
                 "min_level": 55,
                 "max_level": 65,
-                "species": "SPECIES_TATSUGIRI_CURLY"
+                "species": "SPECIES_TATSUGIRI_STRETCHY"
               },
               {
                 "min_level": 50,
@@ -16322,7 +16322,7 @@
               {
                 "min_level": 50,
                 "max_level": 60,
-                "species": "SPECIES_TATSUGIRI_STRETCHY"
+                "species": "SPECIES_TATSUGIRI_DROOPY"
               }
             ]
           },
@@ -16332,12 +16332,12 @@
               {
                 "min_level": 40,
                 "max_level": 50,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 50,
                 "max_level": 60,
-                "species": "SPECIES_GRAVELER"
+                "species": "SPECIES_SIZZLIPEDE"
               },
               {
                 "min_level": 55,
@@ -16347,7 +16347,7 @@
               {
                 "min_level": 50,
                 "max_level": 60,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_BELDUM"
               },
               {
                 "min_level": 50,
@@ -16367,7 +16367,7 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "species": "SPECIES_TATSUGIRI_DROOPY"
               },
               {
                 "min_level": 5,
@@ -16387,7 +16387,7 @@
               {
                 "min_level": 15,
                 "max_level": 25,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_TATSUGIRI_STRETCHY"
               },
               {
                 "min_level": 20,
