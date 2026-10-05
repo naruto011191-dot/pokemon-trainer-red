@@ -7406,6 +7406,22 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
         return FALSE;
     case FACILITY_UNION_ROOM:
         return TRUE;
+    case FACILITY_FRONT_CITY_GYM:
+    {
+        u16 gymType = VarGet(VAR_FRONT_CITY_GYM_TYPE);
+
+        if (gymType == TYPE_NONE)
+            return TRUE;
+
+        if (gymType >= NUMBER_OF_MON_TYPES
+            || gymType == TYPE_MYSTERY
+            || gymType == TYPE_STELLAR)
+            return FALSE;
+
+        species = GetMonData(mon, MON_DATA_SPECIES);
+        return gSpeciesInfo[species].types[0] == gymType
+            || gSpeciesInfo[species].types[1] == gymType;
+    }
     default: // Battle Frontier
         species = GetMonData(mon, MON_DATA_SPECIES);
         if (gSpeciesInfo[species].isFrontierBanned)
@@ -7432,7 +7448,9 @@ static u8 CheckBattleEntriesAndGetMessage(void)
     }
 
     facility = VarGet(VAR_FRONTIER_FACILITY);
-    if (facility == FACILITY_UNION_ROOM || facility == FACILITY_MULTI_OR_EREADER)
+    if (facility == FACILITY_UNION_ROOM
+     || facility == FACILITY_MULTI_OR_EREADER
+     || facility == FACILITY_FRONT_CITY_GYM)
         return 0xFF;
 
     maxBattlers = GetMaxBattleEntries();
@@ -7525,6 +7543,8 @@ static u8 GetBattleEntryLevelCap(void)
         return MAX_LEVEL;
     case FACILITY_UNION_ROOM:
         return UNION_ROOM_MAX_LEVEL;
+    case FACILITY_FRONT_CITY_GYM:
+        return MAX_LEVEL;
     default: // Battle Frontier
         if (gSpecialVar_0x8004 == FRONTIER_LVL_50)
             return FRONTIER_MAX_LEVEL_50;

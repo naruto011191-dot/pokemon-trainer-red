@@ -1738,3 +1738,24 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+
+	.include "data/maps/FrontCity_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_Gym_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_Gym_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_House1_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_House1_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_PokemonCenter_1F_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_PokemonCenter_1F_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_Mart_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_Mart_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_PokemonCenter_2F_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_PokemonCenter_2F_Frlg/text.inc"
+
+	.include "data/maps/FrontCity_House2_Frlg/scripts.inc"
+	.include "data/maps/FrontCity_House2_Frlg/text.inc"

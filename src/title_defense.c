@@ -283,3 +283,39 @@ void TitleDefense_IncrementWins(void)
     if (wins != 0xFFFF)
         VarSet(VAR_TITLE_DEFENSE_WINS, wins + 1);
 }
+
+static u32 sFrontCityGymSelectedIndex;
+
+void FrontCityGym_SelectChallenger(void)
+{
+    const struct TitleDefenseChallenger *challenger;
+
+    sFrontCityGymSelectedIndex = RandomUniform(
+        RNG_TITLE_DEFENSE_CHALLENGER,
+        0,
+        ARRAY_COUNT(sTitleDefenseNormalChallengers) - 1
+    );
+
+    challenger =
+        &sTitleDefenseNormalChallengers[sFrontCityGymSelectedIndex];
+
+    VarSet(VAR_OBJ_GFX_ID_0, challenger->objectGfxId);
+}
+
+
+void FrontCityGym_PrepareBattle(void)
+{
+    const struct TitleDefenseChallenger *challenger =
+        &sTitleDefenseNormalChallengers[sFrontCityGymSelectedIndex];
+
+    InitTrainerBattleParameter();
+
+    TRAINER_BATTLE_PARAM.mode =
+        TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT;
+
+    TRAINER_BATTLE_PARAM.playMusicA = TRUE;
+    TRAINER_BATTLE_PARAM.opponentA = challenger->trainerId;
+    TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+    TRAINER_BATTLE_PARAM.defeatTextA =
+        (u8 *)challenger->defeatText;
+}

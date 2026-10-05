@@ -1,4 +1,7 @@
 #include "global.h"
+#include "constants/vars.h"
+#include "constants/species.h"
+#include "constants/map_groups.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -1861,10 +1864,41 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
     }
 }
 
+static u8 FrontCityGym_GetFullBattleLevel(void)
+{
+    u32 i;
+    u8 highestLevel = 1;
+
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_FRONT_CITY_GYM_FRLG)
+        || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_FRONT_CITY_GYM_FRLG)
+        || VarGet(VAR_TEMP_0) != 3)
+        return 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u8 level;
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
+            || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+
+        level = GetMonData(mon, MON_DATA_LEVEL);
+        if (level > highestLevel)
+            highestLevel = level;
+    }
+
+    return highestLevel;
+}
+
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 halfTeam, u32 battleTypeFlags)
 {
     u32 personalityValue;
     u8 monsCount;
+    u8 frontCityGymLevel = 0;
+
+    if (party == &gParties[B_TRAINER_OPPONENT_A][0])
+        frontCityGymLevel = FrontCityGym_GetFullBattleLevel();
     if (battleTypeFlags & BATTLE_TYPE_TRAINER && !(battleTypeFlags & (BATTLE_TYPE_FRONTIER
                                                                         | BATTLE_TYPE_EREADER_TRAINER
                                                                         | BATTLE_TYPE_TRAINER_HILL)))
@@ -1915,7 +1949,9 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 otId.method = OT_ID_PRESET;
                 otId.value = HIHALF(personalityValue) ^ LOHALF(personalityValue);
             }
-            CreateMon(&party[i], partyData[monIndex].species, partyData[monIndex].lvl, personalityValue, otId);
+            CreateMon(&party[i], partyData[monIndex].species,
+                frontCityGymLevel != 0 ? frontCityGymLevel : partyData[monIndex].lvl,
+                personalityValue, otId);
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
             CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);

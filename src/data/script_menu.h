@@ -905,6 +905,57 @@ static const struct MenuAction sMultichoiceList_SeagallopVermilion[] = {
     {gText_Exit}
 };
 
+static const struct MenuAction sMultichoiceList_FrontCity[] = {
+    {gText_SeviiIslands},
+    {gText_NavelRock},
+    {gText_BirthIsland},
+    {COMPOUND_STRING("FRONT CITY")},
+    {gText_Exit}
+};
+
+static const struct MenuAction sMultichoiceList_FrontCityGym[] =
+{
+    {COMPOUND_STRING("THREE TEAM")},
+    {COMPOUND_STRING("FOUR TEAM")},
+    {COMPOUND_STRING("FULL BATTLE")},
+    {gText_Exit},
+};
+
+
+static const struct MenuAction sMultichoiceList_FrontCityGymType1[] =
+{
+    {COMPOUND_STRING("MIXED")},
+    {COMPOUND_STRING("NORMAL")},
+    {COMPOUND_STRING("FIGHTING")},
+    {COMPOUND_STRING("FLYING")},
+    {COMPOUND_STRING("POISON")},
+    {COMPOUND_STRING("GROUND")},
+    {COMPOUND_STRING("NEXT")},
+};
+
+static const struct MenuAction sMultichoiceList_FrontCityGymType2[] =
+{
+    {COMPOUND_STRING("ROCK")},
+    {COMPOUND_STRING("BUG")},
+    {COMPOUND_STRING("GHOST")},
+    {COMPOUND_STRING("STEEL")},
+    {COMPOUND_STRING("FIRE")},
+    {COMPOUND_STRING("WATER")},
+    {COMPOUND_STRING("NEXT")},
+};
+
+static const struct MenuAction sMultichoiceList_FrontCityGymType3[] =
+{
+    {COMPOUND_STRING("GRASS")},
+    {COMPOUND_STRING("ELECTRIC")},
+    {COMPOUND_STRING("PSYCHIC")},
+    {COMPOUND_STRING("ICE")},
+    {COMPOUND_STRING("DRAGON")},
+    {COMPOUND_STRING("DARK")},
+    {COMPOUND_STRING("FAIRY")},
+    {gText_Exit},
+};
+
 const u8 sText_NoThanks[] = _("NO THANKS");
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
@@ -1440,6 +1491,11 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_PPP_ULTRA_MIND]                            = MULTICHOICE(sMultichoiceList_PppUltraMind),
     [MULTI_PPP_ULTRA_FLEX]                            = MULTICHOICE(sMultichoiceList_PppUltraFlex),
     [MULTI_PPP_ULTRA_SMILE]                           = MULTICHOICE(sMultichoiceList_PppUltraSmile),
+    [MULTI_FRONT_CITY]                                = MULTICHOICE(sMultichoiceList_FrontCity),
+    [MULTI_FRONT_CITY_GYM]                            = MULTICHOICE(sMultichoiceList_FrontCityGym),
+    [MULTI_FRONT_CITY_GYM_TYPE_1]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType1),
+    [MULTI_FRONT_CITY_GYM_TYPE_2]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType2),
+    [MULTI_FRONT_CITY_GYM_TYPE_3]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType3),
 };
 
 const u8 *const gStdStrings[] =

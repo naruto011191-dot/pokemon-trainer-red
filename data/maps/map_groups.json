@@ -918,7 +918,8 @@
     "SevenIsland_TrainerTower_Frlg",
     "SevenIsland_SevaultCanyon_Entrance_Frlg",
     "SevenIsland_SevaultCanyon_Frlg",
-    "SevenIsland_TanobyRuins_Frlg"
+    "SevenIsland_TanobyRuins_Frlg",
+    "FrontCity_Frlg"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -972,7 +973,12 @@
     "VermilionCity_House2_Frlg",
     "VermilionCity_Mart_Frlg",
     "VermilionCity_Gym_Frlg",
-    "VermilionCity_House3_Frlg"
+    "VermilionCity_House3_Frlg",
+    "FrontCity_PokemonCenter_1F_Frlg",
+    "FrontCity_Mart_Frlg",
+    "FrontCity_Gym_Frlg",
+    "FrontCity_House2_Frlg",
+    "FrontCity_House1_Frlg"
   ],
   "gMapGroup_IndoorCeladon_Frlg": [
     "CeladonCity_DepartmentStore_1F_Frlg",
@@ -1143,7 +1149,8 @@
     "SixIsland_PokemonCenter_2F_Frlg",
     "SixIsland_Harbor_Frlg",
     "SixIsland_House_Frlg",
-    "SixIsland_Mart_Frlg"
+    "SixIsland_Mart_Frlg",
+    "FrontCity_PokemonCenter_2F_Frlg"
   ],
   "gMapGroup_IndoorThreeIslandRoute_Frlg": [
     "ThreeIsland_Harbor_Frlg"

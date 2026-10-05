@@ -79,11 +79,33 @@ VermilionCity_EventScript_CheckHasAuroraTicket::
 
 VermilionCity_EventScript_CheckSeagallopPresent::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, VermilionCity_EventScript_NormalSeagallop
+	goto_if_ge VAR_TIME_CAPSULE_STATE, 1, VermilionCity_EventScript_ChooseFrontCity
+
+VermilionCity_EventScript_NormalSeagallop::
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
 	msgbox VermilionCity_Text_TheShipSetSail
 	release
 	end
+
+VermilionCity_EventScript_ChooseFrontCity::
+	message VermilionCity_Text_BoardSeagallopFerry
+	waitmessage
+	multichoice 13, 4, MULTI_FRONT_CITY, FALSE
+	switch VAR_RESULT
+	case 0, EventScript_SeviiDestinationsPage1
+	case 1, EventScript_SailToNavelRock
+	case 2, EventScript_SailToBirthIsland
+	case 3, VermilionCity_EventScript_SailToFrontCity
+	case 4, EventScript_CancelSail
+	case 127, EventScript_CancelSail
+	end
+
+VermilionCity_EventScript_SailToFrontCity::
+    setvar VAR_0x8006, SEAGALLOP_FRONT_CITY
+    goto EventScript_SailToDest
+    end
 
 VermilionCity_EventScript_ChooseSeagallopDestRainbowPass::
 	call VermilionCity_EventScript_CheckHasMysticTicket

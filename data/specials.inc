@@ -654,3 +654,5 @@ def_special TitleDefense_ShowFarewell
 def_special TitleDefense_IncrementWins
 def_special Colosseum_SelectChallenger
 def_special Colosseum_PrepareBattle
+def_special FrontCityGym_SelectChallenger
+def_special FrontCityGym_PrepareBattle

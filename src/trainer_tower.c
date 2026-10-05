@@ -964,26 +964,31 @@ static void BuildEnemyParty(void)
     {
     case CHALLENGE_TYPE_SINGLE:
     default:
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < PARTY_SIZE; i++)
         {
-            monIdx = sSingleBattleChallengeMonIdxs[floorIdx][i];
+            monIdx = i;
             CURR_FLOOR.trainers[trainerIdx].mons[monIdx].level = level;
             CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][i], &CURR_FLOOR.trainers[trainerIdx].mons[monIdx]);
         }
         break;
     case CHALLENGE_TYPE_DOUBLE:
-        monIdx = sDoubleBattleChallengeMonIdxs[floorIdx][0];
-        CURR_FLOOR.trainers[0].mons[monIdx].level = level;
-        CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][0], &CURR_FLOOR.trainers[0].mons[monIdx]);
-
-        monIdx = sDoubleBattleChallengeMonIdxs[floorIdx][1];
-        CURR_FLOOR.trainers[1].mons[monIdx].level = level;
-        CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][1], &CURR_FLOOR.trainers[1].mons[monIdx]);
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            trainerIdx = i % 2;
+            monIdx = (sDoubleBattleChallengeMonIdxs[floorIdx][trainerIdx]
+                      + i / 2) % PARTY_SIZE;
+            CURR_FLOOR.trainers[trainerIdx].mons[monIdx].level = level;
+            CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][i], &CURR_FLOOR.trainers[trainerIdx].mons[monIdx]);
+        }
         break;
     case CHALLENGE_TYPE_KNOCKOUT:
-        monIdx = sKnockoutChallengeMonIdxs[floorIdx][trainerIdx];
-        CURR_FLOOR.trainers[trainerIdx].mons[monIdx].level = level;
-        CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][0], &CURR_FLOOR.trainers[trainerIdx].mons[monIdx]);
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            monIdx = (sKnockoutChallengeMonIdxs[floorIdx][trainerIdx]
+                      + i) % PARTY_SIZE;
+            CURR_FLOOR.trainers[trainerIdx].mons[monIdx].level = level;
+            CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][i], &CURR_FLOOR.trainers[trainerIdx].mons[monIdx]);
+        }
         break;
     }
 }
