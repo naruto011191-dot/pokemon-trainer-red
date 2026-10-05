@@ -13,6 +13,8 @@
 #include "strings.h"
 #include "string_util.h"
 #include "trainer_tower.h"
+#include "pokemon.h"
+#include "constants/species.h"
 #include "util.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
@@ -353,6 +355,45 @@ static const u8 sKnockoutChallengeMonIdxs[MAX_TRAINER_TOWER_FLOORS][3] = {
 extern const struct EReaderTrainerTowerSetSubstruct gTrainerTowerLocalHeader;
 extern const struct TrainerTowerFloor *const gTrainerTowerFloors[][MAX_TRAINER_TOWER_FLOORS];
 
+
+// GYM BATTLE: alternate Single roster; saveblock layout unchanged.
+#define GYM_TOWER_RECORD_ID 254
+#define IS_GYM_TOWER (gSaveBlock1Ptr->towerChallengeId == CHALLENGE_TYPE_SINGLE && gSaveBlock1Ptr->trainerTower[CHALLENGE_TYPE_SINGLE].unk9 == GYM_TOWER_RECORD_ID)
+
+struct GymTowerLeader
+{
+    u8 name[11];
+    u16 gfx;
+    u16 pic;
+    u16 species[PARTY_SIZE];
+};
+
+static const struct GymTowerLeader sGymTowerLeaders[] =
+{
+    {_("BROCK"), OBJ_EVENT_GFX_BROCK, TRAINER_PIC_LEADER_BROCK_FRLG, {SPECIES_GOLEM, SPECIES_RELICANTH, SPECIES_OMASTAR, SPECIES_KABUTOPS, SPECIES_RAMPARDOS, SPECIES_ONIX}},
+    {_("MISTY"), OBJ_EVENT_GFX_MISTY, TRAINER_PIC_LEADER_MISTY_FRLG, {SPECIES_STARMIE, SPECIES_QUAGSIRE, SPECIES_LAPRAS, SPECIES_LANTURN, SPECIES_FLOATZEL, SPECIES_MILOTIC}},
+    {_("LT. SURGE"), OBJ_EVENT_GFX_LT_SURGE, TRAINER_PIC_LEADER_LT_SURGE_FRLG, {SPECIES_RAICHU, SPECIES_MAGNEZONE, SPECIES_ELECTRODE, SPECIES_ELECTABUZZ, SPECIES_MANECTRIC, SPECIES_ELECTIVIRE}},
+    {_("ERIKA"), OBJ_EVENT_GFX_ERIKA, TRAINER_PIC_LEADER_ERIKA_FRLG, {SPECIES_JUMPLUFF, SPECIES_TANGROWTH, SPECIES_ROSERADE, SPECIES_BELLOSSOM, SPECIES_VICTREEBEL, SPECIES_SHIFTRY}},
+    {_("KOGA"), OBJ_EVENT_GFX_KOGA, TRAINER_PIC_LEADER_KOGA_FRLG, {SPECIES_ARIADOS, SPECIES_TOXICROAK, SPECIES_WEEZING, SPECIES_VENOMOTH, SPECIES_DRAPION, SPECIES_CROBAT}},
+    {_("SABRINA"), OBJ_EVENT_GFX_SABRINA, TRAINER_PIC_LEADER_SABRINA_FRLG, {SPECIES_ALAKAZAM, SPECIES_MR_MIME, SPECIES_JYNX, SPECIES_WOBBUFFET, SPECIES_GALLADE, SPECIES_ESPEON}},
+    {_("BLAINE"), OBJ_EVENT_GFX_BLAINE, TRAINER_PIC_LEADER_BLAINE_FRLG, {SPECIES_MAGCARGO, SPECIES_MAGMORTAR, SPECIES_HOUNDOOM, SPECIES_RAPIDASH, SPECIES_CAMERUPT, SPECIES_TORKOAL}},
+    {_("BLU"), OBJ_EVENT_GFX_BLUE, TRAINER_PIC_CHAMPION_RIVAL_FRLG, {SPECIES_EXEGGUTOR, SPECIES_MACHAMP, SPECIES_ARCANINE, SPECIES_RHYPERIOR, SPECIES_TYRANITAR, SPECIES_PIDGEOT}},
+};
+
+static s32 GetGymTowerOpponentIndex(void)
+{
+    s32 i;
+    if (!IS_GYM_TOWER || sTrainerTowerOpponent == NULL)
+        return -1;
+    for (i = 0; i < ARRAY_COUNT(sGymTowerLeaders); i++)
+    {
+        if (StringCompare(sTrainerTowerOpponent->name,
+                          sGymTowerLeaders[i].name) == 0)
+            return i;
+    }
+    return -1;
+}
+
 void CallTrainerTowerFunc(void)
 {
     SetUpTrainerTowerDataStruct();
@@ -362,6 +403,8 @@ void CallTrainerTowerFunc(void)
 
 u8 GetTrainerTowerOpponentClass(void)
 {
+    if (GetGymTowerOpponentIndex() >= 0)
+        return TRAINER_CLASS_LEADER_FRLG;
     return gFacilityClassToTrainerClass[sTrainerTowerOpponent->facilityClass];
 }
 
@@ -372,6 +415,9 @@ void GetTrainerTowerOpponentName(u8 *dest)
 
 u8 GetTrainerTowerTrainerFrontSpriteId(void)
 {
+    s32 gymIdx = GetGymTowerOpponentIndex();
+    if (gymIdx >= 0)
+        return sGymTowerLeaders[gymIdx].pic;
     return gFacilityClassToPicIndex[sTrainerTowerOpponent->facilityClass];
 }
 
@@ -456,6 +502,17 @@ static void SetUpTrainerTowerDataStruct(void)
             *(sTrainerTowerState->data.floors + i) = *(floors_p[i]); // manual pointer arithmetic needed to match
         }
         sTrainerTowerState->data.checksum = CalcByteArraySum((void *)sTrainerTowerState->data.floors, sizeof(sTrainerTowerState->data.floors));
+
+        if (IS_GYM_TOWER)
+        {
+            sTrainerTowerState->data.id = GYM_TOWER_RECORD_ID;
+            for (i = 0; i < MAX_TRAINER_TOWER_FLOORS; i++)
+            {
+                sTrainerTowerState->data.floors[i].challengeType = CHALLENGE_TYPE_SINGLE;
+                StringCopy(sTrainerTowerState->data.floors[i].trainers[0].name,
+                           sGymTowerLeaders[i].name);
+            }
+        }
         ValidateOrResetCurTrainerTowerRecord();
     // }
 }
@@ -484,6 +541,13 @@ static void SetTrainerTowerNPCGraphics(void)
 {
     s32 i, j;
     u16 trainerGfx1, trainerGfx2, facilityClass;
+    if (IS_GYM_TOWER && sTrainerTowerState->floorIdx < ARRAY_COUNT(sGymTowerLeaders))
+    {
+        VarSet(VAR_OBJ_GFX_ID_1,
+               sGymTowerLeaders[sTrainerTowerState->floorIdx].gfx);
+        return;
+    }
+
     switch (CURR_FLOOR.challengeType)
     {
     case CHALLENGE_TYPE_SINGLE:
@@ -701,7 +765,11 @@ static void StartTrainerTowerChallenge(void)
 #if FREE_TRAINER_TOWER == FALSE && IS_FRLG
     gSaveBlock1Ptr->towerChallengeId = gSpecialVar_0x8005;
     if (gSaveBlock1Ptr->towerChallengeId >= NUM_TOWER_CHALLENGE_TYPES)
-        gSaveBlock1Ptr->towerChallengeId = 0;
+        gSaveBlock1Ptr->towerChallengeId = CHALLENGE_TYPE_SINGLE;
+
+    // Menu choice 4 is Gym; it uses Single maps and the existing save slot.
+    sTrainerTowerState->data.id = (gSpecialVar_0x8005 == 4)
+        ? GYM_TOWER_RECORD_ID : gTrainerTowerLocalHeader.id;
     ValidateOrResetCurTrainerTowerRecord();
     TRAINER_TOWER.validated = TRUE;
     TRAINER_TOWER.floorsCleared = 0;
@@ -959,6 +1027,22 @@ static void BuildEnemyParty(void)
     u8 monIdx;
 
     ZeroEnemyPartyMons();
+    if (IS_GYM_TOWER && sTrainerTowerState->floorIdx < ARRAY_COUNT(sGymTowerLeaders))
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            CreateMon(&gParties[B_TRAINER_OPPONENT_A][i],
+                      sGymTowerLeaders[sTrainerTowerState->floorIdx].species[i],
+                      level, 0, (struct OriginalTrainerId){0});
+            CalculateMonStats(&gParties[B_TRAINER_OPPONENT_A][i]);
+            {
+                u16 fullHP = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_MAX_HP);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP, &fullHP);
+            }
+        }
+        return;
+    }
+
 
     switch (CURR_FLOOR.challengeType)
     {

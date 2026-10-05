@@ -1236,6 +1236,7 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
     {gText_Double},
     {gText_Knockout},
     {gText_Mixed},
+    {COMPOUND_STRING("GYM BATTLE")},
     {gText_Exit}
 };
 

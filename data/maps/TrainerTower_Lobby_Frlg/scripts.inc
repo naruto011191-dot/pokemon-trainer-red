@@ -174,7 +174,8 @@ TrainerTower_Lobby_EventScript_ChooseChallenge::
 	case 1, TrainerTower_Lobby_EventScript_BeginChallenge
 	case 2, TrainerTower_Lobby_EventScript_BeginChallenge
 	case 3, TrainerTower_Lobby_EventScript_BeginChallenge
-	case 4, TrainerTower_Lobby_EventScript_DeclineChallenge
+	case 4, TrainerTower_Lobby_EventScript_BeginChallenge
+	case 5, TrainerTower_Lobby_EventScript_DeclineChallenge
 	case MULTI_B_PRESSED, TrainerTower_Lobby_EventScript_DeclineChallenge
 	end
 
