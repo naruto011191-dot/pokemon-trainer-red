@@ -292,11 +292,11 @@ static const u16 sPrizeList[] = {
     ITEM_WHITE_HERB,
     ITEM_MENTAL_HERB,
     ITEM_CHOICE_BAND,
-    ITEM_KINGS_ROCK,
+    ITEM_RARE_CANDY,
     ITEM_SCOPE_LENS,
-    ITEM_METAL_COAT,
-    ITEM_DRAGON_SCALE,
-    ITEM_UP_GRADE
+    ITEM_RARE_CANDY,
+    ITEM_RARE_CANDY,
+    ITEM_RARE_CANDY
 };
 
 static const u16 sTrainerTowerEncounterMusic[] = {
