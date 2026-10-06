@@ -56,6 +56,7 @@
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
 #include "fishing.h"
+#include "constants/maps.h"
 
 enum TransitionType
 {
@@ -1562,7 +1563,19 @@ static void CB2_EndTrainerBattle(void)
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge() || FlagGet(B_FLAG_NO_WHITEOUT))
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
+        {
+            // Restore the Front City Gym party before leaving the map.
+            if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FRONT_CITY_GYM_FRLG)
+             && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FRONT_CITY_GYM_FRLG)
+             && VarGet(VAR_TEMP_0) >= 1
+             && VarGet(VAR_TEMP_0) <= 3)
+            {
+                LoadPlayerParty();
+                VarSet(VAR_TEMP_0, 0);
+            }
+
             SetMainCallback2(CB2_WhiteOut);
+        }
     }
     else
     {
