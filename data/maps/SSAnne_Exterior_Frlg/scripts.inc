@@ -5,8 +5,13 @@ SSAnne_Exterior_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_Exterior_OnLoad::
+    goto_if_unset FLAG_IS_CHAMPION, SSAnne_Exterior_OnLoad_CheckMewTruck
+    clearflag FLAG_HIDE_SS_ANNE
+
+SSAnne_Exterior_OnLoad_CheckMewTruck::
     goto_if_set FLAG_MOVED_MEW_TRUCK, SSAnne_Exterior_OnLoadDone
     setflag FLAG_DEFEATED_MEW_TRUCK
+
 SSAnne_Exterior_OnLoadDone::
     end
 

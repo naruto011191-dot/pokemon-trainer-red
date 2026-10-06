@@ -59,7 +59,7 @@ Route24_EventScript_ItemTM45::
 	end
 
 Route25_EventScript_ItemTM43::
-	finditem ITEM_FIRE_MEMORY
+	finditem ITEM_SPLASH_PLATE
 	end
 
 SSAnne_1F_Room2_EventScript_ItemTM31::
@@ -71,7 +71,7 @@ SSAnne_2F_Room2_EventScript_ItemStardust::
 	end
 
 SSAnne_2F_Room4_EventScript_ItemXAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_ICE_MEMORY
 	end
 
 SSAnne_B1F_Room2_EventScript_ItemTM44::
@@ -103,7 +103,7 @@ RocketHideout_B1F_EventScript_ItemHyperPotion::
 	end
 
 RocketHideout_B2F_EventScript_ItemXSpeed::
-	finditem ITEM_X_SPEED
+	finditem ITEM_DREAD_PLATE
 	end
 
 RocketHideout_B2F_EventScript_ItemMoonStone::
@@ -163,7 +163,7 @@ PokemonTower_6F_EventScript_ItemRareCandy::
 	end
 
 PokemonTower_6F_EventScript_ItemXAccuracy::
-	finditem ITEM_X_ACCURACY
+	finditem ITEM_FIST_PLATE
 	end
 
 Route12_EventScript_ItemTM48::
@@ -343,7 +343,7 @@ VictoryRoad_1F_EventScript_ItemTM02::
 	end
 
 VictoryRoad_2F_EventScript_ItemGuardSpec::
-	finditem ITEM_GUARD_SPEC
+	finditem ITEM_ZAP_PLATE
 	end
 
 VictoryRoad_2F_EventScript_ItemTM07::
@@ -607,7 +607,7 @@ MtEmber_Exterior_EventScript_ItemFireStone::
 	end
 
 MtEmber_Exterior_EventScript_ItemDireHit::
-	finditem ITEM_DIRE_HIT
+	finditem ITEM_TOXIC_PLATE
 	end
 
 FourIsland_IcefallCave_1F_EventScript_ItemUltraBall::
