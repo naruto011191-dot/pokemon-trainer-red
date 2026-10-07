@@ -168,14 +168,6 @@
       "flag": "FLAG_TEMP_13"
     },
     {
-      "type": "clone",
-      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
-      "x": 26,
-      "y": 37,
-      "target_local_id": "LOCALID_ROUTE9_CUT_TREE",
-      "target_map": "MAP_ROUTE9"
-    },
-    {
       "local_id": "LOCALID_CERULEAN_WOMAN",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
@@ -239,7 +231,7 @@
       "local_id": "LOCALID_THREE_BADGE",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
-      "x": 49,
+      "x": 50,
       "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
