@@ -55,12 +55,18 @@ FrontCity_EventScript_HarborSign::
 
 FrontCity_EventScript_BlockGymExit::
         lockall
+        applymovement 2, FrontCity_Movement_OldManFaceDown
+        waitmovement 0
         msgbox FrontCity_Text_GymChallengersWaiting
         closemessage
         applymovement OBJ_EVENT_ID_PLAYER, FrontCity_Movement_PlayerWalkLeft
         waitmovement 0
         releaseall
         end
+
+FrontCity_Movement_OldManFaceDown::
+        face_down
+        step_end
 
 FrontCity_Movement_PlayerWalkLeft::
         walk_left

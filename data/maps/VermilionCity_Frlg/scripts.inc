@@ -559,7 +559,6 @@ VermilionCity_Text_FutureManGoTo2F::
     .string "TIME CAPSULE.$"
 
 VermilionCity_Text_FutureManEndgameWaiting::
-    .string "The TIME CAPSULE is waiting for\n"
-    .string "you upstairs in every POKEMON\n"
-    .string "CENTER.\p"
+    .string "The TIME CAPSULE is waiting\n"
+    .string "at in every POKEMON CENTER.\p"
     .string "Your emblem will guide you.$"

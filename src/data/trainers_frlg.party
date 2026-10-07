@@ -7072,13 +7072,13 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Green
 
-Onix
+Tyrogue
 Level: 51
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Earthquake
-- Rock Tomb
-- Iron Tail
-- Roar
+- Low Sweep
+- Upper Hand
+- Brick Break
+- Rock Slide
 
 Hitmonchan
 Level: 53
@@ -7109,7 +7109,7 @@ Level: 56
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Cross Chop
 - Bulk Up
-- Scary Face
+- Bulldoze
 - Rock Tomb
 
 === TRAINER_ELITE_FOUR_AGATHA ===
@@ -7123,7 +7123,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Pink
 
-Gengar
+Dusclops
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Punch
@@ -7186,17 +7186,17 @@ Dragonair
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Hyper Beam
-- Safeguard
+- Thunder Wave
 - Dragon Rage
 - Outrage
 
 Dragonair
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Safeguard
-- Thunder Wave
-- Outrage
+- Zen Headbutt
+- Protect
+- Flamethrower
+- Dragon Claw
 
 Aerodactyl
 Level: 58
@@ -13827,13 +13827,13 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Green
 
-Steelix
-Level: 65
+Steelix @ Binding Band
+Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
+- Stone Edge
 - Iron Tail
 - Crunch
-- Rock Tomb
+- Sand Tomb
 
 Hitmonchan
 Level: 65
@@ -13851,13 +13851,13 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Rock Slide
 
-Steelix
+Hitmontop
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Iron Tail
-- Crunch
-- Dragon Breath
+- Dig
+- Mega Punch
+- Endeavor
+- Triple Kick
 
 Machamp @ Persim Berry
 Level: 68
@@ -13878,7 +13878,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Pink
 
-Gengar
+Duskull
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
@@ -13937,26 +13937,26 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Thunder Wave
 
-Dragonite
+Salamence
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
-- Earthquake
+- Fly
 - Dragon Claw
 - Flamethrower
 
 Kingdra
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Dragon Dance
-- Surf
+- Hydro Pump
+- Dragon Pulse
+- Scald
 - Ice Beam
 
-Aerodactyl
+Aerodactyl @ Aerodactylite
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+- Giga Impact
 - Ancient Power
 - Aerial Ace
 - Earthquake

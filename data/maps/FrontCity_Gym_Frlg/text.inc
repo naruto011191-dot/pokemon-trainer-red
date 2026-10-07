@@ -1,4 +1,4 @@
 FrontCity_Gym_Text_GymGuy::
-        .string "Yo! CHAMP in making!\p"
-        .string "This GYM is unlike the ones you've\n"
-        .string "challenged before.$"
+        .string "Yo! CHAMP this your GYM!\p"
+        .string "Choose the specialty you preferer\n"
+        .string "and your BADGE.$"
