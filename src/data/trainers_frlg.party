@@ -7045,6 +7045,14 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Amnesia
 - Yawn
 
+Glalie
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Ice Fang
+- Crunch
+- Freeze-Dry
+- Headbutt
+
 Jynx
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
@@ -7072,7 +7080,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Green
 
-Tyrogue
+Hariyama
 Level: 51
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Low Sweep
@@ -7104,11 +7112,19 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Iron Tail
 - Sand Tomb
 
+Medicham
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Fake Out
+- Bulk Up
+- Zen Headbutt
+- Baton Pass
+
 Machamp @ Sitrus Berry
 Level: 56
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Cross Chop
-- Bulk Up
+- Close Combat
 - Bulldoze
 - Rock Tomb
 
@@ -7146,6 +7162,14 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Dream Eater
 - Curse
 - Mean Look
+
+Lampent
+Level: 55
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Lash Out
+- Flame Wheel
+- Confuse Ray
+- Night Shade
 
 Arbok
 Level: 56
@@ -7190,7 +7214,15 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Dragon Rage
 - Outrage
 
-Dragonair
+Flygon
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Beam
+- Dragon Breath
+- Earthquake
+- Fire Blast
+
+Shelgon
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Zen Headbutt
@@ -11056,7 +11088,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
 - Self Destruct
 
-Graveler
+Golem
 Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Earthquake
@@ -13800,6 +13832,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Edge
 - Rock Slide
 
+Froslass
+Level: 63
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Ice Punch
+- Hex
+- Freeze-Dry
+- Zen Headbutt
+
 Jynx
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -13850,6 +13890,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Foresight
 - Earthquake
 - Rock Slide
+
+Hariyama
+Level: 65
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Baton Pass
+- Fake Out
+- Bulk Up
+- Rock Smash
 
 Hitmontop
 Level: 66
@@ -13918,6 +13966,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Sludge Bomb
 
+Chandelure
+Level: 67
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Hex
+- Flamethrower
+- Dark Pulse
+- Poltergeist
+
 === TRAINER_ELITE_FOUR_LANCE_2 ===
 Name: LANCE
 Class: Elite Four Frlg
@@ -13938,12 +13994,20 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 
 Salamence
-Level: 66
+Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 - Fly
 - Dragon Claw
 - Flamethrower
+
+Flygon
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Beam
+- Dragon Breath
+- Earthquake
+- Fire Blast
 
 Kingdra
 Level: 66
