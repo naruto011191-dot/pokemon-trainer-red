@@ -339,16 +339,16 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 31,
-      "y": 18,
+      "x": 26,
+      "y": 22,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FuchsiaCity_EventScript_CitySign"
     },
     {
       "type": "sign",
-      "x": 26,
-      "y": 18,
+      "x": 30,
+      "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FuchsiaCity_EventScript_SafariZoneSign"
