@@ -299,9 +299,9 @@ Text_ReceivedItemFromLittleGirl::
 	.string "from the little girl.$"
 
 CeladonCity_DepartmentStore_Roof_Text_ExplainTM16::
-	.string "TM16 contains LIGHT SCREEN.\p"
-	.string "It's a move that weakens the power\n"
-	.string "of special attacks by your foe.$"
+	.string "Ghost Memory contains move GHOST.\p"
+	.string "It's a move used by Silvally\n"
+	.string "the attack hitting your foe.$"
 
 CeladonCity_DepartmentStore_Roof_Text_YaySodaPopHaveThis::
 	.string "Yay!\p"
@@ -310,9 +310,9 @@ CeladonCity_DepartmentStore_Roof_Text_YaySodaPopHaveThis::
 	.string "You can have this from me!$"
 
 CeladonCity_DepartmentStore_Roof_Text_ExplainTM20::
-	.string "TM20 contains SAFEGUARD.\p"
-	.string "It's a move that prevents status\n"
-	.string "problems among your POKéMON.$"
+	.string "Steel Memory contains move STEEL.\p"
+	.string "It's a move used by Silvally\n"
+	.string "the attack hitting your foe.$"
 
 CeladonCity_DepartmentStore_Roof_Text_YayLemonadeHaveThis::
 	.string "Yay!\p"
@@ -321,9 +321,9 @@ CeladonCity_DepartmentStore_Roof_Text_YayLemonadeHaveThis::
 	.string "You can have this from me!$"
 
 CeladonCity_DepartmentStore_Roof_Text_ExplainTM33::
-	.string "TM33 contains REFLECT.\p"
-	.string "It's a move that weakens the power\n"
-	.string "of physical attacks by your foe.$"
+	.string "Sky Plate a strong powers!\p"
+	.string "It's a move used by Arceus\n"
+	.string "the attack hitting your foe.$"
 
 CeladonCity_DepartmentStore_Roof_Text_DontHaveSpaceForThis::
 	.string "You don't have space for this!$"

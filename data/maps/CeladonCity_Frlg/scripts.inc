@@ -302,10 +302,10 @@ CeladonCity_Text_KeepOutOfTeamRocketsWay::
 
 CeladonCity_Text_ExplainXAccuracyDireHit::
 	.string "TRAINER TIPS\p"
-	.string "X ACCURACY boosts the accuracy of\n"
-	.string "techniques.\p"
-	.string "DIRE HIT jacks up the likelihood\n"
-	.string "of critical hits.\p"
+	.string "ZINC raises Sp.Def stat of\n"
+	.string "one POKEMON.\p"
+	.string "CARBOS jacks up the likelihood\n"
+	.string "of Speed.\p"
 	.string "Get your items at the CELADON\n"
 	.string "DEPT. STORE!$"
 
@@ -327,9 +327,9 @@ CeladonCity_Text_DeptStoreSign::
 
 CeladonCity_Text_GuardSpecProtectsFromStatus::
 	.string "TRAINER TIPS\p"
-	.string "GUARD SPEC. protects POKéMON\n"
-	.string "from status-reduction moves during\l"
-	.string "battle.\p"
+	.string "Change your POKéMON home\n"
+	.string "swap its POKEBALL for a\l"
+	.string "luxury.\p"
 	.string "Get your items at the\n"
 	.string "CELADON DEPT. STORE!$"
 

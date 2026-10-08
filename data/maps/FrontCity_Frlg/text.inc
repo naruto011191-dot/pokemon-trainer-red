@@ -19,11 +19,14 @@ FrontCity_Text_OldMan2::
         .string "haven't you?$"
 
 FrontCity_Text_CitySign::
+        .string "GYM LEADER TIPS\p"
         .string "FRONT CITY\n"
         .string "Where champions face new horizons.$"
 
 FrontCity_Text_GymSign::
-        .string "FRONT CITY POKéMON GYM$"
+        .string "FRONT CITY POKéMON GYM\n"
+        .string "LEADER: {PLAYER}!\l"
+        .string "The Champ of KANTO!$"
 
 FrontCity_Text_HarborSign::
         .string "FRONT CITY HARBOR$"
