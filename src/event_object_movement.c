@@ -2354,18 +2354,37 @@ bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
     if (gSaveBlock2Ptr->optionsMegaFollow)
     {
         enum Species baseSpecies = GetMonData(mon, MON_DATA_SPECIES);
-        enum Species megaSpecies = GetFormChangeTargetSpecies(
+        enum Species formSpecies = GetFormChangeTargetSpecies(
             mon,
             FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM
         );
 
-        // Only change the follower's appearance.
-        // Keep the original form if no compatible Mega Stone exists.
-        if (megaSpecies != SPECIES_NONE
-         && megaSpecies != baseSpecies
-         && SpeciesToGraphicsInfo(megaSpecies, *shiny, *female) != NULL)
+        // If no Mega Evolution is available, check Primal Reversion.
+        if (formSpecies == baseSpecies)
         {
-            *species = megaSpecies;
+            formSpecies = GetFormChangeTargetSpecies(
+                mon,
+                FORM_CHANGE_BATTLE_PRIMAL_REVERSION
+            );
+        }
+
+        // Rayquaza Mega Evolves by knowing Dragon Ascent.
+        if (formSpecies == baseSpecies
+         && baseSpecies == SPECIES_RAYQUAZA)
+        {
+            formSpecies = GetFormChangeTargetSpecies(
+                mon,
+                FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE
+            );
+        }
+
+        // Cosmetic overworld form only.
+        // Do not modify the actual Pokemon in the party.
+        if (formSpecies != SPECIES_NONE
+         && formSpecies != baseSpecies
+         && SpeciesToGraphicsInfo(formSpecies, *shiny, *female) != NULL)
+        {
+            *species = formSpecies;
         }
     }
 
