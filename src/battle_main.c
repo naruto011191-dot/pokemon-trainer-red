@@ -3077,15 +3077,8 @@ static void BattleStartClearSetData(void)
     gBattleWeather = 0;
     gHitMarker = 0;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-    {
-        if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && gSaveBlock2Ptr->optionsBattleSceneOff == TRUE)
-            gHitMarker |= HITMARKER_NO_ANIMATIONS;
-    }
-    else if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)) && GetBattleSceneInRecordedBattle())
-    {
-        gHitMarker |= HITMARKER_NO_ANIMATIONS;
-    }
+    // Battle Scene is permanently ON.
+    // The player can no longer disable battle animations here.
 
     gMultiHitCounter = 0;
     gBattleOutcome = 0;

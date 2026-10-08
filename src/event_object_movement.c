@@ -2346,7 +2346,30 @@ static bool8 GetMonInfo(struct Pokemon *mon, u32 *species, bool32 *shiny, bool32
 // Retrieve graphic information about the following Pokémon, if any
 bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
 {
-    return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    if (!GetMonInfo(mon, species, shiny, female))
+        return FALSE;
+
+    if (gSaveBlock2Ptr->optionsMegaFollow)
+    {
+        enum Species baseSpecies = GetMonData(mon, MON_DATA_SPECIES);
+        enum Species megaSpecies = GetFormChangeTargetSpecies(
+            mon,
+            FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM
+        );
+
+        // Only change the follower's appearance.
+        // Keep the original form if no compatible Mega Stone exists.
+        if (megaSpecies != SPECIES_NONE
+         && megaSpecies != baseSpecies
+         && SpeciesToGraphicsInfo(megaSpecies, *shiny, *female) != NULL)
+        {
+            *species = megaSpecies;
+        }
+    }
+
+    return TRUE;
 }
 
 // Update following Pokémon if any

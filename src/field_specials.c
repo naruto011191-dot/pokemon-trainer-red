@@ -5911,19 +5911,29 @@ static enum Species SampleResortGorgeousMon(void)
 {
     u16 i;
     enum Species species;
+
     for (i = 0; i < 100; i++)
     {
         species = (Random() % (NUM_SPECIES - 1)) + 1;
+
+        // Selphy should only request the principal species shown by the
+        // National Pokédex, not alternate/regional/form species IDs.
+        if (NationalPokedexNumToSpecies(SpeciesToNationalPokedexNum(species)) != species)
+            continue;
+
         if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), 0) == TRUE)
             return species;
     }
-    while (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), 0) != TRUE)
+
+    while (NationalPokedexNumToSpecies(SpeciesToNationalPokedexNum(species)) != species
+        || GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), 0) != TRUE)
     {
         if (species == SPECIES_BULBASAUR)
             species = NUM_SPECIES - 1;
         else
             species--;
     }
+
     return species;
 }
 

@@ -20,8 +20,8 @@ FrontCity_Text_OldMan2::
 
 FrontCity_Text_CitySign::
         .string "GYM LEADER TIPS\p"
-        .string "FRONT CITY\n"
-        .string "Where champions face new horizons.$"
+        .string "Here at FRONT CITY,\n"
+        .string "champions face new horizons.$"
 
 FrontCity_Text_GymSign::
         .string "FRONT CITY POKéMON GYM\n"
@@ -29,4 +29,5 @@ FrontCity_Text_GymSign::
         .string "The Champ of KANTO!$"
 
 FrontCity_Text_HarborSign::
-        .string "FRONT CITY HARBOR$"
+        .string "FRONT CITY\n"
+        .string "A Thriving Small Harbor.$"
