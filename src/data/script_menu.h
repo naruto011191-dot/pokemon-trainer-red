@@ -956,6 +956,18 @@ static const struct MenuAction sMultichoiceList_FrontCityGymType3[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sMultichoiceList_CeladonHyperTrain[] =
+{
+    {COMPOUND_STRING("HP")},
+    {COMPOUND_STRING("ATTACK")},
+    {COMPOUND_STRING("DEFENSE")},
+    {COMPOUND_STRING("SP. ATK")},
+    {COMPOUND_STRING("SP. DEF")},
+    {COMPOUND_STRING("SPEED")},
+    {gText_Exit},
+};
+
+
 const u8 sText_NoThanks[] = _("NO THANKS");
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
@@ -1497,6 +1509,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FRONT_CITY_GYM_TYPE_1]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType1),
     [MULTI_FRONT_CITY_GYM_TYPE_2]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType2),
     [MULTI_FRONT_CITY_GYM_TYPE_3]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType3),
+    [MULTI_CELADON_HYPER_TRAIN]                      = MULTICHOICE(sMultichoiceList_CeladonHyperTrain),
 };
 
 const u8 *const gStdStrings[] =

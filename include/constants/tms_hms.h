@@ -93,7 +93,7 @@
     F(SMART_STRIKE) \
     F(GYRO_BALL) \
     F(DRACO_METEOR) \
-    F(STEALTH_ROCK) \
+    F(RISING_VOLTAGE) \
     F(DARK_PULSE) \
     F(POLLEN_PUFF) \
     F(SOLAR_BLADE) \

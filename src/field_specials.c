@@ -218,7 +218,7 @@ void Special_ChangeFurfrouForm(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
 
         switch (species)
         {
@@ -232,8 +232,8 @@ void Special_ChangeFurfrouForm(void)
         case SPECIES_FURFROU_LA_REINE:
         case SPECIES_FURFROU_KABUKI:
         case SPECIES_FURFROU_PHARAOH:
-            SetMonData(&gPlayerParty[i], MON_DATA_SPECIES, &targetSpecies);
-            CalculateMonStats(&gPlayerParty[i]);
+            SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES, &targetSpecies);
+            CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
             gSpecialVar_Result = TRUE;
             return;
         }
@@ -250,7 +250,7 @@ void Special_HasFurfrou(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
 
         switch (species)
         {
@@ -279,7 +279,7 @@ void Special_HasCosplayPikachu(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
 
         switch (species)
         {
@@ -295,11 +295,38 @@ void Special_HasCosplayPikachu(void)
     }
 }
 
+static u16 GetCosplayPikachuSpecialMove(u16 species)
+{
+    switch (species)
+    {
+    case SPECIES_PIKACHU_ROCK_STAR:
+        return MOVE_METEOR_MASH;
+    case SPECIES_PIKACHU_BELLE:
+        return MOVE_ICICLE_CRASH;
+    case SPECIES_PIKACHU_POP_STAR:
+        return MOVE_DRAINING_KISS;
+    case SPECIES_PIKACHU_PHD:
+        return MOVE_ELECTRIC_TERRAIN;
+    case SPECIES_PIKACHU_LIBRE:
+        return MOVE_FLYING_PRESS;
+    default:
+        return MOVE_NONE;
+    }
+}
+
 void Special_ChangeCosplayPikachuForm(void)
 {
     u32 i;
+    u32 j;
+    u32 oldSlot;
+    u32 newSlot;
     u16 species;
     u16 targetSpecies = gSpecialVar_0x8004;
+    u16 oldMove;
+    u16 newMove;
+    u8 ppBonuses;
+    u8 newBonuses;
+    bool32 alreadyKnowsMove;
 
     gSpecialVar_Result = FALSE;
 
@@ -316,9 +343,13 @@ void Special_ChangeCosplayPikachuForm(void)
         return;
     }
 
+    newMove = GetCosplayPikachuSpecialMove(targetSpecies);
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        species = GetMonData(mon, MON_DATA_SPECIES);
 
         switch (species)
         {
@@ -328,11 +359,120 @@ void Special_ChangeCosplayPikachuForm(void)
         case SPECIES_PIKACHU_POP_STAR:
         case SPECIES_PIKACHU_PHD:
         case SPECIES_PIKACHU_LIBRE:
-            SetMonData(&gPlayerParty[i], MON_DATA_SPECIES, &targetSpecies);
-            CalculateMonStats(&gPlayerParty[i]);
+            break;
+        default:
+            continue;
+        }
+
+        // Stesso costume: nessuna modifica.
+        if (species == targetSpecies)
+        {
             gSpecialVar_Result = TRUE;
             return;
         }
+
+        oldMove = GetCosplayPikachuSpecialMove(species);
+
+        oldSlot = MAX_MON_MOVES;
+        newSlot = MAX_MON_MOVES;
+        alreadyKnowsMove = FALSE;
+
+        // Cerca la mossa del costume precedente e quella nuova.
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            u16 move = GetMonData(mon, MON_DATA_MOVE1 + j);
+
+            if (oldMove != MOVE_NONE && move == oldMove)
+                oldSlot = j;
+
+            if (newMove != MOVE_NONE && move == newMove)
+                alreadyKnowsMove = TRUE;
+        }
+
+        if (targetSpecies == SPECIES_PIKACHU_COSPLAY)
+        {
+            // Ritorno alla forma normale:
+            // elimina SOLO la mossa del costume precedente.
+            if (oldSlot < MAX_MON_MOVES)
+            {
+                ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+                newBonuses = 0;
+
+                // Compatta le mosse mantenendo i PP correnti.
+                for (j = oldSlot; j < MAX_MON_MOVES - 1; j++)
+                {
+                    u16 move = GetMonData(mon, MON_DATA_MOVE1 + j + 1);
+                    u8 pp = GetMonData(mon, MON_DATA_PP1 + j + 1);
+
+                    SetMonData(mon, MON_DATA_MOVE1 + j, &move);
+                    SetMonData(mon, MON_DATA_PP1 + j, &pp);
+                }
+
+                SetMonMoveSlot(mon, MOVE_NONE, MAX_MON_MOVES - 1);
+
+                // Ricostruisce i bonus PP Up nei nuovi slot.
+                for (j = 0; j < MAX_MON_MOVES; j++)
+                {
+                    u32 sourceSlot = j;
+
+                    if (j >= oldSlot)
+                        sourceSlot++;
+
+                    if (sourceSlot < MAX_MON_MOVES)
+                    {
+                        u8 bonus = (ppBonuses >> (sourceSlot * 2)) & 3;
+                        newBonuses |= bonus << (j * 2);
+                    }
+                }
+
+                SetMonData(mon, MON_DATA_PP_BONUSES, &newBonuses);
+            }
+        }
+        else if (!alreadyKnowsMove)
+        {
+            // Se esiste la mossa del vecchio costume,
+            // la sostituisce direttamente nello stesso slot.
+            if (oldSlot < MAX_MON_MOVES)
+            {
+                newSlot = oldSlot;
+            }
+            else if (species == SPECIES_PIKACHU_COSPLAY)
+            {
+                // Prima scelta di un costume dalla forma normale.
+                newSlot = 0;
+            }
+            else
+            {
+                // Vecchia mossa speciale dimenticata:
+                // cerca uno slot libero senza cancellare altre mosse.
+                for (j = 0; j < MAX_MON_MOVES; j++)
+                {
+                    if (GetMonData(mon, MON_DATA_MOVE1 + j) == MOVE_NONE)
+                    {
+                        newSlot = j;
+                        break;
+                    }
+                }
+            }
+
+            if (newSlot < MAX_MON_MOVES)
+            {
+                // La nuova mossa parte senza PP Up.
+                ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+                ppBonuses &= ~(3 << (newSlot * 2));
+                SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
+
+                SetMonMoveSlot(mon, newMove, newSlot);
+            }
+        }
+        // Mossa nuova già conosciuta:
+        // non elimina né duplica alcuna mossa.
+
+        SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
+        CalculateMonStats(mon);
+
+        gSpecialVar_Result = TRUE;
+        return;
     }
 }
 

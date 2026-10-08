@@ -25,8 +25,170 @@ CeladonCity_EventScript_OldMan2::
 	end
 
 CeladonCity_EventScript_SoftboiledTutor::
-	goto EventScript_SoftboiledTutor
-	end
+        lock
+        faceplayer
+        msgbox CeladonCity_Text_HyperTrainerIntro, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_HyperTrainerExit
+
+CeladonCity_EventScript_HyperTrainerChooseMon::
+        msgbox CeladonCity_Text_HyperTrainerChooseMon, MSGBOX_DEFAULT
+        special ChoosePartyMon
+        waitstate
+        goto_if_ge VAR_0x8004, PARTY_SIZE, CeladonCity_EventScript_HyperTrainerExit
+
+        special IsSelectedMonEgg
+        goto_if_eq VAR_RESULT, TRUE, CeladonCity_EventScript_HyperTrainerEgg
+
+CeladonCity_EventScript_HyperTrainerStatMenu::
+        msgbox CeladonCity_Text_HyperTrainerChooseStat, MSGBOX_DEFAULT
+        multichoice 17, 0, MULTI_CELADON_HYPER_TRAIN, FALSE
+        switch VAR_RESULT
+        case 0, CeladonCity_EventScript_HyperTrainerHP
+        case 1, CeladonCity_EventScript_HyperTrainerAttack
+        case 2, CeladonCity_EventScript_HyperTrainerDefense
+        case 3, CeladonCity_EventScript_HyperTrainerSpAttack
+        case 4, CeladonCity_EventScript_HyperTrainerSpDefense
+        case 5, CeladonCity_EventScript_HyperTrainerSpeed
+        case 6, CeladonCity_EventScript_HyperTrainerExit
+        case MULTI_B_PRESSED, CeladonCity_EventScript_HyperTrainerExit
+        goto CeladonCity_EventScript_HyperTrainerExit
+
+CeladonCity_EventScript_HyperTrainerHP::
+        canhypertrain STAT_HP, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 0
+        goto CeladonCity_EventScript_HyperTrainerCheckCandy
+
+CeladonCity_EventScript_HyperTrainerAttack::
+        canhypertrain STAT_ATK, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 1
+        goto CeladonCity_EventScript_HyperTrainerCheckCandy
+
+CeladonCity_EventScript_HyperTrainerDefense::
+        canhypertrain STAT_DEF, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 2
+        goto CeladonCity_EventScript_HyperTrainerCheckCandy
+
+CeladonCity_EventScript_HyperTrainerSpAttack::
+        canhypertrain STAT_SPATK, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 3
+        goto CeladonCity_EventScript_HyperTrainerCheckCandy
+
+CeladonCity_EventScript_HyperTrainerSpDefense::
+        canhypertrain STAT_SPDEF, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 4
+        goto CeladonCity_EventScript_HyperTrainerCheckCandy
+
+CeladonCity_EventScript_HyperTrainerSpeed::
+        canhypertrain STAT_SPEED, VAR_0x8004
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerCantImprove
+        setvar VAR_TEMP_1, 5
+
+CeladonCity_EventScript_HyperTrainerCheckCandy::
+        checkitem ITEM_RARE_CANDY
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerNoCandy
+
+        msgbox CeladonCity_Text_HyperTrainerConfirm, MSGBOX_YESNO
+        goto_if_eq VAR_RESULT, NO, CeladonCity_EventScript_HyperTrainerStatMenu
+
+        removeitem ITEM_RARE_CANDY
+        goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_HyperTrainerNoCandy
+
+        switch VAR_TEMP_1
+        case 0, CeladonCity_EventScript_HyperTrainerApplyHP
+        case 1, CeladonCity_EventScript_HyperTrainerApplyAttack
+        case 2, CeladonCity_EventScript_HyperTrainerApplyDefense
+        case 3, CeladonCity_EventScript_HyperTrainerApplySpAttack
+        case 4, CeladonCity_EventScript_HyperTrainerApplySpDefense
+        case 5, CeladonCity_EventScript_HyperTrainerApplySpeed
+        goto CeladonCity_EventScript_HyperTrainerExit
+
+CeladonCity_EventScript_HyperTrainerApplyHP::
+        hypertrain STAT_HP, VAR_0x8004
+        goto CeladonCity_EventScript_HyperTrainerSuccess
+
+CeladonCity_EventScript_HyperTrainerApplyAttack::
+        hypertrain STAT_ATK, VAR_0x8004
+        goto CeladonCity_EventScript_HyperTrainerSuccess
+
+CeladonCity_EventScript_HyperTrainerApplyDefense::
+        hypertrain STAT_DEF, VAR_0x8004
+        goto CeladonCity_EventScript_HyperTrainerSuccess
+
+CeladonCity_EventScript_HyperTrainerApplySpAttack::
+        hypertrain STAT_SPATK, VAR_0x8004
+        goto CeladonCity_EventScript_HyperTrainerSuccess
+
+CeladonCity_EventScript_HyperTrainerApplySpDefense::
+        hypertrain STAT_SPDEF, VAR_0x8004
+        goto CeladonCity_EventScript_HyperTrainerSuccess
+
+CeladonCity_EventScript_HyperTrainerApplySpeed::
+        hypertrain STAT_SPEED, VAR_0x8004
+
+CeladonCity_EventScript_HyperTrainerSuccess::
+        msgbox CeladonCity_Text_HyperTrainerSuccess, MSGBOX_DEFAULT
+        goto CeladonCity_EventScript_HyperTrainerStatMenu
+
+CeladonCity_EventScript_HyperTrainerCantImprove::
+        msgbox CeladonCity_Text_HyperTrainerCantImprove, MSGBOX_DEFAULT
+        goto CeladonCity_EventScript_HyperTrainerStatMenu
+
+CeladonCity_EventScript_HyperTrainerNoCandy::
+        msgbox CeladonCity_Text_HyperTrainerNoCandy, MSGBOX_DEFAULT
+        goto CeladonCity_EventScript_HyperTrainerStatMenu
+
+CeladonCity_EventScript_HyperTrainerEgg::
+        msgbox CeladonCity_Text_HyperTrainerEgg, MSGBOX_DEFAULT
+        goto CeladonCity_EventScript_HyperTrainerChooseMon
+
+CeladonCity_EventScript_HyperTrainerExit::
+        msgbox CeladonCity_Text_HyperTrainerGoodbye, MSGBOX_DEFAULT
+        release
+        end
+
+CeladonCity_Text_HyperTrainerIntro::
+        .string "I can draw out a POKéMON's\n"
+        .string "hidden potential.\p"
+        .string "One RARE CANDY lets me Hyper\n"
+        .string "Train one stat. Interested?$"
+
+CeladonCity_Text_HyperTrainerChooseMon::
+        .string "Choose a POKéMON from your\n"
+        .string "party.$"
+
+CeladonCity_Text_HyperTrainerChooseStat::
+        .string "Which stat should I Hyper\n"
+        .string "Train?$"
+
+CeladonCity_Text_HyperTrainerConfirm::
+        .string "That will cost one RARE CANDY.\n"
+        .string "Shall I proceed?$"
+
+CeladonCity_Text_HyperTrainerSuccess::
+        .string "Excellent! That stat has been\n"
+        .string "Hyper Trained!$"
+
+CeladonCity_Text_HyperTrainerCantImprove::
+        .string "That stat can't be improved\n"
+        .string "any further.$"
+
+CeladonCity_Text_HyperTrainerNoCandy::
+        .string "You'll need a RARE CANDY for\n"
+        .string "my training.$"
+
+CeladonCity_Text_HyperTrainerEgg::
+        .string "I can't Hyper Train an EGG.\n"
+        .string "Choose another POKéMON.$"
+
+CeladonCity_Text_HyperTrainerGoodbye::
+        .string "Come back whenever you want to\n"
+        .string "train another stat.$"
+
 
 CeladonCity_EventScript_FatMan::
 	lock
