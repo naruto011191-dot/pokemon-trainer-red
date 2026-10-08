@@ -1326,8 +1326,12 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN]    = {gText_DexHoennDescription, gText_DexHoennTitle},
-    [DEX_MODE_NATIONAL] = {gText_DexNatDescription,   gText_DexNatTitle},
+    [DEX_MODE_HOENN]        = {gText_DexHoennDescription,        gText_DexHoennTitle},
+    [DEX_MODE_NATIONAL]     = {gText_DexNatDescription,          gText_DexNatTitle},
+    [DEX_MODE_ALOLA_FORMS]  = {gText_DexAlolaFormsDescription,   gText_DexAlolaFormsTitle},
+    [DEX_MODE_GALAR_FORMS]  = {gText_DexGalarFormsDescription,   gText_DexGalarFormsTitle},
+    [DEX_MODE_HISUI_FORMS]  = {gText_DexHisuiFormsDescription,   gText_DexHisuiFormsTitle},
+    [DEX_MODE_PALDEA_FORMS] = {gText_DexPaldeaFormsDescription,  gText_DexPaldeaFormsTitle},
     {},
 };
 
@@ -1397,7 +1401,15 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {},
 };
 
-static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
+static const u8 sPokedexModes[] =
+{
+    DEX_MODE_HOENN,
+    DEX_MODE_NATIONAL,
+    DEX_MODE_ALOLA_FORMS,
+    DEX_MODE_GALAR_FORMS,
+    DEX_MODE_HISUI_FORMS,
+    DEX_MODE_PALDEA_FORMS,
+};
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -2177,6 +2189,184 @@ static void FreeWindowAndBgBuffers(void)
         Free(tilemapBuffer);
 }
 
+// The high bit distinguishes temporary regional entries from National Dex numbers.
+// It is used ONLY in PokedexListItem.dexNum, never in the save file's dex flags.
+#define REGIONAL_DEX_ENTRY_FLAG 0x8000
+#define REGIONAL_DEX_SPECIES_MASK 0x7FFF
+
+static enum Species PokedexListEntryToSpecies(u16 entry)
+{
+    if (entry == 0 || entry == 0xFFFF)
+        return SPECIES_NONE;
+    if (entry & REGIONAL_DEX_ENTRY_FLAG)
+        return entry & REGIONAL_DEX_SPECIES_MASK;
+    return NationalPokedexNumToSpecies(entry);
+}
+
+static u16 PokedexListEntryToNationalNum(u16 entry)
+{
+    if (entry & REGIONAL_DEX_ENTRY_FLAG)
+        return SpeciesToNationalPokedexNum(entry & REGIONAL_DEX_SPECIES_MASK);
+    return entry;
+}
+
+static const u8 sPaldeaTaurosCombatName[] = _("TAUROS-C");
+static const u8 sPaldeaTaurosBlazeName[] = _("TAUROS-B");
+static const u8 sPaldeaTaurosAquaName[] = _("TAUROS-A");
+
+static const u8 *GetPokedexDisplayName(enum Species species)
+{
+    switch (species)
+    {
+    case SPECIES_TAUROS_PALDEA_COMBAT:
+        return sPaldeaTaurosCombatName;
+    case SPECIES_TAUROS_PALDEA_BLAZE:
+        return sPaldeaTaurosBlazeName;
+    case SPECIES_TAUROS_PALDEA_AQUA:
+        return sPaldeaTaurosAquaName;
+    default:
+        return GetSpeciesName(species);
+    }
+}
+
+struct RegionalPokedexEntry
+{
+    u16 species;
+    u8 mode;
+};
+
+static const struct RegionalPokedexEntry sRegionalPokedexEntries[] =
+{
+    // Alola (no Totem forms, cap Pikachu, etc.).
+    {SPECIES_RATTATA_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_RATICATE_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_RAICHU_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_SANDSHREW_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_SANDSLASH_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_VULPIX_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_NINETALES_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_DIGLETT_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_DUGTRIO_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_MEOWTH_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_PERSIAN_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_GEODUDE_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_GRAVELER_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_GOLEM_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_GRIMER_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_MUK_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_EXEGGUTOR_ALOLA, DEX_MODE_ALOLA_FORMS},
+    {SPECIES_MAROWAK_ALOLA, DEX_MODE_ALOLA_FORMS},
+
+    // Galar (Zen form is a battle transformation, not a separate Dex entry).
+    {SPECIES_MEOWTH_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_PONYTA_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_RAPIDASH_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_SLOWPOKE_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_SLOWBRO_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_FARFETCHD_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_WEEZING_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_MR_MIME_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_ARTICUNO_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_ZAPDOS_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_MOLTRES_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_SLOWKING_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_CORSOLA_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_ZIGZAGOON_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_LINOONE_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_DARUMAKA_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_DARMANITAN_GALAR_STANDARD, DEX_MODE_GALAR_FORMS},
+    {SPECIES_YAMASK_GALAR, DEX_MODE_GALAR_FORMS},
+    {SPECIES_STUNFISK_GALAR, DEX_MODE_GALAR_FORMS},
+
+    // Hisui.
+    {SPECIES_GROWLITHE_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_ARCANINE_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_VOLTORB_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_ELECTRODE_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_TYPHLOSION_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_QWILFISH_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_SNEASEL_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_SAMUROTT_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_LILLIGANT_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_ZORUA_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_ZOROARK_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_BRAVIARY_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_SLIGGOO_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_GOODRA_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_AVALUGG_HISUI, DEX_MODE_HISUI_FORMS},
+    {SPECIES_DECIDUEYE_HISUI, DEX_MODE_HISUI_FORMS},
+
+    // Paldea: three Tauros breeds are separate list entries, despite #128.
+    {SPECIES_TAUROS_PALDEA_COMBAT, DEX_MODE_PALDEA_FORMS},
+    {SPECIES_TAUROS_PALDEA_BLAZE, DEX_MODE_PALDEA_FORMS},
+    {SPECIES_TAUROS_PALDEA_AQUA, DEX_MODE_PALDEA_FORMS},
+    {SPECIES_WOOPER_PALDEA, DEX_MODE_PALDEA_FORMS},
+};
+
+static bool32 RegionalPokedexSpeciesBefore(u16 species, u16 other, u8 order)
+{
+    switch (order)
+    {
+    case ORDER_ALPHABETICAL:
+        return StringCompare(GetPokedexDisplayName(species), GetPokedexDisplayName(other)) < 0;
+    case ORDER_HEAVIEST:
+        return gSpeciesInfo[species].weight > gSpeciesInfo[other].weight;
+    case ORDER_LIGHTEST:
+        return gSpeciesInfo[species].weight < gSpeciesInfo[other].weight;
+    case ORDER_TALLEST:
+        return gSpeciesInfo[species].height > gSpeciesInfo[other].height;
+    case ORDER_SMALLEST:
+        return gSpeciesInfo[species].height < gSpeciesInfo[other].height;
+    case ORDER_NUMERICAL:
+    default:
+        return SpeciesToNationalPokedexNum(species) < SpeciesToNationalPokedexNum(other);
+    }
+}
+
+static void CreateRegionalPokedexList(u8 mode, u8 order)
+{
+    u32 i;
+    u32 j;
+
+    sPokedexView->pokemonListCount = 0;
+    for (i = 0; i < ARRAY_COUNT(sRegionalPokedexEntries); i++)
+    {
+        u16 species = sRegionalPokedexEntries[i].species;
+        u16 nationalNum;
+        bool16 seen;
+        bool16 owned;
+
+        if (sRegionalPokedexEntries[i].mode != mode)
+            continue;
+
+        nationalNum = SpeciesToNationalPokedexNum(species);
+        if (nationalNum == 0 || nationalNum > NATIONAL_DEX_COUNT)
+            continue;
+
+        // Seen/caught are still the vanilla NATIONAL number flags.
+        seen = GetSetPokedexFlag(nationalNum, FLAG_GET_SEEN);
+        owned = GetSetPokedexFlag(nationalNum, FLAG_GET_CAUGHT);
+        j = sPokedexView->pokemonListCount++;
+        // Insertion sort: keeps Tauros' three breeds distinct and stable.
+        while (j > 0 && RegionalPokedexSpeciesBefore(species,
+                         PokedexListEntryToSpecies(sPokedexView->pokedexList[j - 1].dexNum), order))
+        {
+            sPokedexView->pokedexList[j] = sPokedexView->pokedexList[j - 1];
+            j--;
+        }
+        sPokedexView->pokedexList[j].dexNum = REGIONAL_DEX_ENTRY_FLAG | species;
+        sPokedexView->pokedexList[j].seen = seen;
+        sPokedexView->pokedexList[j].owned = owned;
+    }
+    // Keep unknown regional forms as placeholders even in non-numerical modes.
+    for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+    {
+        sPokedexView->pokedexList[i].dexNum = 0xFFFF;
+        sPokedexView->pokedexList[i].seen = FALSE;
+        sPokedexView->pokedexList[i].owned = FALSE;
+    }
+}
+
 static void CreatePokedexList(u8 dexMode, u8 order)
 {
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2186,6 +2376,12 @@ static void CreatePokedexList(u8 dexMode, u8 order)
     s32 i;
 
     sPokedexView->pokemonListCount = 0;
+
+    if (dexMode >= DEX_MODE_ALOLA_FORMS && dexMode <= DEX_MODE_PALDEA_FORMS)
+    {
+        CreateRegionalPokedexList(dexMode, order);
+        return;
+    }
 
     switch (dexMode)
     {
@@ -2431,7 +2627,7 @@ static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
     u8 text[7];
     u16 dexNum, offset = 2;
 
-    dexNum = sPokedexView->pokedexList[entryNum].dexNum;
+    dexNum = PokedexListEntryToNationalNum(sPokedexView->pokedexList[entryNum].dexNum);
     if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToRegionalOrder(dexNum);
     memcpy(text, sText_No0000, ARRAY_COUNT(sText_No0000));
@@ -2459,9 +2655,9 @@ static u8 CreateMonName(u16 num, u8 left, u8 top)
 {
     const u8 *str;
 
-    num = NationalPokedexNumToSpecies(num);
+    num = PokedexListEntryToSpecies(num);
     if (num)
-        str = GetSpeciesName(num);
+        str = GetPokedexDisplayName(num);
     else
         str = sText_TenDashes;
     PrintMonName(0, FONT_NARROW, str, left, top);
@@ -2776,7 +2972,7 @@ static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
             gSprites[spriteId].oam.priority = 3;
             gSprites[spriteId].data[0] = 0;
             gSprites[spriteId].data[1] = i;
-            gSprites[spriteId].data[2] = NationalPokedexNumToSpecies(num);
+            gSprites[spriteId].data[2] = PokedexListEntryToSpecies(num);
             sPokedexView->monSpriteIds[i] = spriteId;
             return spriteId;
         }
@@ -3116,7 +3312,9 @@ static void SpriteCB_Scrollbar(struct Sprite *sprite)
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
         DestroySprite(sprite);
     else
-        sprite->y2 = sPokedexView->selectedPokemon * 120 / (sPokedexView->pokemonListCount - 1);
+        sprite->y2 = sPokedexView->pokemonListCount > 1
+                   ? sPokedexView->selectedPokemon * 120 / (sPokedexView->pokemonListCount - 1)
+                   : 0;
 }
 
 static void SpriteCB_ScrollArrow(struct Sprite *sprite)
@@ -3297,7 +3495,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
         PutWindowTilemap(WIN_FOOTPRINT);
-        DrawFootprint(WIN_FOOTPRINT, NationalPokedexNumToSpecies(sPokedexListItem->dexNum));
+        DrawFootprint(WIN_FOOTPRINT, PokedexListEntryToSpecies(sPokedexListItem->dexNum));
         CopyWindowToVram(WIN_FOOTPRINT, COPYWIN_GFX);
         gMain.state++;
         break;
@@ -3359,7 +3557,7 @@ static void Task_LoadInfoScreen(u8 taskId)
             if (!gTasks[taskId].tSkipCry)
             {
                 StopCryAndClearCrySongs();
-                PlayCry_NormalNoDucking(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
+                PlayCry_NormalNoDucking(PokedexListEntryToSpecies(sPokedexListItem->dexNum), 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
             }
             else
             {
@@ -3539,7 +3737,7 @@ static void Task_LoadAreaScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
-        DisplayPokedexAreaScreen(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_SHOW_AREA_SCREEN);
+        DisplayPokedexAreaScreen(PokedexListEntryToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_SHOW_AREA_SCREEN);
         SetVBlankCallback(gPokedexVBlankCB);
         sPokedexView->screenSwitchState = 0;
         gMain.state = 0;
@@ -3564,7 +3762,7 @@ static void Task_ReloadAreaScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
-        DisplayPokedexAreaScreen(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_UPDATE_AREA_SCREEN);
+        DisplayPokedexAreaScreen(PokedexListEntryToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_UPDATE_AREA_SCREEN);
         gMain.state = 0;
         gTasks[taskId].func = Task_WaitForAreaScreenInput;
         break;
@@ -3714,7 +3912,7 @@ static void Task_HandleCryScreenInput(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         LoadPlayArrowPalette(TRUE);
-        CryScreenPlayButton(NationalPokedexNumToSpecies(sPokedexListItem->dexNum));
+        CryScreenPlayButton(PokedexListEntryToSpecies(sPokedexListItem->dexNum));
         return;
     }
     else if (!gPaletteFade.active)
@@ -4194,15 +4392,15 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     if (newEntry)
         PrintInfoScreenText(gText_PokedexRegistration, GetStringCenterAlignXOffset(FONT_NORMAL, gText_PokedexRegistration, DISPLAY_WIDTH), 0);
     if (value == 0)
-        value = NationalToRegionalOrder(num);
+        value = NationalToRegionalOrder(PokedexListEntryToNationalNum(num));
     else
-        value = num;
+        value = PokedexListEntryToNationalNum(num);
 
     ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, digitCount);
     PrintInfoScreenText(str, 0x60, 0x19);
-    species = NationalPokedexNumToSpecies(num);
+    species = PokedexListEntryToSpecies(num);
     if (species)
-        name = GetSpeciesName(species);
+        name = GetPokedexDisplayName(species);
     else
         name = sText_TenDashes2;
     PrintInfoScreenText(name, 114 + (6 * digitCount), 0x19);
@@ -4727,12 +4925,12 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 
     for (i = 0; i < ARRAY_COUNT(str); i++)
         str[i] = EOS;
-    num = NationalPokedexNumToSpecies(num);
+    num = PokedexListEntryToSpecies(num);
     switch (num)
     {
     default:
-        for (i = 0; GetSpeciesName(num)[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
-            str[i] = GetSpeciesName(num)[i];
+        for (i = 0; GetPokedexDisplayName(num)[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
+            str[i] = GetPokedexDisplayName(num)[i];
         WrapFontIdToFit(str, str + i, FONT_NORMAL, 60);
         break;
     case 0:
@@ -4904,31 +5102,31 @@ static u32 GetPokedexMonPersonality(enum Species species)
 
 u16 CreateMonSpriteFromNationalDexNumber(enum NationalDexOrder nationalNum, s16 x, s16 y, u16 paletteSlot)
 {
-    enum Species species = NationalPokedexNumToSpecies(nationalNum);
+    enum Species species = PokedexListEntryToSpecies(nationalNum);
     return CreateMonPicSprite(species, FALSE, GetPokedexMonPersonality(species), TRUE, x, y, paletteSlot, TAG_NONE);
 }
 
 static u16 GetPokemonScaleFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].pokemonScale;
 }
 
 static u16 GetPokemonOffsetFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].pokemonOffset;
 }
 
 static u16 GetTrainerScaleFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].trainerScale;
 }
 
 static u16 GetTrainerOffsetFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].trainerOffset;
 }
 
@@ -4963,7 +5161,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
         {
             u8 firstLetter;
 
-            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+            species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
             firstLetter = GetSpeciesName(species)[0];
             if (LETTER_IN_RANGE_UPPER(firstLetter, abcGroup) || LETTER_IN_RANGE_LOWER(firstLetter, abcGroup))
             {
@@ -4979,7 +5177,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
     {
         for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
         {
-            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+            species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
             if (bodyColor == gSpeciesInfo[species].bodyColor)
             {
@@ -5005,7 +5203,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
             {
                 if (sPokedexView->pokedexList[i].owned)
                 {
-                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+                    species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
                     types[0] = GetSpeciesType(species, 0);
                     types[1] = GetSpeciesType(species, 1);
@@ -5023,7 +5221,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
             {
                 if (sPokedexView->pokedexList[i].owned)
                 {
-                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+                    species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
                     types[0] = GetSpeciesType(species, 0);
                     types[1] = GetSpeciesType(species, 1);
@@ -5793,6 +5991,12 @@ static void SetDefaultSearchModeAndOrder(u8 taskId)
         break;
     case DEX_MODE_NATIONAL:
         selected = DEX_MODE_NATIONAL;
+        break;
+    case DEX_MODE_ALOLA_FORMS:
+    case DEX_MODE_GALAR_FORMS:
+    case DEX_MODE_HISUI_FORMS:
+    case DEX_MODE_PALDEA_FORMS:
+        selected = sPokedexView->dexModeBackup;
         break;
     }
     gTasks[taskId].tCursorPos_Mode = selected;
