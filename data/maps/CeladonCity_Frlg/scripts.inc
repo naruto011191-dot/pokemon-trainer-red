@@ -33,7 +33,6 @@ CeladonCity_EventScript_SoftboiledTutor::
 CeladonCity_EventScript_HyperTrainerChooseMon::
         msgbox CeladonCity_Text_HyperTrainerChooseMon, MSGBOX_DEFAULT
         special ChoosePartyMon
-        waitstate
         goto_if_ge VAR_0x8004, PARTY_SIZE, CeladonCity_EventScript_HyperTrainerExit
 
         special IsSelectedMonEgg
