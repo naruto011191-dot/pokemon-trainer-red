@@ -294,17 +294,9 @@ static bool32 Fishing_GotBite(struct Task *task)
 
 static bool32 Fishing_ChangeMinigame(struct Task *task)
 {
-    switch (I_FISHING_MINIGAME)
-    {
-    case GEN_1:
-    case GEN_2:
-        task->tStep = FISHING_A_PRESS_NO_MINIGAME;
-        break;
-    case GEN_3:
-    default:
-        task->tStep = FISHING_WAIT_FOR_A;
-        break;
-    }
+    // Automatic fishing for all rods:
+    // once a Pokémon bites, no timed A press is required.
+    task->tStep = FISHING_START_ENCOUNTER;
     return TRUE;
 }
 

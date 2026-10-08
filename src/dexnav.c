@@ -1057,20 +1057,6 @@ bool32 OnStep_DexNavSearch(void)
         }
     }
 
-    if (sDexNavSearchDataPtr->proximity <= CREEPING_PROXIMITY && !gPlayerAvatar.creeping && frameCount > 60)
-    { //should be creeping but player walks normally
-        if (sDexNavSearchDataPtr->hiddenSearch)
-        {
-            EndDexNavSearch();
-            return FALSE;
-        }
-        else
-        {
-            EndDexNavSearchSetupScript(EventScript_MovedTooFast);
-            return TRUE;
-        }
-    }
-
     if (sDexNavSearchDataPtr->proximity <= SNEAKING_PROXIMITY && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE))
     { // running/biking too close
         //always do event script, even if player hasn't revealed a hidden mon. It's assumed they would be creeping towards it
@@ -1111,19 +1097,31 @@ bool32 OnStep_DexNavSearch(void)
         return FALSE;
     }
 
-    //Caves and water the Pokémon moves around
+    // Caves and water: the Pokémon can move around.
+    // If no valid new position exists, keep the current position instead
+    // of making the Pokémon escape.
     if ((sDexNavSearchDataPtr->environment == ENCOUNTER_TYPE_WATER || GetCurrentMapType() == MAP_TYPE_UNDERGROUND)
         && sDexNavSearchDataPtr->proximity < GetMovementProximityBySearchLevel() && sDexNavSearchDataPtr->movementCount < 2
         && !sDexNavSearchDataPtr->hiddenSearch)
     {
-        FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
+        s16 oldTileX = sDexNavSearchDataPtr->tileX;
+        s16 oldTileY = sDexNavSearchDataPtr->tileY;
+        u8 oldFldEffSpriteId = sDexNavSearchDataPtr->fldEffSpriteId;
+        u8 oldFldEffId = sDexNavSearchDataPtr->fldEffId;
 
         if (!TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 10, 10, TRUE))
         {
-            EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
-            return TRUE;
+            // Restore the existing target if relocation fails.
+            sDexNavSearchDataPtr->tileX = oldTileX;
+            sDexNavSearchDataPtr->tileY = oldTileY;
+            sDexNavSearchDataPtr->fldEffSpriteId = oldFldEffSpriteId;
+            sDexNavSearchDataPtr->fldEffId = oldFldEffId;
+            sDexNavSearchDataPtr->movementCount++;
+            return FALSE;
         }
 
+        // A new valid target exists, so now remove the old effect.
+        FieldEffectStop(&gSprites[oldFldEffSpriteId], oldFldEffId);
         sDexNavSearchDataPtr->movementCount++;
     }
     return FALSE;

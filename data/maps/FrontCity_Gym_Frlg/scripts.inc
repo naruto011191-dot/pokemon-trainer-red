@@ -239,3 +239,26 @@ FrontCity_Gym_Movement_PlayerApproachChallenger:
         walk_up
         face_up
         step_end
+
+FrontCity_Gym_EventScript_HenchmanA::
+        lock
+        faceplayer
+        msgbox FrontCity_Gym_Text_HenchmanA, MSGBOX_DEFAULT
+        release
+        end
+
+FrontCity_Gym_EventScript_HenchmanB::
+        lock
+        faceplayer
+        msgbox FrontCity_Gym_Text_HenchmanB, MSGBOX_DEFAULT
+        release
+        end
+
+FrontCity_Gym_Text_HenchmanA::
+        .string "The TRAINERS in this region\n"
+        .string "are really strong.$"
+
+FrontCity_Gym_Text_HenchmanB::
+        .string "Hey, BOSS! I tried to\n"
+        .string "stop him.\p"
+        .string "I'm sorry...$"
