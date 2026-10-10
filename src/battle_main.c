@@ -6115,41 +6115,52 @@ enum Type GetLegendPlateJudgmentType(enum BattlerId battler, enum BattlerId targ
     if (bestCandidates & (bestCandidates - 1))
     {
         u32 defensiveCandidates = 0;
-        uq4_12_t bestDefense = UQ_4_12(4.0);
+        uq4_12_t bestWorstDefense = UQ_4_12(0.0);
+        uq4_12_t bestCombinedDefense = UQ_4_12(0.0);
 
         for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
         {
-            uq4_12_t defense = UQ_4_12(1.0);
+            uq4_12_t combinedDefense = UQ_4_12(1.0);
+            uq4_12_t worstDefense = UQ_4_12(0.0);
+            uq4_12_t modifier;
 
             if (!(bestCandidates & (1u << i)))
                 continue;
 
-            defense = uq4_12_multiply(
-                defense,
-                GetTypeModifier(targetTypes[0], i));
+            modifier = GetTypeModifier(targetTypes[0], i);
+            combinedDefense = uq4_12_multiply(combinedDefense, modifier);
+            if (modifier > worstDefense)
+                worstDefense = modifier;
 
             if (targetTypes[1] != targetTypes[0])
             {
-                defense = uq4_12_multiply(
-                    defense,
-                    GetTypeModifier(targetTypes[1], i));
+                modifier = GetTypeModifier(targetTypes[1], i);
+                combinedDefense = uq4_12_multiply(combinedDefense, modifier);
+                if (modifier > worstDefense)
+                    worstDefense = modifier;
             }
 
             if (targetTypes[2] != TYPE_MYSTERY
              && targetTypes[2] != targetTypes[0]
              && targetTypes[2] != targetTypes[1])
             {
-                defense = uq4_12_multiply(
-                    defense,
-                    GetTypeModifier(targetTypes[2], i));
+                modifier = GetTypeModifier(targetTypes[2], i);
+                combinedDefense = uq4_12_multiply(combinedDefense, modifier);
+                if (modifier > worstDefense)
+                    worstDefense = modifier;
             }
 
-            if (defensiveCandidates == 0 || defense < bestDefense)
+            if (defensiveCandidates == 0
+             || worstDefense < bestWorstDefense
+             || (worstDefense == bestWorstDefense
+              && combinedDefense < bestCombinedDefense))
             {
-                bestDefense = defense;
+                bestWorstDefense = worstDefense;
+                bestCombinedDefense = combinedDefense;
                 defensiveCandidates = 1u << i;
             }
-            else if (defense == bestDefense)
+            else if (worstDefense == bestWorstDefense
+                  && combinedDefense == bestCombinedDefense)
             {
                 defensiveCandidates |= 1u << i;
             }
