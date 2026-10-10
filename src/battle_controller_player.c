@@ -2429,7 +2429,26 @@ static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId batt
     ctx.battlerAtk = battlerAtk;
     ctx.battlerDef = battlerDef;
     ctx.move = moveInfo->moves[gMoveSelectionCursor[battlerAtk]];
-    ctx.moveType = CheckDynamicMoveType(GetBattlerMon(battlerAtk), ctx.move, battlerAtk, MON_IN_BATTLE);
+
+    if (ctx.move == MOVE_JUDGMENT
+     && gBattleMons[battlerAtk].item == ITEM_TM100
+     && GetBattlerAbility(battlerAtk) == ABILITY_MULTITYPE)
+    {
+        ctx.moveType = GetLegendPlateJudgmentType(battlerAtk, battlerDef);
+
+        if (ctx.moveType == TYPE_NONE)
+            ctx.moveType = TYPE_NORMAL;
+    }
+    else
+    {
+        ctx.moveType = CheckDynamicMoveType(
+            GetBattlerMon(battlerAtk),
+            ctx.move,
+            battlerAtk,
+            MON_IN_BATTLE
+        );
+    }
+
     ctx.updateFlags = FALSE;
     ctx.abilities[ctx.battlerAtk] = GetBattlerAbility(battlerAtk);
     ctx.abilities[ctx.battlerDef] = GetBattlerAbility(battlerDef);

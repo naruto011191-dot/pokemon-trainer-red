@@ -6107,7 +6107,59 @@ enum Type GetLegendPlateJudgmentType(enum BattlerId battler, enum BattlerId targ
         }
     }
 
-    // If Arceus already has one of the best offensive types,
+    // If multiple types are tied for the best offensive result,
+    // apply a Conversion 2-style defensive filter.
+    //
+    // Only the types already selected by the offensive pass are
+    // considered here. Lower incoming effectiveness is better.
+    if (bestCandidates & (bestCandidates - 1))
+    {
+        u32 defensiveCandidates = 0;
+        uq4_12_t bestDefense = UQ_4_12(4.0);
+
+        for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
+        {
+            uq4_12_t defense = UQ_4_12(1.0);
+
+            if (!(bestCandidates & (1u << i)))
+                continue;
+
+            defense = uq4_12_multiply(
+                defense,
+                GetTypeModifier(targetTypes[0], i));
+
+            if (targetTypes[1] != targetTypes[0])
+            {
+                defense = uq4_12_multiply(
+                    defense,
+                    GetTypeModifier(targetTypes[1], i));
+            }
+
+            if (targetTypes[2] != TYPE_MYSTERY
+             && targetTypes[2] != targetTypes[0]
+             && targetTypes[2] != targetTypes[1])
+            {
+                defense = uq4_12_multiply(
+                    defense,
+                    GetTypeModifier(targetTypes[2], i));
+            }
+
+            if (defensiveCandidates == 0 || defense < bestDefense)
+            {
+                bestDefense = defense;
+                defensiveCandidates = 1u << i;
+            }
+            else if (defense == bestDefense)
+            {
+                defensiveCandidates |= 1u << i;
+            }
+        }
+
+        if (defensiveCandidates != 0)
+            bestCandidates = defensiveCandidates;
+    }
+
+    // If Arceus already has one of the remaining optimal types,
     // keep it to avoid unnecessary type changes.
     for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
     {
@@ -6116,7 +6168,7 @@ enum Type GetLegendPlateJudgmentType(enum BattlerId battler, enum BattlerId targ
             return i;
     }
 
-    // Deterministic tie-break.
+    // Deterministic final tie-break.
     for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
     {
         if (bestCandidates & (1u << i))
