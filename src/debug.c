@@ -921,6 +921,45 @@ static void ChampionEmblem_TryBattle(u8 taskId)
         return;
     }
 
+    // Use the active game's rematch table (FRLG or Emerald).
+    for (u32 rematchId = 0; rematchId < REMATCH_TABLE_ENTRIES; rematchId++)
+    {
+        const struct RematchTrainer *entry = &ACTIVE_REMATCH_TABLE[rematchId];
+        bool8 found = FALSE;
+        u32 nextMatch = 0;
+        u32 lastMatch = 0;
+
+        for (u32 i = 0; i < REMATCHES_COUNT; i++)
+        {
+            if (entry->trainerIds[i] == 0)
+                break;
+
+            lastMatch = i;
+
+            if (entry->trainerIds[i] == trainerId)
+                found = TRUE;
+        }
+
+        if (!found)
+            continue;
+
+        // Find the first rematch team not yet defeated.
+        for (u32 i = 0; i <= lastMatch; i++)
+        {
+            if (!HasTrainerBeenFought(entry->trainerIds[i]))
+            {
+                nextMatch = i;
+                break;
+            }
+
+            // All available teams have already been defeated.
+            nextMatch = lastMatch;
+        }
+
+        trainerId = entry->trainerIds[nextMatch];
+        break;
+    }
+
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     TRAINER_BATTLE_PARAM.opponentA = trainerId;
     TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
