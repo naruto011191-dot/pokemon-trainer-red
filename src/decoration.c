@@ -635,14 +635,7 @@ static u8 AddDecorationWindow(u8 windowIndex)
     }
     else
     {
-        if (windowIndex == WINDOW_DECORATION_CATEGORIES && sDecorationContext.isPlayerRoom)
-        {
-            template = sDecorationWindowTemplates[windowIndex];
-            template.height = 6;
-            *windowId = AddWindow(&template);
-        }
-        else
-            *windowId = AddWindow(&sDecorationWindowTemplates[windowIndex]);
+        *windowId = AddWindow(&sDecorationWindowTemplates[windowIndex]);
     }
 
     DrawStdFrameWithCustomTileAndPalette(*windowId, FALSE, 0x214, 14);
