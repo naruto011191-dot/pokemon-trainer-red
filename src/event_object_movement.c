@@ -257,6 +257,9 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 
 #include "data/object_events/object_event_graphics.h"
 
+static void MovementType_WatchPlayer(struct Sprite *sprite);
+static bool8 MovementType_WatchPlayer_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 {
@@ -349,6 +352,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = MovementType_OverworldWildEncounter_WatchPlayer,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = MovementType_OverworldWildEncounter_ApproachPlayer,
     [MOVEMENT_TYPE_DESPAWN_OWE] = MovementType_OverworldWildEncounter_Despawn,
+    [MOVEMENT_TYPE_WATCH_PLAYER] = MovementType_WatchPlayer,
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
@@ -484,6 +488,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_DESPAWN_OWE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WATCH_PLAYER] = DIR_SOUTH,
 };
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -12285,3 +12290,66 @@ bool8 MovementType_OverworldWildEncounter_Despawn_Step11(struct ObjectEvent *obj
 }
 
 #undef sDespawnTimer
+
+
+//
+// Normal NPC movement type:
+// stay on the same tile and continuously face the player's position.
+//
+static void MovementType_WatchPlayer(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(
+        &gObjectEvents[sprite->sObjEventId],
+        sprite,
+        MovementType_WatchPlayer_Callback
+    );
+}
+
+static bool8 MovementType_WatchPlayer_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+
+    // Re-arm the surprise reaction after the NPC leaves the visible area.
+    if (sprite->invisible)
+    {
+        sprite->data[7] = FALSE;
+    }
+    else if (sprite->data[7] == FALSE)
+    {
+        // Same classic "!" effect used when someone notices the player.
+        ObjectEventGetLocalIdAndMap(
+            objectEvent,
+            &gFieldEffectArguments[0],
+            &gFieldEffectArguments[1],
+            &gFieldEffectArguments[2]
+        );
+
+        FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
+        PlaySE(SE_PIN);
+
+        sprite->data[7] = TRUE;
+    }
+
+    {
+        struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+        s16 dx = player->currentCoords.x - objectEvent->currentCoords.x;
+        s16 dy = player->currentCoords.y - objectEvent->currentCoords.y;
+        s16 absDx = (dx < 0) ? -dx : dx;
+        s16 absDy = (dy < 0) ? -dy : dy;
+
+        if (absDx > absDy)
+            direction = (dx > 0) ? DIR_EAST : DIR_WEST;
+        else if (absDy > 0)
+            direction = (dy > 0) ? DIR_SOUTH : DIR_NORTH;
+        else
+            direction = DIR_NONE;
+    }
+
+    if (direction != DIR_NONE
+        && direction != objectEvent->facingDirection)
+    {
+        ObjectEventTurn(objectEvent, direction);
+    }
+
+    return FALSE;
+}
