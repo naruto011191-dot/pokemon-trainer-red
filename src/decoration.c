@@ -239,6 +239,14 @@ static const struct MenuAction sDecorationMainMenuActions[] =
     },
 };
 
+// RED_ROOM_COMPACT_MENU_V1
+static const struct MenuAction sRedRoomMenuActions[] =
+{
+    { .text = gText_Decorate, .func = { .void_u8 = DecorationMenuAction_Decorate } },
+    { .text = gText_PutAway, .func = { .void_u8 = DecorationMenuAction_PutAway } },
+    { .text = gText_Cancel, .func = { .void_u8 = DecorationMenuAction_Cancel } },
+};
+
 static const u8 *const sSecretBasePCMenuItemDescriptions[] =
 {
     gText_PutOutSelectedDecorItem,
@@ -618,6 +626,8 @@ static u8 AddDecorationWindow(u8 windowIndex)
     {
         template = sDecorationWindowTemplates[WINDOW_MAIN_MENU];
         template.width = GetMaxWidthInMenuTable(sDecorationMainMenuActions, ARRAY_COUNT(sDecorationMainMenuActions));
+        if (sDecorationContext.isPlayerRoom)
+            template.height = 2 * ARRAY_COUNT(sRedRoomMenuActions);
         if (template.width > 18)
             template.width = 18;
 
@@ -625,7 +635,14 @@ static u8 AddDecorationWindow(u8 windowIndex)
     }
     else
     {
-        *windowId = AddWindow(&sDecorationWindowTemplates[windowIndex]);
+        if (windowIndex == WINDOW_DECORATION_CATEGORIES && sDecorationContext.isPlayerRoom)
+        {
+            template = sDecorationWindowTemplates[windowIndex];
+            template.height = 6;
+            *windowId = AddWindow(&template);
+        }
+        else
+            *windowId = AddWindow(&sDecorationWindowTemplates[windowIndex]);
     }
 
     DrawStdFrameWithCustomTileAndPalette(*windowId, FALSE, 0x214, 14);
@@ -644,8 +661,16 @@ static void RemoveDecorationWindow(u8 windowIndex)
 static void AddDecorationActionsWindow(void)
 {
     u8 windowId = AddDecorationWindow(WINDOW_MAIN_MENU);
-    PrintMenuTable(windowId, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationMainMenuActions);
-    InitMenuInUpperLeftCornerNormal(windowId, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationActionsCursorPos);
+    if (sDecorationContext.isPlayerRoom)
+    {
+        PrintMenuTable(windowId, ARRAY_COUNT(sRedRoomMenuActions), sRedRoomMenuActions);
+        InitMenuInUpperLeftCornerNormal(windowId, ARRAY_COUNT(sRedRoomMenuActions), sDecorationActionsCursorPos);
+    }
+    else
+    {
+        PrintMenuTable(windowId, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationMainMenuActions);
+        InitMenuInUpperLeftCornerNormal(windowId, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationActionsCursorPos);
+    }
 }
 
 static void InitDecorationActionsWindow(void)
@@ -658,6 +683,7 @@ static void InitDecorationActionsWindow(void)
 
 void DoSecretBaseDecorationMenu(u8 taskId)
 {
+    sDecorationContext.isPlayerRoom = FALSE;
     InitDecorationActionsWindow();
     sDecorationContext.items = gSaveBlock1Ptr->secretBases[0].decorations;
     sDecorationContext.pos = gSaveBlock1Ptr->secretBases[0].decorationPositions;
@@ -668,6 +694,14 @@ void DoSecretBaseDecorationMenu(u8 taskId)
 
 void DoPlayerRoomDecorationMenu(u8 taskId)
 {
+    // TRAINER_RED_DEFAULT_DECORATIONS
+    for (u16 decorId = 76; decorId <= 120; decorId++)
+    {
+        if (!CheckHasDecoration(decorId))
+            DecorationAdd(decorId);
+    }
+
+    sDecorationContext.isPlayerRoom = TRUE;
     InitDecorationActionsWindow();
     sDecorationContext.items = gSaveBlock1Ptr->playerRoomDecorations;
     sDecorationContext.pos = gSaveBlock1Ptr->playerRoomDecorationPositions;
@@ -685,7 +719,10 @@ static void HandleDecorationActionsMenuInput(u8 taskId)
         {
         default:
             PlaySE(SE_SELECT);
-            sDecorationMainMenuActions[sDecorationActionsCursorPos].func.void_u8(taskId);
+            if (sDecorationContext.isPlayerRoom)
+                sRedRoomMenuActions[sDecorationActionsCursorPos].func.void_u8(taskId);
+            else
+                sDecorationMainMenuActions[sDecorationActionsCursorPos].func.void_u8(taskId);
             break;
         case MENU_NOTHING_CHOSEN:
             sDecorationActionsCursorPos = Menu_GetCursorPos();
@@ -703,7 +740,9 @@ static void HandleDecorationActionsMenuInput(u8 taskId)
 static void PrintCurMainMenuDescription(void)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized2(0, FONT_NORMAL, sSecretBasePCMenuItemDescriptions[sDecorationActionsCursorPos], 0, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+    AddTextPrinterParameterized2(0, FONT_NORMAL, sSecretBasePCMenuItemDescriptions[
+        sDecorationContext.isPlayerRoom && sDecorationActionsCursorPos == 2
+            ? 3 : sDecorationActionsCursorPos], 0, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
 }
 
 static void DecorationMenuAction_Decorate(u8 taskId)
@@ -716,7 +755,8 @@ static void DecorationMenuAction_Decorate(u8 taskId)
     else
     {
         gTasks[taskId].tDecorationMenuCommand = DECOR_MENU_PLACE;
-        sCurDecorationCategory = DECORCAT_DESK;
+        sCurDecorationCategory = sDecorationContext.isPlayerRoom
+            ? DECORCAT_DOLL : DECORCAT_DESK;
         SecretBasePC_PrepMenuForSelectingStoredDecors(taskId);
     }
 }
@@ -785,7 +825,11 @@ static void InitDecorationCategoriesWindow(u8 taskId)
 {
     u8 windowId = AddDecorationWindow(WINDOW_DECORATION_CATEGORIES);
     PrintDecorationCategoryMenuItems(taskId);
-    InitMenuInUpperLeftCornerNormal(windowId, DECORCAT_COUNT + 1, sCurDecorationCategory);
+    InitMenuInUpperLeftCornerNormal(windowId,
+        sDecorationContext.isPlayerRoom ? 3 : DECORCAT_COUNT + 1,
+        sDecorationContext.isPlayerRoom
+            ? (sCurDecorationCategory == DECORCAT_CUSHION ? 1 : 0)
+            : sCurDecorationCategory);
     gTasks[taskId].func = HandleDecorationCategoriesMenuInput;
 }
 
@@ -793,7 +837,11 @@ static void ReinitDecorationCategoriesWindow(u8 taskId)
 {
     FillWindowPixelBuffer(sDecorMenuWindowIds[WINDOW_DECORATION_CATEGORIES], PIXEL_FILL(1));
     PrintDecorationCategoryMenuItems(taskId);
-    InitMenuInUpperLeftCornerNormal(sDecorMenuWindowIds[WINDOW_DECORATION_CATEGORIES], DECORCAT_COUNT + 1, sCurDecorationCategory);
+    InitMenuInUpperLeftCornerNormal(sDecorMenuWindowIds[WINDOW_DECORATION_CATEGORIES],
+        sDecorationContext.isPlayerRoom ? 3 : DECORCAT_COUNT + 1,
+        sDecorationContext.isPlayerRoom
+            ? (sCurDecorationCategory == DECORCAT_CUSHION ? 1 : 0)
+            : sCurDecorationCategory);
     gTasks[taskId].func = HandleDecorationCategoriesMenuInput;
 }
 
@@ -806,6 +854,15 @@ static void PrintDecorationCategoryMenuItems(u8 taskId)
     bool8 shouldDisable = FALSE;
     if (isPlayerRoom == TRUE && tDecorationMenuCommand == DECOR_MENU_PLACE)
         shouldDisable = TRUE;
+
+    if (isPlayerRoom && tDecorationMenuCommand == DECOR_MENU_PLACE)
+    {
+        PrintDecorationCategoryMenuItem(windowId, DECORCAT_DOLL, 8, 0, FALSE, TEXT_SKIP_DRAW);
+        PrintDecorationCategoryMenuItem(windowId, DECORCAT_CUSHION, 8, 16, FALSE, TEXT_SKIP_DRAW);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_Cancel, 8, 33, 0, NULL);
+        ScheduleBgCopyTilemapToVram(0);
+        return;
+    }
 
     for (i = 0; i < DECORCAT_COUNT; i++)
     {
@@ -833,7 +890,9 @@ static void PrintDecorationCategoryMenuItem(u8 winid, u8 category, u8 x, u8 y, b
     AddTextPrinterParameterized(winid, FONT_NORMAL, gStringVar4, x, y, speed, NULL);
     str = ConvertIntToDecimalStringN(str, GetNumOwnedDecorationsInCategory(category), STR_CONV_MODE_RIGHT_ALIGN, 2);
     *(str++) = CHAR_SLASH;
-    ConvertIntToDecimalStringN(str, gDecorationInventories[category].size, STR_CONV_MODE_RIGHT_ALIGN, 2);
+    ConvertIntToDecimalStringN(str,
+                               category == DECORCAT_DOLL ? 35 : gDecorationInventories[category].size,
+                               STR_CONV_MODE_RIGHT_ALIGN, 2);
     x = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, width);
     AddTextPrinterParameterized(winid, FONT_NORMAL, gStringVar4, x, y, speed, NULL);
 }
@@ -858,6 +917,28 @@ static void HandleDecorationCategoriesMenuInput(u8 taskId)
     if (!gPaletteFade.active)
     {
         s8 input = Menu_ProcessInput();
+
+        if (sDecorationContext.isPlayerRoom
+            && gTasks[taskId].tDecorationMenuCommand == DECOR_MENU_PLACE)
+        {
+            if (input == MENU_NOTHING_CHOSEN)
+                return;
+
+            PlaySE(SE_SELECT);
+
+            if (input == MENU_B_PRESSED || input == 2)
+            {
+                ExitDecorationCategoriesMenu(taskId);
+            }
+            else if (input == 0 || input == 1)
+            {
+                sCurDecorationCategory =
+                    input == 0 ? DECORCAT_DOLL : DECORCAT_CUSHION;
+                SelectDecorationCategory(taskId);
+            }
+            return;
+        }
+
         switch (input)
         {
         case MENU_B_PRESSED:

@@ -206,6 +206,9 @@ void NewGameInitData(void)
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();
+    // TRAINER_RED_DEFAULT_DECORATIONS
+    for (u16 decorId = 76; decorId <= 120; decorId++)
+        DecorationAdd(decorId);
     InitEasyChatPhrases();
     SetMauvilleOldMan();
     InitDewfordTrend();
