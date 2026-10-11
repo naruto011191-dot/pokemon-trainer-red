@@ -8,8 +8,48 @@ SilphCo_2F_OnLoad::
 	end
 
 SilphCo_2F_EventScript_ThunderWaveTutor::
-	goto EventScript_ThunderWaveTutor
-	end
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_THUNDER_WAVE, SilphCo_2F_EventScript_AssaultVestAlreadyGiven
+        msgbox SilphCo_2F_Text_AssaultVestIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_ASSAULT_VEST
+        goto_if_eq VAR_RESULT, FALSE, SilphCo_2F_EventScript_AssaultVestNoRoom
+        giveitem_msg SilphCo_2F_Text_ReceivedAssaultVest, ITEM_ASSAULT_VEST
+        setflag FLAG_TUTOR_THUNDER_WAVE
+        msgbox SilphCo_2F_Text_AssaultVestExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+SilphCo_2F_EventScript_AssaultVestAlreadyGiven::
+        msgbox SilphCo_2F_Text_AssaultVestAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+SilphCo_2F_EventScript_AssaultVestNoRoom::
+        msgbox SilphCo_2F_Text_AssaultVestNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+SilphCo_2F_Text_AssaultVestIntro::
+        .string "You look ready for a serious\n"
+        .string "battle.\p"
+        .string "Take this. It's made for POKéMON\n"
+        .string "that prefer attacking.$"
+
+SilphCo_2F_Text_ReceivedAssaultVest::
+        .string "{PLAYER} received the ASSAULT VEST!$"
+
+SilphCo_2F_Text_AssaultVestExplanation::
+        .string "The ASSAULT VEST boosts SP. DEF,\n"
+        .string "but prevents the use of status moves.$"
+
+SilphCo_2F_Text_AssaultVestAlreadyGiven::
+        .string "That ASSAULT VEST is best suited\n"
+        .string "to an aggressive battler.$"
+
+SilphCo_2F_Text_AssaultVestNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
 
 SilphCo_2F_EventScript_FloorSign::
 	msgbox SilphCo_2F_Text_FloorSign, MSGBOX_SIGN

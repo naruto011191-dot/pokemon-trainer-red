@@ -275,3 +275,47 @@ PewterCity_Museum_1F_Text_KabutopsFossil::
 	.string "KABUTOPS Fossil\n"
 	.string "A primitive and rare POKéMON.$"
 
+PewterCity_Museum_1F_EventScript_LoadedDiceGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_SEISMIC_TOSS, PewterCity_Museum_1F_EventScript_LoadedDiceAlreadyGiven
+        msgbox PewterCity_Museum_1F_Text_LoadedDiceIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_LOADED_DICE
+        goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_LoadedDiceNoRoom
+        giveitem_msg PewterCity_Museum_1F_Text_ReceivedLoadedDice, ITEM_LOADED_DICE
+        setflag FLAG_TUTOR_SEISMIC_TOSS
+        msgbox PewterCity_Museum_1F_Text_LoadedDiceExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+PewterCity_Museum_1F_EventScript_LoadedDiceAlreadyGiven::
+        msgbox PewterCity_Museum_1F_Text_LoadedDiceAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+PewterCity_Museum_1F_EventScript_LoadedDiceNoRoom::
+        msgbox PewterCity_Museum_1F_Text_LoadedDiceNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+PewterCity_Museum_1F_Text_LoadedDiceIntro::
+        .string "I've been studying attacks that\n"
+        .string "strike several times.\p"
+        .string "These special dice can make their\n"
+        .string "results much more reliable.$"
+
+PewterCity_Museum_1F_Text_ReceivedLoadedDice::
+        .string "{PLAYER} received the LOADED DICE!$"
+
+PewterCity_Museum_1F_Text_LoadedDiceExplanation::
+        .string "LOADED DICE help multi-strike\n"
+        .string "moves hit more times.$"
+
+PewterCity_Museum_1F_Text_LoadedDiceAlreadyGiven::
+        .string "Try those LOADED DICE with a\n"
+        .string "POKéMON that uses multi-hit moves.$"
+
+PewterCity_Museum_1F_Text_LoadedDiceNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+

@@ -56,3 +56,47 @@ SevenIsland_Text_IslandVirtuallyUntouched::
 	.string "It could be a little difficult to\n"
 	.string "hike around because of that.$"
 
+SevenIsland_EventScript_LifeOrbGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_SWORDS_DANCE, SevenIsland_EventScript_LifeOrbAlreadyGiven
+        msgbox SevenIsland_Text_LifeOrbIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_LIFE_ORB
+        goto_if_eq VAR_RESULT, FALSE, SevenIsland_EventScript_LifeOrbNoRoom
+        giveitem_msg SevenIsland_Text_ReceivedLifeOrb, ITEM_LIFE_ORB
+        setflag FLAG_TUTOR_SWORDS_DANCE
+        msgbox SevenIsland_Text_LifeOrbExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+SevenIsland_EventScript_LifeOrbAlreadyGiven::
+        msgbox SevenIsland_Text_LifeOrbAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+SevenIsland_EventScript_LifeOrbNoRoom::
+        msgbox SevenIsland_Text_LifeOrbNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+SevenIsland_Text_LifeOrbIntro::
+        .string "Power sometimes comes at a\n"
+        .string "price.\p"
+        .string "Take this. It can make attacks\n"
+        .string "stronger at a cost.$"
+
+SevenIsland_Text_ReceivedLifeOrb::
+        .string "{PLAYER} received the LIFE ORB!$"
+
+SevenIsland_Text_LifeOrbExplanation::
+        .string "The LIFE ORB powers up attacks,\n"
+        .string "but costs the holder some HP.$"
+
+SevenIsland_Text_LifeOrbAlreadyGiven::
+        .string "That LIFE ORB trades endurance\n"
+        .string "for greater attacking power.$"
+
+SevenIsland_Text_LifeOrbNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+

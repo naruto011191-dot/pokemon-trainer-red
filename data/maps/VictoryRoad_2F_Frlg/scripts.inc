@@ -134,3 +134,47 @@ VictoryRoad_2F_Text_GregoryPostBattle::
 VictoryRoad_2F_Text_Gyaoo::
 	.string "ギヤーオ！$"
 
+VictoryRoad_2F_EventScript_CovertCloakGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_DOUBLE_EDGE, VictoryRoad_2F_EventScript_CovertCloakAlreadyGiven
+        msgbox VictoryRoad_2F_Text_CovertCloakIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_COVERT_CLOAK
+        goto_if_eq VAR_RESULT, FALSE, VictoryRoad_2F_EventScript_CovertCloakNoRoom
+        giveitem_msg VictoryRoad_2F_Text_ReceivedCovertCloak, ITEM_COVERT_CLOAK
+        setflag FLAG_TUTOR_DOUBLE_EDGE
+        msgbox VictoryRoad_2F_Text_CovertCloakExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+VictoryRoad_2F_EventScript_CovertCloakAlreadyGiven::
+        msgbox VictoryRoad_2F_Text_CovertCloakAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+VictoryRoad_2F_EventScript_CovertCloakNoRoom::
+        msgbox VictoryRoad_2F_Text_CovertCloakNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+VictoryRoad_2F_Text_CovertCloakIntro::
+        .string "You've made it deep into\n"
+        .string "VICTORY ROAD.\p"
+        .string "Take this cloak. It can protect\n"
+        .string "you from unexpected effects.$"
+
+VictoryRoad_2F_Text_ReceivedCovertCloak::
+        .string "{PLAYER} received the COVERT CLOAK!$"
+
+VictoryRoad_2F_Text_CovertCloakExplanation::
+        .string "The COVERT CLOAK protects its\n"
+        .string "holder from added move effects.$"
+
+VictoryRoad_2F_Text_CovertCloakAlreadyGiven::
+        .string "That COVERT CLOAK can stop many\n"
+        .string "annoying secondary effects.$"
+
+VictoryRoad_2F_Text_CovertCloakNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+

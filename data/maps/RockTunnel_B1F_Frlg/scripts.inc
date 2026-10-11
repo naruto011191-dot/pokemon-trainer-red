@@ -136,3 +136,47 @@ RockTunnel_B1F_Text_WinstonPostBattle::
 	.string "I'm an artist, not a fighter.\n"
 	.string "I'll go home to draw.$"
 
+RockTunnel_B1F_EventScript_RockyHelmetGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_ROCK_SLIDE, RockTunnel_B1F_EventScript_RockyHelmetAlreadyGiven
+        msgbox RockTunnel_B1F_Text_RockyHelmetIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_ROCKY_HELMET
+        goto_if_eq VAR_RESULT, FALSE, RockTunnel_B1F_EventScript_RockyHelmetNoRoom
+        giveitem_msg RockTunnel_B1F_Text_ReceivedRockyHelmet, ITEM_ROCKY_HELMET
+        setflag FLAG_TUTOR_ROCK_SLIDE
+        msgbox RockTunnel_B1F_Text_RockyHelmetExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+RockTunnel_B1F_EventScript_RockyHelmetAlreadyGiven::
+        msgbox RockTunnel_B1F_Text_RockyHelmetAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+RockTunnel_B1F_EventScript_RockyHelmetNoRoom::
+        msgbox RockTunnel_B1F_Text_RockyHelmetNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+RockTunnel_B1F_Text_RockyHelmetIntro::
+        .string "The rocks in this tunnel can be\n"
+        .string "pretty rough.\p"
+        .string "Take this helmet. It can make an\n"
+        .string "attacker regret getting too close.$"
+
+RockTunnel_B1F_Text_ReceivedRockyHelmet::
+        .string "{PLAYER} received the ROCKY HELMET!$"
+
+RockTunnel_B1F_Text_RockyHelmetExplanation::
+        .string "The ROCKY HELMET damages foes\n"
+        .string "that make contact with its holder.$"
+
+RockTunnel_B1F_Text_RockyHelmetAlreadyGiven::
+        .string "That ROCKY HELMET can punish\n"
+        .string "POKéMON that attack up close.$"
+
+RockTunnel_B1F_Text_RockyHelmetNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+

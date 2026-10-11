@@ -342,3 +342,46 @@ MtEmber_Exterior_EventScript_GroudonRan::
 
 MtEmber_Exterior_Text_Groudon::
         .string "Groudon!$"
+MtEmber_Exterior_EventScript_BigRootGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_EXPLOSION, MtEmber_Exterior_EventScript_BigRootAlreadyGiven
+        msgbox MtEmber_Exterior_Text_BigRootIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_BIG_ROOT
+        goto_if_eq VAR_RESULT, FALSE, MtEmber_Exterior_EventScript_BigRootNoRoom
+        giveitem_msg MtEmber_Exterior_Text_ReceivedBigRoot, ITEM_BIG_ROOT
+        setflag FLAG_TUTOR_EXPLOSION
+        msgbox MtEmber_Exterior_Text_BigRootExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+MtEmber_Exterior_EventScript_BigRootAlreadyGiven::
+        msgbox MtEmber_Exterior_Text_BigRootAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+MtEmber_Exterior_EventScript_BigRootNoRoom::
+        msgbox MtEmber_Exterior_Text_BigRootNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+MtEmber_Exterior_Text_BigRootIntro::
+        .string "You've climbed a long way up\n"
+        .string "MT. EMBER.\p"
+        .string "Take this BIG ROOT. It may be\n"
+        .string "useful on your journey.$"
+
+MtEmber_Exterior_Text_ReceivedBigRoot::
+        .string "{PLAYER} received the BIG ROOT!$"
+
+MtEmber_Exterior_Text_BigRootExplanation::
+        .string "The BIG ROOT increases the HP\n"
+        .string "recovered by draining moves.$"
+
+MtEmber_Exterior_Text_BigRootAlreadyGiven::
+        .string "Put that BIG ROOT to good use.\n"
+        .string "It works well with draining moves.$"
+
+MtEmber_Exterior_Text_BigRootNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"

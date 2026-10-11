@@ -95,3 +95,87 @@ Route4_Text_PeopleLikeAndRespectBrock::
 	.string "People like and respect him.\p"
 	.string "I want to become a GYM LEADER\n"
 	.string "like him.$"
+Route4_EventScript_FlameOrbGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_MEGA_PUNCH, Route4_EventScript_FlameOrbAlreadyGiven
+        msgbox Route4_Text_FlameOrbIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_FLAME_ORB
+        goto_if_eq VAR_RESULT, FALSE, Route4_EventScript_FlameOrbNoRoom
+        giveitem_msg Route4_Text_ReceivedFlameOrb, ITEM_FLAME_ORB
+        setflag FLAG_TUTOR_MEGA_PUNCH
+        msgbox Route4_Text_FlameOrbExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_EventScript_FlameOrbAlreadyGiven::
+        msgbox Route4_Text_FlameOrbAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_EventScript_FlameOrbNoRoom::
+        msgbox Route4_Text_OrbNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_Text_FlameOrbIntro::
+        .string "A real fighter can turn even\n"
+        .string "pain into strength.\p"
+        .string "Take this FLAME ORB and see\n"
+        .string "what you can do with it.$"
+
+Route4_Text_ReceivedFlameOrb::
+        .string "{PLAYER} received the FLAME ORB!$"
+
+Route4_Text_FlameOrbExplanation::
+        .string "The FLAME ORB burns its holder\n"
+        .string "during battle.$"
+
+Route4_Text_FlameOrbAlreadyGiven::
+        .string "Use that FLAME ORB wisely.\n"
+        .string "A burn isn't always a weakness.$"
+
+
+Route4_EventScript_ToxicOrbGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_MEGA_KICK, Route4_EventScript_ToxicOrbAlreadyGiven
+        msgbox Route4_Text_ToxicOrbIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_TOXIC_ORB
+        goto_if_eq VAR_RESULT, FALSE, Route4_EventScript_ToxicOrbNoRoom
+        giveitem_msg Route4_Text_ReceivedToxicOrb, ITEM_TOXIC_ORB
+        setflag FLAG_TUTOR_MEGA_KICK
+        msgbox Route4_Text_ToxicOrbExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_EventScript_ToxicOrbAlreadyGiven::
+        msgbox Route4_Text_ToxicOrbAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_EventScript_ToxicOrbNoRoom::
+        msgbox Route4_Text_OrbNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+Route4_Text_ToxicOrbIntro::
+        .string "Strength isn't only about\n"
+        .string "hitting hard.\p"
+        .string "Take this TOXIC ORB. Some\n"
+        .string "POKéMON can exploit its poison.$"
+
+Route4_Text_ReceivedToxicOrb::
+        .string "{PLAYER} received the TOXIC ORB!$"
+
+Route4_Text_ToxicOrbExplanation::
+        .string "The TOXIC ORB badly poisons its\n"
+        .string "holder during battle.$"
+
+Route4_Text_ToxicOrbAlreadyGiven::
+        .string "That TOXIC ORB is dangerous,\n"
+        .string "but useful in the right hands.$"
+
+Route4_Text_OrbNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"

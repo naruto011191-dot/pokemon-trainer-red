@@ -250,3 +250,47 @@ FuchsiaCity_Text_MyFatherIsGymLeader::
 	.string "I'm training to use POISON POKéMON\n"
 	.string "as well as my father.$"
 
+FuchsiaCity_EventScript_BindingBandGift::
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_SUBSTITUTE, FuchsiaCity_EventScript_BindingBandAlreadyGiven
+        msgbox FuchsiaCity_Text_BindingBandIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_BINDING_BAND
+        goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_EventScript_BindingBandNoRoom
+        giveitem_msg FuchsiaCity_Text_ReceivedBindingBand, ITEM_BINDING_BAND
+        setflag FLAG_TUTOR_SUBSTITUTE
+        msgbox FuchsiaCity_Text_BindingBandExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+FuchsiaCity_EventScript_BindingBandAlreadyGiven::
+        msgbox FuchsiaCity_Text_BindingBandAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+FuchsiaCity_EventScript_BindingBandNoRoom::
+        msgbox FuchsiaCity_Text_BindingBandNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+FuchsiaCity_Text_BindingBandIntro::
+        .string "Some moves don't just hit.\n"
+        .string "They keep the foe trapped.\p"
+        .string "Take this. It'll make those\n"
+        .string "moves even more troublesome.$"
+
+FuchsiaCity_Text_ReceivedBindingBand::
+        .string "{PLAYER} received the BINDING BAND!$"
+
+FuchsiaCity_Text_BindingBandExplanation::
+        .string "The BINDING BAND strengthens\n"
+        .string "damage from binding moves.$"
+
+FuchsiaCity_Text_BindingBandAlreadyGiven::
+        .string "That BINDING BAND works well\n"
+        .string "with moves that trap a foe.$"
+
+FuchsiaCity_Text_BindingBandNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+

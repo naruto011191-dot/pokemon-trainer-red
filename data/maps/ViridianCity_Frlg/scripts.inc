@@ -180,8 +180,49 @@ ViridianCity_EventScript_WomanRoadBlocked::
 	end
 
 ViridianCity_EventScript_DreamEaterTutor::
-	goto EventScript_DreamEaterTutor
-	end
+        lock
+        faceplayer
+        goto_if_set FLAG_TUTOR_DREAM_EATER, ViridianCity_EventScript_EvioliteAlreadyGiven
+        msgbox ViridianCity_Text_EvioliteIntro, MSGBOX_DEFAULT
+        checkitemspace ITEM_EVIOLITE
+        goto_if_eq VAR_RESULT, FALSE, ViridianCity_EventScript_EvioliteNoRoom
+        giveitem_msg ViridianCity_Text_ReceivedEviolite, ITEM_EVIOLITE
+        setflag FLAG_TUTOR_DREAM_EATER
+        msgbox ViridianCity_Text_EvioliteExplanation, MSGBOX_DEFAULT
+        release
+        end
+
+ViridianCity_EventScript_EvioliteAlreadyGiven::
+        msgbox ViridianCity_Text_EvioliteAlreadyGiven, MSGBOX_DEFAULT
+        release
+        end
+
+ViridianCity_EventScript_EvioliteNoRoom::
+        msgbox ViridianCity_Text_EvioliteNoRoom, MSGBOX_DEFAULT
+        release
+        end
+
+ViridianCity_Text_EvioliteIntro::
+        .string "POKéMON that can still evolve\n"
+        .string "have hidden strength.\p"
+        .string "Take this. It may help you\n"
+        .string "bring that strength out.$"
+
+ViridianCity_Text_ReceivedEviolite::
+        .string "{PLAYER} received the EVIOLITE!$"
+
+ViridianCity_Text_EvioliteExplanation::
+        .string "The EVIOLITE strengthens the\n"
+        .string "defenses of a POKéMON that can\l"
+        .string "still evolve.$"
+
+ViridianCity_Text_EvioliteAlreadyGiven::
+        .string "That EVIOLITE is useful for\n"
+        .string "POKéMON that can still evolve.$"
+
+ViridianCity_Text_EvioliteNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
 
 ViridianCity_EventScript_RoadBlocked::
 	lockall
