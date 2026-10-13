@@ -314,7 +314,7 @@ VermilionCity_Gym_Text_ReceivedTM34FromLtSurge::
        .string "{PLAYER} received a RARE CANDY\n"
        .string "from LT. SURGE.$"
 VermilionCity_Gym_Text_ExplainTM34::
-       .string "SHOCK WAVE is an ELECTRIC technique\n"
+       .string "Now you can to learn moves, so\n"
        .string "that never misses its target!\p"
        .string "Remember that, kid!$"
 VermilionCity_Gym_Text_MakeRoomInYourBag::
