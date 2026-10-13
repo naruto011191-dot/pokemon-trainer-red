@@ -6831,6 +6831,26 @@ bool32 TryFormChange(struct Pokemon *mon, enum FormChanges method, enum BattleTr
     if (targetSpecies != currentSpecies)
     {
         TryToSetBattleFormChangeMoves(mon, method);
+
+        // Hoopa: cambia la mossa esclusiva insieme alla forma.
+        if ((currentSpecies == SPECIES_HOOPA_CONFINED && targetSpecies == SPECIES_HOOPA_UNBOUND)
+         || (currentSpecies == SPECIES_HOOPA_UNBOUND && targetSpecies == SPECIES_HOOPA_CONFINED))
+        {
+            enum Move oldMove = currentSpecies == SPECIES_HOOPA_CONFINED
+                             ? MOVE_HYPERSPACE_HOLE
+                             : MOVE_HYPERSPACE_FURY;
+
+            enum Move newMove = targetSpecies == SPECIES_HOOPA_UNBOUND
+                             ? MOVE_HYPERSPACE_FURY
+                             : MOVE_HYPERSPACE_HOLE;
+
+            for (u8 i = 0; i < MAX_MON_MOVES; i++)
+            {
+                if (GetMonData(mon, MON_DATA_MOVE1 + i) == oldMove)
+                    SetMonMoveSlot_KeepPP(mon, newMove, i);
+            }
+        }
+
         SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
         TrySetDayLimitToFormChange(mon);
         CalculateMonStats(mon);
