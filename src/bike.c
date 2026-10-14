@@ -107,7 +107,6 @@ static void (*const sMachBikeTransitions[])(enum Direction) =
 // bikeFrameCounter is input which is represented by sMachBikeSpeeds in order
 static void (*const sMachBikeSpeedCallbacks[])(enum Direction) =
 {
-    PlayerWalkNormal,
     PlayerWalkFast,
     PlayerWalkFaster,
 };
@@ -478,12 +477,12 @@ static void MachBikeTransition_TrySpeedUp(enum Direction direction)
                 gPlayerAvatar.bikeFrameCounter--;
 
             if (sStandardBikeBrake)
-                sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter >> 1](direction);
+                sMachBikeSpeedCallbacks[0](direction);
             else
                 sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
 
             gPlayerAvatar.bikeSpeed = gPlayerAvatar.bikeFrameCounter + (gPlayerAvatar.bikeFrameCounter >> 1); // same as dividing by 2, but compiler is insistent on >> 1
-            if (gPlayerAvatar.bikeFrameCounter < 2) // do not go faster than the last element in the mach bike array
+            if (gPlayerAvatar.bikeFrameCounter < 1) // do not go faster than the last element in the mach bike array
                 gPlayerAvatar.bikeFrameCounter++;
         }
     }
