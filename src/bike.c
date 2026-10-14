@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bike.h"
 #include "event_object_movement.h"
+#include "event_data.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "field_specials.h"
@@ -14,6 +15,7 @@
 
 // this file's functions
 static void MovePlayerOnMachBike(enum Direction, u16, u16);
+static bool8 sStandardBikeBrake;
 static enum MachTransition GetMachBikeTransition(enum Direction *);
 static void MachBikeTransition_FaceDirection(enum Direction);
 static void MachBikeTransition_TurnDirection(enum Direction);
@@ -170,7 +172,16 @@ void MovePlayerOnBike(enum Direction direction, u16 newKeys, u16 heldKeys)
 
 static void MovePlayerOnStandardBike(u8 direction, u16 newKeys, u16 heldKeys)
 {
-    sStandardBikeTransitions[GetStandardBikeTransitionId(&direction, newKeys, heldKeys)](direction);
+    if (FlagGet(FLAG_SYS_ON_CYCLING_ROAD))
+    {
+        sStandardBikeTransitions[GetStandardBikeTransitionId(&direction, newKeys, heldKeys)](direction);
+    }
+    else
+    {
+        sStandardBikeBrake = (heldKeys & B_BUTTON) != 0;
+        MovePlayerOnMachBike(direction, newKeys, heldKeys);
+        sStandardBikeBrake = FALSE;
+    }
 }
 
 static u8 GetStandardBikeTransitionId(u8 *direction, u16 newKeys, u16 heldKeys)
@@ -466,7 +477,11 @@ static void MachBikeTransition_TrySpeedUp(enum Direction direction)
             if (ObjectMovingOnRockStairs(playerObjEvent, direction) && gPlayerAvatar.bikeFrameCounter > 1)
                 gPlayerAvatar.bikeFrameCounter--;
 
-            sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
+            if (sStandardBikeBrake)
+                sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter >> 1](direction);
+            else
+                sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
+
             gPlayerAvatar.bikeSpeed = gPlayerAvatar.bikeFrameCounter + (gPlayerAvatar.bikeFrameCounter >> 1); // same as dividing by 2, but compiler is insistent on >> 1
             if (gPlayerAvatar.bikeFrameCounter < 2) // do not go faster than the last element in the mach bike array
                 gPlayerAvatar.bikeFrameCounter++;
