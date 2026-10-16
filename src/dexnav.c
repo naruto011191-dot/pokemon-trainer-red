@@ -781,6 +781,16 @@ static u8 GetSearchLevel(enum Species species)
 {
     u8 searchLevel;
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return 0;
+
+    if (gSaveBlock3Ptr->dexNavSearchLevelsMagic != 0x444E5331)
+    {
+        memset(gSaveBlock3Ptr->dexNavSearchLevels, 0,
+               sizeof(gSaveBlock3Ptr->dexNavSearchLevels));
+        gSaveBlock3Ptr->dexNavSearchLevelsMagic = 0x444E5331;
+    }
+
     searchLevel = gSaveBlock3Ptr->dexNavSearchLevels[species];
 #else
     searchLevel = 0;
@@ -2649,6 +2659,12 @@ u32 CalculateDexNavShinyRolls(void)
 void TryIncrementSpeciesSearchLevel()
 {
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    if (gDexNavSpecies == SPECIES_NONE || gDexNavSpecies >= NUM_SPECIES)
+        return;
+
+    // Initialize search levels before updating an older save.
+    (void)GetSearchLevel(gDexNavSpecies);
+
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies] < 255)
         gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies]++;
 #endif
