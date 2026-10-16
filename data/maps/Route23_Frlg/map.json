@@ -575,8 +575,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 3,
-      "y": 18,
+      "x": 17,
+      "y": 5,
       "elevation": 3,
       "item": "ITEM_LUM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_LUM_BERRY",
@@ -615,8 +615,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 9,
-      "y": 8,
+      "x": 10,
+      "y": 7,
       "elevation": 3,
       "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_MAX_ELIXIR",
