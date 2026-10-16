@@ -556,7 +556,7 @@
     {
       "type": "hidden_item",
       "x": 20,
-      "y": 72,
+      "y": 73,
       "elevation": 0,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_ULTRA_BALL",
@@ -605,8 +605,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 3,
-      "y": 128,
+      "x": 5,
+      "y": 131,
       "elevation": 3,
       "item": "ITEM_LEPPA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_LEPPA_BERRY",
