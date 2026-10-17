@@ -255,7 +255,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 14,
+      "x": 13,
       "y": 2,
       "elevation": 3,
       "item": "ITEM_ELIXIR",
