@@ -46,7 +46,7 @@ Route12_NorthEntrance_2F_EventScript_ExplainTM27::
 Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale::
 	.string "My POKéMON's ashes are stored in\n"
 	.string "POKéMON TOWER.\p"
-	.string "You can have this TM.\n"
+	.string "You can have this...\n"
 	.string "I don't need it anymore…$"
 
 Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale::

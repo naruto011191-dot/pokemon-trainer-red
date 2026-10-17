@@ -414,10 +414,10 @@ CeruleanCity_Text_GruntDefeat::
 
 CeruleanCity_Text_OkayIllReturnStolenTM::
 	.string "…Okay.\n"
-	.string "I'll return the plate I stole.$"
+	.string "I'll return the drive I stole.$"
 
 CeruleanCity_Text_RecoveredTM28FromGrunt::
-	.string "{PLAYER} recovered PLATE from\n"
+	.string "{PLAYER} recovered DRIVE from\n"
 	.string "the TEAM ROCKET GRUNT.$"
 
 CeruleanCity_Text_BetterGetMovingBye::
