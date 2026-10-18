@@ -1421,13 +1421,13 @@ PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle::
 	.string "Hm! EEVEE is your choice.\n"
 	.string "It's one worth raising.\p"
 	.string "So, {PLAYER}, you've decided on the\n"
-	.string "WATER POKéMON EEVEE?$"
+	.string "female POKéMON EEVEE?$"
 
 PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur::
 	.string "I see! PIKACHU is your choice.\n"
 	.string "It's very easy to raise.\p"
 	.string "So, {PLAYER}, you want to go with\n"
-	.string "the GRASS POKéMON PIKACHU?$"
+	.string "the male POKéMON PIKACHU?$"
 
 PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic::
 	.string "This POKéMON is really quite\n"
@@ -1642,11 +1642,11 @@ PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 	.string "… … …  … … …\p"
 	.string "… … …  … … …\p"
 	.string "…And that's done!\p"
-	.string "Now these units can record data on\n"
-	.string "a lot more POKéMON.$"
+	.string "Now these units can record data in\n"
+	.string "more info on POKéMON.$"
 
 PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
-	.string "{PLAYER}'s POKéDEX was upgraded!$"
+	.string "{PLAYER}'s DEXNAV was upgraded!$"
 
 PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
 	.string "Now, {PLAYER} and {RIVAL}!\p"
