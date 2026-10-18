@@ -359,7 +359,7 @@ ViridianCity_Text_HowsTeachyTVHelping::
 	.string "that's what I need to get going!\p"
 	.string "But I made it too strong.\n"
 	.string "It gave me a headache…\p"
-	.string "Incidentally, is my old TEACHY TV\n"
+	.string "Incidentally, my teachy serie\n"
 	.string "helping you?$"
 
 ViridianCity_Text_MyGrandsonOnTheShow::
@@ -370,7 +370,7 @@ ViridianCity_Text_MyGrandsonOnTheShow::
 
 ViridianCity_Text_TooBusyForTeachyTV::
 	.string "Hm… You're too busy to not even\n"
-	.string "have the time for TEACHY TV…\p"
+	.string "have the time for serie TV…\p"
 	.string "Time is money, and neither should\n"
 	.string "be ill spent…$"
 
