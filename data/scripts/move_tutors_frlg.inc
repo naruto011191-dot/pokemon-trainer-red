@@ -402,7 +402,7 @@ EventScript_MimicTutor::
 	lock
 	faceplayer
 	goto_if_eq VAR_RESULT, 0, EventScript_MimicDeclined
-	removeitem ITEM_POKE_DOLL
+	removeitem ITEM_GREAT_BALL
 .if I_REUSABLE_TMS == FALSE
 	setflag FLAG_TUTOR_MIMIC
 .endif

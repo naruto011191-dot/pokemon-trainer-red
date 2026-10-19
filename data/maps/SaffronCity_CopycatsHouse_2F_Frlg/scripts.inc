@@ -20,13 +20,28 @@ SaffronCity_CopycatsHouse_2F_EventScript_Doll::
 SaffronCity_CopycatsHouse_2F_EventScript_Copycat::
 	lock
 	faceplayer
-	checkitem ITEM_POKE_DOLL
-	goto_if_eq VAR_RESULT, TRUE, EventScript_MimicTutor
+	checkitem ITEM_GREAT_BALL
+	goto_if_eq VAR_RESULT, TRUE, SaffronCity_CopycatsHouse_2F_EventScript_ChoiceBandGift
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerMale
 	call_if_eq VAR_RESULT, FEMALE, SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerFemale
 	release
 	end
+
+SaffronCity_CopycatsHouse_2F_EventScript_ChoiceBandGift::
+        goto_if_set FLAG_TUTOR_MIMIC, EventScript_MimicTaught
+        msgbox SaffronCity_CopycatsHouse_2F_Text_ChoiceBandGift, MSGBOX_DEFAULT
+        checkitemspace ITEM_CHOICE_BAND
+        goto_if_eq VAR_RESULT, FALSE, SaffronCity_CopycatsHouse_2F_EventScript_ChoiceBandNoRoom
+        removeitem ITEM_GREAT_BALL
+        giveitem_msg SaffronCity_CopycatsHouse_2F_Text_ReceivedChoiceBand, ITEM_CHOICE_BAND
+        setflag FLAG_TUTOR_MIMIC
+        goto EventScript_MimicTaught
+
+SaffronCity_CopycatsHouse_2F_EventScript_ChoiceBandNoRoom::
+        msgbox SaffronCity_CopycatsHouse_2F_Text_ChoiceBandNoRoom, MSGBOX_DEFAULT
+        release
+        end
 
 SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerMale::
 	msgbox SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale
@@ -64,9 +79,24 @@ SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale::
 	.string "COPYCAT: Hmm? Quit mimicking?\l"
 	.string "But that's my favorite hobby!$"
 
+SaffronCity_CopycatsHouse_2F_Text_ChoiceBandGift::
+        .string "Oh wow!\n"
+        .string "A GREAT BALL!\p"
+        .string "For me?\n"
+        .string "Thank you!\p"
+        .string "Then take this CHOICE BAND\n"
+        .string "as my thanks!$"
+
+SaffronCity_CopycatsHouse_2F_Text_ReceivedChoiceBand::
+        .string "{PLAYER} received the CHOICE BAND!$"
+
+SaffronCity_CopycatsHouse_2F_Text_ChoiceBandNoRoom::
+        .string "Your BAG is full.\n"
+        .string "Come back after making room.$"
+
 Text_MimicTeach::
 	.string "Oh wow!\n"
-	.string "A POKé DOLL!\p"
+	.string "A GREAT BALL!\p"
 	.string "For me?\n"
 	.string "Thank you!\p"
 	.string "You know what?\n"

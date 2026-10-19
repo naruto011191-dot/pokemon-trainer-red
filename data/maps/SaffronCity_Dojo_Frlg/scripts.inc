@@ -147,7 +147,7 @@ SaffronCity_Dojo_Text_ChoosePrizedFightingMon::
 	.string "our emblem as your trophy!\p"
 	.string "In return, I will give you a prized\n"
 	.string "FIGHTING POKéMON!\p"
-	.string "Choose whichever one you like!$"
+	.string "My brother... take scroll!$"
 
 SaffronCity_Dojo_Text_StayAndTrainWithUs::
 	.string "Grunt!\n"
@@ -160,7 +160,7 @@ SaffronCity_Dojo_Text_GiveKubfu::
         .string "Train it well!$"
 
 SaffronCity_Dojo_Text_ReceivedKubfu::
-        .string "{PLAYER} received {STR_VAR_1}\n"
+        .string "{PLAYER} received Kubfu\n"
         .string "from the KARATE MASTER!$"
 
 SaffronCity_Dojo_Text_MikeIntro::
