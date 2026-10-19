@@ -55,7 +55,7 @@ PalletTown_EventScript_OakRatingScene::
 	copyvar VAR_0x8009, VAR_0x8006
 	buffernumberstring STR_VAR_1, VAR_0x8008
 	buffernumberstring STR_VAR_2, VAR_0x8009
-	goto_if_lt VAR_0x8009, 60, PalletTown_EventScript_NotEnoughMonsForNationalDex
+	goto_if_lt VAR_0x8008, 10, PalletTown_EventScript_NotEnoughMonsForNationalDex
 	msgbox PalletTown_Text_CaughtXImpressiveFollowMe
 	closemessage
 	playbgm MUS_FOLLOW_ME, 0
@@ -492,14 +492,14 @@ PalletTown_Text_OakLetMeSeePokedex::
 	.string "Let's see…$"
 
 PalletTown_Text_CaughtXPuttingInHonestEffort::
-	.string "You've caught {STR_VAR_2}…\p"
+	.string "You've seen {STR_VAR_1}…\p"
 	.string "Hm, it looks as if you're putting\n"
 	.string "in an honest effort.\p"
 	.string "When you manage to fill it some\n"
 	.string "more, come show me, please.$"
 
 PalletTown_Text_CaughtXImpressiveFollowMe::
-	.string "You've caught… {STR_VAR_2}!?\n"
+	.string "You've seen… {STR_VAR_1}!?\n"
 	.string "Now, this is impressive!\p"
 	.string "There's something I wanted to ask\n"
 	.string "of you, {PLAYER}.\p"
