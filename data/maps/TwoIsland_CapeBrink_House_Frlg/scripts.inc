@@ -60,6 +60,7 @@ Text_FeelRejuvenated::
 TwoIsland_CapeBrink_House_EventScript_RuinTreasure::
         lock
         goto_if_set FLAG_GOT_RUINOUS_QUARTET, TwoIsland_CapeBrink_House_EventScript_RuinTreasureEnd
+        goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, TwoIsland_CapeBrink_House_EventScript_RuinTreasureDormant
         msgbox TwoIsland_CapeBrink_House_Text_RuinTreasureAwakens
         givemon SPECIES_WO_CHIEN, 40
         givemon SPECIES_CHIEN_PAO, 40
@@ -77,3 +78,13 @@ TwoIsland_CapeBrink_House_EventScript_RuinTreasureEnd::
 TwoIsland_CapeBrink_House_Text_RuinTreasureAwakens::
         .string "The ancient objects are coming\n"
         .string "to life as POKéMON!$"
+
+TwoIsland_CapeBrink_House_EventScript_RuinTreasureDormant::
+        msgbox TwoIsland_CapeBrink_House_Text_RuinTreasureDormant
+        release
+        end
+
+TwoIsland_CapeBrink_House_Text_RuinTreasureDormant::
+        .string "The bag holds ancient objects.\p"
+        .string "A strange aura surrounds them,\n"
+        .string "but they remain motionless.$"

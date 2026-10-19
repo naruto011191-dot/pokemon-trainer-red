@@ -124,7 +124,7 @@ FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
 	.string "Take this, too!$"
 
 FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
- .string "{PLAYER} received the ICE MEMORY\n"
+ .string "{PLAYER} received the RARE CANDY\n"
  .string "from KOGA.$"
 FuchsiaCity_Gym_Text_KogaExplainTM06::
  .string "TOXIC is an ancient technique.\p"
