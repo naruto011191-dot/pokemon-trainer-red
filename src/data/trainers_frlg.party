@@ -3914,16 +3914,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 27
+Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pikachu
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pawmi
+Raticate
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Pawmi
+Level: 26
+IVs: 6 HP / 6 Atk / 0 Def / 0 SpA / 0 SpD / 3 Spe
 
 Zigzagoon
 Level: 27
