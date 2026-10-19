@@ -50,7 +50,7 @@ Route2_EastBuilding_Text_GiveHM05IfSeen10Mons::
         .string "Have you gathered data on at least\n"
         .string "ten kinds of POKéMON?$"
 Route2_EastBuilding_Text_GreatHereYouGo::
-	.string "Great! You have caught or owned\n"
+	.string "Great! You have seen\n"
 	.string "{STR_VAR_3} kinds of POKéMON!\p"
 	.string "Congratulations!\n"
 	.string "Here you go!$"

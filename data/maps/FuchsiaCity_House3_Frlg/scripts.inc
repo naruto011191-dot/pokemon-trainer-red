@@ -28,8 +28,8 @@ FuchsiaCity_House3_Text_LostKingdomBeforeFinal::
         .string "Long ago, I lived in a kingdom\n"
         .string "where kings, steeds and knights\l"
         .string "were all POKéMON.\p"
-        .string "Those days have faded into\n"
-        .string "history now...$"
+        .string "That days... But return,\n"
+        .string "after your story end.$"
 
 FuchsiaCity_House3_Text_LostKingdom::
         .string "Long ago, I lived in a kingdom\n"

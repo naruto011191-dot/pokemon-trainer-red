@@ -1,4 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 30
+.equ REQUIRED_SEEN_MONS, 30
 
 Route11_EastEntrance_2F_Frlg_MapScripts::
 	.byte 0
@@ -64,7 +64,7 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	specialvar VAR_RESULT, GetFrlgPokedexCount
 	buffernumberstring STR_VAR_3, VAR_0x8006
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
+	goto_if_lt VAR_0x8006, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
 	checkitemspace ITEM_ITEMFINDER
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
@@ -80,7 +80,7 @@ Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
 	end
 
 Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
+	buffernumberstring STR_VAR_1, REQUIRED_SEEN_MONS
 	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
 	return
 
@@ -97,7 +97,7 @@ Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30::
 	.string "{STR_VAR_1} kinds of POKéMON?$"
 
 Route11_EastEntrance_2F_Text_GreatHereYouGo::
-	.string "Great! You have caught or owned\n"
+	.string "Great! You have seen\n"
 	.string "{STR_VAR_3} kinds of POKéMON!\p"
 	.string "Congratulations!\n"
 	.string "Here you go!$"

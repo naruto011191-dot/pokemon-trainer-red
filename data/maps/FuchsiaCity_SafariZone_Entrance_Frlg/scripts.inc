@@ -226,7 +226,7 @@ FuchsiaCity_SafariZone_Entrance_Text_PlayerReceived30SafariBalls::
 
 FuchsiaCity_SafariZone_Entrance_Text_CallYouOnPAWhenYouRunOut::
 	.string "We'll call you on the PA when you\n"
-	.string "run out of time or SAFARI BALLS.\p"
+	.string "run out of EXIT or SAFARI BALLS.\p"
 	.string "Well, I'll wish you the best of\n"
 	.string "luck!$"
 
@@ -263,7 +263,7 @@ FuchsiaCity_SafariZone_Entrance_Text_ExplainSafariZone::
 	.string "Each zone has different kinds of\n"
 	.string "POKéMON, even some rare ones.\p"
 	.string "Use the supplied SAFARI BALLS to\n"
-	.string "catch them.\p"
+	.string "rate catch boost them.\p"
 	.string "You can also throw BAIT or ROCKS\n"
 	.string "besides the SAFARI BALLS.\p"
 	.string "If you throw BAIT, the POKéMON\n"
@@ -272,7 +272,7 @@ FuchsiaCity_SafariZone_Entrance_Text_ExplainSafariZone::
 	.string "If you throw ROCKS, the POKéMON\n"
 	.string "becomes more likely to flee, but\l"
 	.string "easier to catch.\p"
-	.string "When you run out of time or SAFARI\n"
+	.string "When you run out of EXIT or SAFARI\n"
 	.string "BALLS, it's game over for you!$"
 
 FuchsiaCity_SafariZone_Entrance_Text_SorryYoureARegularHere::

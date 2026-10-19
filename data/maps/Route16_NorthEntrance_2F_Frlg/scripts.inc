@@ -1,4 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 40
+.equ REQUIRED_SEEN_MONS, 40
 
 Route16_NorthEntrance_2F_Frlg_MapScripts::
 	.byte 0
@@ -30,7 +30,7 @@ Route16_NorthEntrance_2F_EventScript_Aide::
 	specialvar VAR_RESULT, GetFrlgPokedexCount
 	buffernumberstring STR_VAR_3, VAR_0x8006
 	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
+	goto_if_lt VAR_0x8006, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route16_NorthEntrance_2F_Text_GreatHereYouGo
 	checkitemspace ITEM_AMULET_COIN
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
@@ -46,7 +46,7 @@ Route16_NorthEntrance_2F_EventScript_AlreadyGotAmuletCoin::
 	end
 
 Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
+	buffernumberstring STR_VAR_1, REQUIRED_SEEN_MONS
 	bufferitemname STR_VAR_2, ITEM_AMULET_COIN
 	return
 
@@ -82,7 +82,7 @@ Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40::
 	.string "40 kinds of POKéMON?$"
 
 Route16_NorthEntrance_2F_Text_GreatHereYouGo::
-	.string "Great! You have caught or owned\n"
+	.string "Great! You have seen\n"
 	.string "{STR_VAR_3} kinds of POKéMON!\p"
 	.string "Congratulations!\n"
 	.string "Here you go!$"
