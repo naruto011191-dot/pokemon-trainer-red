@@ -62,9 +62,9 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetFrlgPokedexCount
-	buffernumberstring STR_VAR_3, VAR_0x8006
+	buffernumberstring STR_VAR_3, VAR_0x8005
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
+	goto_if_lt VAR_0x8005, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
 	checkitemspace ITEM_ITEMFINDER
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
@@ -87,13 +87,13 @@ Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
 Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30::
 	.string "Hi! Remember me?\n"
 	.string "I'm one of PROF. OAK's AIDES.\p"
-	.string "If your POKéDEX has complete data\n"
+	.string "If your POKéDEX has data\n"
 	.string "on {STR_VAR_1} species, I'm supposed to\l"
 	.string "give you a reward.\p"
 	.string "PROF. OAK entrusted me with the\n"
 	.string "{STR_VAR_2} for you.\p"
 	.string "So, {PLAYER}, let me ask you.\p"
-	.string "Have you gathered data on at least\n"
+	.string "Have you seen at least\n"
 	.string "{STR_VAR_1} kinds of POKéMON?$"
 
 Route11_EastEntrance_2F_Text_GreatHereYouGo::

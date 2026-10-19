@@ -28,9 +28,9 @@ Route16_NorthEntrance_2F_EventScript_Aide::
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetFrlgPokedexCount
-	buffernumberstring STR_VAR_3, VAR_0x8006
+	buffernumberstring STR_VAR_3, VAR_0x8005
 	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
+	goto_if_lt VAR_0x8005, REQUIRED_SEEN_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route16_NorthEntrance_2F_Text_GreatHereYouGo
 	checkitemspace ITEM_AMULET_COIN
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
@@ -72,13 +72,13 @@ Route16_NorthEntrance_2F_Text_LongPathOverWater::
 Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40::
 	.string "Hi! Remember me?\n"
 	.string "I'm one of PROF. OAK's AIDES.\p"
-	.string "If your POKéDEX has complete data\n"
+	.string "If your POKéDEX has data\n"
 	.string "on 40 species, I'm supposed to\l"
 	.string "give you a reward.\p"
 	.string "PROF. OAK entrusted me with an\n"
 	.string "AMULET COIN for you.\p"
 	.string "So, {PLAYER}, let me ask you.\p"
-	.string "Have you gathered data on at least\n"
+	.string "Have you seen at least\n"
 	.string "40 kinds of POKéMON?$"
 
 Route16_NorthEntrance_2F_Text_GreatHereYouGo::

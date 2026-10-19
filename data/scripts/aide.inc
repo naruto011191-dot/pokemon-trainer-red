@@ -15,7 +15,7 @@ Aide_EventScript_DeclineCheckMons::
 
 Aide_Text_HaventCaughtEnoughMonsForItem::
 	.string "Let's see…\n"
-	.string "Uh-oh! You have caught only\l"
+	.string "Uh-oh! You have seen only\l"
 	.string "{STR_VAR_3} kinds of POKéMON!\p"
 	.string "You need {STR_VAR_1} kinds\n"
 	.string "if you want the {STR_VAR_2}.$"
