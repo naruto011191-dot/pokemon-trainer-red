@@ -156,7 +156,7 @@
 #define VAR_CONTEST_HALL_STATE                           0x4086
 #define VAR_CABLE_CLUB_STATE                             0x4087
 #define VAR_CONTEST_TYPE                                 0x4088
-#define VAR_SECRET_BASE_INITIALIZED                      0x4089
+#define VAR_SECRET_BASE_INITIALIZED 0x40FC // Decorations; separate from Six Island scene
 #define VAR_CONTEST_PRIZE_PICKUP                         0x408A
 #define VAR_UNUSED_0x408B                                0x408B // DexNav
 #define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN              0x408C
@@ -271,7 +271,7 @@
 #define VAR_DEXNAV_0x40F9                                0x40F9 // DexNav
 #define VAR_DEXNAV_0x40FA                                0x40FA // DexNav
 #define VAR_DEXNAV_0x40FB                                0x40FB // DexNav
-#define VAR_DEXNAV_0x40FC                                0x40FC // DexNav
+// 0x40FC is reserved for VAR_SECRET_BASE_INITIALIZED.
 #define VAR_DEXNAV_0x40FD                                0x40FD // DexNav
 #define VAR_DEXNAV_0x40FE                                0x40FE // DexNav
 #define VAR_DEXNAV_0x40FF                                0x40FF // DexNav
