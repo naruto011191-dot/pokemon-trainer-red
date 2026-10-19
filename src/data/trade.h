@@ -1166,7 +1166,7 @@ static const struct InGameTrade sIngameTrades[] =
     },
     [INGAME_TRADE_ELECTRODE] = 
     {
-        .nickname = _("GLIMMORA"),
+        .nickname = _("GLIMMY"),
         .species = SPECIES_GLIMMORA,
         .ivs = {19, 16, 18, 25, 25, 19},
         .abilityNum = 0,
