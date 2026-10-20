@@ -261,8 +261,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 8,
-      "y": 14,
+      "x": 10,
+      "y": 15,
       "elevation": 3,
       "item": "ITEM_PINAP_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE14_PINAP_BERRY",

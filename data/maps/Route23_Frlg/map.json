@@ -605,8 +605,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 5,
-      "y": 131,
+      "x": 6,
+      "y": 133,
       "elevation": 3,
       "item": "ITEM_LEPPA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_LEPPA_BERRY",
