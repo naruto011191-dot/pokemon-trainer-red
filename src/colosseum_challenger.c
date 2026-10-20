@@ -1,4 +1,7 @@
 #include "global.h"
+#include "constants/items.h"
+#include "overworld.h"
+#include "constants/game_stat.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "random.h"
@@ -82,4 +85,59 @@ void Colosseum_PrepareBattle(void)
 
     TRAINER_BATTLE_PARAM.opponentB =
         TRAINER_NONE;
+}
+
+// Bits 3-31: unclaimed rewards; bits 0-2: selected reward (0 = not drawn).
+static u32 LoadColosseumRewards(void)
+{
+    if (!FlagGet(FLAG_COLOSSEUM_REWARDS_INITIALIZED))
+    {
+        SetGameStat(GAME_STAT_COLOSSEUM_REWARDS, 0);
+        FlagSet(FLAG_COLOSSEUM_REWARDS_INITIALIZED);
+    }
+    return GetGameStat(GAME_STAT_COLOSSEUM_REWARDS);
+}
+
+void ColosseumRewards_AddWin(void)
+{
+    u32 data = LoadColosseumRewards();
+    if ((data >> 3) < 0x1FFFFFFF)
+        SetGameStat(GAME_STAT_COLOSSEUM_REWARDS, data + 8);
+}
+
+u16 ColosseumRewards_HasPending(void)
+{
+    return (LoadColosseumRewards() >> 3) != 0;
+}
+
+u16 ColosseumRewards_PrepareItem(void)
+{
+    static const u16 items[] = {
+        ITEM_RARE_CANDY, ITEM_LUXURY_BALL, ITEM_MAX_REVIVE,
+        ITEM_PP_UP, ITEM_PP_MAX
+    };
+    u32 data = LoadColosseumRewards();
+    u16 selected = data & 7;
+    u16 roll;
+
+    if (!(data >> 3))
+        return ITEM_NONE;
+    if (selected < 1 || selected > ARRAY_COUNT(items))
+    {
+        do {
+            roll = Random();
+        } while (roll >= 65500);
+        roll %= 100;
+        selected = roll < 22 ? 1 : roll < 44 ? 2
+                 : roll < 66 ? 3 : roll < 88 ? 4 : 5;
+        SetGameStat(GAME_STAT_COLOSSEUM_REWARDS, (data & ~7) | selected);
+    }
+    return items[selected - 1];
+}
+
+void ColosseumRewards_Consume(void)
+{
+    u32 data = LoadColosseumRewards();
+    if (data >> 3)
+        SetGameStat(GAME_STAT_COLOSSEUM_REWARDS, (data & ~7) - 8);
 }

@@ -3,7 +3,7 @@ CableClub_OnTransition_Frlg::
 	end
 
 CableClub_EventScript_HideOrShowMysteryGiftMan_Frlg::
-	specialvar VAR_RESULT, ValidateSavedWonderCard
+    specialvar VAR_RESULT, ColosseumRewards_HasPending
 	goto_if_eq VAR_RESULT, FALSE, EventScript_HideMysteryGiftMan_Frlg
 	clearflag FLAG_HIDE_MG_DELIVERYMEN
 	return
@@ -13,7 +13,58 @@ EventScript_HideMysteryGiftMan_Frlg::
 	return
 
 CableClub_EventScript_MysteryGiftMan_Frlg::
-	trywondercardscript
+    lock
+    faceplayer
+    specialvar VAR_RESULT, ColosseumRewards_HasPending
+    goto_if_eq VAR_RESULT, FALSE, ColosseumRewards_NoPrize
+    msgbox ColosseumRewards_Text_Delivery, MSGBOX_DEFAULT
+    specialvar VAR_0x8008, ColosseumRewards_PrepareItem
+    checkitemspace VAR_0x8008, 1
+    goto_if_eq VAR_RESULT, FALSE, ColosseumRewards_BagFull
+    giveitem VAR_0x8008, 1
+    goto_if_eq VAR_RESULT, FALSE, ColosseumRewards_BagFull
+    special ColosseumRewards_Consume
+    specialvar VAR_RESULT, ColosseumRewards_HasPending
+    goto_if_eq VAR_RESULT, TRUE, ColosseumRewards_MorePrizes
+    msgbox ColosseumRewards_Text_Done, MSGBOX_DEFAULT
+    setflag FLAG_HIDE_MG_DELIVERYMEN
+    removeobject VAR_LAST_TALKED
+    release
+    end
+
+ColosseumRewards_MorePrizes::
+    msgbox ColosseumRewards_Text_More, MSGBOX_DEFAULT
+    release
+    end
+
+ColosseumRewards_BagFull::
+    msgbox ColosseumRewards_Text_BagFull, MSGBOX_DEFAULT
+    release
+    end
+
+ColosseumRewards_NoPrize::
+    msgbox ColosseumRewards_Text_None, MSGBOX_DEFAULT
+    release
+    end
+
+ColosseumRewards_Text_Delivery::
+    .string "A reward for your COLOSSEUM win!$"
+
+ColosseumRewards_Text_Done::
+    .string "That's your last reward for now.\n"
+    .string "Good luck with your next battle!$"
+
+ColosseumRewards_Text_More::
+    .string "I have more rewards for you.\n"
+    .string "Talk to me again to collect one!$"
+
+ColosseumRewards_Text_BagFull::
+    .string "Your BAG is full.\n"
+    .string "I'll keep your reward safe!$"
+
+ColosseumRewards_Text_None::
+    .string "Win a COLOSSEUM battle, then\n"
+    .string "come back for your reward!$"
 
 @ Unused
 EventScript_MysteryGiftThankYou_Frlg::

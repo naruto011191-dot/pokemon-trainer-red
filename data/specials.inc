@@ -656,3 +656,7 @@ def_special Colosseum_SelectChallenger
 def_special Colosseum_PrepareBattle
 def_special FrontCityGym_SelectChallenger
 def_special FrontCityGym_PrepareBattle
+    def_special ColosseumRewards_AddWin
+    def_special ColosseumRewards_HasPending
+    def_special ColosseumRewards_PrepareItem
+    def_special ColosseumRewards_Consume

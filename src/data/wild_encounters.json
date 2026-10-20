@@ -23969,7 +23969,7 @@
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_RAPIDASH"
+                "species": "SPECIES_PONYTA_GALAR"
               },
               {
                 "min_level": 37,
@@ -24222,7 +24222,7 @@
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_RAPIDASH"
+                "species": "SPECIES_PONYTA_GALAR"
               },
               {
                 "min_level": 37,
@@ -24301,7 +24301,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_RAPIDASH"
+                "species": "SPECIES_RAPIDASH_GALAR"
               },
               {
                 "min_level": 40,
@@ -24335,7 +24335,7 @@
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_PONYTA"
+                "species": "SPECIES_PONYTA_GALAR"
               },
               {
                 "min_level": 31,
@@ -24573,7 +24573,7 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_PIKIPEK"
               },
               {
                 "min_level": 33,
@@ -24583,7 +24583,7 @@
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_PIKIPEK"
               },
               {
                 "min_level": 35,
@@ -24593,17 +24593,17 @@
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SQUAWKABILLY"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWSTIC_F"
               },
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SQUAWKABILLY_YELLOW"
               },
               {
                 "min_level": 31,
@@ -24613,12 +24613,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_MEOWSTIC"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 40,
@@ -24628,7 +24628,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           },
@@ -24747,7 +24747,7 @@
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_ORICORIO"
               },
               {
                 "min_level": 31,
@@ -24757,7 +24757,7 @@
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_ORICORIO_PAU"
               },
               {
                 "min_level": 31,
@@ -24767,12 +24767,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SPEAROW"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 40,
@@ -24811,22 +24811,22 @@
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_TANGELA"
+                "species": "SPECIES_ORICORIO"
               },
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SQUAWKABILLY"
               },
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_MEOWTH"
+                "species": "SPECIES_MEOWSTIC_F"
               },
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SQUAWKABILLY_YELLOW"
               },
               {
                 "min_level": 31,
@@ -24836,12 +24836,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_MEOWSTIC"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 40,
@@ -24851,7 +24851,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           }
@@ -24875,7 +24875,7 @@
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_ORICORIO_PAU"
               },
               {
                 "min_level": 35,
@@ -24905,12 +24905,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_SQUAWKABILLY"
               },
               {
                 "min_level": 37,
                 "max_level": 37,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 40,
@@ -24934,12 +24934,12 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_WATTREL"
               },
               {
                 "min_level": 33,
                 "max_level": 33,
-                "species": "SPECIES_TANGELA"
+                "species": "SPECIES_FLETCHLING"
               },
               {
                 "min_level": 31,
@@ -24949,12 +24949,12 @@
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_TANGELA"
+                "species": "SPECIES_FARFETCHD_GALAR"
               },
               {
                 "min_level": 36,
                 "max_level": 36,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_FLORGES"
               },
               {
                 "min_level": 31,
@@ -24964,7 +24964,7 @@
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_ORICORIO_PAU"
               },
               {
                 "min_level": 31,
@@ -24974,7 +24974,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_ORICORIO_SENSU"
               },
               {
                 "min_level": 37,
