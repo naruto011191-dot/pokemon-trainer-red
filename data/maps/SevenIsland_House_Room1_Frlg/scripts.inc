@@ -175,12 +175,12 @@ SevenIsland_House_Room1_Text_OnlyEnjoymentWatchingBattles::
 	.string "I flew everywhere, challenging\n"
 	.string "TRAINERS wherever I found them.\p"
 	.string "Now, my only source of enjoyment\n"
-	.string "is reminiscing about the past while\l"
-	.string "watching battles.$"
+	.string "is remember about the past while,\l"
+	.string "look in the bag… Take the POKéMON!$"
 
 SevenIsland_House_Room1_Text_SlightBreezeAroundBox::
 	.string "There is a slight breeze blowing\n"
-	.string "around the box.$"
+	.string "around the windows.$"
 
 SevenIsland_House_Room1_Text_ChallengeVisitingTrainer::
 	.string "Ah!\n"
@@ -282,7 +282,7 @@ SevenIsland_House_Room1_EventScript_Gen9StartersAlreadyReceived::
 
 SevenIsland_House_Room1_Text_GiveGen9Starters:
     .string "Inside the bag are three rare Pokémon!\n"
-    .string "You received SPRIGATITO, FUECOCO,\n"
+    .string "You received SPRIGATITO, FUECOCO,\p"
     .string "and QUAXLY!$"
 
 SevenIsland_House_Room1_Text_Gen9StartersAlreadyReceived:

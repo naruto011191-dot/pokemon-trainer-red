@@ -19,7 +19,7 @@
       "local_id": "LOCALID_MELTAN",
       "type": "object",
       "graphics_id": "(808+OBJ_EVENT_MON)",
-      "x": 3,
+      "x": 11,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
