@@ -54,7 +54,7 @@
 #define FLAG_UNUSED_0x020    0x20 // Unused Flag
 // 0x021 reserved for FLAG_FRONT_CITY_FAN_CLUB_WELCOMED.
 // 0x022 reserved for FLAG_COLOSSEUM_REWARDS_INITIALIZED.
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
+// 0x023 reserved for FLAG_LOCAL_BATTLE_RECORDS_INITIALIZED.
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag

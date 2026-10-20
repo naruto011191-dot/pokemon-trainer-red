@@ -13,4 +13,7 @@ void FrontCityGym_PrepareBattle(void);
 void TrainerFanClub_RecordLocalBattle(bool8 frontCity, u8 outcome);
 void TitleDefense_FinishFanClubBattle(void);
 
+u32 TitleDefense_GetBattleRecord(bool8 frontCity);
+void TitleDefense_RecordBattleResult(bool8 frontCity, u8 outcome);
+
 #endif // GUARD_TITLE_DEFENSE_H

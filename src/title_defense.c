@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/game_stat.h"
+#include "overworld.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "event_data.h"
@@ -333,5 +335,49 @@ void TitleDefense_FinishFanClubBattle(void)
 
     sFanClubBattleKind = 0;
     if (kind != 0)
+    {
+        TitleDefense_RecordBattleResult(kind == 2, gBattleOutcome);
         TrainerFanClub_RecordLocalBattle(kind == 2, gBattleOutcome);
+    }
+}
+
+// Independent records: low 16 bits = wins, high 16 bits = losses.
+static void InitLocalBattleRecords(void)
+{
+    if (!FlagGet(FLAG_LOCAL_BATTLE_RECORDS_INITIALIZED))
+    {
+        // Migrate existing title-defense wins before recording a new result.
+        SetGameStat(GAME_STAT_CHAMP_BATTLE_RECORD, VarGet(VAR_TITLE_DEFENSE_WINS));
+        SetGameStat(GAME_STAT_GYM_BATTLE_RECORD, 0);
+        FlagSet(FLAG_LOCAL_BATTLE_RECORDS_INITIALIZED);
+    }
+}
+
+u32 TitleDefense_GetBattleRecord(bool8 frontCity)
+{
+    InitLocalBattleRecords();
+    return GetGameStat(frontCity ? GAME_STAT_GYM_BATTLE_RECORD
+                                : GAME_STAT_CHAMP_BATTLE_RECORD);
+}
+
+void TitleDefense_RecordBattleResult(bool8 frontCity, u8 outcome)
+{
+    u8 stat;
+    u32 data;
+
+    if (outcome != B_OUTCOME_WON && outcome != B_OUTCOME_LOST)
+        return;
+    InitLocalBattleRecords();
+    stat = frontCity ? GAME_STAT_GYM_BATTLE_RECORD : GAME_STAT_CHAMP_BATTLE_RECORD;
+    data = GetGameStat(stat);
+    if (outcome == B_OUTCOME_WON)
+    {
+        if ((data & 0xFFFF) != 0xFFFF)
+            data++;
+    }
+    else if ((data >> 16) != 0xFFFF)
+    {
+        data += 0x10000;
+    }
+    SetGameStat(stat, data);
 }

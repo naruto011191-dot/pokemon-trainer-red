@@ -1,4 +1,5 @@
 #include "global.h"
+#include "title_defense.h"
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -1238,8 +1239,29 @@ static void BufferLinkBattleResults(void)
     }
 }
 
+static const u8 sText_ChampBattles[] = _("CHAMP BATTLES");
+static const u8 sText_GymBattles[] = _("GYM BATTLES");
+
+static void PrintLocalBattleRecord(u8 row, bool8 frontCity)
+{
+    u32 record = TitleDefense_GetBattleRecord(frontCity);
+    u16 wins = record & 0xFFFF;
+    u16 losses = record >> 16;
+
+    ConvertIntToDecimalStringN(gStringVar1, min(wins, 9999), STR_CONV_MODE_LEFT_ALIGN, 4);
+    ConvertIntToDecimalStringN(gStringVar2, min(losses, 9999), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringExpandPlaceholders(gStringVar4, gText_WinsLosses);
+    PrintStatOnBackOfCard(row, frontCity ? sText_GymBattles : sText_ChampBattles,
+                         gStringVar4, sTrainerCardTextColors);
+}
+
 static void PrintLinkBattleResultsOnCard(void)
 {
+    if (sData->cardType == CARD_TYPE_FRLG && !sData->isLink)
+    {
+        PrintLocalBattleRecord(1, FALSE);
+        return;
+    }
     if (sData->hasLinkResults)
     {
         StringCopy(gStringVar1, sData->textLinkBattleWins);
@@ -1257,6 +1279,11 @@ static void BufferNumTrades(void)
 
 static void PrintTradesStringOnCard(void)
 {
+    if (sData->cardType == CARD_TYPE_FRLG && !sData->isLink)
+    {
+        PrintLocalBattleRecord(2, TRUE);
+        return;
+    }
     if (sData->hasTrades)
         PrintStatOnBackOfCard(2, gText_PokemonTrades, sData->textNumTrades, sTrainerCardStatColors);
 }

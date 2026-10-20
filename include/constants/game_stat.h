@@ -57,7 +57,9 @@
 
 #define GAME_STAT_FRONT_CITY_FAN_CLUB          53
 #define GAME_STAT_COLOSSEUM_REWARDS  54
-#define NUM_USED_GAME_STATS          55
+#define GAME_STAT_CHAMP_BATTLE_RECORD  55
+#define GAME_STAT_GYM_BATTLE_RECORD    56
+#define NUM_USED_GAME_STATS            57
 #define NUM_GAME_STATS                        64
 
 #endif // GUARD_CONSTANTS_GAME_STAT_H
