@@ -443,7 +443,13 @@ static void Task_TrainerCard(u8 taskId)
             DrawTrainerCardWindow(WIN_CARD_TEXT);
             sData->timeColonNeedDraw = FALSE;
         }
-        if (JOY_NEW(B_BUTTON))
+        if (JOY_NEW(A_BUTTON))
+        {
+            FlipTrainerCard();
+            sData->mainState = STATE_WAIT_FLIP_TO_BACK;
+            PlaySE(SE_RG_CARD_FLIP);
+        }
+        else if (JOY_NEW(B_BUTTON))
         {
             if (gReceivedRemoteLinkPlayers && sData->isLink && InUnionRoom() == TRUE)
             {
@@ -667,10 +673,10 @@ u32 CountPlayerTrainerStars(void)
     {
         if (HasAllMons())
             stars++;
-#if FREE_POKEMON_JUMP == FALSE
-        if (gSaveBlock2Ptr->berryPick.berriesPicked >= 200 && gSaveBlock2Ptr->pokeJump.jumpsInRow >= 200)
+        // Fourth star: unlock Front City after the custom postgame.
+        if (FlagGet(FLAG_DEFEATED_NECROZMA_DAWN)
+         && VarGet(VAR_TIME_CAPSULE_STATE) >= 1)
             stars++;
-#endif // FREE_POKEMON_JUMP
     }
     else
     {

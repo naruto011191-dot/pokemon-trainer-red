@@ -1551,11 +1551,12 @@ PalletTown_ProfessorOaksLab_Text_OaksLastMon::
 	.string "That's PROF. OAK's last POKéMON.$"
 
 PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu::
-	.string "Press START to open the MENU!$"
+	.string "records see in POKéDEX for\n"
+        .string "discover weak points in moves.$"
 
 PalletTown_ProfessorOaksLab_Text_SaveOptionInMenu::
-	.string "The SAVE option is on the MENU.\n"
-	.string "Use it regularly.$"
+	.string "Press START to open the MENU!\n"
+	.string "The SAVE option is on the MENU.$"
 
 PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints::
 	.string "All POKéMON types have strong and\n"

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "title_defense.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -1518,6 +1519,7 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    TitleDefense_FinishFanClubBattle();
     HandleBattleVariantEndParty();
 
     gIsDebugBattle = FALSE;

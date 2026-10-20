@@ -3,7 +3,7 @@
 
 
 #define FLAG_0x020               0x020
-#define FLAG_0x021               0x021
+#define FLAG_FRONT_CITY_FAN_CLUB_WELCOMED  0x021
 #define FLAG_0x022               0x022
 #define FLAG_0x023               0x023
 #define FLAG_0x024               0x024

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "field_message_box.h"
@@ -8,6 +9,8 @@
 #include "constants/event_objects.h"
 #include "constants/opponents_frlg.h"
 #include "constants/vars.h"
+
+static u8 sFanClubBattleKind;
 
 struct TitleDefenseChallenger
 {
@@ -254,6 +257,8 @@ void TitleDefense_PrepareBattle(void)
     const struct TitleDefenseChallenger *challenger =
         GetCurrentChallenger();
 
+    sFanClubBattleKind = 1;
+
     InitTrainerBattleParameter();
 
     TRAINER_BATTLE_PARAM.mode =
@@ -308,6 +313,8 @@ void FrontCityGym_PrepareBattle(void)
     const struct TitleDefenseChallenger *challenger =
         &sTitleDefenseNormalChallengers[sFrontCityGymSelectedIndex];
 
+    sFanClubBattleKind = 2;
+
     InitTrainerBattleParameter();
 
     TRAINER_BATTLE_PARAM.mode =
@@ -318,4 +325,13 @@ void FrontCityGym_PrepareBattle(void)
     TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
     TRAINER_BATTLE_PARAM.defeatTextA =
         (u8 *)challenger->defeatText;
+}
+
+void TitleDefense_FinishFanClubBattle(void)
+{
+    u8 kind = sFanClubBattleKind;
+
+    sFanClubBattleKind = 0;
+    if (kind != 0)
+        TrainerFanClub_RecordLocalBattle(kind == 2, gBattleOutcome);
 }

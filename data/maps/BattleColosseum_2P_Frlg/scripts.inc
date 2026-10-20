@@ -10,5 +10,9 @@ BattleColosseum_2P_Frlg_EventScript_Battle::
         lockall
         special Colosseum_PrepareBattle
         dotrainerbattle
+        specialvar VAR_RESULT, GetBattleOutcome
+        goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleColosseum_2P_Frlg_EventScript_FinishBattle
+        incrementgamestat GAME_STAT_LINK_BATTLE_WINS
+BattleColosseum_2P_Frlg_EventScript_FinishBattle::
         releaseall
         end

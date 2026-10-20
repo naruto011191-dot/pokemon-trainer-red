@@ -1,0 +1,602 @@
+AUDIT VARIABILI: candidati da verificare, non conflitti confermati.
+Include anche codice condizionale o non compilato in FireRed.
+
+Indirizzi con più nomi utilizzati: 41
+
+=== 0x4025 ===
+VAR_MASSAGE_COOLDOWN_STEP_COUNTER: 5 riferimenti
+  src/field_control_avatar.c:773: if (VarGet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER) < 250)
+  src/field_control_avatar.c:774: VarSet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER, VarGet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER) + 1);
+  src/field_specials.c:4918: VarSet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 0);
+  data/scripts/new_game.inc:328: setvar VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 250
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:43: goto_if_lt VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 250, PalletTown_RivalsHouse_EventScript_RateMonFriendship
+VAR_MIRAGE_RND_L: 2 riferimenti
+  src/time_events.c:15: u32 lo = VarGet(VAR_MIRAGE_RND_L);
+  src/time_events.c:22: VarSet(VAR_MIRAGE_RND_L, rnd);
+
+=== 0x4026 ===
+VAR_DEOXYS_INTERACTION_STEP_COUNTER: 1 riferimenti
+  data/maps/BirthIsland_Exterior_Frlg/scripts.inc:14: setvar VAR_DEOXYS_INTERACTION_STEP_COUNTER, 0
+VAR_SECRET_BASE_MAP: 2 riferimenti
+  src/secret_base.c:376: VarSet(VAR_SECRET_BASE_MAP, gMapHeader.regionMapSectionId);
+  src/field_specials.c:1669: GetMapName(gStringVar1, VarGet(VAR_SECRET_BASE_MAP), 0);
+
+=== 0x4035 ===
+VAR_DEOXYS_ROCK_LEVEL: 5 riferimenti
+  src/field_specials.c:3680: u16 rockLevel = VarGet(VAR_DEOXYS_ROCK_LEVEL);
+  src/field_specials.c:3688: VarSet(VAR_DEOXYS_ROCK_LEVEL, 0);
+  src/field_specials.c:3703: VarSet(VAR_DEOXYS_ROCK_LEVEL, rockLevel);
+  src/field_specials.c:3773: LoadPalette(&sDeoxysRockPalettes[(u8)VarGet(VAR_DEOXYS_ROCK_LEVEL)], OBJ_PLTT_ID(paletteNum), PLTT_SIZEOF(4));
+  data/maps/BirthIsland_Exterior/scripts.inc:15: setvar VAR_DEOXYS_ROCK_LEVEL, 0
+VAR_RESORT_GOREGEOUS_STEP_COUNTER: 1 riferimenti
+  src/field_specials.c:5905: VarSet(VAR_RESORT_GOREGEOUS_STEP_COUNTER, 0);
+
+=== 0x4036 ===
+VAR_PC_BOX_TO_SEND_MON: 11 riferimenti
+  src/pokemon_storage_system.c:4284: VarSet(VAR_PC_BOX_TO_SEND_MON, StorageGetCurrentBox());
+  src/naming_screen.c:718: StringCopy(gStringVar1, GetBoxNamePtr(VarGet(VAR_PC_BOX_TO_SEND_MON)));
+  src/naming_screen.c:723: StringCopy(gStringVar1, GetBoxNamePtr(VarGet(VAR_PC_BOX_TO_SEND_MON)));
+  src/battle_script_commands.c:10234: StringCopy(gStringVar1, GetBoxNamePtr(VarGet(VAR_PC_BOX_TO_SEND_MON)));
+  src/battle_script_commands.c:10239: StringCopy(gStringVar1, GetBoxNamePtr(VarGet(VAR_PC_BOX_TO_SEND_MON))); // box the mon was sent to
+  src/pokemon.c:3408: SetPCBoxToSendMon(VarGet(VAR_PC_BOX_TO_SEND_MON));
+  ... altri riferimenti da esaminare
+VAR_RESORT_GORGEOUS_REQUESTED_MON: 8 riferimenti
+  src/field_specials.c:5900: enum Species requestedSpecies = VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON);
+  src/field_specials.c:5903: VarSet(VAR_RESORT_GORGEOUS_REQUESTED_MON, SampleResortGorgeousMon());
+  src/field_specials.c:5907: StringCopy(gStringVar1, gSpeciesInfo[VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON)].speciesName);
+  data/maps/FiveIsland_ResortGorgeous_House_Frlg/scripts.inc:10: goto_if_eq VAR_RESORT_GORGEOUS_REQUESTED_MON, 0xFFFF, FiveIsland_ResortGorgeous_House_EventScript_RequestTookTooLong
+  data/maps/FiveIsland_ResortGorgeous_House_Frlg/scripts.inc:11: goto_if_ne VAR_RESORT_GORGEOUS_REQUESTED_MON, SPECIES_NONE, FiveIsland_ResortGorgeous_House_EventScript_CheckForRequestedMon
+  data/maps/FiveIsland_ResortGorgeous_House_Frlg/scripts.inc:28: copyvar VAR_0x8004, VAR_RESORT_GORGEOUS_REQUESTED_MON
+  ... altri riferimenti da esaminare
+
+=== 0x403A ===
+VAR_ELEVATOR_FLOOR: 45 riferimenti
+  src/field_specials.c:5477: VarSet(VAR_ELEVATOR_FLOOR, floor);
+  data/maps/RocketHideout_Elevator_Frlg/scripts.inc:9: copyvar VAR_0x8005, VAR_ELEVATOR_FLOOR
+  data/maps/RocketHideout_Elevator_Frlg/scripts.inc:48: goto_if_eq VAR_ELEVATOR_FLOOR, 3, RocketHideout_Elevator_EventScript_ExitFloorSelect
+  data/maps/RocketHideout_Elevator_Frlg/scripts.inc:50: setvar VAR_ELEVATOR_FLOOR, 3
+  data/maps/RocketHideout_Elevator_Frlg/scripts.inc:57: goto_if_eq VAR_ELEVATOR_FLOOR, 2, RocketHideout_Elevator_EventScript_ExitFloorSelect
+  data/maps/RocketHideout_Elevator_Frlg/scripts.inc:59: setvar VAR_ELEVATOR_FLOOR, 2
+  ... altri riferimenti da esaminare
+VAR_FARAWAY_ISLAND_STEP_COUNTER: 11 riferimenti
+  src/faraway_island.c:65: if (VarGet(VAR_FARAWAY_ISLAND_STEP_COUNTER) % 8 == 0)
+  src/faraway_island.c:71: if (VarGet(VAR_FARAWAY_ISLAND_STEP_COUNTER) % 9 == 0)
+  src/faraway_island.c:316: return sMewDirectionCandidates[VarGet(VAR_FARAWAY_ISLAND_STEP_COUNTER) % count];
+  src/faraway_island.c:323: u16 steps = VarGet(VAR_FARAWAY_ISLAND_STEP_COUNTER);
+  src/faraway_island.c:329: VarSet(VAR_FARAWAY_ISLAND_STEP_COUNTER, 0);
+  src/faraway_island.c:331: VarSet(VAR_FARAWAY_ISLAND_STEP_COUNTER, steps);
+  ... altri riferimenti da esaminare
+
+=== 0x403D ===
+VAR_HERACROSS_SIZE_RECORD: 3 riferimenti
+  src/pokemon_size_record.c:212: VarSet(VAR_HERACROSS_SIZE_RECORD, DEFAULT_MAX_SIZE);
+  src/pokemon_size_record.c:217: u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+  src/pokemon_size_record.c:224: u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+VAR_REGICE_STEPS_3: 4 riferimenti
+  src/braille_puzzles.c:322: u16 val = VarGet(VAR_REGICE_STEPS_3);
+  src/braille_puzzles.c:324: VarSet(VAR_REGICE_STEPS_3, val);
+  src/braille_puzzles.c:328: if (VarGet(VAR_REGICE_STEPS_1) != 0xFFFF || VarGet(VAR_REGICE_STEPS_2) != 0xFFFF || VarGet(VAR_REGICE_STEPS_3) != 0xF)
+  data/maps/IslandCave/scripts.inc:86: setvar VAR_REGICE_STEPS_3, 0
+
+=== 0x403E ===
+VAR_ALTERING_CAVE_WILD_SET: 5 riferimenti
+  src/pokedex_area_screen.c:295: sPokedexAreaScreen->alteringCaveId = VarGet(VAR_ALTERING_CAVE_WILD_SET);
+  src/wild_encounter.c:441: u16 alteringCaveId = VarGet(VAR_ALTERING_CAVE_WILD_SET);
+  data/scripts/gift_altering_cave.inc:3: addvar VAR_ALTERING_CAVE_WILD_SET, 1
+  data/scripts/gift_altering_cave.inc:4: vgoto_if_ne VAR_ALTERING_CAVE_WILD_SET, (NUM_ALTERING_CAVE_TABLES + 1), MysteryGiftScript_AlteringCave_
+  data/scripts/gift_altering_cave.inc:5: setvar VAR_ALTERING_CAVE_WILD_SET, 0
+VAR_DEOXYS_INTERACTION_NUM: 1 riferimenti
+  data/maps/BirthIsland_Exterior_Frlg/scripts.inc:15: setvar VAR_DEOXYS_INTERACTION_NUM, 0
+
+=== 0x4040 ===
+VAR_DAYS: 3 riferimenti
+  src/clock.c:28: VarSet(VAR_DAYS, gLocalTime.days);
+  src/clock.c:48: u16 *days = GetVarPointer(VAR_DAYS);
+  src/reset_rtc_screen.c:778: VarSet(VAR_DAYS, gLocalTime.days);
+VAR_MAGIKARP_SIZE_RECORD: 3 riferimenti
+  src/pokemon_size_record.c:231: VarSet(VAR_MAGIKARP_SIZE_RECORD, DEFAULT_MAX_SIZE_MAGIKARP);
+  src/pokemon_size_record.c:236: u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+  src/pokemon_size_record.c:243: u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+
+=== 0x4042 ===
+VAR_FANCLUB_LOSE_FAN_TIMER: 14 riferimenti
+  src/trainer_fan_club.c:43: VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, 0);
+  src/trainer_fan_club.c:56: VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+  src/trainer_fan_club.c:71: VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+  src/trainer_fan_club.c:211: VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+  src/trainer_fan_club.c:217: timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
+  src/trainer_fan_club.c:222: timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
+  ... altri riferimenti da esaminare
+VAR_TRAINER_CARD_MON_ICON_TINT_IDX: 2 riferimenti
+  src/trainer_card.c:751: trainerCard->monIconTint = VarGet(VAR_TRAINER_CARD_MON_ICON_TINT_IDX);
+  src/field_specials.c:6074: VarSet(VAR_TRAINER_CARD_MON_ICON_TINT_IDX, gSpecialVar_0x8004);
+
+=== 0x4043 ===
+VAR_DEPT_STORE_FLOOR: 12 riferimenti
+  src/field_specials.c:2166: VarSet(VAR_DEPT_STORE_FLOOR, deptStoreFloor);
+  data/maps/LilycoveCity_DepartmentStoreElevator/scripts.inc:9: copyvar VAR_0x8005, VAR_DEPT_STORE_FLOOR
+  data/maps/LilycoveCity_DepartmentStoreElevator/scripts.inc:63: goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
+  data/maps/LilycoveCity_DepartmentStoreElevator/scripts.inc:65: setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F
+  data/maps/LilycoveCity_DepartmentStoreElevator/scripts.inc:72: goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
+  data/maps/LilycoveCity_DepartmentStoreElevator/scripts.inc:74: setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F
+  ... altri riferimenti da esaminare
+VAR_TRAINER_CARD_MON_ICON_1: 2 riferimenti
+  src/trainer_card.c:753: trainerCard->monSpecies[0] = VarGet(VAR_TRAINER_CARD_MON_ICON_1);
+  src/field_specials.c:6068: VarSet(VAR_TRAINER_CARD_MON_ICON_1, SpeciesToMailSpecies(species[0], personality[0]));
+
+=== 0x4044 ===
+VAR_TRAINER_CARD_MON_ICON_2: 2 riferimenti
+  src/trainer_card.c:754: trainerCard->monSpecies[1] = VarGet(VAR_TRAINER_CARD_MON_ICON_2);
+  src/field_specials.c:6069: VarSet(VAR_TRAINER_CARD_MON_ICON_2, SpeciesToMailSpecies(species[1], personality[1]));
+VAR_TRICK_HOUSE_LEVEL: 34 riferimenti
+  data/maps/Route110_TrickHouseEnd/scripts.inc:47: switch VAR_TRICK_HOUSE_LEVEL
+  data/maps/Route110_TrickHouseEnd/scripts.inc:186: addvar VAR_TRICK_HOUSE_LEVEL, 1
+  data/maps/Route110_TrickHouseEntrance/scripts.inc:33: goto_if_eq VAR_TRICK_HOUSE_LEVEL, 8, Route110_TrickHouseEntrance_EventScript_ReadyToGiveTentReward
+  data/maps/Route110_TrickHouseEntrance/scripts.inc:49: call_if_eq VAR_TRICK_HOUSE_LEVEL, 1, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2
+  data/maps/Route110_TrickHouseEntrance/scripts.inc:50: call_if_eq VAR_TRICK_HOUSE_LEVEL, 2, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3
+  data/maps/Route110_TrickHouseEntrance/scripts.inc:51: call_if_eq VAR_TRICK_HOUSE_LEVEL, 3, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4
+  ... altri riferimenti da esaminare
+
+=== 0x4045 ===
+VAR_POKELOT_PRIZE_ITEM: 6 riferimenti
+  src/lottery_corner.c:27: VarSet(VAR_POKELOT_PRIZE_ITEM, ITEM_NONE);
+  data/maps/LilycoveCity_DepartmentStore_1F/scripts.inc:12: goto_if_ne VAR_POKELOT_PRIZE_ITEM, ITEM_NONE, LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier
+  data/maps/LilycoveCity_DepartmentStore_1F/scripts.inc:94: copyvar VAR_POKELOT_PRIZE_ITEM, VAR_0x8005
+  data/maps/LilycoveCity_DepartmentStore_1F/scripts.inc:105: giveitem VAR_POKELOT_PRIZE_ITEM
+  data/maps/LilycoveCity_DepartmentStore_1F/scripts.inc:108: copyvar VAR_0x8005, VAR_POKELOT_PRIZE_ITEM
+  data/maps/LilycoveCity_DepartmentStore_1F/scripts.inc:110: setvar VAR_POKELOT_PRIZE_ITEM, ITEM_NONE
+VAR_TRAINER_CARD_MON_ICON_3: 2 riferimenti
+  src/trainer_card.c:755: trainerCard->monSpecies[2] = VarGet(VAR_TRAINER_CARD_MON_ICON_3);
+  src/field_specials.c:6070: VarSet(VAR_TRAINER_CARD_MON_ICON_3, SpeciesToMailSpecies(species[2], personality[2]));
+
+=== 0x4046 ===
+VAR_NATIONAL_DEX: 4 riferimenti
+  src/event_data.c:76: u16 *nationalDexVar = GetVarPointer(VAR_NATIONAL_DEX);
+  src/event_data.c:84: u16 *nationalDexVar = GetVarPointer(VAR_NATIONAL_DEX);
+  src/event_data.c:95: if (gSaveBlock2Ptr->pokedex.nationalMagic == 0xDA && VarGet(VAR_NATIONAL_DEX) == 0x302 && FlagGet(FLAG_SYS_NATIONAL_DEX))
+  src/rom_header_gf.c:118: .pokedexVar = VAR_NATIONAL_DEX - VARS_START,
+VAR_TRAINER_CARD_MON_ICON_4: 2 riferimenti
+  src/trainer_card.c:756: trainerCard->monSpecies[3] = VarGet(VAR_TRAINER_CARD_MON_ICON_4);
+  src/field_specials.c:6071: VarSet(VAR_TRAINER_CARD_MON_ICON_4, SpeciesToMailSpecies(species[3], personality[3]));
+
+=== 0x4047 ===
+VAR_SEEDOT_SIZE_RECORD: 3 riferimenti
+  src/pokemon_size_record.c:174: VarSet(VAR_SEEDOT_SIZE_RECORD, DEFAULT_MAX_SIZE);
+  src/pokemon_size_record.c:179: u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
+  src/pokemon_size_record.c:186: u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
+VAR_TRAINER_CARD_MON_ICON_5: 2 riferimenti
+  src/trainer_card.c:757: trainerCard->monSpecies[4] = VarGet(VAR_TRAINER_CARD_MON_ICON_5);
+  src/field_specials.c:6072: VarSet(VAR_TRAINER_CARD_MON_ICON_5, SpeciesToMailSpecies(species[4], personality[4]));
+
+=== 0x4048 ===
+VAR_ASH_GATHER_COUNT: 18 riferimenti
+  src/field_tasks.c:788: ashGatherCount = GetVarPointer(VAR_ASH_GATHER_COUNT);
+  data/maps/Route113_GlassWorkshop/scripts.inc:46: goto_if_lt VAR_ASH_GATHER_COUNT, LOWEST_ASH_PRICE, Route113_GlassWorkshop_EventScript_NotEnoughAsh
+  data/maps/Route113_GlassWorkshop/scripts.inc:77: goto_if_lt VAR_ASH_GATHER_COUNT, BLUE_FLUTE_PRICE, Route113_GlassWorkshop_EventScript_NotEnoughAshForItem
+  data/maps/Route113_GlassWorkshop/scripts.inc:81: subvar VAR_ASH_GATHER_COUNT, BLUE_FLUTE_PRICE
+  data/maps/Route113_GlassWorkshop/scripts.inc:89: goto_if_lt VAR_ASH_GATHER_COUNT, YELLOW_FLUTE_PRICE, Route113_GlassWorkshop_EventScript_NotEnoughAshForItem
+  data/maps/Route113_GlassWorkshop/scripts.inc:93: subvar VAR_ASH_GATHER_COUNT, YELLOW_FLUTE_PRICE
+  ... altri riferimenti da esaminare
+VAR_TRAINER_CARD_MON_ICON_6: 2 riferimenti
+  src/trainer_card.c:758: trainerCard->monSpecies[5] = VarGet(VAR_TRAINER_CARD_MON_ICON_6);
+  src/field_specials.c:6073: VarSet(VAR_TRAINER_CARD_MON_ICON_6, SpeciesToMailSpecies(species[5], personality[5]));
+
+=== 0x4049 ===
+VAR_BIRCH_STATE: 10 riferimenti
+  src/time_events.c:110: *GetVarPointer(VAR_BIRCH_STATE) = 0;
+  src/time_events.c:115: u16 *state = GetVarPointer(VAR_BIRCH_STATE);
+  data/scripts/prof_birch.inc:4: call_if_eq VAR_BIRCH_STATE, 0, ProfBirch_EventScript_MoveToLab
+  data/scripts/prof_birch.inc:5: call_if_eq VAR_BIRCH_STATE, 1, ProfBirch_EventScript_MoveToLab
+  data/scripts/prof_birch.inc:6: call_if_eq VAR_BIRCH_STATE, 2, ProfBirch_EventScript_MoveToRoute101
+  data/scripts/prof_birch.inc:7: call_if_eq VAR_BIRCH_STATE, 3, ProfBirch_EventScript_MoveToRoute101
+  ... altri riferimenti da esaminare
+VAR_HOF_BRAG_STATE: 9 riferimenti
+  src/trainer_card.c:747: trainerCard->stickers[0] = VarGet(VAR_HOF_BRAG_STATE);
+  data/scripts/trainer_card_frlg.inc:273: goto_if_eq VAR_HOF_BRAG_STATE, 1, FourIsland_House2_EventScript_AlreadyBraggedHoF
+  data/scripts/trainer_card_frlg.inc:274: setvar VAR_HOF_BRAG_STATE, 1
+  data/scripts/trainer_card_frlg.inc:280: goto_if_eq VAR_HOF_BRAG_STATE, 2, FourIsland_House2_EventScript_AlreadyBraggedHoF
+  data/scripts/trainer_card_frlg.inc:281: setvar VAR_HOF_BRAG_STATE, 2
+  data/scripts/trainer_card_frlg.inc:287: goto_if_eq VAR_HOF_BRAG_STATE, 3, FourIsland_House2_EventScript_AlreadyBraggedHoF
+  ... altri riferimenti da esaminare
+
+=== 0x404A ===
+VAR_CRUISE_STEP_COUNT: 3 riferimenti
+  src/field_specials.c:617: *GetVarPointer(VAR_CRUISE_STEP_COUNT) = 0;
+  src/field_specials.c:628: if (!FlagGet(FLAG_SYS_CRUISE_MODE) || (*GetVarPointer(VAR_CRUISE_STEP_COUNT) += delta) < SS_TIDAL_MAX_STEPS)
+  src/field_specials.c:636: u16 *varCruiseStepCount = GetVarPointer(VAR_CRUISE_STEP_COUNT);
+VAR_EGG_BRAG_STATE: 9 riferimenti
+  src/trainer_card.c:748: trainerCard->stickers[1] = VarGet(VAR_EGG_BRAG_STATE);
+  data/scripts/trainer_card_frlg.inc:328: goto_if_eq VAR_EGG_BRAG_STATE, 1, FourIsland_House2_EventScript_AlreadyBraggedEggs
+  data/scripts/trainer_card_frlg.inc:329: setvar VAR_EGG_BRAG_STATE, 1
+  data/scripts/trainer_card_frlg.inc:335: goto_if_eq VAR_EGG_BRAG_STATE, 2, FourIsland_House2_EventScript_AlreadyBraggedEggs
+  data/scripts/trainer_card_frlg.inc:336: setvar VAR_EGG_BRAG_STATE, 2
+  data/scripts/trainer_card_frlg.inc:342: goto_if_eq VAR_EGG_BRAG_STATE, 3, FourIsland_House2_EventScript_AlreadyBraggedEggs
+  ... altri riferimenti da esaminare
+
+=== 0x404B ===
+VAR_LINK_WIN_BRAG_STATE: 9 riferimenti
+  src/trainer_card.c:749: trainerCard->stickers[2] = VarGet(VAR_LINK_WIN_BRAG_STATE);
+  data/scripts/trainer_card_frlg.inc:383: goto_if_eq VAR_LINK_WIN_BRAG_STATE, 1, FourIsland_House2_EventScript_AlreadyBraggedLinkWins
+  data/scripts/trainer_card_frlg.inc:384: setvar VAR_LINK_WIN_BRAG_STATE, 1
+  data/scripts/trainer_card_frlg.inc:390: goto_if_eq VAR_LINK_WIN_BRAG_STATE, 2, FourIsland_House2_EventScript_AlreadyBraggedLinkWins
+  data/scripts/trainer_card_frlg.inc:391: setvar VAR_LINK_WIN_BRAG_STATE, 2
+  data/scripts/trainer_card_frlg.inc:397: goto_if_eq VAR_LINK_WIN_BRAG_STATE, 3, FourIsland_House2_EventScript_AlreadyBraggedLinkWins
+  ... altri riferimenti da esaminare
+VAR_POKELOT_RND1: 2 riferimenti
+  src/lottery_corner.c:150: VarSet(VAR_POKELOT_RND1, highNum);
+  src/lottery_corner.c:156: u16 highNum = VarGet(VAR_POKELOT_RND1);
+
+=== 0x4050 ===
+VAR_LITTLEROOT_TOWN_STATE: 31 riferimenti
+  data/scripts/debug.inc:31: setvar VAR_LITTLEROOT_TOWN_STATE, 4 @ 4: Received Running Shoes
+  data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc:167: setvar VAR_LITTLEROOT_TOWN_STATE, 1
+  data/maps/LittlerootTown/events.inc:23: coord_event 10, 1, 3, VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_NeedPokemonTriggerLeft
+  data/maps/LittlerootTown/events.inc:24: coord_event 11, 1, 3, VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_NeedPokemonTriggerRight
+  data/maps/LittlerootTown/events.inc:25: coord_event 11, 1, 3, VAR_LITTLEROOT_TOWN_STATE, 1, LittlerootTown_EventScript_GoSaveBirchTrigger
+  data/maps/LittlerootTown/events.inc:26: coord_event 8, 9, 3, VAR_LITTLEROOT_TOWN_STATE, 3, LittlerootTown_EventScript_GiveRunningShoesTrigger4
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_PALLET_TOWN_OAK: 11 riferimenti
+  data/scripts/debug.inc:83: setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 1 @ prevents Oak scene when trying to enter Route 1
+  data/scripts/hall_of_fame_frlg.inc:10: goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_OAK, 3, Common_EventScript_NopReturn
+  data/scripts/hall_of_fame_frlg.inc:11: setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 2
+  data/maps/PalletTown_Frlg/events.inc:18: coord_event 12, 1, 3, VAR_MAP_SCENE_PALLET_TOWN_OAK, 0, PalletTown_EventScript_OakTriggerLeft
+  data/maps/PalletTown_Frlg/events.inc:19: coord_event 13, 1, 3, VAR_MAP_SCENE_PALLET_TOWN_OAK, 0, PalletTown_EventScript_OakTriggerRight
+  data/maps/PalletTown_Frlg/scripts.inc:38: map_script_2 VAR_MAP_SCENE_PALLET_TOWN_OAK, 2, PalletTown_EventScript_OakRatingScene
+  ... altri riferimenti da esaminare
+
+=== 0x4051 ===
+VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN: 16 riferimenti
+  data/scripts/debug.inc:88: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1
+  data/maps/PalletTown_ProfessorOaksLab_Frlg/scripts.inc:683: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1
+  data/maps/ViridianCity_Frlg/events.inc:26: coord_event 22, 11, 3, VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 0, ViridianCity_EventScript_RoadBlocked
+  data/maps/ViridianCity_Frlg/events.inc:28: coord_event 20, 8, 3, VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_TutorialTriggerLeft
+  data/maps/ViridianCity_Frlg/events.inc:29: coord_event 22, 8, 3, VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_TutorialTriggerRight
+  data/maps/ViridianCity_Frlg/scripts.inc:7: call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 0, ViridianCity_EventScript_SetOldManBlockingRoad
+  ... altri riferimenti da esaminare
+VAR_OLDALE_TOWN_STATE: 5 riferimenti
+  data/maps/OldaleTown/events.inc:20: coord_event 0, 10, 3, VAR_OLDALE_TOWN_STATE, 0, OldaleTown_EventScript_BlockedPath
+  data/maps/OldaleTown/scripts.inc:13: @ This script seems pointless because nothing uses VAR_OLDALE_TOWN_STATE
+  data/maps/OldaleTown/scripts.inc:15: setvar VAR_OLDALE_TOWN_STATE, 1
+  data/maps/OldaleTown/map.json:126: "var": "VAR_OLDALE_TOWN_STATE",
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:520: setvar VAR_OLDALE_TOWN_STATE, 1
+
+=== 0x4053 ===
+VAR_LAVARIDGE_TOWN_STATE: 5 riferimenti
+  data/maps/LavaridgeTown/scripts.inc:12: call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_CheckSetRivalPos
+  data/maps/LavaridgeTown/scripts.inc:13: call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_HideMapNamePopup
+  data/maps/LavaridgeTown/scripts.inc:41: map_script_2 VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_RivalGiveGoGoggles
+  data/maps/LavaridgeTown/scripts.inc:84: setvar VAR_LAVARIDGE_TOWN_STATE, 2
+  data/maps/LavaridgeTown_Gym_1F/scripts.inc:68: setvar VAR_LAVARIDGE_TOWN_STATE, 1
+VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER: 8 riferimenti
+  data/maps/VermilionCity_Frlg/events.inc:34: coord_event 22, 33, 0, VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 0, VermilionCity_EventScript_CheckTicketLeft
+  data/maps/VermilionCity_Frlg/events.inc:35: coord_event 23, 33, 0, VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 0, VermilionCity_EventScript_CheckTicketRight
+  data/maps/VermilionCity_Frlg/scripts.inc:215: setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 0
+  data/maps/VermilionCity_Frlg/scripts.inc:228: setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
+  data/maps/VermilionCity_Frlg/scripts.inc:234: setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
+  data/maps/VermilionCity_Frlg/map.json:281: "var": "VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER",
+  ... altri riferimenti da esaminare
+
+=== 0x4054 ===
+VAR_CURRENT_SECRET_BASE: 44 riferimenti
+  src/secret_base.c:251: VarSet(VAR_CURRENT_SECRET_BASE, i);
+  src/secret_base.c:372: VarSet(VAR_CURRENT_SECRET_BASE, 0);
+  src/secret_base.c:430: secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
+  src/secret_base.c:527: secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
+  src/secret_base.c:571: u16 secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
+  src/secret_base.c:608: if (CurMapIsSecretBase() == TRUE && VarGet(VAR_CURRENT_SECRET_BASE) != 0)
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_ROUTE22: 19 riferimenti
+  data/scripts/debug.inc:90: setvar VAR_MAP_SCENE_ROUTE22, 1
+  data/maps/CeruleanCity_Frlg/scripts.inc:38: setvar VAR_MAP_SCENE_ROUTE22, 2
+  data/maps/ViridianCity_Gym_Frlg/scripts.inc:28: setvar VAR_MAP_SCENE_ROUTE22, 3
+  data/maps/PalletTown_ProfessorOaksLab_Frlg/scripts.inc:685: setvar VAR_MAP_SCENE_ROUTE22, 1
+  data/maps/PalletTown_ProfessorOaksLab_Frlg/scripts.inc:930: goto_if_ge VAR_MAP_SCENE_ROUTE22, 2, PalletTown_ProfessorOaksLab_EventScript_GivePlayerMoreBalls
+  data/maps/Route22_Frlg/events.inc:16: coord_event 33, 4, 3, VAR_MAP_SCENE_ROUTE22, 1, Route22_EventScript_EarlyRivalTriggerTop
+  ... altri riferimenti da esaminare
+
+=== 0x4057 ===
+VAR_MAP_SCENE_VIRIDIAN_CITY_MART: 6 riferimenti
+  data/scripts/debug.inc:87: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
+  data/maps/PalletTown_ProfessorOaksLab_Frlg/scripts.inc:577: goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
+  data/maps/PalletTown_ProfessorOaksLab_Frlg/scripts.inc:682: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
+  data/maps/ViridianCity_Mart_Frlg/scripts.inc:16: map_script_2 VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 0, ViridianCity_Mart_EventScript_ParcelScene
+  data/maps/ViridianCity_Mart_Frlg/scripts.inc:30: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1
+  data/maps/ViridianCity_Mart_Frlg/scripts.inc:55: goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, ViridianCity_Mart_EventScript_SayHiToOak
+VAR_PETALBURG_CITY_STATE: 19 riferimenti
+  data/maps/PetalburgCity_Gym/scripts.inc:185: setvar VAR_PETALBURG_CITY_STATE, 2
+  data/maps/PetalburgCity_Gym/scripts.inc:449: setvar VAR_PETALBURG_CITY_STATE, 4
+  data/maps/PetalburgCity_WallysHouse/scripts.inc:7: map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther
+  data/maps/PetalburgCity_WallysHouse/scripts.inc:16: map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_GiveHMSurf
+  data/maps/PetalburgCity_WallysHouse/scripts.inc:25: setvar VAR_PETALBURG_CITY_STATE, 5
+  data/maps/PetalburgCity/events.inc:27: coord_event 8, 10, 3, VAR_PETALBURG_CITY_STATE, 0, PetalburgCity_EventScript_ShowGymToPlayer0
+  ... altri riferimenti da esaminare
+
+=== 0x4058 ===
+VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE: 10 riferimenti
+  data/scripts/debug.inc:89: setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:8: call_if_lt VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2, PalletTown_RivalsHouse_EventScript_MoveDaisyToTable
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:9: call_if_ge VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2, PalletTown_RivalsHouse_EventScript_AlreadyReceivedTownMap
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:27: goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2, PalletTown_RivalsHouse_EventScript_ExplainTownMap
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:28: goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1, PalletTown_RivalsHouse_EventScript_GiveTownMap
+  data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:136: setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2
+  ... altri riferimenti da esaminare
+VAR_SLATEPORT_CITY_STATE: 10 riferimenti
+  data/maps/MagmaHideout_4F/scripts.inc:61: setvar VAR_SLATEPORT_CITY_STATE, 1
+  data/maps/SlateportCity/scripts.inc:9: call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
+  data/maps/SlateportCity/scripts.inc:167: call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_CookSternInterview
+  data/maps/SlateportCity/scripts.inc:180: call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_OldWomanSternInterview
+  data/maps/SlateportCity/scripts.inc:193: call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_GirlSternInterview
+  data/maps/SlateportCity/scripts.inc:212: call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_RichBoySternInterview
+  ... altri riferimenti da esaminare
+
+=== 0x405A ===
+VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR: 5 riferimenti
+  data/maps/ViridianCity_Frlg/events.inc:27: coord_event 36, 11, 3, VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_GymDoorLocked
+  data/maps/ViridianCity_Frlg/scripts.inc:10: call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_TryUnlockGym
+  data/maps/ViridianCity_Frlg/scripts.inc:36: setvar VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1
+  data/maps/ViridianCity_Frlg/scripts.inc:84: goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1, ViridianCity_EventScript_OldManGymLeaderReturned
+  data/maps/ViridianCity_Frlg/map.json:217: "var": "VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR",
+VAR_RUSTBORO_CITY_STATE: 57 riferimenti
+  data/maps/Route104/scripts.inc:51: setvar VAR_RUSTBORO_CITY_STATE, 8
+  data/maps/Route104_MrBrineysHouse/scripts.inc:78: setvar VAR_RUSTBORO_CITY_STATE, 8
+  data/maps/RusturfTunnel/scripts.inc:337: setvar VAR_RUSTBORO_CITY_STATE, 4
+  data/maps/RustboroCity_Gym/scripts.inc:20: setvar VAR_RUSTBORO_CITY_STATE, 1
+  data/maps/RustboroCity_DevonCorp_2F/scripts.inc:261: goto_if_ge VAR_RUSTBORO_CITY_STATE, 6, RustboroCity_DevonCorp_2F_EventScript_WorkOnNext
+  data/maps/RustboroCity/events.inc:40: coord_event 23, 20, 3, VAR_RUSTBORO_CITY_STATE, 1, RustboroCity_EventScript_StolenGoodsTrigger0
+  ... altri riferimenti da esaminare
+
+=== 0x405D ===
+VAR_MAP_SCENE_POKEMON_TOWER_2F: 5 riferimenti
+  data/maps/PokemonTower_2F_Frlg/events.inc:16: coord_event 17, 5, 3, VAR_MAP_SCENE_POKEMON_TOWER_2F, 0, PokemonTower_2F_EventScript_RivalTriggerRight
+  data/maps/PokemonTower_2F_Frlg/events.inc:17: coord_event 16, 6, 3, VAR_MAP_SCENE_POKEMON_TOWER_2F, 0, PokemonTower_2F_EventScript_RivalTriggerDown
+  data/maps/PokemonTower_2F_Frlg/scripts.inc:43: setvar VAR_MAP_SCENE_POKEMON_TOWER_2F, 1
+  data/maps/PokemonTower_2F_Frlg/map.json:71: "var": "VAR_MAP_SCENE_POKEMON_TOWER_2F",
+  data/maps/PokemonTower_2F_Frlg/map.json:80: "var": "VAR_MAP_SCENE_POKEMON_TOWER_2F",
+VAR_MOSSDEEP_CITY_STATE: 33 riferimenti
+  src/overworld.c:1209: if (VarGet(VAR_MOSSDEEP_CITY_STATE) == 0)
+  src/overworld.c:1211: else if (VarGet(VAR_MOSSDEEP_CITY_STATE) > 2)
+  data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc:7: goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_MoveObjectsForTeamMagma
+  data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc:39: goto_if_le VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_SetMagmaNote
+  data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc:49: goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounterMagma
+  data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc:92: goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_ScientistMagma
+  ... altri riferimenti da esaminare
+
+=== 0x405E ===
+VAR_MAP_SCENE_ROUTE16: 28 riferimenti
+  data/maps/Route18_Frlg/scripts.inc:7: call_if_eq VAR_MAP_SCENE_ROUTE16, 1, Route18_OnTransitionCyclingRoad
+  data/maps/Route18_Frlg/scripts.inc:15: map_script_2 VAR_MAP_SCENE_ROUTE16, 1, Route18_OnWarpCyclingRoad
+  data/maps/Route16_Frlg/scripts.inc:16: call_if_eq VAR_MAP_SCENE_ROUTE16, 1, Route16_OnTransitionCyclingRoad
+  data/maps/Route16_Frlg/scripts.inc:24: map_script_2 VAR_MAP_SCENE_ROUTE16, 1, Route16_OnWarpCyclingRoad
+  data/maps/Route18_EastEntrance_1F_Frlg/events.inc:16: coord_event 2, 6, 3, VAR_MAP_SCENE_ROUTE16, 0, EventScript_SetEnteringCyclingRoad
+  data/maps/Route18_EastEntrance_1F_Frlg/events.inc:22: coord_event 10, 6, 3, VAR_MAP_SCENE_ROUTE16, 1, EventScript_SetExitingCyclingRoad
+  ... altri riferimenti da esaminare
+VAR_SOOTOPOLIS_CITY_STATE: 68 riferimenti
+  src/overworld.c:1168: if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
+  data/maps/Route129/scripts.inc:14: call_if_ge VAR_SOOTOPOLIS_CITY_STATE, 4, Route129_EventScript_CheckSetAbnormalWeather
+  data/maps/LilycoveCity_DepartmentStore_5F/scripts.inc:8: map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 1, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
+  data/maps/LilycoveCity_DepartmentStore_5F/scripts.inc:9: map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 2, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
+  data/maps/LilycoveCity_DepartmentStore_5F/scripts.inc:10: map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 3, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
+  data/maps/LilycoveCity_DepartmentStore_5F/scripts.inc:122: goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 0, LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
+  ... altri riferimenti da esaminare
+
+=== 0x4060 ===
+VAR_MAP_SCENE_SILPH_CO_11F: 21 riferimenti
+  data/maps/SilphCo_10F_Frlg/scripts.inc:12: goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_10F_EventScript_WorkerFRocketsGone
+  data/maps/SilphCo_11F_Frlg/events.inc:21: coord_event 5, 15, 3, VAR_MAP_SCENE_SILPH_CO_11F, 0, SilphCo_11F_EventScript_GiovanniTriggerLeft
+  data/maps/SilphCo_11F_Frlg/events.inc:22: coord_event 6, 15, 3, VAR_MAP_SCENE_SILPH_CO_11F, 0, SilphCo_11F_EventScript_GiovanniTriggerRight
+  data/maps/SilphCo_11F_Frlg/scripts.inc:76: setvar VAR_MAP_SCENE_SILPH_CO_11F, 1
+  data/maps/SilphCo_11F_Frlg/map.json:136: "var": "VAR_MAP_SCENE_SILPH_CO_11F",
+  data/maps/SilphCo_11F_Frlg/map.json:145: "var": "VAR_MAP_SCENE_SILPH_CO_11F",
+  ... altri riferimenti da esaminare
+VAR_ROUTE101_STATE: 23 riferimenti
+  data/scripts/debug.inc:19: setvar VAR_ROUTE101_STATE, 3
+  data/maps/Route101/events.inc:16: coord_event 10, 19, 3, VAR_ROUTE101_STATE, 1, Route101_EventScript_StartBirchRescue
+  data/maps/Route101/events.inc:17: coord_event 11, 19, 3, VAR_ROUTE101_STATE, 1, Route101_EventScript_StartBirchRescue
+  data/maps/Route101/events.inc:18: coord_event 10, 18, 3, VAR_ROUTE101_STATE, 2, Route101_EventScript_PreventExitSouth
+  data/maps/Route101/events.inc:19: coord_event 11, 18, 3, VAR_ROUTE101_STATE, 2, Route101_EventScript_PreventExitSouth
+  data/maps/Route101/events.inc:20: coord_event 6, 16, 3, VAR_ROUTE101_STATE, 2, Route101_EventScript_PreventExitWest
+  ... altri riferimenti da esaminare
+
+=== 0x4063 ===
+VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F: 10 riferimenti
+  data/maps/SeafoamIslands_B4F_Frlg/events.inc:21: coord_event 26, 19, 1, VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 0, SeafoamIslands_B4F_EventScript_UpwardCurrent
+  data/maps/SeafoamIslands_B4F_Frlg/events.inc:22: coord_event 27, 19, 1, VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 0, SeafoamIslands_B4F_EventScript_UpwardCurrent
+  data/maps/SeafoamIslands_B4F_Frlg/events.inc:23: coord_event 28, 19, 1, VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 0, SeafoamIslands_B4F_EventScript_UpwardCurrent
+  data/maps/SeafoamIslands_B4F_Frlg/scripts.inc:69: map_script_2 VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 1, SeafoamIslands_B4F_EventScript_WarpInOnCurrent
+  data/maps/SeafoamIslands_B4F_Frlg/scripts.inc:78: map_script_2 VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 1, SeafoamIslands_B4F_EventScript_EnterOnCurrent
+  data/maps/SeafoamIslands_B4F_Frlg/scripts.inc:87: setvar VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F, 0
+  ... altri riferimenti da esaminare
+VAR_ROUTE104_STATE: 7 riferimenti
+  data/maps/Route104/events.inc:54: coord_event 17, 51, 3, VAR_ROUTE104_STATE, 1, Route104_EventScript_RivalTrigger
+  data/maps/Route104/scripts.inc:52: setvar VAR_ROUTE104_STATE, 2
+  data/maps/Route104/map.json:544: "var": "VAR_ROUTE104_STATE",
+  data/maps/Route104_MrBrineysHouse/scripts.inc:79: setvar VAR_ROUTE104_STATE, 2
+  data/maps/RustboroCity/scripts.inc:33: setvar VAR_ROUTE104_STATE, 1
+  data/maps/RustboroCity/scripts.inc:840: setvar VAR_ROUTE104_STATE, 2
+  ... altri riferimenti da esaminare
+
+=== 0x4069 ===
+VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL: 20 riferimenti
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:164: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_HELIX_FOSSIL
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:178: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_DOME_FOSSIL
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:192: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_OLD_AMBER
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:206: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_ROOT_FOSSIL
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:220: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_CLAW_FOSSIL
+  data/maps/CinnabarIsland_PokemonLab_ExperimentRoom_Frlg/scripts.inc:234: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ITEM_SKULL_FOSSIL
+  ... altri riferimenti da esaminare
+VAR_ROUTE110_STATE: 7 riferimenti
+  data/maps/Route110/events.inc:56: coord_event 33, 56, 3, VAR_ROUTE110_STATE, 0, Route110_EventScript_RivalTrigger1
+  data/maps/Route110/events.inc:57: coord_event 34, 56, 3, VAR_ROUTE110_STATE, 0, Route110_EventScript_RivalTrigger2
+  data/maps/Route110/events.inc:58: coord_event 35, 56, 3, VAR_ROUTE110_STATE, 0, Route110_EventScript_RivalTrigger3
+  data/maps/Route110/scripts.inc:478: setvar VAR_ROUTE110_STATE, 1
+  data/maps/Route110/map.json:575: "var": "VAR_ROUTE110_STATE",
+  data/maps/Route110/map.json:584: "var": "VAR_ROUTE110_STATE",
+  ... altri riferimenti da esaminare
+
+=== 0x4071 ===
+VAR_MAP_SCENE_CINNABAR_ISLAND: 12 riferimenti
+  data/scripts/seagallop.inc:4: goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromOneIslandVermilionAllowed
+  data/scripts/seagallop.inc:25: goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromTwoIslandVermilionAllowed
+  data/scripts/seagallop.inc:66: goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromIslandVermilionAllowed
+  data/maps/CinnabarIsland_Gym_Frlg/scripts.inc:61: setvar VAR_MAP_SCENE_CINNABAR_ISLAND, 1
+  data/maps/CinnabarIsland_Frlg/scripts.inc:9: call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND, 1, CinnabarIsland_EventScript_ReadyObjectsSailToOneIsland
+  data/maps/CinnabarIsland_Frlg/scripts.inc:10: call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND, 3, CinnabarIsland_EventScript_ReadyObjectsReturnFromSeviiIslands
+  ... altri riferimenti da esaminare
+VAR_ROUTE118_STATE: 7 riferimenti
+  data/maps/Route118/events.inc:35: coord_event 43, 11, 3, VAR_ROUTE118_STATE, 0, Route118_EventScript_StevenTrigger0
+  data/maps/Route118/events.inc:36: coord_event 44, 11, 3, VAR_ROUTE118_STATE, 0, Route118_EventScript_StevenTrigger1
+  data/maps/Route118/events.inc:37: coord_event 45, 11, 3, VAR_ROUTE118_STATE, 0, Route118_EventScript_StevenTrigger2
+  data/maps/Route118/scripts.inc:101: setvar VAR_ROUTE118_STATE, 1
+  data/maps/Route118/map.json:337: "var": "VAR_ROUTE118_STATE",
+  data/maps/Route118/map.json:346: "var": "VAR_ROUTE118_STATE",
+  ... altri riferimenti da esaminare
+
+=== 0x4074 ===
+VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1: 11 riferimenti
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:11: call_if_ne VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 0, SevenIsland_House_Room1_EventScript_MoveOldWomanToDoor
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:27: map_script_2 VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 1, SevenIsland_House_Room1_EventScript_OldWomanCommentOnBattle
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:28: map_script_2 VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 2, SevenIsland_House_Room1_EventScript_OldWomanCommentOnBattle
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:29: map_script_2 VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 3, SevenIsland_House_Room1_EventScript_OldWomanCommentOnBattle
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:42: call_if_eq VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 1, SevenIsland_House_Room1_EventScript_BattleWonComment
+  data/maps/SevenIsland_House_Room1_Frlg/scripts.inc:43: call_if_eq VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1, 2, SevenIsland_House_Room1_EventScript_BattleLostComment
+  ... altri riferimenti da esaminare
+VAR_ROUTE121_STATE: 9 riferimenti
+  data/maps/Route121/events.inc:42: coord_event 25, 5, 3, VAR_ROUTE121_STATE, 0, Route121_EventScript_AquaGruntsMoveOut
+  data/maps/Route121/events.inc:43: coord_event 25, 6, 3, VAR_ROUTE121_STATE, 0, Route121_EventScript_AquaGruntsMoveOut
+  data/maps/Route121/events.inc:44: coord_event 25, 7, 3, VAR_ROUTE121_STATE, 0, Route121_EventScript_AquaGruntsMoveOut
+  data/maps/Route121/events.inc:45: coord_event 25, 8, 3, VAR_ROUTE121_STATE, 0, Route121_EventScript_AquaGruntsMoveOut
+  data/maps/Route121/scripts.inc:31: setvar VAR_ROUTE121_STATE, 1
+  data/maps/Route121/map.json:459: "var": "VAR_ROUTE121_STATE",
+  ... altri riferimenti da esaminare
+
+=== 0x407B ===
+VAR_MAP_SCENE_THREE_ISLAND: 27 riferimenti
+  data/maps/ThreeIsland_Frlg/events.inc:33: coord_event 7, 27, 3, VAR_MAP_SCENE_THREE_ISLAND, 2, ThreeIsland_EventScript_BikerBossIntroTrigger
+  data/maps/ThreeIsland_Frlg/events.inc:34: coord_event 8, 27, 3, VAR_MAP_SCENE_THREE_ISLAND, 2, ThreeIsland_EventScript_BikerBossIntroTrigger
+  data/maps/ThreeIsland_Frlg/events.inc:35: coord_event 9, 27, 3, VAR_MAP_SCENE_THREE_ISLAND, 2, ThreeIsland_EventScript_BikerBossIntroTrigger
+  data/maps/ThreeIsland_Frlg/events.inc:36: coord_event 10, 27, 3, VAR_MAP_SCENE_THREE_ISLAND, 2, ThreeIsland_EventScript_BikerBossIntroTrigger
+  data/maps/ThreeIsland_Frlg/events.inc:37: coord_event 7, 26, 3, VAR_MAP_SCENE_THREE_ISLAND, 3, ThreeIsland_EventScript_BattleBikersTriggerLeft
+  data/maps/ThreeIsland_Frlg/events.inc:38: coord_event 8, 26, 3, VAR_MAP_SCENE_THREE_ISLAND, 3, ThreeIsland_EventScript_BattleBikersTriggerMidLeft
+  ... altri riferimenti da esaminare
+VAR_ROUTE128_STATE: 3 riferimenti
+  data/maps/Route128/scripts.inc:11: map_script_2 VAR_ROUTE128_STATE, 1, Route128_EventScript_KyogreAwakenedScene
+  data/maps/Route128/scripts.inc:77: setvar VAR_ROUTE128_STATE, 2
+  data/maps/SeafloorCavern_Room9/scripts.inc:115: setvar VAR_ROUTE128_STATE, 1
+
+=== 0x4082 ===
+VAR_LITTLEROOT_HOUSES_STATE_MAY: 12 riferimenti
+  data/scripts/debug.inc:34: setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 2 @ 2: Met Rival's Mom (and is corresponding gender)
+  data/scripts/players_house.inc:302: goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
+  data/scripts/players_house.inc:476: setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 4
+  data/scripts/hall_of_fame.inc:44: setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 3
+  data/maps/InsideOfTruck/scripts.inc:45: setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
+  data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc:53: map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 1, LittlerootTown_BrendansHouse_1F_EventScript_YoureNewNeighbor
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_TRAINER_TOWER: 6 riferimenti
+  src/trainer_tower.c:1050: if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_TOWER_LOBBY && VarGet(VAR_MAP_SCENE_TRAINER_TOWER) == 0)
+  data/maps/SevenIsland_TrainerTower_Frlg/scripts.inc:6: setvar VAR_MAP_SCENE_TRAINER_TOWER, 0
+  data/maps/TrainerTower_Lobby_Frlg/events.inc:20: coord_event 9, 7, 3, VAR_MAP_SCENE_TRAINER_TOWER, 0, TrainerTower_Lobby_EventScript_EntryTrigger
+  data/maps/TrainerTower_Lobby_Frlg/scripts.inc:91: setvar VAR_MAP_SCENE_TRAINER_TOWER, 0
+  data/maps/TrainerTower_Lobby_Frlg/scripts.inc:184: setvar VAR_MAP_SCENE_TRAINER_TOWER, 1
+  data/maps/TrainerTower_Lobby_Frlg/map.json:123: "var": "VAR_MAP_SCENE_TRAINER_TOWER",
+
+=== 0x4084 ===
+VAR_BIRCH_LAB_STATE: 13 riferimenti
+  data/scripts/debug.inc:18: setvar VAR_BIRCH_LAB_STATE, 2
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:15: @ State descriptions for VAR_BIRCH_LAB_STATE
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:52: map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:99: map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:100: map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
+  data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc:134: setvar VAR_BIRCH_LAB_STATE, 3
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS: 4 riferimenti
+  data/maps/FiveIsland_LostCave_Room10_Frlg/scripts.inc:40: setvar VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 1
+  data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc:7: map_script_2 VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 1, FiveIsland_ResortGorgeous_EventScript_TurnPlayerNorth
+  data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc:15: map_script_2 VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 1, FiveIsland_ResortGorgeous_EventScript_SelphyReturnHomeScene
+  data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc:33: setvar VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 2
+
+=== 0x4085 ===
+VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR: 4 riferimenti
+  src/hall_of_fame_frlg.c:702: VarSet(VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1);
+  data/maps/IndigoPlateau_Exterior_Frlg/scripts.inc:8: call_if_eq VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1, IndigoPlateau_Exterior_EventScript_PlayCreditsMusic
+  data/maps/IndigoPlateau_Exterior_Frlg/scripts.inc:16: map_script_2 VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1, IndigoPlateau_Exterior_EventScript_Credits
+  data/maps/IndigoPlateau_Exterior_Frlg/scripts.inc:77: setvar VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 0
+VAR_PETALBURG_GYM_STATE: 26 riferimenti
+  data/scripts/prof_birch.inc:2: goto_if_eq VAR_PETALBURG_GYM_STATE, 0, Common_EventScript_NopReturn
+  data/maps/PetalburgCity_Gym/scripts.inc:9: goto_if_eq VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_OpenUnlockedDoors
+  data/maps/PetalburgCity_Gym/scripts.inc:10: call_if_ge VAR_PETALBURG_GYM_STATE, 7, PetalburgCity_Gym_EventScript_UnlockAllDoors
+  data/maps/PetalburgCity_Gym/scripts.inc:39: call_if_eq VAR_PETALBURG_GYM_STATE, 1, PetalburgCity_Gym_EventScript_MoveWallyToEntrance
+  data/maps/PetalburgCity_Gym/scripts.inc:40: call_if_lt VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_MoveNormanToEntrance
+  data/maps/PetalburgCity_Gym/scripts.inc:56: goto_if_eq VAR_PETALBURG_GYM_STATE, 8, PetalburgCity_Gym_EventScript_DontMoveNormanToFront
+  ... altri riferimenti da esaminare
+
+=== 0x4086 ===
+VAR_CONTEST_HALL_STATE: 13 riferimenti
+  src/contest_util.c:606: var = VarGet(VAR_CONTEST_HALL_STATE);
+  src/contest_util.c:607: VarSet(VAR_CONTEST_HALL_STATE, 0);
+  src/contest_util.c:611: VarSet(VAR_CONTEST_HALL_STATE, var);
+  data/scripts/interview.inc:216: goto_if_ne VAR_CONTEST_HALL_STATE, 2, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
+  data/scripts/contest_hall.inc:182: setvar VAR_CONTEST_HALL_STATE, 1
+  data/scripts/contest_hall.inc:205: setvar VAR_CONTEST_HALL_STATE, 2
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_FOUR_ISLAND: 4 riferimenti
+  data/maps/FourIsland_Frlg/scripts.inc:8: call_if_eq VAR_MAP_SCENE_FOUR_ISLAND, 0, FourIsland_EventScript_ShowRival
+  data/maps/FourIsland_Frlg/scripts.inc:23: map_script_2 VAR_MAP_SCENE_FOUR_ISLAND, 0, FourIsland_EventScript_RivalScene
+  data/maps/FourIsland_Frlg/scripts.inc:48: setvar VAR_MAP_SCENE_FOUR_ISLAND, 1
+  data/maps/SixIsland_PokemonCenter_1F_Frlg/scripts.inc:43: setvar VAR_MAP_SCENE_FOUR_ISLAND, 1
+
+=== 0x4088 ===
+VAR_CONTEST_TYPE: 26 riferimenti
+  data/scripts/interview.inc:220: switch VAR_CONTEST_TYPE
+  data/scripts/contest_hall.inc:273: goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_GettingStartedLink
+  data/scripts/contest_hall.inc:384: goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_EntryXTrainersMonLink
+  data/scripts/contest_hall.inc:411: goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_AudienceWillVoteLink
+  data/scripts/contest_hall.inc:435: goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_VotingUnderWayLink
+  data/scripts/contest_hall.inc:477: call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_GetNumberOfHeartsNormal
+  ... altri riferimenti da esaminare
+VAR_MAP_SCENE_ROCKET_WAREHOUSE: 8 riferimenti
+  data/maps/FiveIsland_RocketWarehouse_Frlg/events.inc:24: coord_event 22, 11, 3, VAR_MAP_SCENE_ROCKET_WAREHOUSE, 0, FiveIsland_RocketWarehouse_EventScript_Admin2Trigger
+  data/maps/FiveIsland_RocketWarehouse_Frlg/events.inc:25: coord_event 23, 11, 3, VAR_MAP_SCENE_ROCKET_WAREHOUSE, 0, FiveIsland_RocketWarehouse_EventScript_Admin2Trigger
+  data/maps/FiveIsland_RocketWarehouse_Frlg/events.inc:26: coord_event 24, 11, 3, VAR_MAP_SCENE_ROCKET_WAREHOUSE, 0, FiveIsland_RocketWarehouse_EventScript_Admin2Trigger
+  data/maps/FiveIsland_RocketWarehouse_Frlg/scripts.inc:86: setvar VAR_MAP_SCENE_ROCKET_WAREHOUSE, 1
+  data/maps/FiveIsland_RocketWarehouse_Frlg/scripts.inc:135: setvar VAR_MAP_SCENE_ROCKET_WAREHOUSE, 1
+  data/maps/FiveIsland_RocketWarehouse_Frlg/map.json:193: "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
+  ... altri riferimenti da esaminare
+
+=== 0x408A ===
+VAR_CONTEST_PRIZE_PICKUP: 4 riferimenti
+  data/scripts/contest_hall.inc:5: goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
+  data/scripts/contest_hall.inc:25: switch VAR_CONTEST_PRIZE_PICKUP
+  data/scripts/contest_hall.inc:32: setvar VAR_CONTEST_PRIZE_PICKUP, 0
+  data/scripts/contest_hall.inc:1132: setvar VAR_CONTEST_PRIZE_PICKUP, 4
+VAR_MAP_SCENE_CINNABAR_ISLAND_2: 4 riferimenti
+  data/maps/CinnabarIsland_PokemonCenter_1F_Frlg/scripts.inc:45: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_2, 1
+  data/maps/CinnabarIsland_Frlg/scripts.inc:11: call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_2, 1, CinnabarIsland_EventScript_ReadyObjectsSailToOneIslandFromPokeCenter
+  data/maps/CinnabarIsland_Frlg/scripts.inc:49: map_script_2 VAR_MAP_SCENE_CINNABAR_ISLAND_2, 1, CinnabarIsland_EventScript_ExitPokeCenterForOneIsland
+  data/maps/CinnabarIsland_Frlg/scripts.inc:59: setvar VAR_MAP_SCENE_CINNABAR_ISLAND_2, 2
+
+=== 0x408C ===
+VAR_LITTLEROOT_HOUSES_STATE_BRENDAN: 10 riferimenti
+  data/scripts/debug.inc:33: setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2 @ 2: Met Rival's Mom (and is corresponding gender)
+  data/scripts/players_house.inc:303: goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
+  data/scripts/players_house.inc:477: setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4
+  data/scripts/hall_of_fame.inc:45: setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3
+  data/maps/InsideOfTruck/scripts.inc:32: setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1
+  data/maps/LittlerootTown/scripts.inc:23: @                    and VAR_LITTLEROOT_HOUSES_STATE_BRENDAN
+  ... altri riferimenti da esaminare
+VAR_TIME_CAPSULE_STATE: 22 riferimenti
+  data/maps/CinnabarIsland_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, CinnabarIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  data/maps/TwoIsland_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, TwoIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  data/maps/ViridianCity_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, ViridianCity_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  data/maps/FourIsland_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, FourIsland_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  data/maps/CeruleanCity_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, CeruleanCity_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  data/maps/PewterCity_PokemonCenter_2F_Frlg/scripts.inc:25: goto_if_eq VAR_TIME_CAPSULE_STATE, 0, PewterCity_PokemonCenter_2F_Frlg_EventScript_TimeCapsuleLocked
+  ... altri riferimenti da esaminare
+
+=== 0x40F9 ===
+VAR_COLOSSEUM_CHALLENGER: 2 riferimenti
+  src/colosseum_challenger.c:37: u16 trainerId = VarGet(VAR_COLOSSEUM_CHALLENGER);
+  src/colosseum_challenger.c:58: VAR_COLOSSEUM_CHALLENGER,
+VAR_DEXNAV_0x40F9: 1 riferimenti
+  include/config/dexnav.h:11: #define DN_VAR_SPECIES                VAR_DEXNAV_0x40F9 // Registered DexNav species
+
