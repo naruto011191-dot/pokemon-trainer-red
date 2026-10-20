@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/trainer_tower.h"
+#include "card_extra_records.h"
 #include "title_defense.h"
 #include "scanline_effect.h"
 #include "palette.h"
@@ -1294,8 +1296,46 @@ static void BufferBerryCrushPoints(void)
         ConvertIntToDecimalStringN(sData->textBerryCrushPts, sData->trainerCard.linkPoints.berryCrush, STR_CONV_MODE_RIGHT_ALIGN, 5);
 }
 
+static const u8 sText_TimeBattles[] = _("TIME BATTLES");
+static const u8 sText_TowerLeaders[] = _("TOWER LEADERS");
+static const u8 sText_NoTowerRecord[] = _("--:--.--");
+static const u8 sText_TowerRecordTime[] = _("{STR_VAR_1}:{STR_VAR_2}.{STR_VAR_3}");
+
+static void PrintTimeBattleRecord(void)
+{
+    u32 record = CardExtras_GetTimeBattleRecord();
+    u16 wins = record & 0xFFFF;
+    u16 losses = record >> 16;
+    ConvertIntToDecimalStringN(gStringVar1, min(wins, 9999), STR_CONV_MODE_LEFT_ALIGN, 4);
+    ConvertIntToDecimalStringN(gStringVar2, min(losses, 9999), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringExpandPlaceholders(gStringVar4, gText_WinsLosses);
+    PrintStatOnBackOfCard(3, sText_TimeBattles, gStringVar4, sTrainerCardTextColors);
+}
+
+static void PrintTowerLeadersRecord(void)
+{
+    u32 time = CardExtras_GetTowerTime();
+    if (time >= TRAINER_TOWER_MAX_TIME)
+    {
+        StringCopy(gStringVar4, sText_NoTowerRecord);
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(gStringVar1, time / 3600, STR_CONV_MODE_LEADING_ZEROS, 2);
+        ConvertIntToDecimalStringN(gStringVar2, time / 60 % 60, STR_CONV_MODE_LEADING_ZEROS, 2);
+        ConvertIntToDecimalStringN(gStringVar3, (time % 60) * 168 / 100, STR_CONV_MODE_LEADING_ZEROS, 2);
+        StringExpandPlaceholders(gStringVar4, sText_TowerRecordTime);
+    }
+    PrintStatOnBackOfCard(4, sText_TowerLeaders, gStringVar4, sTrainerCardStatColors);
+}
+
 static void PrintBerryCrushStringOnCard(void)
 {
+    if (sData->cardType == CARD_TYPE_FRLG && !sData->isLink)
+    {
+        PrintTowerLeadersRecord();
+        return;
+    }
     if (sData->cardType == CARD_TYPE_FRLG && sData->trainerCard.linkPoints.berryCrush)
         PrintStatOnBackOfCard(4, gText_BerryCrush, sData->textBerryCrushPts, sTrainerCardStatColors);
 }
@@ -1308,6 +1348,11 @@ static void BufferUnionRoomStats(void)
 
 static void PrintUnionStringOnCard(void)
 {
+    if (sData->cardType == CARD_TYPE_FRLG && !sData->isLink)
+    {
+        PrintTimeBattleRecord();
+        return;
+    }
     if (sData->cardType == CARD_TYPE_FRLG && sData->trainerCard.unionRoomNum)
         PrintStatOnBackOfCard(3, gText_UnionTradesAndBattles, sData->textUnionRoomStats, sTrainerCardStatColors);
 }

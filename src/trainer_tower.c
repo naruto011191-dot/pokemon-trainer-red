@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_extra_records.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "battle_setup.h"
@@ -908,6 +909,7 @@ static void CheckFinalTime(void)
     }
 
     TRAINER_TOWER.checkedFinalTime = TRUE;
+    CardExtras_CaptureTowerTime();
 #else
     gSpecialVar_Result = 0;
 #endif //FREE_TRAINER_TOWER
@@ -1182,6 +1184,7 @@ static s32 GetPartyMaxLevel(void)
 static void ValidateOrResetCurTrainerTowerRecord(void)
 {
 #if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+    CardExtras_CaptureTowerTime();
     if (TRAINER_TOWER.unk9 != sTrainerTowerState->data.id)
     {
         TRAINER_TOWER.unk9 = sTrainerTowerState->data.id;

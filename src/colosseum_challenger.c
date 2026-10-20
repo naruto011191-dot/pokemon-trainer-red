@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_extra_records.h"
 #include "constants/items.h"
 #include "overworld.h"
 #include "constants/game_stat.h"
@@ -73,6 +74,7 @@ void Colosseum_PrepareBattle(void)
     const struct ColosseumChallenger *challenger =
         GetCurrentChallenger();
 
+    CardExtras_StartTimeBattle();
     InitTrainerBattleParameter();
 
     TRAINER_BATTLE_PARAM.mode =
