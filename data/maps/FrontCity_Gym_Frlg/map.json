@@ -102,6 +102,23 @@
       "script": "FrontCity_Gym_EventScript_ChooseChallenge"
     }
   ],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FrontCity_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FrontCity_EventScript_GymSign"
+    }
+  ],
   "region": "REGION_KANTO"
 }

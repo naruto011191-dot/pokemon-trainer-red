@@ -29549,14 +29549,14 @@
                 "species": "SPECIES_NACLI"
               },
               {
-                "min_level": 46,
+                "min_level": 33,
                 "max_level": 46,
                 "species": "SPECIES_CHARCADET"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
-                "species": "SPECIES_FEAROW"
+                "min_level": 15,
+                "max_level": 30,
+                "species": "SPECIES_RELLOR"
               },
               {
                 "min_level": 52,
@@ -29579,22 +29579,22 @@
                 "species": "SPECIES_SKARMORY"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 25,
+                "max_level": 35,
                 "species": "SPECIES_RELLOR"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 45,
+                "max_level": 50,
                 "species": "SPECIES_PERSIAN_ALOLA"
               },
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_RELLOR"
+                "species": "SPECIES_LARVITAR"
               },
               {
-                "min_level": 52,
+                "min_level": 45,
                 "max_level": 52,
                 "species": "SPECIES_PERSIAN_ALOLA"
               }

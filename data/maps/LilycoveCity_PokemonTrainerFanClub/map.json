@@ -3,7 +3,6 @@
   "name": "LilycoveCity_PokemonTrainerFanClub",
   "layout": "LAYOUT_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
   "music": "MUS_LILYCOVE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LILYCOVE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -12,11 +11,13 @@
   "allow_escaping": false,
   "allow_running": false,
   "show_map_name": false,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_LASS",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 3,
       "y": 11,
@@ -31,6 +32,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_MAN",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
       "x": 8,
       "y": 10,
@@ -45,6 +47,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_POKEFAN_M",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
       "x": 6,
       "y": 11,
@@ -59,6 +62,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_LITTLE_GIRL",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
       "x": 5,
       "y": 8,
@@ -73,6 +77,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_NINJA_BOY",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
       "x": 7,
       "y": 11,
@@ -87,6 +92,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_BOY",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
       "x": 1,
       "y": 9,
@@ -101,6 +107,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_WOMAN",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
       "x": 3,
       "y": 10,
@@ -115,6 +122,7 @@
     },
     {
       "local_id": "LOCALID_TRAINER_FAN_CLUB_EXPERT_F",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
       "x": 10,
       "y": 10,
@@ -128,6 +136,7 @@
       "flag": "FLAG_HIDE_FANCLUB_OLD_LADY"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
       "x": 11,
       "y": 5,
@@ -158,5 +167,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }
