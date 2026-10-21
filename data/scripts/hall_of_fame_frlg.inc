@@ -7,6 +7,7 @@ EventScript_SetDefeatedEliteFourFlagsVars::
 	return
 
 EventScript_SetReadyTryGiveNationalDexScene::
+        goto_if_set FLAG_SYS_DEXNAV_GET, Common_EventScript_NopReturn
         goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_OAK, 3, Common_EventScript_NopReturn
         setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 2
         return
