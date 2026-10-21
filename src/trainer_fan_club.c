@@ -31,14 +31,12 @@ static u8 PlayerGainRandomTrainerFan(struct TrainerFanClub *);
 static u16 GetNumFansOfPlayerInTrainerFanClub(struct TrainerFanClub *);
 static void TryLoseFansFromPlayTime(struct TrainerFanClub *);
 static bool16 IsFanClubMemberFanOfPlayer(struct TrainerFanClub *);
-static void SetInitialFansOfPlayer(struct TrainerFanClub *);
 #if FREE_LINK_BATTLE_RECORDS == FALSE
 static void BufferFanClubTrainerName(struct LinkBattleRecords *, u8, u8);
 #else
 static void BufferFanClubTrainerName(u8 whichLinkTrainer, u8 whichNPCTrainer);
 #endif //FREE_LINK_BATTLE_RECORDS
 static void UpdateTrainerFansAfterLinkBattle(struct TrainerFanClub *);
-static bool8 DidPlayerGetFirstFans(struct TrainerFanClub * );
 static void SetPlayerGotFirstFans(struct TrainerFanClub *);
 
 
@@ -56,42 +54,16 @@ static u32 LoadFrontCityFanClub(void)
 {
     u32 data = GetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB);
 
-    if (!(data & 0x100)
-     && VarGet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB) >= 1)
-    {
-        data = 0x100
-            | (1u << FANCLUB_MEMBER1)
-            | (1u << FANCLUB_MEMBER2)
-            | (1u << FANCLUB_MEMBER3)
-            | ((u32)gSaveBlock2Ptr->playTimeHours << 16);
-        SetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB, data);
-    }
+    if (!(data & 0x100))
+        data = 0x100;
+    data &= 0x1FF;
+    SetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB, data);
     return data;
 }
 
 static void FrontCityFanClub_UpdateTime(void)
 {
-    u32 data = LoadFrontCityFanClub();
-    struct TrainerFanClub fanClub = {0};
-    u16 hours = gSaveBlock2Ptr->playTimeHours;
-    u16 timer = data >> 16;
-
-    if (!(data & 0x100) || hours >= 999)
-        return;
-
-    fanClub.fanFlags = data & 0xFF;
-    while (GetNumFansOfPlayerInTrainerFanClub(&fanClub) >= 5)
-    {
-        if (hours < timer || hours - timer < 12)
-            break;
-        PlayerLoseRandomTrainerFan(&fanClub);
-        timer += 12;
-    }
-    if (GetNumFansOfPlayerInTrainerFanClub(&fanClub) < 5)
-        timer = hours;
-
-    SetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB,
-        0x100 | fanClub.fanFlags | ((u32)timer << 16));
+    // Fan membership changes only after local battle outcomes.
 }
 
 void ResetTrainerFanClub(void)
@@ -108,11 +80,7 @@ void Script_TryLoseFansFromPlayTimeAfterLinkBattle(void)
 
 static void TryLoseFansFromPlayTimeAfterLinkBattle(struct TrainerFanClub *fanClub)
 {
-    if (DidPlayerGetFirstFans(fanClub))
-    {
-        TryLoseFansFromPlayTime(fanClub);
-        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
-    }
+    (void)fanClub; // No fan loss based on play time.
 }
 
 void Script_UpdateTrainerFanClubGameClear(void)
@@ -125,13 +93,13 @@ static void UpdateTrainerFanClubGameClear(struct TrainerFanClub *fanClub)
     if (!fanClub->gotInitialFans)
     {
         SetPlayerGotFirstFans(fanClub);
-        SetInitialFansOfPlayer(fanClub);
-        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+        fanClub->timer = 0;
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_BLACKBELT);
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER);
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_WOMAN);
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_BEAUTY);
-        VarSet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 1);
+        if (VarGet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB) < 1)
+            VarSet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 1);
     }
 }
 
@@ -139,22 +107,7 @@ ALIGNED(4) const u8 sCounterIncrements[] = {2, 1, 2, 1};
 
 static u8 TryGainNewFanFromCounter(struct TrainerFanClub *fanClub, u8 a1)
 {
-    if (VarGet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB) == 2)
-    {
-        if (fanClub->timer + sCounterIncrements[a1] >= 20)
-        {
-            if (GetNumFansOfPlayerInTrainerFanClub(fanClub) < 3)
-            {
-                PlayerGainRandomTrainerFan(fanClub);
-                fanClub->timer = 0;
-            }
-            else
-                fanClub->timer = 20;
-        }
-        else
-            fanClub->timer += sCounterIncrements[a1];
-    }
-
+    (void)a1;
     return fanClub->timer;
 }
 
@@ -209,7 +162,7 @@ static u8 PlayerLoseRandomTrainerFan(struct TrainerFanClub *fanClub)
     u8 i;
     u8 idx = 0;
 
-    if (GetNumFansOfPlayerInTrainerFanClub(fanClub) == 1)
+    if (GetNumFansOfPlayerInTrainerFanClub(fanClub) == 0)
         return 0;
 
     for (i = 0; i < NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
@@ -268,31 +221,7 @@ void Script_TryLoseFansFromPlayTime(void)
 
 static void TryLoseFansFromPlayTime(struct TrainerFanClub *fanClub)
 {
-    u8 i = 0;
-    u16 timer;
-
-    if (gSaveBlock2Ptr->playTimeHours < 999)
-    {
-        while (1)
-        {
-            if (GetNumFansOfPlayerInTrainerFanClub(fanClub) < 5)
-            {
-                VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
-                break;
-            }
-            if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
-                break;
-
-            timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
-            if (gSaveBlock2Ptr->playTimeHours - timer < 12)
-                break;
-
-            PlayerLoseRandomTrainerFan(fanClub);
-            timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
-            VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, timer + 12);
-            i++;
-        }
-    }
+    (void)fanClub; // No fan loss based on play time.
 }
 
 bool16 Script_IsFanClubMemberFanOfPlayer(void)
@@ -307,12 +236,7 @@ static bool16 IsFanClubMemberFanOfPlayer(struct TrainerFanClub *fanClub)
     return GET_TRAINER_FAN_CLUB_FLAG(gSpecialVar_0x8004);
 }
 
-static void SetInitialFansOfPlayer(struct TrainerFanClub *fanClub)
-{
-    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER1);
-    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER2);
-    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER3);
-}
+
 
 void Script_BufferFanClubTrainerName(void)
 {
@@ -435,20 +359,10 @@ void Special_UpdateTrainerFansAfterLinkBattle(void)
 
 static void UpdateTrainerFansAfterLinkBattle(struct TrainerFanClub *fanClub)
 {
-    if (VarGet(VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB) == 2)
-    {
-        TryLoseFansFromPlayTimeAfterLinkBattle(fanClub);
-        if (gBattleOutcome == B_OUTCOME_WON)
-            PlayerGainRandomTrainerFan(fanClub);
-        else
-            PlayerLoseRandomTrainerFan(fanClub);
-    }
+    (void)fanClub; // Local battles are handled by RecordLocalBattle.
 }
 
-static bool8 DidPlayerGetFirstFans(struct TrainerFanClub *fanClub)
-{
-    return fanClub->gotInitialFans;
-}
+
 
 void Script_SetPlayerGotFirstFans(void)
 {
@@ -476,37 +390,28 @@ void TrainerFanClub_RecordLocalBattle(bool8 frontCity, u8 outcome)
 
     if (frontCity)
     {
-        if (outcome != B_OUTCOME_WON)
-            return;
-
-        FrontCityFanClub_UpdateTime();
         data = LoadFrontCityFanClub();
-        if (!(data & 0x100))
-            return;
-
         localClub.fanFlags = data & 0xFF;
-        if (GetNumFansOfPlayerInTrainerFanClub(&localClub)
-            < NUM_TRAINER_FAN_CLUB_MEMBERS)
-            PlayerGainRandomTrainerFan(&localClub);
-
-        SetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB,
-            (data & ~0xFFu) | localClub.fanFlags);
-        return;
+        fanClub = &localClub;
+    }
+    else
+    {
+        fanClub = TRAINER_FAN_CLUB;
+        UpdateTrainerFanClubGameClear(fanClub);
     }
 
-    fanClub = TRAINER_FAN_CLUB;
-    if (!fanClub->gotInitialFans)
-        return;
-
-    TryLoseFansFromPlayTimeAfterLinkBattle(fanClub);
     if (outcome == B_OUTCOME_WON)
     {
-        if (GetNumFansOfPlayerInTrainerFanClub(fanClub)
-            < NUM_TRAINER_FAN_CLUB_MEMBERS)
+        if (GetNumFansOfPlayerInTrainerFanClub(fanClub) < NUM_TRAINER_FAN_CLUB_MEMBERS)
             PlayerGainRandomTrainerFan(fanClub);
     }
-    else if (GetNumFansOfPlayerInTrainerFanClub(fanClub) > 1)
+    else if (GetNumFansOfPlayerInTrainerFanClub(fanClub) > 0)
     {
         PlayerLoseRandomTrainerFan(fanClub);
     }
+
+    if (frontCity)
+        SetGameStat(GAME_STAT_FRONT_CITY_FAN_CLUB, 0x100 | localClub.fanFlags);
 }
+
+// FAN_CLUB_BATTLES_ONLY_V1
