@@ -162,8 +162,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 43,
-      "y": 2,
+      "x": 58,
+      "y": 6,
       "elevation": 3,
       "item": "ITEM_GREAT_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE4_GREAT_BALL",
