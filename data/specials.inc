@@ -660,3 +660,6 @@ def_special FrontCityGym_PrepareBattle
     def_special ColosseumRewards_HasPending
     def_special ColosseumRewards_PrepareItem
     def_special ColosseumRewards_Consume
+	def_special ShowPartyPhotoLineup
+	def_special HidePartyPhotoLineup
+	def_special PartyPhoto_WaitForA

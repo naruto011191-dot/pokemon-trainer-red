@@ -1,4 +1,5 @@
 #include "global.h"
+#include "main.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -126,6 +127,10 @@ static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprit
 static EWRAM_DATA u8 sCurrentReflectionType = 0;
 static EWRAM_DATA u16 sCurrentSpecialObjectPaletteTag = 0;
 static EWRAM_DATA struct LockedAnimObjectEvents *sLockedAnimObjectEvents = {0};
+
+static EWRAM_DATA bool8 sPartyPhotoLineupActive = FALSE;
+static EWRAM_DATA struct Coords16 sPartyPhotoOldCoords = {0};
+static EWRAM_DATA u8 sPartyPhotoOldFacing = 0;
 
 static void MoveCoordsInDirection(u32, s16 *, s16 *, s16, s16);
 static bool8 ObjectEventExecSingleMovementAction(struct ObjectEvent *, struct Sprite *);
@@ -2348,6 +2353,370 @@ static bool8 GetMonInfo(struct Pokemon *mon, u32 *species, bool32 *shiny, bool32
     return TRUE;
 }
 
+// PARTY_PHOTO_TRAINER_RED_V1
+#define PARTY_PHOTO_VIRTUAL_OBJ_ID_START 0xF0
+#define PARTY_PHOTO_CAMERA_PAN_Y         -16
+
+#define sPartyPhotoShadowParentSpriteId data[0]
+#define sPartyPhotoShadowParentObjId    data[1]
+#define sPartyPhotoShadowYOffset        data[2]
+
+struct PartyPhotoMon
+{
+    u16 graphicsId;
+    bool8 isLarge;
+};
+
+// Ordered from the widest positions to the narrowest so 64x64 sprites can be
+// placed at the outer edges first. The player and all Pokémon face south.
+static const struct Coords8 sPartyPhotoOffsets[PARTY_SIZE][PARTY_SIZE] =
+{
+    [0] = {{ 0, -1}},
+    [1] = {{-1, -1}, { 1, -1}},
+    [2] = {{-2, -2}, { 2, -2}, { 0, -1}},
+    [3] = {{-2, -2}, { 2, -2}, {-1, -1}, { 1, -1}},
+    [4] = {{-3, -3}, { 3, -3}, {-2, -2}, { 2, -2}, { 0, -1}},
+    [5] = {{-3, -3}, { 3, -3}, {-2, -2}, { 2, -2}, {-1, -1}, { 1, -1}},
+};
+
+static const u8 sPartyPhotoShadowTemplateIds[] =
+{
+    [SHADOW_SIZE_S] = FLDEFFOBJ_SHADOW_S,
+    [SHADOW_SIZE_M] = FLDEFFOBJ_SHADOW_M,
+    [SHADOW_SIZE_L] = FLDEFFOBJ_SHADOW_L,
+};
+
+static const u8 sPartyPhotoShadowVerticalOffsets[] =
+{
+    [SHADOW_SIZE_S] = 4,
+    [SHADOW_SIZE_M] = 4,
+    [SHADOW_SIZE_L] = 4,
+};
+
+
+// Existing field camera function; exported by field_camera.c.
+void MoveCameraAndRedrawMap(int deltaX, int deltaY);
+
+static u8 CreatePartyPhotoVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, enum Direction direction)
+{
+    u8 spriteId;
+    struct Sprite *sprite;
+    struct SpriteTemplate spriteTemplate;
+    const struct SubspriteTable *subspriteTables;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+    u32 dynamicPaletteNum = 0xFF;
+
+    graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+    CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCB_VirtualObject, &spriteTemplate, &subspriteTables);
+    x += MAP_OFFSET;
+    y += MAP_OFFSET;
+    SetSpritePosToOffsetMapCoords(&x, &y, 8, 16);
+    if (spriteTemplate.paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
+    {
+        dynamicPaletteNum = LoadDynamicFollowerPaletteFromGraphicsId(graphicsId, &spriteTemplate);
+        if (dynamicPaletteNum >= 16)
+            return MAX_SPRITES;
+        spriteTemplate.paletteTag = GetSpritePaletteTagByPaletteNum(dynamicPaletteNum);
+    }
+    else if (spriteTemplate.paletteTag != TAG_NONE)
+    {
+        LoadObjectEventPalette(spriteTemplate.paletteTag);
+    }
+
+    spriteId = CreateSpriteAtEndUnchecked(&spriteTemplate, x, y, 0);
+    if (spriteId != MAX_SPRITES)
+    {
+        sprite = &gSprites[spriteId];
+        sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+        sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+        sprite->y += sprite->centerToCornerVecY;
+
+        sprite->coordOffsetEnabled = TRUE;
+        sprite->sVirtualObjId = virtualObjId;
+        sprite->sVirtualObjElev = elevation;
+
+        if (OW_GFX_COMPRESS && graphicsInfo->compressed)
+            spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite);
+
+        if (subspriteTables != NULL)
+        {
+            SetSubspriteTables(sprite, subspriteTables);
+            sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+        }
+        InitObjectPriorityByElevation(sprite, elevation);
+        SetObjectSubpriorityByElevation(elevation, sprite, 1);
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
+    }
+    else if (dynamicPaletteNum < 16)
+    {
+        FieldEffectFreePaletteIfUnused(dynamicPaletteNum);
+    }
+    return spriteId;
+}
+
+static void DestroyPartyPhotoShadowSprite(struct Sprite *sprite)
+{
+    u16 sheetTileStart = sprite->sheetTileStart;
+
+    DestroySprite(sprite);
+    FieldEffectFreeTilesIfUnused(sheetTileStart);
+}
+
+static void SpriteCB_PartyPhotoShadow(struct Sprite *sprite)
+{
+    u8 parentSpriteId = sprite->sPartyPhotoShadowParentSpriteId;
+    u8 parentObjId = sprite->sPartyPhotoShadowParentObjId;
+
+    if (parentSpriteId >= MAX_SPRITES
+     || !gSprites[parentSpriteId].inUse
+     || gSprites[parentSpriteId].callback != SpriteCB_VirtualObject
+     || (u8)gSprites[parentSpriteId].sVirtualObjId != parentObjId)
+    {
+        DestroyPartyPhotoShadowSprite(sprite);
+    }
+    else
+    {
+        struct Sprite *parent = &gSprites[parentSpriteId];
+
+        sprite->oam.priority = parent->oam.priority;
+        sprite->subpriority = parent->subpriority + 1;
+        sprite->x = parent->x;
+        sprite->y = parent->y - parent->centerToCornerVecY
+                  - sprite->sPartyPhotoShadowYOffset;
+        sprite->invisible = parent->invisible || gWeatherPtr->noShadows;
+    }
+}
+
+static u8 CreatePartyPhotoShadow(u8 parentSpriteId, const struct ObjectEventGraphicsInfo *graphicsInfo)
+{
+    const struct SpriteTemplate *template;
+    u16 sheetTileStart;
+    u8 shadowSize = graphicsInfo->shadowSize;
+    u8 spriteId;
+
+    if (shadowSize == SHADOW_SIZE_NONE || gWeatherPtr->noShadows)
+        return MAX_SPRITES;
+
+    template = gFieldEffectObjectTemplatePointers[sPartyPhotoShadowTemplateIds[shadowSize]];
+    sheetTileStart = LoadSpriteSheetByTemplate(template, 0, 0);
+    if (sheetTileStart == TAG_NONE)
+        return MAX_SPRITES;
+
+    spriteId = CreateSpriteAtEndUnchecked(template, 0, 0, OW_OBJECT_SUBPRIORITY + 1);
+    if (spriteId == MAX_SPRITES)
+    {
+        FieldEffectFreeTilesIfUnused(sheetTileStart);
+        return MAX_SPRITES;
+    }
+
+    gSprites[spriteId].callback = SpriteCB_PartyPhotoShadow;
+    gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+    gSprites[spriteId].sPartyPhotoShadowParentSpriteId = parentSpriteId;
+    gSprites[spriteId].sPartyPhotoShadowParentObjId = gSprites[parentSpriteId].sVirtualObjId;
+    gSprites[spriteId].sPartyPhotoShadowYOffset = sPartyPhotoShadowVerticalOffsets[shadowSize];
+    SpriteCB_PartyPhotoShadow(&gSprites[spriteId]);
+    return spriteId;
+}
+
+static void DestroyPartyPhotoLineupSprites(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_PartyPhotoShadow)
+            DestroyPartyPhotoShadowSprite(&gSprites[i]);
+    }
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+        u8 virtualObjId = sprite->sVirtualObjId;
+
+        if (sprite->inUse
+         && sprite->callback == SpriteCB_VirtualObject
+         && virtualObjId >= PARTY_PHOTO_VIRTUAL_OBJ_ID_START
+         && virtualObjId < PARTY_PHOTO_VIRTUAL_OBJ_ID_START + PARTY_SIZE)
+        {
+            u8 paletteNum = sprite->oam.paletteNum;
+            u16 sheetTileStart = sprite->sheetTileStart;
+
+            DestroySprite(sprite);
+            FieldEffectFreePaletteIfUnused(paletteNum);
+            if (OW_GFX_COMPRESS && sheetTileStart)
+                FieldEffectFreeTilesIfUnused(sheetTileStart);
+        }
+    }
+}
+
+void HidePartyPhotoLineup(void)
+{
+    bool8 restoreFollower = sPartyPhotoLineupActive;
+
+    if (!restoreFollower)
+        return;
+
+    DestroyPartyPhotoLineupSprites();
+    sPartyPhotoLineupActive = FALSE;
+
+    if (restoreFollower)
+    {
+        struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+        s16 deltaX = sPartyPhotoOldCoords.x - player->currentCoords.x;
+        s16 deltaY = sPartyPhotoOldCoords.y - player->currentCoords.y;
+
+        MoveObjectEventToMapCoords(player, sPartyPhotoOldCoords.x, sPartyPhotoOldCoords.y);
+        ObjectEventTurn(player, sPartyPhotoOldFacing);
+        if (deltaX != 0 || deltaY != 0)
+            MoveCameraAndRedrawMap(deltaX, deltaY);
+        SetCameraPanning(0, 0);
+        CameraObjectSetFollowedSpriteId(GetPlayerAvatarSpriteId());
+        InstallCameraPanAheadCallback();
+        UpdateFollowingPokemon();
+    }
+}
+
+void ShowPartyPhotoLineup(void)
+{
+    struct PartyPhotoMon photoMons[PARTY_SIZE];
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 oldPlayerX = player->currentCoords.x;
+    s16 oldPlayerY = player->currentCoords.y;
+    s16 playerX;
+    s16 playerY;
+    u32 monCount = 0;
+    u32 position = 0;
+    u32 pass;
+    u32 i;
+
+    HidePartyPhotoLineup();
+
+    // Fainted Pokémon still take part in the photo. Eggs are omitted because
+    // SPECIES_EGG does not currently have overworld graphics.
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        const struct ObjectEventGraphicsInfo *graphicsInfo;
+        u32 speciesOrEgg = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        u32 species;
+        bool32 shiny;
+        bool32 female;
+
+        if (speciesOrEgg == SPECIES_NONE || speciesOrEgg == SPECIES_EGG)
+            continue;
+        if (!GetMonInfo(mon, &species, &shiny, &female))
+            continue;
+
+        graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
+        if (graphicsInfo == NULL)
+            continue;
+
+        photoMons[monCount].graphicsId = GetGraphicsIdForMon(species, shiny, female);
+        photoMons[monCount].isLarge = graphicsInfo->width > 32 || graphicsInfo->height > 32;
+        monCount++;
+    }
+
+    gSpecialVar_Result = monCount;
+    if (monCount == 0)
+        return;
+
+    // The ordinary follower would duplicate one of the party members.
+    RemoveFollowingPokemon();
+    sPartyPhotoOldCoords.x = oldPlayerX;
+    sPartyPhotoOldCoords.y = oldPlayerY;
+    sPartyPhotoOldFacing = player->facingDirection;
+    sPartyPhotoLineupActive = TRUE;
+
+    // Place the player on the photo mark immediately north of the selected
+    // photographer. This makes the lineup independent of which side the
+    // photographer was approached from. If there is no selected object, keep
+    // the player's current position but still use the south-facing formation.
+    if (gSelectedObjectEvent < OBJECT_EVENTS_COUNT
+     && gSelectedObjectEvent != gPlayerAvatar.objectEventId
+     && gObjectEvents[gSelectedObjectEvent].active)
+    {
+        struct ObjectEvent *photographer = &gObjectEvents[gSelectedObjectEvent];
+
+        MoveObjectEventToMapCoords(player,
+                                   photographer->currentCoords.x,
+                                   photographer->currentCoords.y - 1);
+    }
+    ObjectEventTurn(player, DIR_SOUTH);
+    playerX = player->currentCoords.x - MAP_OFFSET;
+    playerY = player->currentCoords.y - MAP_OFFSET;
+
+    // Directly moving a tracked object resets its camera tracker without
+    // emitting the distance moved. Move the map camera by the same delta, then
+    // pan one tile north so the full V is centered in the photo.
+    if (player->currentCoords.x != oldPlayerX || player->currentCoords.y != oldPlayerY)
+    {
+        MoveCameraAndRedrawMap(player->currentCoords.x - oldPlayerX,
+                               player->currentCoords.y - oldPlayerY);
+    }
+    CameraObjectSetFollowedSpriteId(GetPlayerAvatarSpriteId());
+    SetCameraPanningCallback(NULL);
+    SetCameraPanning(0, PARTY_PHOTO_CAMERA_PAN_Y);
+
+    // Large sprites are assigned the outer positions before smaller sprites.
+    // With uncompressed overworld graphics, even six 64x64 sprites use only
+    // 384 of the 1024 available OBJ tiles, so no party member needs omission.
+    for (pass = 0; pass < 2; pass++)
+    {
+        bool32 placeLarge = pass == 0;
+
+        for (i = 0; i < monCount; i++)
+        {
+            struct Coords8 offset;
+            u8 spriteId;
+
+            if (photoMons[i].isLarge != placeLarge)
+                continue;
+
+            offset = sPartyPhotoOffsets[monCount - 1][position];
+            spriteId = CreatePartyPhotoVirtualObject(photoMons[i].graphicsId,
+                                           PARTY_PHOTO_VIRTUAL_OBJ_ID_START + position,
+                                           playerX + offset.x,
+                                           playerY + offset.y,
+                                           player->currentElevation,
+                                           DIR_SOUTH);
+            if (spriteId == MAX_SPRITES)
+            {
+                HidePartyPhotoLineup();
+                gSpecialVar_Result = 0;
+                return;
+            }
+            CreatePartyPhotoShadow(spriteId, GetObjectEventGraphicsInfo(photoMons[i].graphicsId));
+            position++;
+        }
+    }
+}
+
+#undef sPartyPhotoShadowParentSpriteId
+#undef sPartyPhotoShadowParentObjId
+#undef sPartyPhotoShadowYOffset
+
+
+static void Task_PartyPhotoWaitForA(u8 taskId)
+{
+    // Require a fresh A press after the button used for the opening dialogue.
+    if (!gTasks[taskId].data[0])
+    {
+        if (!JOY_HELD(A_BUTTON))
+            gTasks[taskId].data[0] = TRUE;
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
+}
+
+void PartyPhoto_WaitForA(void)
+{
+    CreateTask(Task_PartyPhotoWaitForA, 8);
+}
+
 // Retrieve graphic information about the following Pokémon, if any
 bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
 {
@@ -2399,6 +2768,9 @@ bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
 // Update following Pokémon if any
 void UpdateFollowingPokemon(void)
 {
+    if (sPartyPhotoLineupActive)
+        return;
+
     struct ObjectEvent *objEvent = GetFollowerObject();
     struct Sprite *sprite;
     u32 species;

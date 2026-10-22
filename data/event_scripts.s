@@ -1030,6 +1030,7 @@ gStdScripts_End::
 	.include "data/scripts/move_tutors_frlg.inc"
 	.include "data/scripts/cable_club_frlg.inc"
 	.include "data/scripts/trainer_card_frlg.inc"
+	.include "data/scripts/party_photo_frlg.inc"
 	.include "data/text/trainer_card_frlg.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care_frlg.inc"
