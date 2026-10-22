@@ -227,13 +227,13 @@ static void TryLoseFansFromPlayTime(struct TrainerFanClub *fanClub)
 bool16 Script_IsFanClubMemberFanOfPlayer(void)
 {
     if (IsFrontCityFanClub())
-        return (LoadFrontCityFanClub() >> gSpecialVar_0x8004) & 1;
+        return (LoadFrontCityFanClub() >> (gSpecialVar_0x8004 & 7)) & 1;
     return IsFanClubMemberFanOfPlayer(TRAINER_FAN_CLUB);
 }
 
 static bool16 IsFanClubMemberFanOfPlayer(struct TrainerFanClub *fanClub)
 {
-    return GET_TRAINER_FAN_CLUB_FLAG(gSpecialVar_0x8004);
+    return GET_TRAINER_FAN_CLUB_FLAG(gSpecialVar_0x8004 & 7);
 }
 
 
@@ -243,7 +243,7 @@ void Script_BufferFanClubTrainerName(void)
     u8 whichLinkTrainer = 0;
     u8 whichNPCTrainer = 0;
 
-    switch (gSpecialVar_0x8004)
+    switch (gSpecialVar_0x8004 & 7)
     {
     case FANCLUB_MEMBER1:
         whichNPCTrainer = 0;
