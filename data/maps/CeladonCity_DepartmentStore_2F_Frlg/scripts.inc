@@ -83,8 +83,8 @@ CeladonCity_DepartmentStore_2F_Text_SuperRepelMorePowerfulRepel::
 	.string "Hmm, it's a more powerful REPEL.$"
 
 CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings::
-	.string "For long outings, you should buy\n"
-	.string "REVIVE.$"
+	.string "Some POKéMON evolve by level\n"
+	.string "up while holding items.$"
 
 CeladonCity_DepartmentStore_2F_Text_FloorSign::
 	.string "Top-Grade Items for TRAINERS!\p"
