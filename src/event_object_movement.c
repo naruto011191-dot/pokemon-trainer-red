@@ -2397,47 +2397,120 @@ static const u8 sPartyPhotoShadowVerticalOffsets[] =
 // Existing field camera function; exported by field_camera.c.
 void MoveCameraAndRedrawMap(int deltaX, int deltaY);
 
+// PARTY_PHOTO_SINGLE_FRAME_V2
+// Photo-only sheets contain one static frame, never all walking animations.
+#define PARTY_PHOTO_TILE_TAG_START 0xF100
+static EWRAM_DATA struct SpriteTemplate sPartyPhotoTemplates[PARTY_SIZE] = {0};
+
+static bool8 LoadPartyPhotoFrame(const struct ObjectEventGraphicsInfo *info,
+                                enum Direction direction, u16 tag,
+                                const union AnimCmd **pose)
+{
+    const union AnimCmd *cmd = info->anims[GetFaceDirectionAnimNum(direction)];
+    const u8 *data;
+    u8 *buffer = NULL;
+    u32 frameSize = TILE_SIZE_4BPP << GetSpanPerImage(info->oam->shape, info->oam->size);
+    u32 frameIndex;
+    struct SpriteSheet sheet;
+
+    if (cmd->type < 0 || GetSpriteTileStartByTag(tag) != TAG_NONE)
+        return FALSE;
+    frameIndex = cmd->frame.imageValue;
+    if (!CanAllocSpriteTiles(frameSize / TILE_SIZE_4BPP))
+        return FALSE;
+
+    if (info->compressed)
+    {
+        const u32 *compressed = (const u32 *)info->images[0].data;
+        u32 size = GetDecompressedDataSize(compressed);
+        if (frameIndex >= size / frameSize)
+            return FALSE;
+        buffer = Alloc(size);
+        if (buffer == NULL)
+            return FALSE;
+        DecompressDataWithHeaderWram(compressed, buffer);
+        data = buffer + frameIndex * frameSize;
+    }
+    else if (info->images[0].relativeFrames)
+    {
+        if (info->images[0].size != frameSize)
+            return FALSE;
+        data = (const u8 *)info->images[0].data + frameIndex * frameSize;
+    }
+    else
+    {
+        if (info->images[frameIndex].size != frameSize)
+            return FALSE;
+        data = info->images[frameIndex].data;
+    }
+
+    sheet.data = data;
+    sheet.size = frameSize;
+    sheet.tag = tag;
+    // LoadSpriteSheet copies synchronously to the allocated OBJ VRAM range.
+    LoadSpriteSheet(&sheet);
+    if (buffer != NULL)
+        Free(buffer);
+    if (GetSpriteTileStartByTag(tag) == TAG_NONE)
+        return FALSE;
+    *pose = cmd;
+    return TRUE;
+}
+
 static u8 CreatePartyPhotoVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, enum Direction direction)
 {
     u8 spriteId;
+    u8 slot = virtualObjId - PARTY_PHOTO_VIRTUAL_OBJ_ID_START;
+    u16 tag = PARTY_PHOTO_TILE_TAG_START + slot;
     struct Sprite *sprite;
-    struct SpriteTemplate spriteTemplate;
+    struct SpriteTemplate *spriteTemplate;
     const struct SubspriteTable *subspriteTables;
     const struct ObjectEventGraphicsInfo *graphicsInfo;
+    const union AnimCmd *pose;
     u32 dynamicPaletteNum = 0xFF;
 
+    if (slot >= PARTY_SIZE)
+        return MAX_SPRITES;
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
-    CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCB_VirtualObject, &spriteTemplate, &subspriteTables);
+    if (!LoadPartyPhotoFrame(graphicsInfo, direction, tag, &pose))
+        return MAX_SPRITES;
+
+    spriteTemplate = &sPartyPhotoTemplates[slot];
+    CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCB_VirtualObject, spriteTemplate, &subspriteTables);
+    spriteTemplate->tileTag = tag;
+    spriteTemplate->images = NULL;
+    spriteTemplate->anims = gDummySpriteAnimTable;
     x += MAP_OFFSET;
     y += MAP_OFFSET;
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 16);
-    if (spriteTemplate.paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
+    if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {
-        dynamicPaletteNum = LoadDynamicFollowerPaletteFromGraphicsId(graphicsId, &spriteTemplate);
+        dynamicPaletteNum = LoadDynamicFollowerPaletteFromGraphicsId(graphicsId, spriteTemplate);
         if (dynamicPaletteNum >= 16)
+        {
+            FreeSpriteTilesByTag(tag);
             return MAX_SPRITES;
-        spriteTemplate.paletteTag = GetSpritePaletteTagByPaletteNum(dynamicPaletteNum);
+        }
+        spriteTemplate->paletteTag = GetSpritePaletteTagByPaletteNum(dynamicPaletteNum);
     }
-    else if (spriteTemplate.paletteTag != TAG_NONE)
+    else if (spriteTemplate->paletteTag != TAG_NONE)
     {
-        LoadObjectEventPalette(spriteTemplate.paletteTag);
+        LoadObjectEventPalette(spriteTemplate->paletteTag);
     }
 
-    spriteId = CreateSpriteAtEndUnchecked(&spriteTemplate, x, y, 0);
+    spriteId = CreateSpriteAtEndUnchecked(spriteTemplate, x, y, 0);
     if (spriteId != MAX_SPRITES)
     {
         sprite = &gSprites[spriteId];
         sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
         sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
         sprite->y += sprite->centerToCornerVecY;
-
         sprite->coordOffsetEnabled = TRUE;
         sprite->sVirtualObjId = virtualObjId;
         sprite->sVirtualObjElev = elevation;
-
-        if (OW_GFX_COMPRESS && graphicsInfo->compressed)
-            spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite);
-
+        sprite->animPaused = TRUE;
+        sprite->animBeginning = FALSE;
+        SetSpriteOamFlipBits(sprite, pose->frame.hFlip, pose->frame.vFlip);
         if (subspriteTables != NULL)
         {
             SetSubspriteTables(sprite, subspriteTables);
@@ -2445,11 +2518,12 @@ static u8 CreatePartyPhotoVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, 
         }
         InitObjectPriorityByElevation(sprite, elevation);
         SetObjectSubpriorityByElevation(elevation, sprite, 1);
-        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
     }
-    else if (dynamicPaletteNum < 16)
+    else
     {
-        FieldEffectFreePaletteIfUnused(dynamicPaletteNum);
+        FreeSpriteTilesByTag(tag);
+        if (dynamicPaletteNum < 16)
+            FieldEffectFreePaletteIfUnused(dynamicPaletteNum);
     }
     return spriteId;
 }
@@ -2540,12 +2614,10 @@ static void DestroyPartyPhotoLineupSprites(void)
          && virtualObjId < PARTY_PHOTO_VIRTUAL_OBJ_ID_START + PARTY_SIZE)
         {
             u8 paletteNum = sprite->oam.paletteNum;
-            u16 sheetTileStart = sprite->sheetTileStart;
-
+            u16 tag = PARTY_PHOTO_TILE_TAG_START + virtualObjId - PARTY_PHOTO_VIRTUAL_OBJ_ID_START;
             DestroySprite(sprite);
             FieldEffectFreePaletteIfUnused(paletteNum);
-            if (OW_GFX_COMPRESS && sheetTileStart)
-                FieldEffectFreeTilesIfUnused(sheetTileStart);
+            FreeSpriteTilesByTag(tag);
         }
     }
 }
