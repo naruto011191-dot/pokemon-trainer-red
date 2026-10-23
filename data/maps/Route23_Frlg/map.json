@@ -589,8 +589,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 17,
-      "y": 5,
+      "x": 16,
+      "y": 7,
       "elevation": 3,
       "item": "ITEM_LUM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_LUM_BERRY",

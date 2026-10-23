@@ -245,8 +245,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 25,
-      "y": 11,
+      "x": 24,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -439,7 +439,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 18,
+      "x": 15,
       "y": 7,
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
