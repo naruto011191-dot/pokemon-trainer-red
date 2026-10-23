@@ -617,6 +617,20 @@ gSongTable::
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
 
+@ TRAINER RED RADIO: append only; existing song IDs are preserved.
+	song mus_tr_radio_buena, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_jingle, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_lullaby, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_march, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_oak, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_poke_flute, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_route101, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_route201, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_unown, MUSIC_PLAYER_BGM, 0
+	song mus_tr_radio_variety, MUSIC_PLAYER_BGM, 0
+
 	.align 2
 dummy_song_header:
 	.byte 0, 0, 0, 0

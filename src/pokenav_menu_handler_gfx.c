@@ -151,11 +151,20 @@ static const LoopedTask sMenuHandlerLoopTaskFuncs[] =
     [POKENAV_MENU_FUNC_OPEN_FEATURE]          = LoopedTask_OpenPokenavFeature
 };
 
+#if IS_FRLG
+static const u32 sTrainerRedRadioOptionsGfx[] = INCGFX_U32("graphics/pokenav/tr_radio/options.4bpp", ".smol");
+#endif
+
 static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
 {
     {
+#if IS_FRLG
+        .data = sTrainerRedRadioOptionsGfx,
+        .size = 0x3800,
+#else
         .data = gPokenavOptions_Gfx,
         .size = 0x3400,
+#endif
         .tag = GFXTAG_OPTIONS
     },
     {
@@ -189,6 +198,9 @@ static const u16 sOptionsLabelGfx_Beauty[]    = {0x100, PALTAG_OPTIONS_BLUE - PA
 static const u16 sOptionsLabelGfx_Cute[]      = {0x120, PALTAG_OPTIONS_PINK - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Smart[]     = {0x140, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Tough[]     = {0x160, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
+#if IS_FRLG
+static const u16 sOptionsLabelGfx_Radio[] = {0x1A0, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
+#endif
 static const u16 sOptionsLabelGfx_Cancel[]    = {0x180, PALTAG_OPTIONS_BEIGE - PALTAG_OPTIONS_START};
 
 struct
@@ -204,7 +216,12 @@ struct
         .deltaY = 20,
         .gfx = {
             sOptionsLabelGfx_RegionMap,
+#if IS_FRLG
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_Radio,
+#else
             sOptionsLabelGfx_Condition,
+#endif
             sOptionsLabelGfx_SwitchOff
         }
     },
@@ -269,7 +286,12 @@ static const struct WindowTemplate sOptionDescWindowTemplate =
 
 static const u8 *const sPageDescriptions[] =
 {
+#if IS_FRLG
+    [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the KANTO region."),
+    [POKENAV_MENUITEM_RADIO]                   = COMPOUND_STRING("Tune in to the radio."),
+#else
     [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the HOENN region"),
+#endif
     [POKENAV_MENUITEM_CONDITION]               = COMPOUND_STRING("Check POKéMON in detail."),
     [POKENAV_MENUITEM_MATCH_CALL]              = COMPOUND_STRING("Call a registered TRAINER."),
     [POKENAV_MENUITEM_RIBBONS]                 = COMPOUND_STRING("Check obtained RIBBONS."),

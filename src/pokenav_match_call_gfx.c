@@ -872,6 +872,10 @@ static void CreateMatchCallList(void)
     struct PokenavListTemplate template;
     template.list = (struct PokenavListItem *)GetMatchCallList();
     template.count = GetNumberRegistered();
+#if IS_FRLG
+    if (template.count == 0)
+        template.count = 1; // Inert "No trainers registered" row.
+#endif
     template.itemSize = sizeof(struct PokenavListItem);
     template.startIndex = 0;
     template.item_X = 13;
@@ -981,7 +985,7 @@ static void PrintNumberRegisteredLabel(u16 windowId)
 
 static void PrintNumberRegistered(u16 windowId)
 {
-    u8 str[3];
+    u8 str[4];
     ConvertIntToDecimalStringN(str, GetNumberRegistered(), STR_CONV_MODE_LEFT_ALIGN, 3);
     PrintMatchCallInfoNumber(windowId, str, 1);
 }
@@ -993,7 +997,7 @@ static void PrintNumberOfBattlesLabel(u16 windowId)
 
 static void PrintNumberOfBattles(u16 windowId)
 {
-    u8 str[5];
+    u8 str[6];
     int numTrainerBattles = GetGameStat(GAME_STAT_TRAINER_BATTLES);
     if (numTrainerBattles > 99999)
         numTrainerBattles = 99999;

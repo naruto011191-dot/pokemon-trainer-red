@@ -23,7 +23,12 @@
 #define GFXTAG_CITY_ZOOM 6
 #define PALTAG_CITY_ZOOM 11
 
+// TRAINER_RED_KANTO_CITY_MAP_TEST
+#if IS_FRLG
+#define NUM_CITY_MAPS 18
+#else
 #define NUM_CITY_MAPS 22
+#endif
 
 struct Pokenav_RegionMapMenu
 {
@@ -724,6 +729,21 @@ static void SpriteCB_CityZoomText(struct Sprite *sprite)
         sprite->data[3]--;
         return;
     }
+
+#if IS_FRLG
+    // TRAINER_RED_CITY_ZOOM_3_LABELS
+    // Mostra solo Center, Mart e Gym.
+    // Dopo la terza voce torna alla prima senza mostrare le altre.
+    if (sprite->data[5] >= 2)
+    {
+        sprite->data[0] = 0;
+        sprite->data[1] = sprite->data[4];
+        sprite->data[5] = 0;
+        sprite->data[3] = 120;
+        sprite->oam.tileNum = sprite->data[2] + sprite->data[1];
+        return;
+    }
+#endif
 
     if (++sprite->data[0] > 11)
         sprite->data[0] = 0;

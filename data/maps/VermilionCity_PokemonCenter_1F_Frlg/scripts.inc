@@ -33,6 +33,7 @@ VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman::
 	msgbox VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain
 	setflag FLAG_GOT_VS_SEEKER
 	giveitem ITEM_VS_SEEKER
+	setflag FLAG_SYS_POKENAV_GET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
 	msgbox VermilionCity_PokemonCenter_1F_Text_UseDeviceForRematches
 	release
@@ -79,7 +80,7 @@ VermilionCity_PokemonCenter_1F_Text_UseDeviceForRematches::
 	.string "use it, though.$"
 
 VermilionCity_PokemonCenter_1F_Text_ExplainVSSeeker::
-	.string "How do you use the VS SEEKER?\n"
+	.string "How do you use the POKéNAV?\n"
 	.string "There's nothing to it.\p"
 	.string "Use it like beep-beep-beep, and\n"
 	.string "TRAINERS around you will notice.\p"

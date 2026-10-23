@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokenav.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1229,7 +1230,15 @@ u16 GetLocationMusic(struct WarpData *warp)
     else if (IsInfiltratedWeatherInstitute(warp) == TRUE)
         return MUS_MT_CHIMNEY;
     else
-        return Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum)->music;
+    {
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
+#if IS_FRLG
+        u16 radioMusic = GetPokenavRadioMusic(header->mapType);
+        if (radioMusic != MUS_NONE)
+            return radioMusic;
+#endif
+        return header->music;
+    }
 }
 
 u16 GetCurrLocationDefaultMusic(void)

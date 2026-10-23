@@ -1,3 +1,27 @@
+#if IS_FRLG
+static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
+{
+    { .mapSecId = MAPSEC_PALLET_TOWN, .index = 0, .tilemap = gPokenavCityMap_PalletTown_0 },
+    { .mapSecId = MAPSEC_VIRIDIAN_CITY, .index = 0, .tilemap = gPokenavCityMap_Viridian_0 },
+    { .mapSecId = MAPSEC_PEWTER_CITY, .index = 0, .tilemap = gPokenavCityMap_Pewter_0 },
+    { .mapSecId = MAPSEC_CERULEAN_CITY, .index = 0, .tilemap = gPokenavCityMap_Cerulean_0 },
+    { .mapSecId = MAPSEC_VERMILION_CITY, .index = 0, .tilemap = gPokenavCityMap_Vermilion_0 },
+    { .mapSecId = MAPSEC_LAVENDER_TOWN, .index = 0, .tilemap = gPokenavCityMap_LavenderTown_0 },
+    { .mapSecId = MAPSEC_CELADON_CITY, .index = 0, .tilemap = gPokenavCityMap_Celadon_0 },
+    { .mapSecId = MAPSEC_SAFFRON_CITY, .index = 0, .tilemap = gPokenavCityMap_Saffron_0 },
+    { .mapSecId = MAPSEC_FUCHSIA_CITY, .index = 0, .tilemap = gPokenavCityMap_Fuchsia_0 },
+    { .mapSecId = MAPSEC_CINNABAR_ISLAND, .index = 0, .tilemap = gPokenavCityMap_Cinnabar_0 },
+    { .mapSecId = MAPSEC_INDIGO_PLATEAU, .index = 0, .tilemap = gPokenavCityMap_Indigo_0 },
+    { .mapSecId = MAPSEC_ONE_ISLAND, .index = 0, .tilemap = gPokenavCityMap_OneIsland_0 },
+    { .mapSecId = MAPSEC_TWO_ISLAND, .index = 0, .tilemap = gPokenavCityMap_TwoIsland_0 },
+    { .mapSecId = MAPSEC_THREE_ISLAND, .index = 0, .tilemap = gPokenavCityMap_ThreeIsland_0 },
+    { .mapSecId = MAPSEC_FOUR_ISLAND, .index = 0, .tilemap = gPokenavCityMap_FourIsland_0 },
+    { .mapSecId = MAPSEC_FIVE_ISLAND, .index = 0, .tilemap = gPokenavCityMap_FiveIsland_0 },
+    { .mapSecId = MAPSEC_SIX_ISLAND, .index = 0, .tilemap = gPokenavCityMap_SixIsland_0 },
+    { .mapSecId = MAPSEC_SEVEN_ISLAND, .index = 0, .tilemap = gPokenavCityMap_SevenIsland_0 },
+};
+#else
+
 static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
 {
     {
@@ -111,3 +135,5 @@ static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
         .tilemap = gPokenavCityMap_EverGrande_1,
     },
 };
+
+#endif

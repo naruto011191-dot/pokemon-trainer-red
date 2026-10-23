@@ -1674,7 +1674,7 @@ CableClub_Text_ExplainWirelessClubFirstTime_Frlg::
 	.string "It's the rematch battle.\p"
 	.string "You may link up with TRAINERS\n"
 	.string "around you who have also entered\l"
-	.string "the vs seeker.\p"
+	.string "the POKéNAV.\p"
 	.string "With them, you may do things like\n"
 	.string "rematch battle old battle.\p"
 	.string "Second, the room on the right is\n"

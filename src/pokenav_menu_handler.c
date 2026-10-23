@@ -34,7 +34,7 @@ static void SetMenuInputHandler(struct Pokenav_Menu *);
 // Number of entries - 1 for that menu type
 static const u8 sLastCursorPositions[] =
 {
-    [POKENAV_MENU_TYPE_DEFAULT]           = 2,
+    [POKENAV_MENU_TYPE_DEFAULT]           = IS_FRLG ? 3 : 2,
     [POKENAV_MENU_TYPE_UNLOCK_MC]         = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 4,
     [POKENAV_MENU_TYPE_CONDITION]         = 2,
@@ -46,8 +46,17 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
     [POKENAV_MENU_TYPE_DEFAULT] =
     {
         POKENAV_MENUITEM_MAP,
+#if IS_FRLG
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RADIO,
+#else
         POKENAV_MENUITEM_CONDITION,
+#endif
+#if IS_FRLG
+        [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+#else
         [2 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+#endif
     },
     [POKENAV_MENU_TYPE_UNLOCK_MC] =
     {
@@ -86,6 +95,10 @@ static u8 GetPokenavMainMenuType(void)
 {
     u8 menuType = POKENAV_MENU_TYPE_DEFAULT;
 
+    // TRAINER_RED_POKENAV
+    if (IS_FRLG)
+        return POKENAV_MENU_TYPE_DEFAULT;
+
     if (FlagGet(FLAG_ADDED_MATCH_CALL_TO_POKENAV))
     {
         menuType = POKENAV_MENU_TYPE_UNLOCK_MC;
@@ -118,12 +131,27 @@ bool32 PokenavCallback_Init_MainMenuCursorOnMatchCall(void)
         return FALSE;
 
     menu->menuType = GetPokenavMainMenuType();
-    menu->cursorPos = POKENAV_MENUITEM_MATCH_CALL;
+    menu->cursorPos = IS_FRLG ? 1 : POKENAV_MENUITEM_MATCH_CALL;
     menu->currMenuItem = POKENAV_MENUITEM_MATCH_CALL;
     menu->helpBarIndex = HELPBAR_NONE;
     SetMenuInputHandler(menu);
     return TRUE;
 }
+
+#if IS_FRLG
+bool32 PokenavCallback_Init_MainMenuCursorOnRadio(void)
+{
+    struct Pokenav_Menu *menu = AllocSubstruct(POKENAV_SUBSTRUCT_MAIN_MENU_HANDLER, sizeof(*menu));
+    if (!menu)
+        return FALSE;
+    menu->menuType = GetPokenavMainMenuType();
+    menu->cursorPos = 2;
+    menu->currMenuItem = POKENAV_MENUITEM_RADIO;
+    menu->helpBarIndex = HELPBAR_NONE;
+    SetMenuInputHandler(menu);
+    return TRUE;
+}
+#endif
 
 bool32 PokenavCallback_Init_MainMenuCursorOnRibbons(void)
 {
@@ -246,6 +274,12 @@ static u32 HandleMainMenuInput(struct Pokenav_Menu *menu)
                 menu->callback = HandleCantOpenRibbonsInput;
                 return POKENAV_MENU_FUNC_NO_RIBBON_WINNERS;
             }
+#if IS_FRLG
+        case POKENAV_MENUITEM_RADIO:
+            menu->helpBarIndex = HELPBAR_NONE;
+            SetMenuIdAndCB(menu, POKENAV_RADIO);
+            return POKENAV_MENU_FUNC_OPEN_FEATURE;
+#endif
         case POKENAV_MENUITEM_SWITCH_OFF:
             return POKENAV_MENU_FUNC_EXIT;
         }

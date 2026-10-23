@@ -553,4 +553,18 @@
 #define PHONEME_ID(song)            ((song) - FIRST_PHONEME_SONG)
 #define PHONEME_ID_NONE             0xFF
 
+// HGSS radio tracks (appended after the existing phoneme IDs).
+#define MUS_HG_RADIO_BUENA               610
+#define MUS_HG_RADIO_JINGLE              611
+#define MUS_HG_RADIO_LULLABY             612
+#define MUS_HG_RADIO_MARCH               613
+#define MUS_HG_RADIO_OAK                 614
+#define MUS_HG_RADIO_POKE_FLUTE          615
+#define MUS_HG_RADIO_ROCKET              616
+#define MUS_HG_RADIO_ROUTE101            617
+#define MUS_HG_RADIO_ROUTE201            618
+#define MUS_HG_RADIO_TRAINER             619
+#define MUS_HG_RADIO_UNOWN               620
+#define MUS_HG_RADIO_VARIETY             621
+
 #endif  // GUARD_CONSTANTS_SONGS_H

@@ -2052,6 +2052,13 @@ static u32 GetTrainerMatchCallFlag(u32 trainerId)
 
 static void RegisterTrainerInMatchCall(void)
 {
+#if IS_FRLG
+    {
+        // FRLG's defeated-trainer flags already provide the contact list.
+        // Its Emerald registration flag base is zero: do not write into it.
+        return;
+    }
+#endif
     if (FlagGet(FLAG_HAS_MATCH_CALL))
     {
         u32 matchCallFlagId = GetTrainerMatchCallFlag(TRAINER_BATTLE_PARAM.opponentA);

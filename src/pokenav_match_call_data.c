@@ -715,16 +715,26 @@ static u32 MatchCallGetFunctionIndex(match_call_t matchCall)
 
 u32 GetTrainerIdxByRematchIdx(u32 rematchIdx)
 {
-    return gRematchTable[rematchIdx].trainerIds[0];
+#if IS_FRLG
+    if (rematchIdx >= REMATCH_TABLE_ENTRIES)
+        return TRAINER_NONE;
+    if (ACTIVE_REMATCH_TABLE[rematchIdx].trainerIds[0] >= TRAINERS_COUNT)
+        return TRAINER_NONE;
+#endif
+    return ACTIVE_REMATCH_TABLE[rematchIdx].trainerIds[0];
 }
 
 s32 GetRematchIdxByTrainerIdx(s32 trainerIdx)
 {
     s32 rematchIdx;
+#if IS_FRLG
+    if (trainerIdx <= TRAINER_NONE || trainerIdx >= TRAINERS_COUNT)
+        return -1;
+#endif
 
     for (rematchIdx = 0; rematchIdx < REMATCH_TABLE_ENTRIES; rematchIdx++)
     {
-        if (gRematchTable[rematchIdx].trainerIds[0] == trainerIdx)
+        if (ACTIVE_REMATCH_TABLE[rematchIdx].trainerIds[0] == trainerIdx)
             return rematchIdx;
     }
     return -1;
@@ -732,6 +742,12 @@ s32 GetRematchIdxByTrainerIdx(s32 trainerIdx)
 
 bool32 MatchCall_GetEnabled(u32 idx)
 {
+#if IS_FRLG
+    {
+        // Emerald's special contacts have no corresponding FRLG headers.
+        return FALSE;
+    }
+#endif
     match_call_t matchCall;
     u32 i;
 
@@ -1133,6 +1149,12 @@ int MatchCall_GetOverrideFacilityClass(u32 idx)
 
 bool32 MatchCall_HasRematchId(u32 idx)
 {
+#if IS_FRLG
+    {
+        // No FRLG rematch row is represented by an Emerald special contact.
+        return FALSE;
+    }
+#endif
     int i;
 
     for (i = 0; i < (int)ARRAY_COUNT(sMatchCallHeaders); i++)
@@ -1146,6 +1168,13 @@ bool32 MatchCall_HasRematchId(u32 idx)
 
 void SetMatchCallRegisteredFlag(void)
 {
+#if IS_FRLG
+    {
+        // FRLG contacts are discovered through HasTrainerBeenFought.
+        // Never write Emerald's registration flags into FRLG's event flags.
+        return;
+    }
+#endif
     int index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
     if (index >= 0)
         FlagSet(TRAINER_REGISTERED_FLAGS_START + index);

@@ -10,6 +10,7 @@
 #include "field_player_avatar.h"
 #include "main.h"
 #include "match_call.h"
+#include "pokenav.h"
 #include "menu.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -128,6 +129,83 @@ struct BattleFrontierStreakInfo
     u16 facilityId;
     u16 streak;
 };
+
+#if IS_FRLG
+static const u8 sText_FrlgCallTraining[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "How's your training going?\p"
+    "I'm on {STR_VAR_2}.\n"
+    "See you around!");
+static const u8 sText_FrlgCallRematch[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "Want another battle?\p"
+    "Find me on {STR_VAR_2}.\n"
+    "Bring your VS SEEKER!");
+static const u8 sText_FrlgCallUnavailable[] = _("There was no answer.");
+
+// Count eligible outdoor walking steps, not RTC minutes or VS Seeker charge.
+#define FRLG_CONVERSATION_MIN_STEPS 512
+#define FRLG_CONVERSATION_STEP_VARIATION 512
+static EWRAM_DATA u16 sFrlgConversationStepsRemaining = 0;
+static EWRAM_DATA u16 sFrlgConversationLastCaller = TRAINER_NONE;
+
+static const u8 sText_FrlgConversationJourney[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "How's your journey going?\p"
+    "I'm on {STR_VAR_2}.\n"
+    "Good luck with your training!");
+static const u8 sText_FrlgConversationTeam[] = _(
+    "Hey, it's {STR_VAR_1}!\n"
+    "How are your POKéMON?\p"
+    "My team is full of energy!\n"
+    "Take good care of yours!");
+static const u8 sText_FrlgConversationBattle[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "I remembered our last battle.\p"
+    "We should battle again!\n"
+    "See you around!");
+static const u8 sText_FrlgConversationHello[] = _(
+    "Hi, it's {STR_VAR_1}!\n"
+    "Just calling to say hello.\p"
+    "I'm still on {STR_VAR_2}.\n"
+    "Enjoy your journey!");
+// Trainer Red: three extra generic conversations.
+static const u8 sText_FrlgConversationRest[] = _(
+    "Hey, it's {STR_VAR_1}!\n"
+    "My team and I took a break.\p"
+    "A little rest does wonders.\n"
+    "Look after your partners!");
+static const u8 sText_FrlgConversationPractice[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "We learned a lot last time.\p"
+    "I'll keep working hard!\n"
+    "You do the same, okay?");
+static const u8 sText_FrlgConversationDiscover[] = _(
+    "Hey, it's {STR_VAR_1}!\n"
+    "Seen any new POKéMON?\p"
+    "There's always more to find.\n"
+    "Tell me about it next time!");
+static const u8 *const sFrlgOutgoingConversationTexts[] =
+{
+    sText_FrlgCallTraining,
+    sText_FrlgConversationRest,
+    sText_FrlgConversationPractice,
+    sText_FrlgConversationDiscover,
+};
+static const u8 *const sFrlgConversationTexts[] =
+{
+    sText_FrlgConversationJourney,
+    sText_FrlgConversationTeam,
+    sText_FrlgConversationBattle,
+    sText_FrlgConversationHello,
+    sText_FrlgConversationRest,
+    sText_FrlgConversationPractice,
+    sText_FrlgConversationDiscover,
+};
+static bool32 SelectFrlgConversationTrainer(void);
+static bool32 TryStartFrlgConversation(void);
+static void BufferFrlgConversationMessage(int trainerId, u8 *str);
+#endif
 
 static EWRAM_DATA struct MatchCallState sMatchCallState = {0};
 static EWRAM_DATA struct BattleFrontierStreakInfo sBattleFrontierStreakInfo = {0};
@@ -1030,6 +1108,11 @@ extern const u8 gBirchDexRatingText_OnANationwideBasis[];
 
 void InitMatchCallCounters(void)
 {
+#if IS_FRLG
+    sFrlgConversationStepsRemaining = 0;
+    sFrlgConversationLastCaller = TRAINER_NONE;
+    return;
+#endif
     RtcCalcLocalTime();
     sMatchCallState.minutes = GetCurrentTotalMinutes(&gLocalTime) + 10;
     sMatchCallState.stepCounter = 0;
@@ -1068,6 +1151,11 @@ static bool32 CheckMatchCallChance(void)
 
 static bool32 MapAllowsMatchCall(void)
 {
+#if IS_FRLG
+    return Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType)
+        && gMapHeader.regionMapSectionId != MAPSEC_SAFARI_ZONE
+        && gMapHeader.regionMapSectionId != MAPSEC_KANTO_SAFARI_ZONE;
+#endif
     if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) || gMapHeader.regionMapSectionId == MAPSEC_SAFARI_ZONE)
         return FALSE;
 
@@ -1106,10 +1194,18 @@ static bool32 SelectMatchCallTrainer(void)
 
     sMatchCallState.trainerId = GetActiveMatchCallTrainerId(Random() % numRegistered);
     sMatchCallState.triggeredFromScript = FALSE;
+#if IS_FRLG
+    if (sMatchCallState.trainerId == TRAINER_NONE)
+#else
     if (sMatchCallState.trainerId == REMATCH_TABLE_ENTRIES)
+#endif
         return FALSE;
 
     matchCallId = GetTrainerMatchCallId(sMatchCallState.trainerId);
+#if IS_FRLG
+    if (matchCallId >= REMATCH_TABLE_ENTRIES)
+        return FALSE;
+#endif
     if (GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId && !TrainerIsEligibleForRematch(matchCallId))
         return FALSE;
 
@@ -1119,6 +1215,17 @@ static bool32 SelectMatchCallTrainer(void)
 // Ignores registrable non-trainer NPCs, and special trainers like Wally and the gym leaders.
 static u32 GetNumRegisteredTrainers(void)
 {
+#if IS_FRLG
+    {
+        u32 i, count;
+        for (i = 0, count = 0; i < REMATCH_TABLE_ENTRIES; i++)
+        {
+            if (IsRematchEntryRegistered(i))
+                count++;
+        }
+        return count;
+    }
+#endif
     u32 i, count;
     for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
     {
@@ -1131,6 +1238,21 @@ static u32 GetNumRegisteredTrainers(void)
 
 static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
 {
+#if IS_FRLG
+    {
+        u32 i;
+        for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+        {
+            if (IsRematchEntryRegistered(i))
+            {
+                if (activeMatchCallId == 0)
+                    return ACTIVE_REMATCH_TABLE[i].trainerIds[0];
+                activeMatchCallId--;
+            }
+        }
+        return TRAINER_NONE;
+    }
+#endif
     u32 i;
     for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
     {
@@ -1155,8 +1277,66 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
     - If in a valid outdoor map (not Safari Zone, not underwater, not Mt Chimney with Team Magma, not Sootopolis with legendaries)
     - If an eligible trainer to call the player is selected
 */
+#if IS_FRLG
+static bool32 SelectFrlgConversationTrainer(void)
+{
+    u32 pass, i, count;
+    u16 chosen;
+
+    // Reservoir sampling picks a defeated FRLG contact on a different route.
+    // Avoid consecutive calls from the same person when another is eligible.
+    for (pass = 0; pass < 2; pass++)
+    {
+        chosen = TRAINER_NONE;
+        count = 0;
+        for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+        {
+            u16 trainerId;
+            if (!IsRematchEntryRegistered(i))
+                continue;
+            trainerId = ACTIVE_REMATCH_TABLE[i].trainerIds[0];
+            if (pass == 0 && trainerId == sFrlgConversationLastCaller)
+                continue;
+            if (GetRematchTrainerLocation(i) == gMapHeader.regionMapSectionId)
+                continue;
+            if (Random() % ++count == 0)
+                chosen = trainerId;
+        }
+        if (chosen != TRAINER_NONE)
+        {
+            sMatchCallState.trainerId = chosen;
+            sMatchCallState.triggeredFromScript = FALSE;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool32 TryStartFrlgConversation(void)
+{
+    if (IsMatchCallTaskActive() || !MapAllowsMatchCall()
+     || GetNumRegisteredTrainers() == 0)
+        return FALSE;
+
+    if (sFrlgConversationStepsRemaining == 0)
+        sFrlgConversationStepsRemaining = FRLG_CONVERSATION_MIN_STEPS
+            + Random() % FRLG_CONVERSATION_STEP_VARIATION;
+    if (--sFrlgConversationStepsRemaining != 0)
+        return FALSE;
+    if (!SelectFrlgConversationTrainer())
+        return FALSE;
+
+    sFrlgConversationLastCaller = sMatchCallState.trainerId;
+    StartMatchCall();
+    return TRUE;
+}
+#endif
+
 bool32 TryStartMatchCall(void)
 {
+#if IS_FRLG
+    return TryStartFrlgConversation();
+#endif
     if (FlagGet(FLAG_HAS_MATCH_CALL)
         && UpdateMatchCallStepCounter()
         && UpdateMatchCallMinutesCounter()
@@ -1324,7 +1504,12 @@ static bool32 MatchCall_PrintIntro(u8 taskId)
 
         // Ready the message (and the speaker's name if possible)
         if (!sMatchCallState.triggeredFromScript)
+#if IS_FRLG
+            // Incoming FRLG calls are conversation only, regardless of readiness.
+            BufferFrlgConversationMessage(sMatchCallState.trainerId, gStringVar4);
+#else
             SelectMatchCallMessage(sMatchCallState.trainerId, gStringVar4);
+#endif
 
         if (IsSpeakerBuffered(gStringVar4))
             TrySpawnAndShowNamebox(gSpeakerName, NAME_BOX_BASE_TILE_NUM);
@@ -1502,7 +1687,7 @@ static bool32 TrainerIsEligibleForRematch(int matchCallId)
 
 static mapsec_u16_t GetRematchTrainerLocation(int matchCallId)
 {
-    const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(gRematchTable[matchCallId].mapGroup, gRematchTable[matchCallId].mapNum);
+    const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(ACTIVE_REMATCH_TABLE[matchCallId].mapGroup, ACTIVE_REMATCH_TABLE[matchCallId].mapNum);
     return mapHeader->regionMapSectionId;
 }
 
@@ -1539,8 +1724,41 @@ static u32 GetNthRematchTrainerFought(int n)
     return REMATCH_TABLE_ENTRIES;
 }
 
+#if IS_FRLG
+static void BufferFrlgConversationMessage(int trainerId, u8 *str)
+{
+    s32 rematchIdx = GetRematchIdxByTrainerIdx(trainerId);
+    if (rematchIdx < 0 || rematchIdx >= REMATCH_TABLE_ENTRIES)
+    {
+        StringCopy(str, sText_FrlgCallUnavailable);
+        return;
+    }
+    StringCopy(gStringVar1, GetTrainerNameFromId(trainerId));
+    GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
+    StringExpandPlaceholders(str,
+        sFrlgConversationTexts[Random() % ARRAY_COUNT(sFrlgConversationTexts)]);
+}
+#endif
+
 bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 {
+#if IS_FRLG
+    {
+        s32 rematchIdx = GetRematchIdxByTrainerIdx(trainerId);
+        if (rematchIdx < 0 || rematchIdx >= REMATCH_TABLE_ENTRIES)
+        {
+            StringCopy(str, sText_FrlgCallUnavailable);
+            return FALSE;
+        }
+        StringCopy(gStringVar1, GetTrainerNameFromId(trainerId));
+        GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
+        StringExpandPlaceholders(str, GetActiveTrainerRematches(rematchIdx)
+            ? sText_FrlgCallRematch
+            : sFrlgOutgoingConversationTexts[Random() % ARRAY_COUNT(sFrlgOutgoingConversationTexts)]);
+        // The call reports existing VS Seeker readiness; it never schedules a battle.
+        return FALSE;
+    }
+#endif
     u32 matchCallId;
     const struct MatchCallText *matchCallText;
     bool32 newRematchRequest = FALSE;
@@ -1581,6 +1799,12 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 
 static int GetTrainerMatchCallId(int trainerId)
 {
+#if IS_FRLG
+    {
+        s32 index = GetRematchIdxByTrainerIdx(trainerId);
+        return index < 0 ? REMATCH_TABLE_ENTRIES : index;
+    }
+#endif
     int i = 0;
     while (1)
     {

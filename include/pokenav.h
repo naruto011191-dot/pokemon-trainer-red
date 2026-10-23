@@ -90,6 +90,10 @@ enum
     POKENAV_SUBSTRUCT_REGION_MAP,
     POKENAV_SUBSTRUCT_LIST,
     POKENAV_SUBSTRUCT_MON_LIST,
+#if IS_FRLG
+    POKENAV_SUBSTRUCT_RADIO,
+    POKENAV_SUBSTRUCT_RADIO_GFX,
+#endif
     POKENAV_SUBSTRUCT_COUNT,
 };
 
@@ -131,6 +135,10 @@ enum
     POKENAV_RIBBONS_MON_LIST,                   // The list of Pokémon with ribbons
     POKENAV_RIBBONS_SUMMARY_SCREEN,             // The ribbon summary screen shown when a Pokémon has been selected
     POKENAV_RIBBONS_RETURN_TO_MON_LIST,         // Exited the summary screen back to the ribbon list
+#if IS_FRLG
+    POKENAV_RADIO,
+    POKENAV_MAIN_MENU_CURSOR_ON_RADIO,
+#endif
 };
 
 enum
@@ -161,6 +169,9 @@ enum
     POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
     POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
     POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
+#if IS_FRLG
+    POKENAV_MENUITEM_RADIO,
+#endif
 };
 
 // Max menu options (condition search uses 6)
@@ -500,4 +511,18 @@ void CreateRibbonsSummaryLoopedTask(s32 id);
 u32 IsRibbonsSummaryLoopedTaskActive(void);
 void FreeRibbonsSummaryScreen2(void);
 
+
+
+#if IS_FRLG
+bool32 PokenavCallback_Init_MainMenuCursorOnRadio(void);
+bool32 PokenavCallback_Init_Radio(void);
+u32 GetRadioCallback(void);
+bool32 OpenPokenavRadio(void);
+void CreateRadioLoopedTask(s32 index);
+bool32 IsRadioLoopedTaskActive(void);
+void FreeRadioSubstruct1(void);
+void FreeRadioSubstruct2(void);
+s32 GetRadioTuningPos(void);
+u16 GetPokenavRadioMusic(u8 mapType);
+#endif
 #endif // GUARD_POKENAV_H

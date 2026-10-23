@@ -13927,7 +13927,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_VS_SEEKER] =
     {
-        .name = ITEM_NAME("Vs. Seeker"),
+        .name = ITEM_NAME("PokéNav Plus"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A rechargeable unit\n"
