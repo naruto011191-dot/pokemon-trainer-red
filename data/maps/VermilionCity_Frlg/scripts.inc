@@ -302,8 +302,8 @@ VermilionCity_EventScript_HarborSign::
 
 VermilionCity_Text_GrimerMultipliesInSludge::
 	.string "After the third badge, you can\p"
-	.string "learn moves to your POKèMON.\n"
-	.string "Tutor, egg and more!$"
+	.string "Learn moves to your POKéMON.\n"
+	.string "tutor, egg and more!$"
 
 VermilionCity_Text_DidYouSeeSSAnneInHarbor::
 	.string "Did you see the S.S. ANNE moored\n"

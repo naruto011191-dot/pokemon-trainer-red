@@ -117,8 +117,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 57,
-      "y": 27,
+      "x": 47,
+      "y": 33,
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_PEARL",
