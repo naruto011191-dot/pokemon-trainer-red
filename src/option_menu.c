@@ -80,8 +80,8 @@ static const u8 gText_MegaFollowOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}
 static const u8 gText_MegaFollowOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_BattleStyleShift[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
 static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
-static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
-static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
+static const u8 gText_BattleSceneOff[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_BattleSceneOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_AutoRunOff[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_AutoRunOn[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE");
@@ -96,7 +96,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_MEGAFOLLOW] = COMPOUND_STRING("MEGA FOLLOW"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
-    [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
+    [MENUITEM_SOUND]       = COMPOUND_STRING("BATTLE SCENE"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("AUTO RUN"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
@@ -522,8 +522,9 @@ static void Sound_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_SoundMono, 104, YPOS_SOUND, styles[0]);
-    DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), YPOS_SOUND, styles[1]);
+    // ON = stereo + animations; OFF = mono + no animations.
+    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_SOUND, styles[1]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_SOUND, styles[0]);
 }
 
 static u8 FrameType_ProcessInput(u8 selection)

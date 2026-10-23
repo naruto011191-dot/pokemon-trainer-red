@@ -353,7 +353,7 @@ bool32 MoveRecordedBattleToSaveData(void)
     battleSave->lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
     battleSave->frontierFacility = sFrontierFacility;
     battleSave->frontierBrainSymbol = sFrontierBrainSymbol;
-    battleSave->battleScene = FALSE;
+    battleSave->battleScene = (gSaveBlock2Ptr->optionsSound == OPTIONS_SOUND_MONO);
     battleSave->textSpeed = gSaveBlock2Ptr->optionsTextSpeed;
 
     if (TRAINER_BATTLE_PARAM.opponentA >= TRAINER_RECORD_MIXING_FRIEND && TRAINER_BATTLE_PARAM.opponentA < TRAINER_RECORD_MIXING_APPRENTICE)

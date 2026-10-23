@@ -3077,8 +3077,20 @@ static void BattleStartClearSetData(void)
     gBattleWeather = 0;
     gHitMarker = 0;
 
-    // Battle Scene is permanently ON.
-    // The player can no longer disable battle animations here.
+    // Battle Scene and Pokemon cry stereo share optionsSound.
+    // OFF = mono + no battle animations.
+    // ON  = stereo + battle animations.
+    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
+    {
+        if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
+         && gSaveBlock2Ptr->optionsSound == OPTIONS_SOUND_MONO)
+            gHitMarker |= HITMARKER_NO_ANIMATIONS;
+    }
+    else if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+          && GetBattleSceneInRecordedBattle())
+    {
+        gHitMarker |= HITMARKER_NO_ANIMATIONS;
+    }
 
     gMultiHitCounter = 0;
     gBattleOutcome = 0;
