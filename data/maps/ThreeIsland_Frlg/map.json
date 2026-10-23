@@ -191,7 +191,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
-      "x": 15,
+      "x": 12,
       "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -205,7 +205,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_DODUO",
-      "x": 16,
+      "x": 13,
       "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -234,8 +234,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 11,
-      "y": 17,
+      "x": 6,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -401,7 +401,7 @@
     {
       "type": "hidden_item",
       "x": 5,
-      "y": 13,
+      "y": 17,
       "elevation": 3,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_PP_UP",
