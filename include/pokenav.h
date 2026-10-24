@@ -525,4 +525,9 @@ void FreeRadioSubstruct2(void);
 s32 GetRadioTuningPos(void);
 u16 GetPokenavRadioMusic(u8 mapType);
 #endif
+// Radio password prize desk (script specials; harmless stubs outside FRLG).
+u16 BuenaPassword_PrepareQuiz(void);
+u16 BuenaPassword_CheckAnswer(void);
+u16 BuenaPassword_GivePrize(void);
+
 #endif // GUARD_POKENAV_H

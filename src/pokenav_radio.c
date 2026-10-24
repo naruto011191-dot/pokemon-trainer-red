@@ -1,6 +1,7 @@
 // Radio UI/programs adapted from Pokemon Heart & Soul Expansion.
 // Donor commit: 167aa6d537b109bb229c231ddce4616974c4da71
 #include "global.h"
+#include "constants/buena_password.h"
 #if IS_FRLG
 #include "event_data.h"
 #include "pokenav.h"
@@ -104,6 +105,7 @@ struct Pokenav_Radio
     u8 optSegmentCounter;
     u8 optPhase;
     u16 currentMusic;
+    u32 buenaBroadcastDay;
     const u8 *lines[MAX_RADIO_LINES];
     u8 lineBuffers[NUM_RADIO_LINE_BUFS][RADIO_LINE_BUF_SIZE];
 };
@@ -672,20 +674,149 @@ static void GeneratePokemonMusicContent(struct Pokenav_Radio *radio, u32 *n, u32
     radio->lines[(*n)++] = isEvenDay ? sRadioText_BenFern_March : sRadioText_BenFern_Lullaby;
 }
 
-static u32 GetOrGenerateLuckyNumber(void)
+static u32 GetRadioDailySeed(u32 day)
 {
     u32 trainerId = gSaveBlock2Ptr->playerTrainerId[0]
         | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
         | (gSaveBlock2Ptr->playerTrainerId[2] << 16)
         | ((u32)gSaveBlock2Ptr->playerTrainerId[3] << 24);
-    return (trainerId ^ (RtcGetLocalDayCount() * 1103515245u + 12345u)) % 100000u;
+    return (trainerId ^ (day * 1103515245u + 12345u)) % 100000u;
 }
 
-static void GetOrGenerateBuenaPassword(u32 *outCategory, u32 *outWord)
+static u32 GetOrGenerateLuckyNumber(void)
 {
-    u32 seed = GetOrGenerateLuckyNumber();
+    RtcCalcLocalTime();
+    return GetRadioDailySeed(RtcGetLocalDayCount());
+}
+
+static void GetBuenaPasswordForDay(u32 day, u32 *outCategory, u32 *outWord)
+{
+    u32 seed = GetRadioDailySeed(day);
     *outCategory = (seed / 3) % NUM_BUENA_CATEGORIES;
     *outWord = seed % 3;
+}
+
+// Saved daily state uses 18 audited, previously unused FRLG flags:
+// bits 0..15 = full RTC day, bits 16..17 = unheard/heard/verified/claimed.
+// This leaves all existing event variables and the save layout unchanged.
+static EWRAM_DATA u32 sBuenaQuizDay = 0;
+static EWRAM_DATA u8 sBuenaQuizCorrectChoice = 0;
+static EWRAM_DATA bool8 sBuenaQuizActive = FALSE;
+
+static const u16 sBuenaPrizeItems[] =
+{
+    ITEM_X_ATTACK, ITEM_X_DEFENSE, ITEM_X_SP_ATK, ITEM_X_SP_DEF,
+    ITEM_X_SPEED, ITEM_X_ACCURACY, ITEM_DIRE_HIT, ITEM_GUARD_SPEC,
+};
+
+static u32 BuenaPassword_GetCurrentDay(void)
+{
+    RtcCalcLocalTime();
+    return RtcGetLocalDayCount();
+}
+
+static u32 BuenaPassword_ReadState(u32 day)
+{
+    u32 packed = 0;
+    u32 bit;
+    for (bit = 0; bit < BUENA_DAILY_FLAG_COUNT; bit++)
+    {
+        if (FlagGet(FLAG_BUENA_DAILY_START + bit))
+            packed |= 1u << bit;
+    }
+    if ((packed & 0xFFFFu) != day)
+        return BUENA_STATE_UNHEARD;
+    return packed >> 16;
+}
+
+static void BuenaPassword_WriteState(u32 day, u32 state)
+{
+    u32 packed = (day & 0xFFFFu) | (state << 16);
+    u32 bit;
+    for (bit = 0; bit < BUENA_DAILY_FLAG_COUNT; bit++)
+    {
+        if (packed & (1u << bit))
+            FlagSet(FLAG_BUENA_DAILY_START + bit);
+        else
+            FlagClear(FLAG_BUENA_DAILY_START + bit);
+    }
+}
+
+static void BuenaPassword_RecordHeard(struct Pokenav_Radio *radio)
+{
+    u32 day = BuenaPassword_GetCurrentDay();
+    if (radio->currentStation == RADIO_STATION_BUENAS_PASSWORD
+     && radio->currentLine == BUENA_PASSWORD_LINE
+     && radio->buenaBroadcastDay == day
+     && BuenaPassword_ReadState(day) == BUENA_STATE_UNHEARD)
+        BuenaPassword_WriteState(day, BUENA_STATE_HEARD);
+}
+
+u16 BuenaPassword_PrepareQuiz(void)
+{
+    u32 day = BuenaPassword_GetCurrentDay();
+    u32 state = BuenaPassword_ReadState(day);
+    u32 category, word, rotation;
+
+    sBuenaQuizActive = FALSE;
+    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1) || state == BUENA_STATE_UNHEARD)
+        return BUENA_QUIZ_NEED_RADIO;
+    if (state == BUENA_STATE_CLAIMED)
+        return BUENA_QUIZ_ALREADY_CLAIMED;
+    if (state == BUENA_STATE_VERIFIED)
+        return BUENA_QUIZ_PENDING_PRIZE;
+
+    GetBuenaPasswordForDay(day, &category, &word);
+    rotation = Random() % 3;
+    GetBuenaPasswordString(gStringVar1, category, rotation);
+    GetBuenaPasswordString(gStringVar2, category, (rotation + 1) % 3);
+    GetBuenaPasswordString(gStringVar3, category, (rotation + 2) % 3);
+    sBuenaQuizCorrectChoice = (word + 3 - rotation) % 3;
+    sBuenaQuizDay = day;
+    sBuenaQuizActive = TRUE;
+    return BUENA_QUIZ_READY;
+}
+
+u16 BuenaPassword_CheckAnswer(void)
+{
+    u32 answer = gSpecialVar_Result;
+    u32 day = BuenaPassword_GetCurrentDay();
+    bool32 active = sBuenaQuizActive;
+
+    sBuenaQuizActive = FALSE;
+    if (answer >= 3)
+        return BUENA_ANSWER_CANCEL;
+    if (!active || day != sBuenaQuizDay
+     || !CheckBagHasItem(ITEM_VS_SEEKER, 1)
+     || BuenaPassword_ReadState(day) != BUENA_STATE_HEARD)
+        return BUENA_ANSWER_EXPIRED;
+    if (answer != sBuenaQuizCorrectChoice)
+        return BUENA_ANSWER_WRONG;
+
+    BuenaPassword_WriteState(day, BUENA_STATE_VERIFIED);
+    return BUENA_ANSWER_CORRECT;
+}
+
+u16 BuenaPassword_GivePrize(void)
+{
+    u32 day = BuenaPassword_GetCurrentDay();
+    u32 state = BuenaPassword_ReadState(day);
+    u16 item;
+
+    sBuenaQuizActive = FALSE;
+    if (state == BUENA_STATE_CLAIMED)
+        return BUENA_PRIZE_ALREADY_CLAIMED;
+    if (state != BUENA_STATE_VERIFIED || !CheckBagHasItem(ITEM_VS_SEEKER, 1))
+        return BUENA_PRIZE_NOT_ELIGIBLE;
+
+    // Daily pseudorandom prize: bag-full retries cannot reroll the reward.
+    item = sBuenaPrizeItems[GetRadioDailySeed(day) % ARRAY_COUNT(sBuenaPrizeItems)];
+    if (!AddBagItem(item, 1))
+        return BUENA_PRIZE_BAG_FULL;
+
+    BuenaPassword_WriteState(day, BUENA_STATE_CLAIMED);
+    gSpecialVar_0x8000 = item;
+    return BUENA_PRIZE_GIVEN;
 }
 
 static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
@@ -807,7 +938,8 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
     case RADIO_STATION_BUENAS_PASSWORD:
     {
         u32 category, word;
-        GetOrGenerateBuenaPassword(&category, &word);
+        radio->buenaBroadcastDay = BuenaPassword_GetCurrentDay();
+        GetBuenaPasswordForDay(radio->buenaBroadcastDay, &category, &word);
 
         radio->lines[n++] = sRadioText_Buena1;
         radio->lines[n++] = sRadioText_Buena2;
@@ -1256,6 +1388,16 @@ static u32 LoopedTask_ScrollRadio(s32 state)
     struct Pokenav_RadioGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_RADIO_GFX);
     struct Pokenav_Radio *radio = GetSubstructPtr(POKENAV_SUBSTRUCT_RADIO);
 
+    // A show left open across midnight must not teach yesterday's password.
+    if (radio->currentStation == RADIO_STATION_BUENAS_PASSWORD
+     && radio->buenaBroadcastDay != BuenaPassword_GetCurrentDay())
+    {
+        GenerateStationContent(radio, RADIO_STATION_BUENAS_PASSWORD);
+        PrintRadioText(gfx, radio->lines[0]);
+        radio->needsScroll = TRUE;
+        return LT_FINISH;
+    }
+
     if (!radio->needsScroll)
     {
         FillWindowPixelBuffer(gfx->radioTextWindowId, PIXEL_FILL(1));
@@ -1268,6 +1410,7 @@ static u32 LoopedTask_ScrollRadio(s32 state)
     AddTextPrinterParameterized3(gfx->radioTextWindowId, FONT_NORMAL,
         2, RADIO_LINE_HEIGHT + 1, sRadioTextColors, TEXT_SKIP_DRAW,
         radio->lines[radio->currentLine]);
+    BuenaPassword_RecordHeard(radio);
     CopyWindowToVram(gfx->radioTextWindowId, COPYWIN_GFX);
     return LT_FINISH;
 }
@@ -1297,4 +1440,8 @@ static u32 LoopedTask_ExitRadio(s32 state)
     return LT_FINISH;
 }
 
+#else
+u16 BuenaPassword_PrepareQuiz(void) { return BUENA_QUIZ_NEED_RADIO; }
+u16 BuenaPassword_CheckAnswer(void) { return BUENA_ANSWER_EXPIRED; }
+u16 BuenaPassword_GivePrize(void) { return BUENA_PRIZE_NOT_ELIGIBLE; }
 #endif // IS_FRLG

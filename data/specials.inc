@@ -663,3 +663,7 @@ def_special FrontCityGym_PrepareBattle
 	def_special ShowPartyPhotoLineup
 	def_special HidePartyPhotoLineup
 	def_special PartyPhoto_WaitForA
+
+	def_special BuenaPassword_PrepareQuiz
+	def_special BuenaPassword_CheckAnswer
+	def_special BuenaPassword_GivePrize

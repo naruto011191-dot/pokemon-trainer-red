@@ -1,3 +1,4 @@
+#include "constants/buena_password.h"
 #include "config/general.h"
 #include "config/battle.h"
 #include "config/item.h"
