@@ -1789,11 +1789,11 @@ OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
 
 OneIsland_PokemonCenter_1F_Text_ReceivedExtraPageForTownMap::
 	.string "{PLAYER} received an extra page\n"
-	.string "for the TOWN MAP!$"
+	.string "for the ISLANDS MAP!$"
 
 OneIsland_PokemonCenter_1F_Text_ReceivedTownMap::
 	.string "{PLAYER} received\n"
-	.string "a TOWN MAP!$"
+	.string "a extra MAP!$"
 
 OneIsland_PokemonCenter_1F_Text_BillCatchYouLater::
 	.string "BILL: I'll catch you later!\n"

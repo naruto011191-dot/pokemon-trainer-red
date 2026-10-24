@@ -1372,7 +1372,7 @@ PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps::
 PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
 	.string "{PLAYER}, I hate to say it, but you\n"
 	.string "won't be necessary for this.\p"
-	.string "I know! I'll borrow a TOWN MAP\n"
+	.string "I know! I'll borrow a POKè RIDE\n"
 	.string "from my sis!\p"
 	.string "I'll tell her not to lend you one,\n"
 	.string "{PLAYER}! Hahaha!\p"

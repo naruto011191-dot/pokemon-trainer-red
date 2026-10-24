@@ -181,7 +181,7 @@ PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "Here, this will help you.$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
-	.string "{PLAYER} received a TOWN MAP\n"
+	.string "{PLAYER} received a POKé RIDE\n"
 	.string "from DAISY.$"
 
 PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
@@ -189,9 +189,9 @@ PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 	.string "your BAG.$"
 
 PalletTown_RivalsHouse_Text_ExplainTownMap::
-	.string "You can use the TOWN MAP to find\n"
-	.string "out where you are, or check the\l"
-	.string "names of places.$"
+	.string "You can use the POKè RIDE to fly\n"
+	.string "in the cities you have alredy\l"
+	.string "visited or other places.$"
 
 PalletTown_RivalsHouse_Text_PleaseGiveMonsRest::
 	.string "DAISY: Just like people, POKéMON\n"
