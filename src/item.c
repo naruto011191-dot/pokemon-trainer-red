@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "secret_base.h"
 #include "item_menu.h"
+#include "key_item_shortcuts.h"
 #include "party_menu.h"
 #include "strings.h"
 #include "load_save.h"
@@ -510,6 +511,9 @@ void CompactPCItems(void)
 
 void SwapRegisteredBike(void)
 {
+#if IS_FRLG
+    KeyItemShortcuts_SwapBikes();
+#else
     switch (gSaveBlock1Ptr->registeredItem)
     {
     case ITEM_MACH_BIKE:
@@ -519,6 +523,7 @@ void SwapRegisteredBike(void)
         gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE;
         break;
     }
+#endif
 }
 
 void CompactItemsInBagPocket(enum Pocket pocketId)
