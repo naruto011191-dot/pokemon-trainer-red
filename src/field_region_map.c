@@ -182,11 +182,10 @@ static void FieldUpdateRegionMap(void)
                 PrintRegionMapSecName();
                 PrintTitleWindowText();
                 break;
-        case MAP_INPUT_A_BUTTON:
         case MAP_INPUT_B_BUTTON:
                 sFieldRegionMapHandler->state++;
                 break;
-        case MAP_INPUT_R_BUTTON:
+        case MAP_INPUT_A_BUTTON:
                 if (sFieldRegionMapHandler->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY
  && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
                 {
@@ -230,7 +229,7 @@ static void PrintRegionMapSecName(void)
 
 static void PrintTitleWindowText(void)
 {
-    static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
+    static const u8 FlyPromptText[] = _("{A_BUTTON} FLY");
     const u8 *region;
     if (IS_FRLG)
         region = gText_Kanto;

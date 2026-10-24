@@ -1,4 +1,5 @@
 FuchsiaCity_Mart_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, CallGiftDeliveryman_OnLoad
 	.byte 0
 
 FuchsiaCity_Mart_EventScript_CooltrainerF::

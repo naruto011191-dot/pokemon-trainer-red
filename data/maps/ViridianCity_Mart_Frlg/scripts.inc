@@ -4,6 +4,7 @@ ViridianCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 ViridianCity_Mart_OnLoad::
+	special CallGifts_UpdateVisibility
 	goto_if_unset FLAG_SYS_POKEDEX_GET, ViridianCity_Mart_EventScript_HideQuestionnaire
 	end
 

@@ -10,6 +10,7 @@
 #include "field_player_avatar.h"
 #include "main.h"
 #include "match_call.h"
+#include "call_gifts.h"
 #include "pokenav.h"
 #include "menu.h"
 #include "new_game.h"
@@ -149,6 +150,11 @@ static const u8 sText_FrlgCallUnavailable[] = _("There was no answer.");
 static EWRAM_DATA u16 sFrlgConversationStepsRemaining = 0;
 static EWRAM_DATA u16 sFrlgConversationLastCaller = TRAINER_NONE;
 
+static const u8 sText_FrlgConversationGift[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "I've sent you a little gift!\p"
+    "Ask the deliveryman\n"
+    "at any POKéMON MART!");
 static const u8 sText_FrlgConversationJourney[] = _(
     "Hi, {STR_VAR_1} here!\n"
     "How's your journey going?\p"
@@ -1735,8 +1741,11 @@ static void BufferFrlgConversationMessage(int trainerId, u8 *str)
     }
     StringCopy(gStringVar1, GetTrainerNameFromId(trainerId));
     GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
-    StringExpandPlaceholders(str,
-        sFrlgConversationTexts[Random() % ARRAY_COUNT(sFrlgConversationTexts)]);
+    if (CallGifts_TrySend(rematchIdx))
+        StringExpandPlaceholders(str, sText_FrlgConversationGift);
+    else
+        StringExpandPlaceholders(str,
+            sFrlgConversationTexts[Random() % ARRAY_COUNT(sFrlgConversationTexts)]);
 }
 #endif
 

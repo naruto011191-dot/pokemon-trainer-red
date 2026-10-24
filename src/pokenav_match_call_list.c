@@ -6,6 +6,7 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "match_call.h"
+#include "call_friendship.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "pokenav.h"
@@ -424,7 +425,12 @@ const u8 *GetMatchCallMessageText(int index, bool8 *newRematchRequest)
         return gText_CallCantBeMadeHere;
 
     if (!state->matchCallEntries[index].isSpecialTrainer)
+    {
         *newRematchRequest = SelectMatchCallMessage(GetTrainerIdxByRematchIdx(state->matchCallEntries[index].headerId), gStringVar4);
+#if IS_FRLG
+        CallFriendship_RecordOutgoing(state->matchCallEntries[index].headerId);
+#endif
+    }
     else
         MatchCall_GetMessage(state->matchCallEntries[index].headerId, gStringVar4);
 

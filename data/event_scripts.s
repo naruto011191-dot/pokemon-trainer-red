@@ -1,4 +1,5 @@
 #include "constants/buena_password.h"
+#include "constants/call_gifts.h"
 #include "config/general.h"
 #include "config/battle.h"
 #include "config/item.h"
@@ -1032,6 +1033,7 @@ gStdScripts_End::
 	.include "data/scripts/cable_club_frlg.inc"
 	.include "data/scripts/trainer_card_frlg.inc"
 	.include "data/scripts/party_photo_frlg.inc"
+	.include "data/scripts/call_gifts.inc"
 	.include "data/text/trainer_card_frlg.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care_frlg.inc"

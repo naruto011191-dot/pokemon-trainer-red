@@ -1,4 +1,5 @@
 CeladonCity_DepartmentStore_1F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, CallGiftDeliveryman_OnLoad
 	.byte 0
 
 CeladonCity_DepartmentStore_1F_EventScript_Receptionist::

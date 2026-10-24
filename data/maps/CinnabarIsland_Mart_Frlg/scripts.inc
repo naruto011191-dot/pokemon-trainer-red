@@ -1,4 +1,5 @@
 CinnabarIsland_Mart_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, CallGiftDeliveryman_OnLoad
 	.byte 0
 
 CinnabarIsland_Mart_EventScript_Woman::
