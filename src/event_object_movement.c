@@ -2828,7 +2828,9 @@ bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
         // Do not modify the actual Pokemon in the party.
         if (formSpecies != SPECIES_NONE
          && formSpecies != baseSpecies
-         && SpeciesToGraphicsInfo(formSpecies, *shiny, *female) != NULL)
+         && SpeciesToGraphicsInfo(formSpecies, *shiny, *female) != NULL
+         && SpeciesToGraphicsInfo(formSpecies, *shiny, *female)
+            != &gSpeciesInfo[SPECIES_NONE].overworldData)
         {
             *species = formSpecies;
         }
