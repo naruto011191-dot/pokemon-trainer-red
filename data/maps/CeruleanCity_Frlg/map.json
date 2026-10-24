@@ -231,7 +231,7 @@
       "local_id": "LOCALID_THREE_BADGE",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
-      "x": 50,
+      "x": 44,
       "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",

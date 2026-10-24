@@ -670,3 +670,14 @@ def_special FrontCityGym_PrepareBattle
 
 	def_special CallGifts_Claim
 	def_special CallGifts_UpdateVisibility
+	def_special Special_MomEnableSaving
+	def_special Special_MomDisableSaving
+	def_special Special_MomGetBalance
+	def_special Special_MomIsSavingEnabled
+	def_special Special_MomEnsureInitialized
+	def_special Special_MomOpenDepositInput, waitstate=1
+	def_special Special_MomOpenWithdrawInput, waitstate=1
+	def_special Mom_PrepareGiftNotice
+	def_special Mom_ClearGiftNotice
+	def_special Mom_CanDeposit
+	def_special Mom_CanWithdraw

@@ -1218,6 +1218,9 @@
 #define FLAG_0x4BD               0x4BD
 #define FLAG_0x4BE               0x4BE
 #define FLAG_0x4BF               0x4BF
+// HnS Mom savings: 56 persistent bits; outside daily and trainer flags.
+#define FLAG_MOM_SAVINGS_START 0x4C0
+#define FLAG_MOM_SAVINGS_END 0x4F7
 #define FLAG_0x4C0               0x4C0
 #define FLAG_0x4C1               0x4C1
 #define FLAG_0x4C2               0x4C2

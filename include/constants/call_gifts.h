@@ -4,5 +4,6 @@
 #define CALL_GIFT_EMPTY 0
 #define CALL_GIFT_RECEIVED 1
 #define CALL_GIFT_BAG_FULL 2
+#define CALL_GIFT_MAILBOX_FULL 3
 
 #endif

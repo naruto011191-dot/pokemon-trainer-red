@@ -11,6 +11,7 @@
 #include "main.h"
 #include "match_call.h"
 #include "call_gifts.h"
+#include "mom_savings.h"
 #include "pokenav.h"
 #include "menu.h"
 #include "new_game.h"
@@ -1341,6 +1342,8 @@ static bool32 TryStartFrlgConversation(void)
 bool32 TryStartMatchCall(void)
 {
 #if IS_FRLG
+    if (Mom_TryTriggerGiftCall())
+        return TRUE;
     return TryStartFrlgConversation();
 #endif
     if (FlagGet(FLAG_HAS_MATCH_CALL)

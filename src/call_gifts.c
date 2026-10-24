@@ -4,6 +4,9 @@
 #include "event_data.h"
 #include "item.h"
 #include "random.h"
+#include "mail.h"
+#include "string_util.h"
+#include "constants/easy_chat.h"
 #include "constants/call_gifts.h"
 
 #if IS_FRLG
@@ -25,6 +28,22 @@ static const enum Item sCallGiftItems[] =
     ITEM_LEVEL_BALL,
     ITEM_SUPER_REPEL,
 };
+
+// Real, written Mail: retained in the native PC mailbox, not blank Bag paper.
+static const enum Item sCallGiftMailItems[] = {
+    ITEM_ORANGE_MAIL, ITEM_HARBOR_MAIL, ITEM_GLITTER_MAIL, ITEM_MECH_MAIL,
+    ITEM_WOOD_MAIL, ITEM_WAVE_MAIL, ITEM_BEAD_MAIL, ITEM_SHADOW_MAIL,
+    ITEM_TROPIC_MAIL, ITEM_DREAM_MAIL, ITEM_FAB_MAIL, ITEM_RETRO_MAIL,
+};
+static const u16 sCallGiftMailWords[][MAIL_WORDS_COUNT] = {
+    {EC_WORD_HERE, EC_WORD_IS, EC_WORD_AN, EC_WORD_ITEM,
+     EC_WORD_FOR, EC_WORD_YOU, EC_WORD_ENJOY, EC_WORD_IT, EC_WORD_EXCL},
+    {EC_WORD_LET_S, EC_WORD_BATTLE, EC_WORD_SOMETIME, EC_WORD_EXCL,
+     EC_WORD_TAKE, EC_WORD_CARE, EC_WORD_MY, EC_WORD_FRIEND, EC_WORD_EXCL},
+    {EC_WORD_THANK_YOU, EC_WORD_MY, EC_WORD_FRIEND, EC_WORD_EXCL,
+     EC_WORD_PLEASE, EC_WORD_TAKE, EC_WORD_CARE, EC_WORD_EXCL, EC_EMPTY_WORD},
+};
+static const u8 sCallGiftMailSender[] = _("FRIEND");
 
 static u32 ReadGiftSlot(u32 slot)
 {
@@ -87,15 +106,33 @@ bool32 CallGifts_TrySend(u32 rematchIdx)
 
 u16 CallGifts_Claim(void)
 {
-    u32 slot, value = ReadGiftSlot(0);
+    u32 slot, mailSlot, message, word, value = ReadGiftSlot(0);
     enum Item item;
+    struct Mail letter;
     if (value == 0)
         return CALL_GIFT_EMPTY;
+    // Keep the whole delivery pending if the letter cannot be preserved.
+    for (mailSlot = PARTY_SIZE; mailSlot < MAIL_COUNT; mailSlot++)
+        if (gSaveBlock1Ptr->mail[mailSlot].itemId == ITEM_NONE)
+            break;
+    if (mailSlot == MAIL_COUNT)
+        return CALL_GIFT_MAILBOX_FULL;
     item = sCallGiftItems[value - 1];
     if (!AddBagItem(item, 1))
         return CALL_GIFT_BAG_FULL;
 
-    // Consume only after the item has successfully entered the Bag.
+    ClearMail(&letter);
+    letter.itemId = sCallGiftMailItems[Random() % ARRAY_COUNT(sCallGiftMailItems)];
+    message = Random() % ARRAY_COUNT(sCallGiftMailWords);
+    for (word = 0; word < MAIL_WORDS_COUNT; word++)
+        letter.words[word] = sCallGiftMailWords[message][word];
+    StringCopy(letter.playerName, sCallGiftMailSender);
+    // Same native mailbox entry used by SaveMailToPC; the free slot was
+    // checked before AddBagItem and no asynchronous operation intervenes.
+    gSaveBlock1Ptr->mail[mailSlot] = letter;
+    gSpecialVar_0x8009 = letter.itemId;
+
+    // Consume only after both the Bag item and written Mail are delivered.
     for (slot = 0; slot + 1 < CALL_GIFT_CAPACITY; slot++)
         WriteGiftSlot(slot, ReadGiftSlot(slot + 1));
     WriteGiftSlot(CALL_GIFT_CAPACITY - 1, 0);

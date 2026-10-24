@@ -1034,6 +1034,7 @@ gStdScripts_End::
 	.include "data/scripts/trainer_card_frlg.inc"
 	.include "data/scripts/party_photo_frlg.inc"
 	.include "data/scripts/call_gifts.inc"
+	.include "data/scripts/mom_savings.inc"
 	.include "data/text/trainer_card_frlg.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care_frlg.inc"

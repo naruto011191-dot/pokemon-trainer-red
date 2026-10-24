@@ -27,6 +27,7 @@
 #include "main.h"
 #include "palette.h"
 #include "money.h"
+#include "mom_savings.h"
 #include "malloc.h"
 #include "bg.h"
 #include "string_util.h"
@@ -5837,6 +5838,11 @@ static void Cmd_getmoneyreward(void)
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
         AddMoney(&gSaveBlock1Ptr->money, money);
+#if IS_FRLG
+        // HnS credits Mom an extra quarter; the player's prize stays whole.
+        if (Mom_IsSavingEnabled())
+            Mom_AutoDepositFromBattle(money / 4);
+#endif
     }
     else
     {
