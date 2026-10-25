@@ -4,6 +4,7 @@ EventScript_MomGiftCall::
 	specialvar VAR_RESULT, Mom_PrepareGiftNotice
 	goto_if_eq VAR_RESULT, FALSE, MomGiftCall_End
 	pokenavcall MomSavings_Text_GiftCall
+	waitmessage
 	special Mom_ClearGiftNotice
 MomGiftCall_End:
 	releaseall

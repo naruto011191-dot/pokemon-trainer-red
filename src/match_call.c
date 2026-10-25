@@ -11,6 +11,7 @@
 #include "main.h"
 #include "match_call.h"
 #include "call_gifts.h"
+#include "call_friendship.h"
 #include "mom_savings.h"
 #include "pokenav.h"
 #include "menu.h"
@@ -192,13 +193,47 @@ static const u8 sText_FrlgConversationDiscover[] = _(
     "Seen any new POKéMON?\p"
     "There's always more to find.\n"
     "Tell me about it next time!");
+static const u8 sText_FrlgConversationProgress[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "I was just thinking of you!\p"
+    "My POKéMON keep improving.\n"
+    "Let's both do our best!");
+static const u8 sText_FrlgConversationItems[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "Find any interesting items?\p"
+    "I always check side paths.\n"
+    "You never know what's there!");
 static const u8 *const sFrlgOutgoingConversationTexts[] =
 {
     sText_FrlgCallTraining,
     sText_FrlgConversationRest,
     sText_FrlgConversationPractice,
     sText_FrlgConversationDiscover,
+    sText_FrlgConversationProgress,
+    sText_FrlgConversationItems,
 };
+
+// Encoded text index + 1; zero means no conversation yet this session.
+// Track both the contact and the last outgoing dialogue across all contacts.
+static EWRAM_DATA u8 sFrlgLastOutgoingText[REMATCH_TABLE_ENTRIES] = {0};
+static EWRAM_DATA u8 sFrlgLastOutgoingTextGlobal = 0;
+
+static const u8 *SelectFrlgOutgoingConversationText(u32 rematchIdx)
+{
+    u8 choices[ARRAY_COUNT(sFrlgOutgoingConversationTexts)];
+    u32 i, count = 0, chosen;
+    for (i = 0; i < ARRAY_COUNT(sFrlgOutgoingConversationTexts); i++)
+    {
+        if (i + 1 != sFrlgLastOutgoingText[rematchIdx]
+         && i + 1 != sFrlgLastOutgoingTextGlobal)
+            choices[count++] = i;
+    }
+    chosen = choices[Random() % count];
+    sFrlgLastOutgoingText[rematchIdx] = chosen + 1;
+    sFrlgLastOutgoingTextGlobal = chosen + 1;
+    return sFrlgOutgoingConversationTexts[chosen];
+}
+
 static const u8 *const sFrlgConversationTexts[] =
 {
     sText_FrlgConversationJourney,
@@ -1288,7 +1323,21 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
 static bool32 SelectFrlgConversationTrainer(void)
 {
     u32 pass, i, count;
+    u32 callbackIdx = CallFriendship_GetCallbackContact();
     u16 chosen;
+
+    // 55% priority roll; the remaining 45% uses the usual caller selection.
+    // Keep the preference if another trainer calls or the target is ineligible.
+    // The preferred callback may repeat the previous caller.
+    if (callbackIdx < REMATCH_TABLE_ENTRIES
+     && IsRematchEntryRegistered(callbackIdx)
+     && GetRematchTrainerLocation(callbackIdx) != gMapHeader.regionMapSectionId
+     && Random() % 100 < 55)
+    {
+        sMatchCallState.trainerId = ACTIVE_REMATCH_TABLE[callbackIdx].trainerIds[0];
+        sMatchCallState.triggeredFromScript = FALSE;
+        return TRUE;
+    }
 
     // Reservoir sampling picks a defeated FRLG contact on a different route.
     // Avoid consecutive calls from the same person when another is eligible.
@@ -1321,6 +1370,8 @@ static bool32 SelectFrlgConversationTrainer(void)
 
 static bool32 TryStartFrlgConversation(void)
 {
+    u32 i;
+
     if (IsMatchCallTaskActive() || !MapAllowsMatchCall()
      || GetNumRegisteredTrainers() == 0)
         return FALSE;
@@ -1335,6 +1386,16 @@ static bool32 TryStartFrlgConversation(void)
 
     sFrlgConversationLastCaller = sMatchCallState.trainerId;
     StartMatchCall();
+    // Consume only when the preferred trainer actually starts an incoming call,
+    // including a selection from the normal (non-priority) branch.
+    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+    {
+        if (ACTIVE_REMATCH_TABLE[i].trainerIds[0] == sMatchCallState.trainerId)
+        {
+            CallFriendship_OnIncomingCall(i);
+            break;
+        }
+    }
     return TRUE;
 }
 #endif
@@ -1766,7 +1827,7 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
         GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
         StringExpandPlaceholders(str, GetActiveTrainerRematches(rematchIdx)
             ? sText_FrlgCallRematch
-            : sFrlgOutgoingConversationTexts[Random() % ARRAY_COUNT(sFrlgOutgoingConversationTexts)]);
+            : SelectFrlgOutgoingConversationText(rematchIdx));
         // The call reports existing VS Seeker readiness; it never schedules a battle.
         return FALSE;
     }

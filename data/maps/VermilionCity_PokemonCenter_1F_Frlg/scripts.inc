@@ -5,6 +5,10 @@ VermilionCity_PokemonCenter_1F_Frlg_MapScripts::
 
 VermilionCity_PokemonCenter_1F_OnTransition::
 	setrespawn HEAL_LOCATION_VERMILION_CITY
+	setvar VAR_TEMP_0, 0
+	goto_if_unset FLAG_GOT_VS_SEEKER, VermilionCity_PokemonCenter_1F_PokenavTriggersReady
+	setvar VAR_TEMP_0, 1
+VermilionCity_PokemonCenter_1F_PokenavTriggersReady:
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Nurse::
@@ -30,13 +34,24 @@ VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_VS_SEEKER, VermilionCity_PokemonCenter_1F_EventScript_ExplainVSSeeker
+VermilionCity_PokemonCenter_1F_EventScript_GivePokenav::
 	msgbox VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain
-	setflag FLAG_GOT_VS_SEEKER
 	giveitem ITEM_VS_SEEKER
-	setflag FLAG_SYS_POKENAV_GET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
+	setflag FLAG_GOT_VS_SEEKER
+	setflag FLAG_SYS_POKENAV_GET
+	setvar VAR_TEMP_0, 1
 	msgbox VermilionCity_PokemonCenter_1F_Text_UseDeviceForRematches
-	release
+	releaseall
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_AutoPokenav::
+	goto_if_set FLAG_GOT_VS_SEEKER, VermilionCity_PokemonCenter_1F_PokenavAlreadyGiven
+	lockall
+	goto VermilionCity_PokemonCenter_1F_EventScript_GivePokenav
+
+VermilionCity_PokemonCenter_1F_PokenavAlreadyGiven:
+	setvar VAR_TEMP_0, 1
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_ExplainVSSeeker::
