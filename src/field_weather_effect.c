@@ -2609,13 +2609,10 @@ struct DynamicWeatherPool
 
 static const u8 sDefaultDynamicWeathers[] =
 {
+    WEATHER_DROUGHT,
+    WEATHER_DOWNPOUR,
     WEATHER_SUNNY,
     WEATHER_RAIN,
-    WEATHER_SNOW,
-    WEATHER_SANDSTORM,
-    WEATHER_VOLCANIC_ASH,
-    WEATHER_RAIN_THUNDERSTORM,
-    WEATHER_DROUGHT,
 };
 
 /*static const u8 sDynamicWeathers_DewfordTown[] =
