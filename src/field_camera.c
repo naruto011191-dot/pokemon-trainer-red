@@ -4,6 +4,7 @@
 #include "field_camera.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "window_lights.h"
 #include "event_object_movement.h"
 #include "gpu_regs.h"
 #include "menu.h"
@@ -226,6 +227,7 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+    u16 windowMetatileId = metatileId;
     const u16 *metatiles;
 
     if (metatileId > NUM_METATILES_TOTAL)
@@ -239,7 +241,7 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), WindowLights_GetMetatile(mapLayout, windowMetatileId, metatiles + metatileId * NUM_TILES_PER_METATILE), offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
