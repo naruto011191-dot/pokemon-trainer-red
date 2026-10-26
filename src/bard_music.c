@@ -1,4 +1,39 @@
 #include "global.h"
+#if IS_FRLG
+// Trainer Red: il canto e disabilitato; i dati Easy Chat restano disponibili.
+#include "bard_music.h"
+#include "constants/songs.h"
+
+const u16 gNumBardWords_Species = NUM_SPECIES;
+const u16 gNumBardWords_Moves = MOVES_COUNT;
+
+static const struct BardSoundTemplate sTrainerRedSilentBard[MAX_BARD_SOUNDS_PER_WORD] = {
+    { .songId = PHONEME_ID_NONE }, { .songId = PHONEME_ID_NONE },
+    { .songId = PHONEME_ID_NONE }, { .songId = PHONEME_ID_NONE },
+    { .songId = PHONEME_ID_NONE }, { .songId = PHONEME_ID_NONE },
+};
+
+const struct BardSoundTemplate *GetWordSoundTemplates(u16 easyChatWord)
+{
+    (void)easyChatWord;
+    return sTrainerRedSilentBard;
+}
+
+void CalcWordSounds(struct BardSong *song, u16 pitchTableIndex)
+{
+    u32 i;
+    (void)pitchTableIndex;
+    song->length = 1;
+    song->soundIndex = 0;
+    song->voiceInflection = 0;
+    for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
+    {
+        song->sounds[i].length = 0;
+        song->sounds[i].pitch = 0;
+    }
+}
+#else
+#include "global.h"
 #include "bard_music.h"
 #include "easy_chat.h"
 #include "constants/songs.h"
@@ -245,3 +280,5 @@ void CalcWordSounds(struct BardSong *song, u16 pitchTableIndex)
     song->soundIndex = 0;
     song->voiceInflection = 0;
 }
+
+#endif // IS_FRLG

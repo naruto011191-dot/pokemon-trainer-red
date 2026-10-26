@@ -2213,6 +2213,30 @@ u8 GetMenuCursorDimensionByFont(u8 fontId, u8 whichDimension)
 
 static void DecompressGlyph_Small(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontSmallLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontSmallLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 13;
+#else
     const u16 *glyphs;
 
     if (isJapanese)
@@ -2243,18 +2267,47 @@ static void DecompressGlyph_Small(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 13;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_Small(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontSmallLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontSmallLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_Narrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontNarrowLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontNarrowLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 15;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2285,18 +2338,47 @@ static void DecompressGlyph_Narrow(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 15;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_Narrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontNarrowLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontNarrowLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_SmallNarrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontSmallNarrowLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontSmallNarrowLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 12;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2327,18 +2409,47 @@ static void DecompressGlyph_SmallNarrow(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 12;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_SmallNarrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontSmallNarrowLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontSmallNarrowLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_Short(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontShortLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontShortLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 14;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2371,18 +2482,47 @@ static void DecompressGlyph_Short(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 14;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_Short(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontShortLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
         return gFontShortLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_Normal(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontNormalLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontNormalLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 15;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2413,14 +2553,19 @@ static void DecompressGlyph_Normal(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 15;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_Normal(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontNormalLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontNormalLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_Bold(u16 glyphId)
@@ -2436,6 +2581,30 @@ static void DecompressGlyph_Bold(u16 glyphId)
 
 static void DecompressGlyph_Narrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontNarrowerLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontNarrowerLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 15;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2466,18 +2635,47 @@ static void DecompressGlyph_Narrower(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 15;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_Narrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontNarrowerLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontNarrowerLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_SmallNarrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontSmallNarrowerLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontSmallNarrowerLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 15;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2508,18 +2706,47 @@ static void DecompressGlyph_SmallNarrower(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 15;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_SmallNarrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontSmallNarrowerLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return 8;
     else
         return gFontSmallNarrowerLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_ShortNarrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontShortNarrowLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontShortNarrowLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 14;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2552,18 +2779,47 @@ static void DecompressGlyph_ShortNarrow(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 14;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_ShortNarrow(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontShortNarrowLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
         return gFontShortNarrowLatinGlyphWidths[glyphId];
+#endif
 }
 
 static void DecompressGlyph_ShortNarrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    const u16 *glyphs;
+
+    if (isJapanese)
+        glyphId = CHAR_QUESTION_MARK;
+
+    glyphs = gFontShortNarrowerLatinGlyphs + (0x20 * glyphId);
+    gCurGlyph.width = gFontShortNarrowerLatinGlyphWidths[glyphId];
+
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+
+    gCurGlyph.height = 14;
+#else
     const u16 *glyphs;
 
     if (isJapanese == TRUE)
@@ -2596,14 +2852,19 @@ static void DecompressGlyph_ShortNarrower(u16 glyphId, bool32 isJapanese)
 
         gCurGlyph.height = 14;
     }
+#endif
 }
 
 static u32 GetGlyphWidth_ShortNarrower(u16 glyphId, bool32 isJapanese)
 {
+#if IS_FRLG
+    return gFontShortNarrowerLatinGlyphWidths[isJapanese ? CHAR_QUESTION_MARK : glyphId];
+#else
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
         return gFontShortNarrowerLatinGlyphWidths[glyphId];
+#endif
 }
 
 static const s8 sNarrowerFontIds[] =
