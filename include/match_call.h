@@ -26,4 +26,8 @@ void SetActiveTrainerRematches(u32 matchCallId, u32 value);
 u32 GetTrainerRematchStepCounter(void);
 void SetTrainerRematchStepCounter(u32 value);
 
+void MatchCall_ClearPendingQuestion(void);
+bool32 MatchCall_HasPendingQuestion(void);
+const u8 *MatchCall_AnswerQuestion(bool32 yes);
+
 #endif //GUARD_MATCH_CALL_H

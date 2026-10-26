@@ -40,7 +40,7 @@ struct Pokenav_MatchCallGfx
     u16 infoBoxWindowId;
     u16 msgBoxWindowId;
     s16 pageDelta;
-    u8 unused18;
+    u8 questionCursor;
     u8 unused19;
     u16 trainerPicPalOffset;
     struct Sprite *optionsCursorSprite;
@@ -74,6 +74,7 @@ static bool32 IsDma3ManagerBusyWithBgCopy2(struct Pokenav_MatchCallGfx *);
 static void PrintCallingDots(struct Pokenav_MatchCallGfx *);
 static bool32 WaitForCallingDotsText(struct Pokenav_MatchCallGfx *);
 static void PrintMatchCallMessage(struct Pokenav_MatchCallGfx *);
+static void DrawCallQuestionChoice(struct Pokenav_MatchCallGfx *);
 static bool32 WaitForMatchCallMessageText(struct Pokenav_MatchCallGfx *);
 static void DrawMsgBoxForCloseByMsg(struct Pokenav_MatchCallGfx *);
 static void PrintTrainerIsCloseBy(struct Pokenav_MatchCallGfx *);
@@ -595,6 +596,7 @@ static u32 DoMatchCallMessage(s32 state)
     switch (state)
     {
     case 0:
+        MatchCall_ClearPendingQuestion();
         PokenavList_ToggleVerticalArrows(TRUE);
         DrawMsgBoxForMatchCallMsg(gfx);
         return LT_INC_AND_PAUSE;
@@ -613,6 +615,41 @@ static u32 DoMatchCallMessage(s32 state)
         PrintMatchCallMessage(gfx);
         return LT_INC_AND_PAUSE;
     case 3:
+        if (WaitForMatchCallMessageText(gfx))
+            return LT_PAUSE;
+        if (!MatchCall_HasPendingQuestion())
+            return LT_FINISH;
+        gfx->questionCursor = 0;
+        DrawCallQuestionChoice(gfx);
+        return LT_INC_AND_PAUSE;
+    case 4:
+        if (IsDma3ManagerBusyWithBgCopy2(gfx))
+            return LT_PAUSE;
+        if (JOY_NEW(DPAD_LEFT | DPAD_UP))
+        {
+            gfx->questionCursor = 0;
+            PlaySE(SE_SELECT);
+            DrawCallQuestionChoice(gfx);
+        }
+        else if (JOY_NEW(DPAD_RIGHT | DPAD_DOWN))
+        {
+            gfx->questionCursor = 1;
+            PlaySE(SE_SELECT);
+            DrawCallQuestionChoice(gfx);
+        }
+        if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            const u8 *reply = MatchCall_AnswerQuestion(!JOY_NEW(B_BUTTON) && gfx->questionCursor == 0);
+            if (reply == NULL)
+                return LT_FINISH;
+            PlaySE(SE_SELECT);
+            FillWindowPixelBuffer(gfx->msgBoxWindowId, PIXEL_FILL(1));
+            AddTextPrinterParameterized(gfx->msgBoxWindowId, FONT_NORMAL, reply,
+                32, 1, GetPlayerTextSpeedDelay(), NULL);
+            return LT_INC_AND_PAUSE;
+        }
+        return LT_PAUSE;
+    case 5:
         if (WaitForMatchCallMessageText(gfx))
             return LT_PAUSE;
         break;
@@ -655,6 +692,7 @@ static u32 CloseMatchCallMessage(s32 state)
     switch (state)
     {
     case 0:
+        MatchCall_ClearPendingQuestion();
         if (!gfx->skipHangUpSE)
             PlaySE(SE_POKENAV_HANG_UP);
 
@@ -1136,6 +1174,18 @@ static bool32 WaitForTrainerIsCloseByText(struct Pokenav_MatchCallGfx *gfx)
 {
     RunTextPrinters();
     return IsTextPrinterActiveOnWindow(gfx->msgBoxWindowId);
+}
+
+// The final question page uses its first line; choices occupy only line two.
+// Keep all input in the phone's looped task so the call cannot hang up early.
+static void DrawCallQuestionChoice(struct Pokenav_MatchCallGfx *gfx)
+{
+    FillWindowPixelRect(gfx->msgBoxWindowId, PIXEL_FILL(1), 32, 17, 192, 15);
+    AddTextPrinterParameterized(gfx->msgBoxWindowId, FONT_NORMAL, gText_Yes, 48, 17, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(gfx->msgBoxWindowId, FONT_NORMAL, gText_No, 128, 17, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(gfx->msgBoxWindowId, FONT_NORMAL, gText_SelectorArrow2,
+        gfx->questionCursor == 0 ? 32 : 112, 17, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(gfx->msgBoxWindowId, COPYWIN_GFX);
 }
 
 static void PrintMatchCallMessage(struct Pokenav_MatchCallGfx *gfx)

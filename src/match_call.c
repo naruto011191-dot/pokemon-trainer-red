@@ -215,27 +215,6 @@ static const u8 *const sFrlgOutgoingConversationTexts[] =
     sText_FrlgConversationItems,
 };
 
-// Encoded text index + 1; zero means no conversation yet this session.
-// Track both the contact and the last outgoing dialogue across all contacts.
-static EWRAM_DATA u8 sFrlgLastOutgoingText[REMATCH_TABLE_ENTRIES] = {0};
-static EWRAM_DATA u8 sFrlgLastOutgoingTextGlobal = 0;
-
-static const u8 *SelectFrlgOutgoingConversationText(u32 rematchIdx)
-{
-    u8 choices[ARRAY_COUNT(sFrlgOutgoingConversationTexts)];
-    u32 i, count = 0, chosen;
-    for (i = 0; i < ARRAY_COUNT(sFrlgOutgoingConversationTexts); i++)
-    {
-        if (i + 1 != sFrlgLastOutgoingText[rematchIdx]
-         && i + 1 != sFrlgLastOutgoingTextGlobal)
-            choices[count++] = i;
-    }
-    chosen = choices[Random() % count];
-    sFrlgLastOutgoingText[rematchIdx] = chosen + 1;
-    sFrlgLastOutgoingTextGlobal = chosen + 1;
-    return sFrlgOutgoingConversationTexts[chosen];
-}
-
 static const u8 *const sFrlgConversationTexts[] =
 {
     sText_FrlgConversationJourney,
@@ -246,6 +225,90 @@ static const u8 *const sFrlgConversationTexts[] =
     sText_FrlgConversationPractice,
     sText_FrlgConversationDiscover,
 };
+
+#include "data/text/match_call_personal_frlg.h"
+#include "data/text/match_call_questions_frlg.h"
+
+// Pack the last outgoing/incoming text IDs into the low/high nibble.
+// Zero is unused; each direction has fewer than sixteen possible messages.
+// This reuses the previous per-contact history, adding only one global byte.
+static EWRAM_DATA u8 sFrlgLastConversationTexts[REMATCH_TABLE_ENTRIES] = {0};
+static EWRAM_DATA u8 sFrlgLastOutgoingTextGlobal = 0;
+static EWRAM_DATA u8 sFrlgLastIncomingTextGlobal = 0;
+static EWRAM_DATA u8 sFrlgPendingQuestion = 0;
+static EWRAM_DATA u8 sFrlgLastOutgoingQuestion = 0;
+
+static u32 GetFrlgCallQuestionIndex(u32 trainerId)
+{
+    u32 i;
+    u32 trainerClass = GetTrainerClassFromId(trainerId);
+    for (i = 0; i < ARRAY_COUNT(sFrlgCallQuestions); i++)
+        if (sFrlgCallQuestions[i].trainerClass == trainerClass)
+            return i;
+    return ARRAY_COUNT(sFrlgCallQuestions);
+}
+
+STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) + 3 < 16, OutgoingCallTextIdsFit);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) + 2 < 16, IncomingCallTextIdsFit);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) > 2, OutgoingCallChoicesRemain);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) > 2, IncomingCallChoicesRemain);
+
+static const u8 *SelectFrlgConversationText(u32 trainerId, u32 rematchIdx, bool32 outgoing)
+{
+    const struct FrlgPersonalCallTexts *profile = NULL;
+    const u8 *const *genericTexts = outgoing ? sFrlgOutgoingConversationTexts : sFrlgConversationTexts;
+    u32 genericCount = outgoing ? ARRAY_COUNT(sFrlgOutgoingConversationTexts) : ARRAY_COUNT(sFrlgConversationTexts);
+    u8 choices[ARRAY_COUNT(sFrlgConversationTexts) + 2];
+    u32 i, ordinaryCount, total, count = 0, chosen, previous, previousGlobal;
+    u32 questionIdx = ARRAY_COUNT(sFrlgCallQuestions);
+    u8 history;
+
+    if (rematchIdx >= REMATCH_TABLE_ENTRIES)
+        return genericTexts[0];
+    for (i = 0; i < ARRAY_COUNT(sFrlgPersonalCallTexts); i++)
+    {
+        if (sFrlgPersonalCallTexts[i].trainerId == trainerId)
+        {
+            profile = &sFrlgPersonalCallTexts[i];
+            break;
+        }
+    }
+    ordinaryCount = genericCount + (profile != NULL ? 2 : 0);
+    if (outgoing)
+    {
+        sFrlgPendingQuestion = 0;
+        questionIdx = GetFrlgCallQuestionIndex(trainerId);
+    }
+    total = ordinaryCount + (questionIdx < ARRAY_COUNT(sFrlgCallQuestions) ? 1 : 0);
+    history = sFrlgLastConversationTexts[rematchIdx];
+    previous = outgoing ? history & 0xF : history >> 4;
+    previousGlobal = outgoing ? sFrlgLastOutgoingTextGlobal : sFrlgLastIncomingTextGlobal;
+    for (i = 0; i < total; i++)
+        if (i + 1 != previous && i + 1 != previousGlobal
+         && !(outgoing && i == ordinaryCount && questionIdx + 1 == sFrlgLastOutgoingQuestion))
+            choices[count++] = i;
+    chosen = choices[Random() % count];
+    if (outgoing)
+    {
+        sFrlgLastConversationTexts[rematchIdx] = (history & 0xF0) | (chosen + 1);
+        sFrlgLastOutgoingTextGlobal = chosen < genericCount ? chosen + 1 : 0;
+        sFrlgLastOutgoingQuestion = chosen == ordinaryCount ? questionIdx + 1 : 0;
+    }
+    else
+    {
+        sFrlgLastConversationTexts[rematchIdx] = (history & 0x0F) | ((chosen + 1) << 4);
+        sFrlgLastIncomingTextGlobal = chosen < genericCount ? chosen + 1 : 0;
+    }
+    if (outgoing && chosen == ordinaryCount && questionIdx < ARRAY_COUNT(sFrlgCallQuestions))
+    {
+        sFrlgPendingQuestion = questionIdx + 1;
+        return sFrlgCallQuestions[questionIdx].question;
+    }
+    if (chosen < genericCount)
+        return genericTexts[chosen];
+    return outgoing ? profile->outgoing[chosen - genericCount] : profile->incoming[chosen - genericCount];
+}
+
 static bool32 SelectFrlgConversationTrainer(void);
 static bool32 TryStartFrlgConversation(void);
 static void BufferFrlgConversationMessage(int trainerId, u8 *str);
@@ -1814,15 +1877,46 @@ static void BufferFrlgConversationMessage(int trainerId, u8 *str)
         StringExpandPlaceholders(str, sText_FrlgConversationGift);
     else
         StringExpandPlaceholders(str,
-            sFrlgConversationTexts[Random() % ARRAY_COUNT(sFrlgConversationTexts)]);
+            SelectFrlgConversationText(trainerId, rematchIdx, FALSE));
 }
 #endif
+
+void MatchCall_ClearPendingQuestion(void)
+{
+#if IS_FRLG
+    sFrlgPendingQuestion = 0;
+#endif
+}
+
+bool32 MatchCall_HasPendingQuestion(void)
+{
+#if IS_FRLG
+    return sFrlgPendingQuestion > 0 && sFrlgPendingQuestion <= ARRAY_COUNT(sFrlgCallQuestions);
+#else
+    return FALSE;
+#endif
+}
+
+const u8 *MatchCall_AnswerQuestion(bool32 yes)
+{
+#if IS_FRLG
+    u32 question;
+    if (!MatchCall_HasPendingQuestion())
+        return NULL;
+    question = sFrlgPendingQuestion - 1;
+    sFrlgPendingQuestion = 0;
+    return yes ? sFrlgCallQuestions[question].yesReply : sFrlgCallQuestions[question].noReply;
+#else
+    return NULL;
+#endif
+}
 
 bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 {
 #if IS_FRLG
     {
         s32 rematchIdx = GetRematchIdxByTrainerIdx(trainerId);
+        MatchCall_ClearPendingQuestion();
         if (rematchIdx < 0 || rematchIdx >= REMATCH_TABLE_ENTRIES)
         {
             StringCopy(str, sText_FrlgCallUnavailable);
@@ -1832,7 +1926,7 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
         GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
         StringExpandPlaceholders(str, GetActiveTrainerRematches(rematchIdx)
             ? sText_FrlgCallRematch
-            : SelectFrlgOutgoingConversationText(rematchIdx));
+            : SelectFrlgConversationText(trainerId, rematchIdx, TRUE));
         // The call reports existing VS Seeker readiness; it never schedules a battle.
         return FALSE;
     }
