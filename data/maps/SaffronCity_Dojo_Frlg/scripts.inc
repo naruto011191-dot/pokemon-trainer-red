@@ -218,7 +218,7 @@ SaffronCity_Dojo_Text_YouWantHitmonlee::
 	.string "HITMONLEE?$"
 
 SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster::
-	.string "{PLAYER} received the {STR_VAR_1}\n"
+	.string "{PLAYER} received the Kubfu\n"
 	.string "from the KARATE MASTER.$"
 
 SaffronCity_Dojo_Text_YouWantHitmonchan::
