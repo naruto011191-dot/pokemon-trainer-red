@@ -1423,8 +1423,8 @@ CableClub_Text_YouHaveAMonThatCantBeTaken_Frlg::
 	.string "that can't be taken.$"
 
 CableClub_Text_AdapterNotConnected_Frlg::
-	.string "The Wireless Adapter is not\n"
-	.string "connected properly.$"
+	.string "A list of trainer, some\n"
+	.string "names are familiar.$"
 
 CableClub_Text_ParticipantsStepUpToCounter_Frlg::
 	.string "Participants are asked to step up\n"

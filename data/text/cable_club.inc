@@ -170,8 +170,8 @@ CableClub_Text_CantMixWithJapaneseGame:
 	.string "or Sapphire games at the same time.$"
 
 CableClub_Text_AdapterNotConnected:
-	.string "The Wireless Adapter is not\n"
-	.string "connected properly.$"
+	.string "A list of trainers, some\n"
+	.string "names are familiar.$"
 
 CableClub_Text_ParticipantsStepUpToCounter:
 	.string "Participants are asked to step up\n"
