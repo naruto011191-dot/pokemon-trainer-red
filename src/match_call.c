@@ -1403,6 +1403,9 @@ static bool32 TryStartFrlgConversation(void)
 bool32 TryStartMatchCall(void)
 {
 #if IS_FRLG
+    // ITEM_VS_SEEKER is the PokeNav in Trainer Red. Gate all spontaneous calls.
+    if (!FlagGet(FLAG_GOT_VS_SEEKER) || !FlagGet(FLAG_SYS_POKENAV_GET))
+        return FALSE;
     if (Mom_TryTriggerGiftCall())
         return TRUE;
     return TryStartFrlgConversation();
