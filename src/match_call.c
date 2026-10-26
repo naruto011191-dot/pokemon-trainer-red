@@ -228,15 +228,24 @@ static const u8 *const sFrlgConversationTexts[] =
 
 #include "data/text/match_call_personal_frlg.h"
 #include "data/text/match_call_questions_frlg.h"
+#include "data/text/match_call_personal_questions_frlg.h"
 
-// Pack the last outgoing/incoming text IDs into the low/high nibble.
-// Zero is unused; each direction has fewer than sixteen possible messages.
-// This reuses the previous per-contact history, adding only one global byte.
-static EWRAM_DATA u8 sFrlgLastConversationTexts[REMATCH_TABLE_ENTRIES] = {0};
-static EWRAM_DATA u8 sFrlgLastOutgoingTextGlobal = 0;
-static EWRAM_DATA u8 sFrlgLastIncomingTextGlobal = 0;
+// Three independent recent text IDs in each direction, packed into nibbles.
+// Globals additionally stop the same shared text recurring across contacts.
+// Session-only history; all EWRAM initializers stay zero for .sbss.
+#define FRLG_CALL_HISTORY_LENGTH 3
+#define FRLG_CALL_MAX_CHOICES 10
+static EWRAM_DATA u8 sFrlgRecentConversationTexts[REMATCH_TABLE_ENTRIES][FRLG_CALL_HISTORY_LENGTH] = {{0}};
+static EWRAM_DATA const u8 *sFrlgRecentConversationGlobal[2][FRLG_CALL_HISTORY_LENGTH] = {{NULL}};
 static EWRAM_DATA u8 sFrlgPendingQuestion = 0;
-static EWRAM_DATA u8 sFrlgLastOutgoingQuestion = 0;
+
+STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) + 4 < 16, OutgoingCallTextIdsFit);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) + 2 < 16, IncomingCallTextIdsFit);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) > FRLG_CALL_HISTORY_LENGTH, OutgoingHistoryLeavesChoices);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) > FRLG_CALL_HISTORY_LENGTH, IncomingHistoryLeavesChoices);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgCallQuestions) + ARRAY_COUNT(sFrlgPersonalCallQuestions) < 256, CallQuestionsFitInByte);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) + 4 <= FRLG_CALL_MAX_CHOICES, OutgoingChoicesFit);
+STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) + 2 <= FRLG_CALL_MAX_CHOICES, IncomingChoicesFit);
 
 static u32 GetFrlgCallQuestionIndex(u32 trainerId)
 {
@@ -248,65 +257,102 @@ static u32 GetFrlgCallQuestionIndex(u32 trainerId)
     return ARRAY_COUNT(sFrlgCallQuestions);
 }
 
-STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) + 3 < 16, OutgoingCallTextIdsFit);
-STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) + 2 < 16, IncomingCallTextIdsFit);
-STATIC_ASSERT(ARRAY_COUNT(sFrlgOutgoingConversationTexts) > 2, OutgoingCallChoicesRemain);
-STATIC_ASSERT(ARRAY_COUNT(sFrlgConversationTexts) > 2, IncomingCallChoicesRemain);
+static bool32 IsRecentFrlgConversation(u32 rematchIdx, bool32 outgoing, u32 encodedText)
+{
+    u32 i;
+    for (i = 0; i < FRLG_CALL_HISTORY_LENGTH; i++)
+    {
+        u8 history = sFrlgRecentConversationTexts[rematchIdx][i];
+        if ((outgoing ? history & 0xF : history >> 4) == encodedText)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 IsRecentGlobalFrlgConversation(bool32 outgoing, const u8 *text)
+{
+    u32 i;
+    for (i = 0; i < FRLG_CALL_HISTORY_LENGTH; i++)
+        if (sFrlgRecentConversationGlobal[outgoing ? 0 : 1][i] == text)
+            return TRUE;
+    return FALSE;
+}
+
+static void RecordRecentFrlgConversation(u32 rematchIdx, bool32 outgoing, u32 encodedText, const u8 *text)
+{
+    u32 i;
+    u8 keepMask = outgoing ? 0xF0 : 0x0F;
+    u8 *history = sFrlgRecentConversationTexts[rematchIdx];
+    const u8 **global = sFrlgRecentConversationGlobal[outgoing ? 0 : 1];
+    for (i = FRLG_CALL_HISTORY_LENGTH - 1; i > 0; i--)
+    {
+        u8 previous = outgoing ? history[i - 1] & 0xF : history[i - 1] >> 4;
+        history[i] = (history[i] & keepMask) | (outgoing ? previous : previous << 4);
+        global[i] = global[i - 1];
+    }
+    history[0] = (history[0] & keepMask) | (outgoing ? encodedText : encodedText << 4);
+    global[0] = text;
+}
 
 static const u8 *SelectFrlgConversationText(u32 trainerId, u32 rematchIdx, bool32 outgoing)
 {
-    const struct FrlgPersonalCallTexts *profile = NULL;
-    const u8 *const *genericTexts = outgoing ? sFrlgOutgoingConversationTexts : sFrlgConversationTexts;
+    const u8 *texts[FRLG_CALL_MAX_CHOICES];
+    const u8 *const *generic = outgoing ? sFrlgOutgoingConversationTexts : sFrlgConversationTexts;
     u32 genericCount = outgoing ? ARRAY_COUNT(sFrlgOutgoingConversationTexts) : ARRAY_COUNT(sFrlgConversationTexts);
-    u8 choices[ARRAY_COUNT(sFrlgConversationTexts) + 2];
-    u32 i, ordinaryCount, total, count = 0, chosen, previous, previousGlobal;
-    u32 questionIdx = ARRAY_COUNT(sFrlgCallQuestions);
-    u8 history;
-
+    u32 i, pass, total = genericCount, count = 0, chosen;
+    u32 categoryIdx = ARRAY_COUNT(sFrlgCallQuestions);
+    u32 personalIdx = ARRAY_COUNT(sFrlgPersonalCallQuestions);
+    u32 categorySlot = FRLG_CALL_MAX_CHOICES, personalSlot = FRLG_CALL_MAX_CHOICES;
+    u8 choices[FRLG_CALL_MAX_CHOICES];
     if (rematchIdx >= REMATCH_TABLE_ENTRIES)
-        return genericTexts[0];
+        return generic[0];
+    for (i = 0; i < genericCount; i++)
+        texts[i] = generic[i];
     for (i = 0; i < ARRAY_COUNT(sFrlgPersonalCallTexts); i++)
     {
         if (sFrlgPersonalCallTexts[i].trainerId == trainerId)
         {
-            profile = &sFrlgPersonalCallTexts[i];
+            texts[total++] = outgoing ? sFrlgPersonalCallTexts[i].outgoing[0] : sFrlgPersonalCallTexts[i].incoming[0];
+            texts[total++] = outgoing ? sFrlgPersonalCallTexts[i].outgoing[1] : sFrlgPersonalCallTexts[i].incoming[1];
             break;
         }
     }
-    ordinaryCount = genericCount + (profile != NULL ? 2 : 0);
     if (outgoing)
     {
         sFrlgPendingQuestion = 0;
-        questionIdx = GetFrlgCallQuestionIndex(trainerId);
+        categoryIdx = GetFrlgCallQuestionIndex(trainerId);
+        if (categoryIdx < ARRAY_COUNT(sFrlgCallQuestions))
+        {
+            categorySlot = total;
+            texts[total++] = sFrlgCallQuestions[categoryIdx].question;
+        }
+        for (i = 0; i < ARRAY_COUNT(sFrlgPersonalCallQuestions); i++)
+        {
+            if (sFrlgPersonalCallQuestions[i].trainerId == trainerId)
+            {
+                personalIdx = i;
+                personalSlot = total;
+                texts[total++] = sFrlgPersonalCallQuestions[i].question;
+                break;
+            }
+        }
     }
-    total = ordinaryCount + (questionIdx < ARRAY_COUNT(sFrlgCallQuestions) ? 1 : 0);
-    history = sFrlgLastConversationTexts[rematchIdx];
-    previous = outgoing ? history & 0xF : history >> 4;
-    previousGlobal = outgoing ? sFrlgLastOutgoingTextGlobal : sFrlgLastIncomingTextGlobal;
-    for (i = 0; i < total; i++)
-        if (i + 1 != previous && i + 1 != previousGlobal
-         && !(outgoing && i == ordinaryCount && questionIdx + 1 == sFrlgLastOutgoingQuestion))
-            choices[count++] = i;
+    // Known contacts always have enough choices to obey both recent-three lists.
+    // A future contact without a profile may relax only the global list if needed.
+    for (pass = 0; pass < 2 && count == 0; pass++)
+    {
+        for (i = 0; i < total; i++)
+            if (!IsRecentFrlgConversation(rematchIdx, outgoing, i + 1)
+             && (pass != 0 || !IsRecentGlobalFrlgConversation(outgoing, texts[i])))
+                choices[count++] = i;
+    }
     chosen = choices[Random() % count];
-    if (outgoing)
-    {
-        sFrlgLastConversationTexts[rematchIdx] = (history & 0xF0) | (chosen + 1);
-        sFrlgLastOutgoingTextGlobal = chosen < genericCount ? chosen + 1 : 0;
-        sFrlgLastOutgoingQuestion = chosen == ordinaryCount ? questionIdx + 1 : 0;
-    }
-    else
-    {
-        sFrlgLastConversationTexts[rematchIdx] = (history & 0x0F) | ((chosen + 1) << 4);
-        sFrlgLastIncomingTextGlobal = chosen < genericCount ? chosen + 1 : 0;
-    }
-    if (outgoing && chosen == ordinaryCount && questionIdx < ARRAY_COUNT(sFrlgCallQuestions))
-    {
-        sFrlgPendingQuestion = questionIdx + 1;
-        return sFrlgCallQuestions[questionIdx].question;
-    }
-    if (chosen < genericCount)
-        return genericTexts[chosen];
-    return outgoing ? profile->outgoing[chosen - genericCount] : profile->incoming[chosen - genericCount];
+    RecordRecentFrlgConversation(rematchIdx, outgoing, chosen + 1, texts[chosen]);
+    if (outgoing && chosen == categorySlot)
+        sFrlgPendingQuestion = categoryIdx + 1;
+    else if (outgoing && chosen == personalSlot)
+        sFrlgPendingQuestion = ARRAY_COUNT(sFrlgCallQuestions) + personalIdx + 1;
+    return texts[chosen];
 }
 
 static bool32 SelectFrlgConversationTrainer(void);
@@ -1891,7 +1937,7 @@ void MatchCall_ClearPendingQuestion(void)
 bool32 MatchCall_HasPendingQuestion(void)
 {
 #if IS_FRLG
-    return sFrlgPendingQuestion > 0 && sFrlgPendingQuestion <= ARRAY_COUNT(sFrlgCallQuestions);
+    return sFrlgPendingQuestion > 0 && sFrlgPendingQuestion <= ARRAY_COUNT(sFrlgCallQuestions) + ARRAY_COUNT(sFrlgPersonalCallQuestions);
 #else
     return FALSE;
 #endif
@@ -1905,7 +1951,10 @@ const u8 *MatchCall_AnswerQuestion(bool32 yes)
         return NULL;
     question = sFrlgPendingQuestion - 1;
     sFrlgPendingQuestion = 0;
-    return yes ? sFrlgCallQuestions[question].yesReply : sFrlgCallQuestions[question].noReply;
+    if (question < ARRAY_COUNT(sFrlgCallQuestions))
+        return yes ? sFrlgCallQuestions[question].yesReply : sFrlgCallQuestions[question].noReply;
+    question -= ARRAY_COUNT(sFrlgCallQuestions);
+    return yes ? sFrlgPersonalCallQuestions[question].yesReply : sFrlgPersonalCallQuestions[question].noReply;
 #else
     return NULL;
 #endif
