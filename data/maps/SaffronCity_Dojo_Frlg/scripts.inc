@@ -82,6 +82,7 @@ SaffronCity_Dojo_EventScript_DefeatedMasterKoichi::
 
 SaffronCity_Dojo_EventScript_GiveKubfu::
         msgbox SaffronCity_Dojo_Text_GiveKubfu
+        setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_KUBFU
         givemon SPECIES_KUBFU, 25
         goto_if_eq VAR_RESULT, 0, SaffronCity_Dojo_EventScript_ReceivedKubfuParty
         goto_if_eq VAR_RESULT, 1, SaffronCity_Dojo_EventScript_ReceivedKubfuPC
