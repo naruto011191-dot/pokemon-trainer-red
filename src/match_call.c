@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/items.h"
+#include "item.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -1403,8 +1405,8 @@ static bool32 TryStartFrlgConversation(void)
 bool32 TryStartMatchCall(void)
 {
 #if IS_FRLG
-    // ITEM_VS_SEEKER is the PokeNav in Trainer Red. Gate all spontaneous calls.
-    if (!FlagGet(FLAG_GOT_VS_SEEKER) || !FlagGet(FLAG_SYS_POKENAV_GET))
+    // The actual PokeNav item controls calls, including older saves without both flags.
+    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return FALSE;
     if (Mom_TryTriggerGiftCall())
         return TRUE;
