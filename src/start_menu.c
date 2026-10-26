@@ -39,6 +39,7 @@
 #include "script.h"
 #include "sound.h"
 #include "start_menu.h"
+#include "rtc.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -86,6 +87,12 @@ enum
 COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 
 // EWRAM
+// HnS-style clock, available from the first START menu without an unlock flag.
+EWRAM_DATA static u8 sStartClockWindowId = 0;
+EWRAM_DATA static bool8 sStartClockWindowActive = FALSE;
+EWRAM_DATA static u8 sStartClockLastHour = 0;
+EWRAM_DATA static u8 sStartClockLastMinute = 0;
+EWRAM_DATA static u8 sStartClockRefreshCounter = 0;
 EWRAM_DATA static u8 sSafariBallsWindowId = 0;
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
@@ -155,6 +162,17 @@ static const struct WindowTemplate sWindowTemplate_SafariBalls = {
     .height = 4,
     .paletteNum = 15,
     .baseBlock = 0x8
+};
+
+// Separate tiles from Safari/Pyramid counters and the main START menu.
+static const struct WindowTemplate sWindowTemplate_StartClock = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 8,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x40
 };
 
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
@@ -261,6 +279,9 @@ static void BuildMultiPartnerRoomStartMenu(void);
 static void ShowSafariBallsWindow(void);
 static void ShowPyramidFloorWindow(void);
 static void RemoveExtraStartMenuWindows(void);
+static void ShowStartMenuClockWindow(void);
+static void UpdateStartMenuClockWindow(bool32 force);
+static void RemoveStartMenuClockWindow(void);
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count);
 static bool32 InitStartMenuStep(void);
 static void InitStartMenu(void);
@@ -479,8 +500,59 @@ static void ShowPyramidFloorWindow(void)
     CopyWindowToVram(sBattlePyramidFloorWindowId, COPYWIN_GFX);
 }
 
+// Read the same local RTC used by UpdateTimeOfDay, including its saved offset.
+// Poll once per 60 menu frames; redraw only when the displayed minute changes.
+static void UpdateStartMenuClockWindow(bool32 force)
+{
+    u8 text[16];
+    if (!sStartClockWindowActive)
+        return;
+    if (!force && ++sStartClockRefreshCounter < 60)
+        return;
+    sStartClockRefreshCounter = 0;
+    RtcCalcLocalTime();
+    if (!force && sStartClockLastHour == gLocalTime.hours
+     && sStartClockLastMinute == gLocalTime.minutes)
+        return;
+    sStartClockLastHour = gLocalTime.hours;
+    sStartClockLastMinute = gLocalTime.minutes;
+    FormatDecimalTimeWithoutSeconds(text, gLocalTime.hours, gLocalTime.minutes, FALSE);
+    FillWindowPixelBuffer(sStartClockWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, text,
+        2, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sStartClockWindowId, COPYWIN_GFX);
+}
+
+static void RemoveStartMenuClockWindow(void)
+{
+    if (sStartClockWindowActive)
+    {
+        ClearStdWindowAndFrameToTransparent(sStartClockWindowId, TRUE);
+        RemoveWindow(sStartClockWindowId);
+        sStartClockWindowActive = FALSE;
+        sStartClockWindowId = 0;
+    }
+}
+
+static void ShowStartMenuClockWindow(void)
+{
+    struct WindowTemplate template = sWindowTemplate_StartClock;
+    RemoveStartMenuClockWindow();
+    if (GetSafariZoneFlag() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        template.tilemapTop = 6;
+    sStartClockWindowId = AddWindow(&template);
+    if (sStartClockWindowId == WINDOW_NONE)
+        return;
+    sStartClockWindowActive = TRUE;
+    PutWindowTilemap(sStartClockWindowId);
+    DrawStdWindowFrame(sStartClockWindowId, FALSE);
+    UpdateStartMenuClockWindow(TRUE);
+    CopyWindowToVram(sStartClockWindowId, COPYWIN_MAP);
+}
+
 static void RemoveExtraStartMenuWindows(void)
 {
+    RemoveStartMenuClockWindow();
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
@@ -549,6 +621,7 @@ static bool32 InitStartMenuStep(void)
             ShowSafariBallsWindow();
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             ShowPyramidFloorWindow();
+        ShowStartMenuClockWindow();
         sInitStartMenuData[0]++;
         break;
     case 4:
@@ -640,6 +713,7 @@ void ShowStartMenu(void)
 
 static bool8 HandleStartMenuInput(void)
 {
+    UpdateStartMenuClockWindow(FALSE);
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
@@ -772,6 +846,7 @@ static bool8 StartMenuPlayerNameCallback(void)
 
 static bool8 StartMenuSaveCallback(void)
 {
+    RemoveStartMenuClockWindow();
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
         RemoveExtraStartMenuWindows();
 
@@ -838,6 +913,7 @@ static bool8 StartMenuLinkModePlayerNameCallback(void)
 {
     if (!gPaletteFade.active)
     {
+        RemoveStartMenuClockWindow();
         PlayRainStoppingSoundEffect();
         CleanupOverworldWindowsAndTilemaps();
         ShowTrainerCardInLink(gLocalLinkPlayerId, CB2_ReturnToFieldWithOpenMenu);
@@ -1494,6 +1570,7 @@ void SaveForBattleTowerLink(void)
 
 static void HideStartMenuWindow(void)
 {
+    RemoveStartMenuClockWindow();
     ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
     RemoveStartMenuWindow();
     ScriptUnfreezeObjectEvents();
@@ -1514,6 +1591,7 @@ void AppendToList(u8 *list, u8 *pos, u8 newEntry)
 
 static bool8 StartMenuDexNavCallback(void)
 {
+    RemoveStartMenuClockWindow();
     CreateTask(Task_OpenDexNavFromStartMenu, 0);
     return TRUE;
 }
