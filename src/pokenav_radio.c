@@ -25,6 +25,7 @@
 #include "script_menu.h"
 #include "strings.h"
 #include "wild_encounter.h"
+#include "kanto_swarm.h"
 #include "overworld.h"
 #include "region_map.h"
 #include "event_data.h"
@@ -69,7 +70,7 @@ enum RadioStation
     RADIO_STATION_LETS_ALL_SING,
     RADIO_STATION_POKE_FLUTE,
     RADIO_STATION_EVOLUTION,
-    RADIO_STATION_ROCKET,
+    RADIO_STATION_HOENN_BROADCAST,
     RADIO_STATION_HOENN_SOUND,
     NUM_RADIO_STATIONS,
 };
@@ -106,6 +107,8 @@ struct Pokenav_Radio
     u8 optPhase;
     u16 currentMusic;
     u32 buenaBroadcastDay;
+    u32 pokemonMusicDay;
+    u8 pokemonMusicDayTimer;
     const u8 *lines[MAX_RADIO_LINES];
     u8 lineBuffers[NUM_RADIO_LINE_BUFS][RADIO_LINE_BUF_SIZE];
 };
@@ -154,11 +157,24 @@ static const u32 sRadioDial_Gfx[] = INCGFX_U32("graphics/pokenav/tr_radio/dial.p
 // Session state does not consume flags, vars or change the save format.
 static EWRAM_DATA u16 sTrainerRedRadioMusic = 0;
 static EWRAM_DATA s32 sTrainerRedRadioTuning = 0;
+static EWRAM_DATA bool8 sTrainerRedRadioDailyMusic = FALSE;
+
+static u32 GetPokemonMusicDay(void)
+{
+    RtcCalcLocalTime();
+    return (u16)gLocalTime.days;
+}
+
+static u16 GetDailyPokemonMusic(void)
+{
+    // Pokemon Music always plays March, including outside the radio UI.
+    return MUS_HG_RADIO_MARCH;
+}
 
 u16 GetPokenavRadioMusic(u8 mapType)
 {
     if (sTrainerRedRadioMusic != 0 && Overworld_MapTypeAllowsTeleportAndFly(mapType))
-        return sTrainerRedRadioMusic;
+        return sTrainerRedRadioDailyMusic ? GetDailyPokemonMusic() : sTrainerRedRadioMusic;
     return MUS_NONE;
 }
 
@@ -172,6 +188,7 @@ static const struct RadioChannelEntry sRadioChannels[] =
     { .tuningPos = 50, .station = RADIO_STATION_PLACES_AND_PEOPLE,.name = sRadioStationName_PlacesAndPeople },
     { .tuningPos = 57, .station = RADIO_STATION_LETS_ALL_SING,    .name = sRadioStationName_LetsAllSing },
     { .tuningPos = 61, .station = RADIO_STATION_POKE_FLUTE,       .name = sRadioStationName_PokeFlute },
+    { .tuningPos = 25, .station = RADIO_STATION_HOENN_BROADCAST,  .name = sRadioStationName_HoennBroadcast },
 
 };
 
@@ -190,7 +207,7 @@ static const u16 sRadioStationMusic[NUM_RADIO_STATIONS] =
     [RADIO_STATION_LETS_ALL_SING]    = MUS_HG_RADIO_LULLABY,
     [RADIO_STATION_POKE_FLUTE]       = MUS_HG_RADIO_POKE_FLUTE,
     [RADIO_STATION_EVOLUTION]        = MUS_HG_RADIO_ROCKET,
-    [RADIO_STATION_ROCKET]           = MUS_HG_RADIO_ROCKET,
+    [RADIO_STATION_HOENN_BROADCAST]           = MUS_HG_RADIO_ROUTE201,
     [RADIO_STATION_HOENN_SOUND]      = MUS_HG_RADIO_ROUTE101,
 };
 
@@ -467,6 +484,31 @@ static u16 PickWildSpeciesFromRoute(u8 mapGroup, u8 mapNum)
     return SPECIES_PIDGEY;
 }
 
+static const u8 sRadioText_KantoSwarmTitle[] = _("OAK: Swarm report!");
+static const u8 sRadioText_KantoSwarmAround[] = _("are swarming around");
+static const u8 sRadioText_KantoSwarmVisit[] = _("Go and take a look!");
+
+// Five lines plus the ten-line original report fit MAX_RADIO_LINES exactly.
+STATIC_ASSERT(OPT_REPORT_LINES + 5 <= MAX_RADIO_LINES, KantoSwarmRadioLinesFit);
+STATIC_ASSERT(NUM_RADIO_LINE_BUFS >= 2, KantoSwarmRadioBuffersFit);
+
+static u32 AppendKantoSwarmRadioLines(struct Pokenav_Radio *radio, u32 n)
+{
+    struct KantoSwarmEvent event;
+    const struct MapHeader *header;
+    if (!KantoSwarm_GetEvent(&event))
+        return n;
+    header = Overworld_GetMapHeaderByGroupAndId(event.mapGroup, event.mapNum);
+    StringCopy(radio->lineBuffers[0], GetSpeciesName(event.species));
+    GetMapName(radio->lineBuffers[1], header->regionMapSectionId, 0);
+    radio->lines[n++] = sRadioText_KantoSwarmTitle;
+    radio->lines[n++] = radio->lineBuffers[0];
+    radio->lines[n++] = sRadioText_KantoSwarmAround;
+    radio->lines[n++] = radio->lineBuffers[1];
+    radio->lines[n++] = sRadioText_KantoSwarmVisit;
+    return n;
+}
+
 static void GenerateOPTSegment(struct Pokenav_Radio *radio)
 {
     u32 n = 0;
@@ -478,6 +520,7 @@ static void GenerateOPTSegment(struct Pokenav_Radio *radio)
     case OPT_PHASE_INTRO:
         radio->lines[n++] = sRadioText_OPT_Intro;
         radio->lines[n++] = sRadioText_OPT_WithMeMary;
+        n = AppendKantoSwarmRadioLines(radio, n);
         radio->optPhase = OPT_PHASE_POKEMON;
         break;
 
@@ -557,6 +600,7 @@ static void GenerateOPTSegment(struct Pokenav_Radio *radio)
         u32 i;
         PlayNewMapMusic(MUS_HG_RADIO_OAK);
         radio->currentMusic = MUS_HG_RADIO_OAK;
+        n = AppendKantoSwarmRadioLines(radio, n);
         for (i = 0; i < OPT_REPORT_LINES; i++)
             radio->lines[n++] = sOPT_Reports[reportIdx][i];
         radio->optPhase = OPT_PHASE_POKEMON;
@@ -646,7 +690,7 @@ static u32 WrapDexTextIntoLines(struct Pokenav_Radio *radio, const u8 *text, u32
 static void GeneratePokemonMusicContent(struct Pokenav_Radio *radio, u32 *n, u32 *buf, bool32 isBen)
 {
     u32 dayOfWeek = GetDayOfWeek();
-    bool32 isEvenDay = (dayOfWeek % 2) == 0;
+    bool32 isEvenDay = isBen; // Ben: March. Fern: Lullaby. Fixed on every date.
     u8 *dst;
 
     if (isBen)
@@ -886,6 +930,8 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
     }
 
     case RADIO_STATION_POKEMON_MUSIC:
+        radio->pokemonMusicDay = GetPokemonMusicDay();
+        radio->pokemonMusicDayTimer = 0;
         GeneratePokemonMusicContent(radio, &n, &buf, TRUE);
         break;
 
@@ -994,17 +1040,11 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         break;
     }
 
-    case RADIO_STATION_ROCKET:
-        radio->lines[n++] = sRadioText_Rocket1;
-        radio->lines[n++] = sRadioText_Rocket2;
-        radio->lines[n++] = sRadioText_Rocket3;
-        radio->lines[n++] = sRadioText_Rocket4;
-        radio->lines[n++] = sRadioText_Rocket5;
-        radio->lines[n++] = sRadioText_Rocket6;
-        radio->lines[n++] = sRadioText_Rocket7;
-        radio->lines[n++] = sRadioText_Rocket8;
-        radio->lines[n++] = sRadioText_Rocket9;
-        radio->lines[n++] = sRadioText_Rocket10;
+    case RADIO_STATION_HOENN_BROADCAST:
+        radio->lines[n++] = sRadioText_HoennBroadcast1;
+        radio->lines[n++] = sRadioText_HoennBroadcast2;
+        radio->lines[n++] = sRadioText_HoennBroadcast3;
+        radio->lines[n++] = sRadioText_HoennBroadcast4;
         break;
 
     case RADIO_STATION_HOENN_SOUND:
@@ -1047,7 +1087,7 @@ bool32 PokenavCallback_Init_Radio(void)
     radio->currentLine = 0;
     radio->scrollTimer = 0;
     radio->needsScroll = FALSE;
-    radio->currentMusic = GetCurrLocationDefaultMusic();
+    radio->currentMusic = GetCurrentMapMusic();
     return TRUE;
 }
 
@@ -1070,6 +1110,7 @@ void FreeRadioSubstruct1(void)
     {
         sTrainerRedRadioTuning = radio->tuningPos;
         sTrainerRedRadioMusic = radio->currentStation == RADIO_STATION_NONE ? 0 : radio->currentMusic;
+        sTrainerRedRadioDailyMusic = radio->currentStation == RADIO_STATION_POKEMON_MUSIC;
         FreePokenavSubstruct(POKENAV_SUBSTRUCT_RADIO);
         PlayNewMapMusic(GetCurrLocationDefaultMusic());
     }
@@ -1112,8 +1153,8 @@ static const u8 *GetStationName(u8 station)
     u32 i;
     if (station == RADIO_STATION_NONE)
         return sRadioText_NoStation;
-    if (station == RADIO_STATION_ROCKET)
-        return sRadioStationName_Rocket;
+    if (station == RADIO_STATION_HOENN_BROADCAST)
+        return sRadioStationName_HoennBroadcast;
     if (station == RADIO_STATION_POKEDEX_SHOW)
         return sRadioStationName_PokedexShow;
     for (i = 0; i < ARRAY_COUNT(sRadioChannels); i++)
@@ -1159,6 +1200,16 @@ static u32 HandleRadioInput(void)
         PlaySE(SE_SELECT);
         radio->callback = GetExitRadioMenuId;
         return POKENAV_RADIO_FUNC_EXIT;
+    }
+
+    // Refresh text and track together if Pokemon Music is left open at midnight.
+    // Poll once per second, after allowing B to close the radio normally.
+    if (radio->currentStation == RADIO_STATION_POKEMON_MUSIC
+        && ++radio->pokemonMusicDayTimer >= 60)
+    {
+        radio->pokemonMusicDayTimer = 0;
+        if (radio->pokemonMusicDay != GetPokemonMusicDay())
+            return POKENAV_RADIO_FUNC_TUNE;
     }
 
     if (radio->numLines > 0)
@@ -1346,10 +1397,13 @@ static u32 LoopedTask_TuneRadio(s32 state)
         if (radio->currentStation != RADIO_STATION_NONE)
         {
             music = sRadioStationMusic[radio->currentStation];
-            if (radio->currentStation == RADIO_STATION_POKEMON_MUSIC
-                || radio->currentStation == RADIO_STATION_LETS_ALL_SING)
+            if (radio->currentStation == RADIO_STATION_POKEMON_MUSIC)
             {
-                music = (GetDayOfWeek() % 2 == 0) ? MUS_HG_RADIO_MARCH : MUS_HG_RADIO_LULLABY;
+                music = GetDailyPokemonMusic();
+            }
+            else if (radio->currentStation == RADIO_STATION_LETS_ALL_SING)
+            {
+                music = MUS_HG_RADIO_LULLABY;
             }
             else if (radio->currentStation == RADIO_STATION_HOENN_SOUND)
             {

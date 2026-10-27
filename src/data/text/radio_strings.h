@@ -19,6 +19,11 @@ static const u8 sRadioStationName_LetsAllSing[]     = _("Let's All Sing!");
 static const u8 sRadioStationName_PokeFlute[]       = _("POKé FLUTE");
 
 static const u8 sRadioStationName_HoennSound[]  = _("Kanto Sound");
+static const u8 sRadioStationName_HoennBroadcast[] = _("Hoenn Sound");
+static const u8 sRadioText_HoennBroadcast1[] = _("A POKéMON melody from a");
+static const u8 sRadioText_HoennBroadcast2[] = _("faraway region called HOENN!");
+static const u8 sRadioText_HoennBroadcast3[] = _("Enjoy the sounds of HOENN!");
+static const u8 sRadioText_HoennBroadcast4[] = _("Let the music take you there!");
 
 // ==========================================================
 // Hoenn Sound

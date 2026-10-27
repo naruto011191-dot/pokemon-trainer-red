@@ -21,6 +21,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "kanto_swarm.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -599,6 +600,22 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
 
 bool8 SetUpMassOutbreakEncounter(u8 flags)
 {
+#if IS_FRLG
+    struct KantoSwarmEvent event;
+    u8 level;
+    if (!KantoSwarm_GetEvent(&event)
+        || event.mapGroup != gSaveBlock1Ptr->location.mapGroup
+        || event.mapNum != gSaveBlock1Ptr->location.mapNum)
+        return FALSE;
+    level = event.minLevel + Random() % (event.maxLevel - event.minLevel + 1);
+    if ((flags & WILD_CHECK_REPEL) && !IsWildLevelAllowedByRepel(level))
+        return FALSE;
+    if ((flags & WILD_CHECK_KEEN_EYE) && !IsAbilityAllowingEncounter(level))
+        return FALSE;
+    // CreateWildMon gives the evolved species its own normal moves and abilities.
+    CreateWildMon(event.species, level);
+    return TRUE;
+#else
     u16 i;
 
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(gSaveBlock1Ptr->outbreakPokemonLevel))
@@ -609,10 +626,14 @@ bool8 SetUpMassOutbreakEncounter(u8 flags)
         SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], gSaveBlock1Ptr->outbreakPokemonMoves[i], i);
 
     return TRUE;
+#endif
 }
 
 bool8 DoMassOutbreakEncounterTest(void)
 {
+#if IS_FRLG
+    return KantoSwarm_IsHere() && Random() % 100 < 50;
+#else
     if (gSaveBlock1Ptr->outbreakPokemonSpecies != SPECIES_NONE
      && gSaveBlock1Ptr->location.mapNum == gSaveBlock1Ptr->outbreakLocationMapNum
      && gSaveBlock1Ptr->location.mapGroup == gSaveBlock1Ptr->outbreakLocationMapGroup)
@@ -621,6 +642,7 @@ bool8 DoMassOutbreakEncounterTest(void)
             return TRUE;
     }
     return FALSE;
+#endif
 }
 
 static bool8 EncounterOddsCheck(u16 encounterRate)

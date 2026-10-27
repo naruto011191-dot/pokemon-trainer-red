@@ -28362,7 +28362,7 @@
               {
                 "min_level": 49,
                 "max_level": 49,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_MEOWTH_GALAR"
               },
               {
                 "min_level": 20,
@@ -28372,7 +28372,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_PERSIAN"
+                "species": "SPECIES_PERSIAN_ALOLA"
               }
             ]
           },

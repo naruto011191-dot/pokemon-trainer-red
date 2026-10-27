@@ -14,6 +14,7 @@
 #include "match_call.h"
 #include "call_gifts.h"
 #include "call_friendship.h"
+#include "kanto_swarm.h"
 #include "mom_savings.h"
 #include "pokenav.h"
 #include "menu.h"
@@ -1450,6 +1451,33 @@ static bool32 SelectFrlgConversationTrainer(void)
         return TRUE;
     }
 
+    // Swarm witnesses may report once per date/session, after the 55% callback roll.
+    // Only registered contacts actually based in the swarm route are eligible.
+    for (pass = 0; pass < 2; pass++)
+    {
+        chosen = TRAINER_NONE;
+        count = 0;
+        for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+        {
+            u16 trainerId;
+            if (!IsRematchEntryRegistered(i)
+                || GetRematchTrainerLocation(i) == gMapHeader.regionMapSectionId
+                || !KantoSwarm_ContactHasNews(GetRematchTrainerLocation(i)))
+                continue;
+            trainerId = ACTIVE_REMATCH_TABLE[i].trainerIds[0];
+            if (pass == 0 && trainerId == sFrlgConversationLastCaller)
+                continue;
+            if (Random() % ++count == 0)
+                chosen = trainerId;
+        }
+        if (chosen != TRAINER_NONE)
+        {
+            sMatchCallState.trainerId = chosen;
+            sMatchCallState.triggeredFromScript = FALSE;
+            return TRUE;
+        }
+    }
+
     // Reservoir sampling picks a defeated FRLG contact on a different route.
     // Avoid consecutive calls from the same person when another is eligible.
     for (pass = 0; pass < 2; pass++)
@@ -1909,6 +1937,14 @@ static u32 GetNthRematchTrainerFought(int n)
 }
 
 #if IS_FRLG
+static const u8 sText_FrlgSwarmNews[] = _(
+    "Hi, {STR_VAR_1} here!\n"
+    "I've spotted a swarm!\p"
+    "Lots of {STR_VAR_3}\n"
+    "around {STR_VAR_2}!\p"
+    "They're here today.\n"
+    "Come and take a look!");
+
 static void BufferFrlgConversationMessage(int trainerId, u8 *str)
 {
     s32 rematchIdx = GetRematchIdxByTrainerIdx(trainerId);
@@ -1919,6 +1955,17 @@ static void BufferFrlgConversationMessage(int trainerId, u8 *str)
     }
     StringCopy(gStringVar1, GetTrainerNameFromId(trainerId));
     GetMapName(gStringVar2, GetRematchTrainerLocation(rematchIdx), 0);
+    if (KantoSwarm_ContactHasNews(GetRematchTrainerLocation(rematchIdx)))
+    {
+        struct KantoSwarmEvent event;
+        if (KantoSwarm_GetEvent(&event))
+        {
+            StringCopy(gStringVar3, GetSpeciesName(event.species));
+            StringExpandPlaceholders(str, sText_FrlgSwarmNews);
+            KantoSwarm_MarkNewsReported();
+            return;
+        }
+    }
     if (CallGifts_TrySend(rematchIdx))
         StringExpandPlaceholders(str, sText_FrlgConversationGift);
     else

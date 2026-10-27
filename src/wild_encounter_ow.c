@@ -21,6 +21,7 @@
 #include "task.h"
 #include "trainer_hill.h"
 #include "wild_encounter.h"
+#include "kanto_swarm.h"
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
@@ -956,7 +957,11 @@ static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId)
 static bool32 StartWildBattleWithOWE_CheckMassOutbreak(enum CategoryOWE category, enum Species speciesId)
 {
     if (category == OWE_CATEGORY_MASS_OUTBREAK
+#if IS_FRLG
+     && KantoSwarm_IsSpeciesHere(speciesId))
+#else
      && gSaveBlock1Ptr->outbreakPokemonSpecies == speciesId)
+#endif
     {
         ZeroEnemyPartyMons();
         SetUpMassOutbreakEncounter(0);
