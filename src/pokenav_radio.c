@@ -159,16 +159,65 @@ static EWRAM_DATA u16 sTrainerRedRadioMusic = 0;
 static EWRAM_DATA s32 sTrainerRedRadioTuning = 0;
 static EWRAM_DATA bool8 sTrainerRedRadioDailyMusic = FALSE;
 
+// The selected Past Archive track is kept stable while walking between maps.
+// Changing the date invalidates the cache without using save variables.
+static EWRAM_DATA u32 sTrainerRedPastArchiveDay;
+static EWRAM_DATA u16 sTrainerRedPastArchiveSong;
+
+static const u16 sTrainerRedPastArchiveSongs[] =
+{
+    // Four Kanto/FRLG originals.
+    MUS_RG_ROUTE1,
+    MUS_RG_ROUTE3,
+    MUS_RG_ROUTE11,
+    MUS_RG_ROUTE24,
+    // Four Emerald originals, not among the seven tracks of Kanto Sound.
+    MUS_LITTLEROOT,
+    MUS_VERDANTURF,
+    MUS_FALLARBOR,
+    MUS_SLATEPORT,
+};
+
 static u32 GetPokemonMusicDay(void)
 {
     RtcCalcLocalTime();
     return (u16)gLocalTime.days;
 }
 
+static bool32 IsPokemonMarchDay(void)
+{
+    return (GetPokemonMusicDay() & 1) == 0;
+}
+
 static u16 GetDailyPokemonMusic(void)
 {
-    // Pokemon Music always plays March, including outside the radio UI.
-    return MUS_HG_RADIO_MARCH;
+    u32 day = GetPokemonMusicDay();
+
+    if ((day & 1) == 0)
+        return MUS_HG_RADIO_MARCH;
+
+    // Pick once on the first listen of a Past Archive day.
+    if (sTrainerRedPastArchiveDay != day || sTrainerRedPastArchiveSong == MUS_NONE)
+    {
+        sTrainerRedPastArchiveDay = day;
+        sTrainerRedPastArchiveSong = sTrainerRedPastArchiveSongs[Random() % ARRAY_COUNT(sTrainerRedPastArchiveSongs)];
+    }
+    return sTrainerRedPastArchiveSong;
+}
+
+// 0: standard rate, 1: half, 2: double.
+// Apply only to the selected radio station and on maps where radio is active.
+u8 GetPokenavRadioEncounterModifier(u8 mapType)
+{
+    if (sTrainerRedRadioMusic == MUS_NONE || !Overworld_MapTypeAllowsTeleportAndFly(mapType))
+        return 0;
+
+    if (sTrainerRedRadioDailyMusic && sTrainerRedRadioTuning == 22 && IsPokemonMarchDay())
+        return 2;
+    if (sTrainerRedRadioTuning == 57 && sTrainerRedRadioMusic == MUS_HG_RADIO_LULLABY)
+        return 1;
+
+    return 0; // Past Archive and all other radio stations leave encounters unchanged.
 }
 
 u16 GetPokenavRadioMusic(u8 mapType)
@@ -690,7 +739,7 @@ static u32 WrapDexTextIntoLines(struct Pokenav_Radio *radio, const u8 *text, u32
 static void GeneratePokemonMusicContent(struct Pokenav_Radio *radio, u32 *n, u32 *buf, bool32 isBen)
 {
     u32 dayOfWeek = GetDayOfWeek();
-    bool32 isEvenDay = isBen; // Ben: March. Fern: Lullaby. Fixed on every date.
+    bool32 isEvenDay = isBen && IsPokemonMarchDay(); // Ben: March/Past Archive; Fern: Lullaby.
     u8 *dst;
 
     if (isBen)
@@ -714,8 +763,16 @@ static void GeneratePokemonMusicContent(struct Pokenav_Radio *radio, u32 *n, u32
     }
     radio->lines[(*n)++] = radio->lineBuffers[(*buf)++];
 
-    radio->lines[(*n)++] = isEvenDay ? sRadioText_BenFern_JamTo : sRadioText_BenFern_ChillTo;
-    radio->lines[(*n)++] = isEvenDay ? sRadioText_BenFern_March : sRadioText_BenFern_Lullaby;
+    if (isBen && !isEvenDay)
+    {
+        radio->lines[(*n)++] = sRadioText_BenFern_ArchiveIntro;
+        radio->lines[(*n)++] = sRadioText_BenFern_PastArchive;
+    }
+    else
+    {
+        radio->lines[(*n)++] = isEvenDay ? sRadioText_BenFern_JamTo : sRadioText_BenFern_ChillTo;
+        radio->lines[(*n)++] = isEvenDay ? sRadioText_BenFern_March : sRadioText_BenFern_Lullaby;
+    }
 }
 
 static u32 GetRadioDailySeed(u32 day)
@@ -1119,7 +1176,24 @@ void FreeRadioSubstruct1(void)
 static bool8 IsStationAvailable(u8 station)
 {
     if (station == RADIO_STATION_UNOWN)
-        return gMapHeader.regionMapSectionId == MAPSEC_TANOBY_RUINS;
+    {
+        // Mysterious Transmission: only the seven Tanoby chambers.
+        // Each chamber may use its own map section or TANOBY_CHAMBERS.
+        switch (gMapHeader.regionMapSectionId)
+        {
+        case MAPSEC_TANOBY_CHAMBERS:
+        case MAPSEC_MONEAN_CHAMBER:
+        case MAPSEC_LIPTOO_CHAMBER:
+        case MAPSEC_WEEPTH_CHAMBER:
+        case MAPSEC_DILFORD_CHAMBER:
+        case MAPSEC_SCUFIB_CHAMBER:
+        case MAPSEC_RIXY_CHAMBER:
+        case MAPSEC_VIAPOIS_CHAMBER:
+            return TRUE;
+        default:
+            return FALSE;
+        }
+    }
     return station < NUM_RADIO_STATIONS;
 }
 

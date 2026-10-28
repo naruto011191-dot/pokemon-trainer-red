@@ -1,4 +1,8 @@
 #include "global.h"
+#if IS_FRLG
+// Implemented in src/pokenav_radio.c; the radio only exists in FRLG.
+extern u8 GetPokenavRadioEncounterModifier(u8 mapType);
+#endif
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -688,6 +692,19 @@ static bool8 WildEncounterCheck(u32 encounterRate, bool8 ignoreAbility)
         else if (ability == ABILITY_NO_GUARD)
             encounterRate *= 2;
     }
+    #if IS_FRLG
+    // Radio music affects only step-based wild encounters (land and surfing).
+    // Rock Smash uses ignoreAbility=TRUE and is deliberately excluded.
+    if (!ignoreAbility)
+    {
+        u8 radioMod = GetPokenavRadioEncounterModifier(gMapHeader.mapType);
+        if (radioMod == 2)
+            encounterRate *= 2;
+        else if (radioMod == 1)
+            encounterRate /= 2;
+    }
+    #endif
+
     if (encounterRate > MAX_ENCOUNTER_RATE)
         encounterRate = MAX_ENCOUNTER_RATE;
     return EncounterOddsCheck(encounterRate);

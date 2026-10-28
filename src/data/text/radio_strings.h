@@ -145,6 +145,8 @@ static const u8 sRadioText_BenFern_JamTo[] = _("so let us jam to");
 static const u8 sRadioText_BenFern_ChillTo[] = _("so chill out to");
 static const u8 sRadioText_BenFern_March[] = _("POKéMON March!");
 static const u8 sRadioText_BenFern_Lullaby[] = _("POKéMON Lullaby!");
+static const u8 sRadioText_BenFern_ArchiveIntro[] = _("and now, some classics from");
+static const u8 sRadioText_BenFern_PastArchive[] = _("the PAST ARCHIVE!");
 
 // ==========================================================
 // Lucky Channel
