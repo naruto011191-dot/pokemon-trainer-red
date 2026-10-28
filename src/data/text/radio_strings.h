@@ -216,11 +216,11 @@ static const u8 *const sRadioText_PnP_PeopleAdj[] =
 
 static const u8 sRadioStationName_Rocket[] = _("TEAM ROCKET");
 static const u8 sRadioText_Rocket1[]  = _("TEAM ROCKET...");
-static const u8 sRadioText_Rocket2[]  = _("Operation silph");
+static const u8 sRadioText_Rocket2[]  = _("Operation Silph");
 static const u8 sRadioText_Rocket3[]  = _("invaders...");
 static const u8 sRadioText_Rocket4[]  = _("TEAM ROCKET");
 static const u8 sRadioText_Rocket5[]  = _("hideout");
-static const u8 sRadioText_Rocket6[]  = _("celadon,");
+static const u8 sRadioText_Rocket6[]  = _("Celadon,");
 static const u8 sRadioText_Rocket7[]  = _("can you hear");
 static const u8 sRadioText_Rocket8[]  = _("me?");
 static const u8 sRadioText_Rocket9[]  = _("");
