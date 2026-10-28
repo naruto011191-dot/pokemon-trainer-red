@@ -34,6 +34,7 @@
 #include "constants/pokedex.h"
 #include "constants/songs.h"
 #include "constants/region_map_sections.h"
+#include "constants/maps.h"
 #include "regions.h"
 #include "constants/trainers.h"
 
@@ -140,6 +141,7 @@ static u32 LoopedTask_ExitRadio(s32 state);
 static u32 LoopedTask_ScrollRadio(s32 state);
 static bool32 GetCurrentRadioLoopedTaskActive(void);
 static u8 FindStation(s32 tuningPos);
+static bool8 IsTeamRocketBroadcastMap(void);
 static void PrintStationName(struct Pokenav_RadioGfx *gfx, u8 station);
 static void PrintRadioText(struct Pokenav_RadioGfx *gfx, const u8 *text);
 static void ClearRadioText(struct Pokenav_RadioGfx *gfx);
@@ -222,6 +224,9 @@ u8 GetPokenavRadioEncounterModifier(u8 mapType)
 
 u16 GetPokenavRadioMusic(u8 mapType)
 {
+    // Do not keep playing Rocket's broadcast after leaving an allowed map.
+    if (sTrainerRedRadioTuning == 63 && !IsTeamRocketBroadcastMap())
+        return MUS_NONE;
     if (sTrainerRedRadioMusic != 0 && Overworld_MapTypeAllowsTeleportAndFly(mapType))
         return sTrainerRedRadioDailyMusic ? GetDailyPokemonMusic() : sTrainerRedRadioMusic;
     return MUS_NONE;
@@ -238,6 +243,8 @@ static const struct RadioChannelEntry sRadioChannels[] =
     { .tuningPos = 57, .station = RADIO_STATION_LETS_ALL_SING,    .name = sRadioStationName_LetsAllSing },
     { .tuningPos = 61, .station = RADIO_STATION_POKE_FLUTE,       .name = sRadioStationName_PokeFlute },
     { .tuningPos = 25, .station = RADIO_STATION_HOENN_BROADCAST,  .name = sRadioStationName_HoennBroadcast },
+    // TRAINER_RED_ROCKET_CELADON_20261028: canale Rocket, disponibile solo nelle mappe autorizzate.
+    { .tuningPos = 63, .station = RADIO_STATION_EVOLUTION, .name = sRadioStationName_Rocket },
 
 };
 
@@ -1111,9 +1118,19 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         radio->lines[n++] = sRadioText_Hoenn4;
         break;
 
+    case RADIO_STATION_EVOLUTION:
+        radio->lines[n++] = sRadioText_Rocket1;
+        radio->lines[n++] = sRadioText_Rocket2;
+        radio->lines[n++] = sRadioText_Rocket3;
+        radio->lines[n++] = sRadioText_Rocket4;
+        radio->lines[n++] = sRadioText_Rocket5;
+        radio->lines[n++] = sRadioText_Rocket6;
+        radio->lines[n++] = sRadioText_Rocket7;
+        radio->lines[n++] = sRadioText_Rocket8;
+        break;
+
     case RADIO_STATION_UNOWN:
     case RADIO_STATION_POKE_FLUTE:
-    case RADIO_STATION_EVOLUTION:
         break;
 
     default:
@@ -1173,8 +1190,23 @@ void FreeRadioSubstruct1(void)
     }
 }
 
+// TRAINER_RED_ROCKET_CELADON_20261028: restrizione per mappa reale (non per regione).
+static bool8 IsTeamRocketBroadcastMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 number = gSaveBlock1Ptr->location.mapNum;
+    return (group == MAP_GROUP(MAP_CELADON_CITY_GAME_CORNER) && number == MAP_NUM(MAP_CELADON_CITY_GAME_CORNER))
+     || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_B1F))
+     || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_B2F) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_B2F))
+     || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_B3F) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_B3F))
+     || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_B4F) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_B4F))
+     || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_ELEVATOR) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_ELEVATOR));
+}
+
 static bool8 IsStationAvailable(u8 station)
 {
+    if (station == RADIO_STATION_EVOLUTION)
+        return IsTeamRocketBroadcastMap();
     if (station == RADIO_STATION_UNOWN)
     {
         // Mysterious Transmission: only the seven Tanoby chambers.
