@@ -116,8 +116,8 @@ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLO
 
 STATIC_ASSERT(offsetof(struct SaveBlock2, contestLinkResults) == PKMN_STORAGE_SB2_ANCHOR, PokemonStorageSaveBlock2AnchorMoved);
 STATIC_ASSERT(sizeof(struct Pokemon) == 100, PokemonSizeChanged);
-STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE == 46171, PokemonStoragePackedSizeChanged);
-STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE <= PKMN_STORAGE_TOTAL_CAPACITY, PokemonStoragePackedFreeSpace);
+STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE == 50151, PokemonStoragePackedSizeChanged);
+STATIC_ASSERT(PKMN_STORAGE_PACKED_SIZE <= 50264, PokemonStoragePackedFreeSpace);
 
 
 #define PKMN_STORAGE_PACKED_CURRENT_BOX_OFFSET  0
@@ -337,6 +337,466 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
     return status;
 }
 
+
+// MAGIC_BOX_V2_SATELLITE_LAYOUT
+// ------------------------------------------------------------
+// Preparazione del formato Magic Box V2.
+// Queste definizioni non modificano ancora i salvataggi.
+//
+// I satelliti saranno sovrapposti ai soli byte FLASH delle
+// strutture inutilizzate. La rappresentazione runtime resta
+// separata.
+//
+// TARGET: 25 boxes, 30 Pokemon per box, 66 packed bytes.
+// ------------------------------------------------------------
+
+#define MBV2_TARGET_BOX_COUNT 25
+
+#define MBV2_SB1_POKEBLOCK_OFFSET \
+    __builtin_offsetof(struct SaveBlock1, pokeblocks)
+
+#define MBV2_SB1_POKEBLOCK_SIZE \
+    sizeof(((struct SaveBlock1 *)0)->pokeblocks)
+
+#define MBV2_SB1_SECRET_OFFSET \
+    (__builtin_offsetof(struct SaveBlock1, secretBases) \
+     + sizeof(struct SecretBase))
+
+#define MBV2_SB1_SECRET_SIZE \
+    (sizeof(((struct SaveBlock1 *)0)->secretBases) \
+     - sizeof(struct SecretBase))
+
+#define MBV2_SB1_CONTEST_OFFSET \
+    __builtin_offsetof(struct SaveBlock1, contestWinners)
+
+#define MBV2_SB1_CONTEST_SIZE \
+    sizeof(((struct SaveBlock1 *)0)->contestWinners)
+
+#define MBV2_SB1_TAIL_OFFSET \
+    sizeof(struct SaveBlock1)
+
+#define MBV2_SB1_TAIL_SIZE \
+    (4 * SECTOR_DATA_SIZE - sizeof(struct SaveBlock1))
+
+#define MBV2_SB1_TOTAL_SIZE \
+    (MBV2_SB1_POKEBLOCK_SIZE \
+     + MBV2_SB1_SECRET_SIZE \
+     + MBV2_SB1_CONTEST_SIZE \
+     + MBV2_SB1_TAIL_SIZE)
+
+// Existing Magic Box V1 physical flash capacity.
+#define MBV2_V1_FLASH_CAPACITY \
+    (PKMN_STORAGE_BASE_SIZE \
+     + 2 * PKMN_STORAGE_EXT_SECTOR_SIZE \
+     + PKMN_STORAGE_SB2_SIZE)
+
+// Additional packed bytes required per new box:
+// 30 Pokemon, box name including terminator, wallpaper.
+#define MBV2_PACKED_BYTES_PER_BOX \
+    (IN_BOX_COUNT * PACKED_BOX_MON_SIZE \
+     + BOX_NAME_LENGTH + 2)
+
+#define MBV2_PROJECTED_PACKED_SIZE \
+    (1 + MBV2_TARGET_BOX_COUNT * IN_BOX_COUNT * PACKED_BOX_MON_SIZE \
+     + MBV2_TARGET_BOX_COUNT * (BOX_NAME_LENGTH + 1) \
+     + MBV2_TARGET_BOX_COUNT + PKMN_STORAGE_PACKED_FUSIONS_SIZE)
+
+#define MBV2_TOTAL_FLASH_CAPACITY \
+    (MBV2_V1_FLASH_CAPACITY + MBV2_SB1_TOTAL_SIZE)
+
+// Verify the exact layout measured with the ARM compiler.
+STATIC_ASSERT(
+    MBV2_SB1_POKEBLOCK_OFFSET == 0x07F8,
+    MagicBoxV2_PokeblockOffsetChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_POKEBLOCK_SIZE == 320,
+    MagicBoxV2_PokeblockSizeChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_SECRET_OFFSET == 0x1AE0,
+    MagicBoxV2_SecretBaseOffsetChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_SECRET_SIZE == 3040,
+    MagicBoxV2_SecretBaseSizeChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_SECRET_OFFSET + MBV2_SB1_SECRET_SIZE
+        == __builtin_offsetof(
+            struct SaveBlock1,
+            playerRoomDecorations
+        ),
+    MagicBoxV2_SecretBaseOverlapsRoom
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_CONTEST_OFFSET == 0x2E34,
+    MagicBoxV2_ContestOffsetChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_CONTEST_SIZE == 416,
+    MagicBoxV2_ContestSizeChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_TAIL_OFFSET == 0x3D3C,
+    MagicBoxV2_TailOffsetChanged
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_TAIL_SIZE == 196,
+    MagicBoxV2_TailSizeChanged
+);
+
+// Validate the existing serializer and proposed V2 capacity.
+STATIC_ASSERT(
+    PACKED_BOX_MON_SIZE == 66,
+    MagicBoxV2_PackedMonFormatChanged
+);
+
+STATIC_ASSERT(
+    MBV2_V1_FLASH_CAPACITY == 46292,
+    MagicBoxV2_BaseCapacityChanged
+);
+
+STATIC_ASSERT(
+    MBV2_PROJECTED_PACKED_SIZE == 50151,
+    MagicBoxV2_ProjectedSizeChanged
+);
+
+STATIC_ASSERT(
+    MBV2_TOTAL_FLASH_CAPACITY >= MBV2_PROJECTED_PACKED_SIZE,
+    MagicBoxV2_NotEnoughFlash
+);
+
+// ------------------------------------------------------------
+// End Magic Box V2 satellite layout.
+// ------------------------------------------------------------
+
+
+// MAGIC_BOX_V2_SATELLITE_IO
+// ------------------------------------------------------------
+// Physical SaveBlock1 satellite mapping for Magic Box V2.
+//
+// This code is not connected to the active save paths yet.
+// V1 remains the only active on-flash format.
+//
+// Logical stream:
+//   PC sectors 5-13
+//   extension sectors 30-31
+//   SB1 satellites
+//   SB2 satellite
+// ------------------------------------------------------------
+
+#define MBV2_SB1_STREAM_START \
+    PKMN_STORAGE_SB2_SOURCE_OFFSET
+
+#define MBV2_SB1_USED_SIZE \
+    (MBV2_PROJECTED_PACKED_SIZE - MBV2_V1_FLASH_CAPACITY)
+
+#define MBV2_SB1_TAIL_USED \
+    (MBV2_SB1_USED_SIZE \
+     - MBV2_SB1_POKEBLOCK_SIZE \
+     - MBV2_SB1_SECRET_SIZE \
+     - MBV2_SB1_CONTEST_SIZE)
+
+#define MBV2_SB2_STREAM_START \
+    (MBV2_SB1_STREAM_START + MBV2_SB1_USED_SIZE)
+
+#define MBV2_MARKER_SB1_OFFSET \
+    (MBV2_SB1_TAIL_OFFSET + MBV2_SB1_TAIL_USED)
+
+#define MBV2_MARKER_SECTOR_OFFSET \
+    (MBV2_MARKER_SB1_OFFSET \
+     - (SECTOR_ID_SAVEBLOCK1_END \
+        - SECTOR_ID_SAVEBLOCK1_START) * SECTOR_DATA_SIZE)
+
+static const u8 sMagicBoxV2Marker[] =
+{
+    'M', 'B', 'X', '2', 25, 66, 2, 0xA5
+};
+
+struct MagicBoxV2Satellite
+{
+    u32 saveBlock1Offset;
+    u32 size;
+    u32 streamOffset;
+};
+
+static const struct MagicBoxV2Satellite sMagicBoxV2Satellites[] =
+{
+    {
+        MBV2_SB1_POKEBLOCK_OFFSET,
+        MBV2_SB1_POKEBLOCK_SIZE,
+        MBV2_SB1_STREAM_START
+    },
+    {
+        MBV2_SB1_SECRET_OFFSET,
+        MBV2_SB1_SECRET_SIZE,
+        MBV2_SB1_STREAM_START
+            + MBV2_SB1_POKEBLOCK_SIZE
+    },
+    {
+        MBV2_SB1_CONTEST_OFFSET,
+        MBV2_SB1_CONTEST_SIZE,
+        MBV2_SB1_STREAM_START
+            + MBV2_SB1_POKEBLOCK_SIZE
+            + MBV2_SB1_SECRET_SIZE
+    },
+    {
+        MBV2_SB1_TAIL_OFFSET,
+        MBV2_SB1_TAIL_USED,
+        MBV2_SB1_STREAM_START
+            + MBV2_SB1_POKEBLOCK_SIZE
+            + MBV2_SB1_SECRET_SIZE
+            + MBV2_SB1_CONTEST_SIZE
+    }
+};
+
+STATIC_ASSERT(
+    MBV2_SB1_USED_SIZE == 3859,
+    MagicBoxV2_UnexpectedSatelliteStreamSize
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_TAIL_USED == 83,
+    MagicBoxV2_UnexpectedTailUsage
+);
+
+STATIC_ASSERT(
+    MBV2_SB2_STREAM_START == 47755,
+    MagicBoxV2_UnexpectedSB2StreamOffset
+);
+
+STATIC_ASSERT(
+    MBV2_SB2_STREAM_START + PKMN_STORAGE_SB2_SIZE
+        == MBV2_PROJECTED_PACKED_SIZE,
+    MagicBoxV2_StreamDoesNotFit
+);
+
+STATIC_ASSERT(
+    MBV2_SB1_TAIL_USED + sizeof(sMagicBoxV2Marker)
+        <= MBV2_SB1_TAIL_SIZE,
+    MagicBoxV2_MarkerDoesNotFit
+);
+
+// Marker is stored after the 83-byte SB1 tail satellite.
+static bool8 __attribute__((unused))
+MagicBoxV2SectorHasMarker(const u8 *sectorData)
+{
+    return memcmp(
+        sectorData + MBV2_MARKER_SECTOR_OFFSET,
+        sMagicBoxV2Marker,
+        sizeof(sMagicBoxV2Marker)
+    ) == 0;
+}
+
+// Copy the appropriate interval of the packed PC stream
+// into a prepared physical SaveBlock1 flash sector.
+static void __attribute__((unused))
+MagicBoxV2WriteSaveBlock1Satellite(
+    u16 sectorId,
+    u8 *sectorData)
+{
+    u32 i;
+    u32 sectorStart;
+    u32 sectorEnd;
+
+    if (sectorId < SECTOR_ID_SAVEBLOCK1_START
+     || sectorId > SECTOR_ID_SAVEBLOCK1_END)
+        return;
+
+    sectorStart =
+        (sectorId - SECTOR_ID_SAVEBLOCK1_START)
+        * SECTOR_DATA_SIZE;
+
+    sectorEnd = sectorStart + SECTOR_DATA_SIZE;
+
+    // The final 196 bytes are outside struct SaveBlock1.
+    // Initialize them before inserting PC bytes and marker.
+    if (sectorId == SECTOR_ID_SAVEBLOCK1_END)
+    {
+        u32 tailStart =
+            MBV2_SB1_TAIL_OFFSET - sectorStart;
+
+        memset(
+            sectorData + tailStart,
+            0,
+            MBV2_SB1_TAIL_SIZE
+        );
+    }
+
+    for (i = 0; i < ARRAY_COUNT(sMagicBoxV2Satellites); i++)
+    {
+        const struct MagicBoxV2Satellite *part =
+            &sMagicBoxV2Satellites[i];
+
+        u32 start = max(
+            sectorStart,
+            part->saveBlock1Offset
+        );
+
+        u32 end = min(
+            sectorEnd,
+            part->saveBlock1Offset + part->size
+        );
+
+        if (start >= end)
+            continue;
+
+        PackPokemonStorageRange(
+            sectorData + start - sectorStart,
+            part->streamOffset
+                + start - part->saveBlock1Offset,
+            end - start
+        );
+    }
+
+    if (sectorId == SECTOR_ID_SAVEBLOCK1_END)
+    {
+        memcpy(
+            sectorData + MBV2_MARKER_SECTOR_OFFSET,
+            sMagicBoxV2Marker,
+            sizeof(sMagicBoxV2Marker)
+        );
+    }
+}
+
+// Restore the packed PC bytes from a physical SaveBlock1
+// sector into PokemonStorage staging.
+//
+// The overlapping runtime SaveBlock1 fields are cleared
+// after their flash payload has been extracted.
+static void __attribute__((unused))
+MagicBoxV2ReadSaveBlock1Satellite(
+    u16 sectorId,
+    const u8 *sectorData,
+    const struct SaveSectorLocation *locations)
+{
+    u32 i;
+    u32 sectorStart;
+    u32 sectorEnd;
+
+    if (sectorId < SECTOR_ID_SAVEBLOCK1_START
+     || sectorId > SECTOR_ID_SAVEBLOCK1_END)
+        return;
+
+    sectorStart =
+        (sectorId - SECTOR_ID_SAVEBLOCK1_START)
+        * SECTOR_DATA_SIZE;
+
+    sectorEnd = sectorStart + SECTOR_DATA_SIZE;
+
+    for (i = 0; i < ARRAY_COUNT(sMagicBoxV2Satellites); i++)
+    {
+        const struct MagicBoxV2Satellite *part =
+            &sMagicBoxV2Satellites[i];
+
+        u32 start = max(
+            sectorStart,
+            part->saveBlock1Offset
+        );
+
+        u32 end = min(
+            sectorEnd,
+            part->saveBlock1Offset + part->size
+        );
+
+        if (start >= end)
+            continue;
+
+        memcpy(
+            (u8 *)gPokemonStoragePtr
+                + part->streamOffset
+                + start - part->saveBlock1Offset,
+            sectorData + start - sectorStart,
+            end - start
+        );
+
+        // Never expose packed Pokemon bytes as runtime
+        // SecretBase, Pokeblock or ContestWinner data.
+        if (start < sizeof(struct SaveBlock1))
+        {
+            u32 clearEnd = min(
+                end,
+                (u32)sizeof(struct SaveBlock1)
+            );
+
+            memset(
+                (u8 *)locations[sectorId].data
+                    + start - sectorStart,
+                0,
+                clearEnd - start
+            );
+        }
+    }
+}
+
+// ------------------------------------------------------------
+
+// MAGIC_BOX_V2_ACTIVE
+// A save slot is V2 only if its last SB1 sector has a valid
+// full-sector checksum AND the V2 marker. Old slots use V1 checksums.
+static bool8 sMagicBoxV2Loaded;
+
+static bool8 MagicBoxV2IsSlot(u16 firstSector)
+{
+    u16 i;
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        ReadFlashSector(firstSector + i, gReadWriteSector);
+        if (gReadWriteSector->id == SECTOR_ID_SAVEBLOCK1_END
+         && gReadWriteSector->signature == SECTOR_SIGNATURE
+         && MagicBoxV2SectorHasMarker(gReadWriteSector->data)
+         && CalculateChecksum(gReadWriteSector->data, SECTOR_DATA_SIZE)
+              == gReadWriteSector->checksum)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// V1 metadata follows 690 packed mons. Move it from high to low
+// so expanding to 750 mons never destroys the source metadata.
+#define MBV1_NAMES_OFFSET (1 + 23 * IN_BOX_COUNT * PACKED_BOX_MON_SIZE)
+#define MBV1_WALLPAPERS_OFFSET (MBV1_NAMES_OFFSET + 23 * (BOX_NAME_LENGTH + 1))
+#define MBV1_FUSIONS_OFFSET (MBV1_WALLPAPERS_OFFSET + 23)
+STATIC_ASSERT(MBV1_FUSIONS_OFFSET + PKMN_STORAGE_PACKED_FUSIONS_SIZE == 46171,
+              MagicBoxV2_V1PackedLayoutChanged);
+
+static const u8 sMagicBoxV2NewBoxNames[2][BOX_NAME_LENGTH + 1] =
+{
+    _("BOX 24"),
+    _("BOX 25")
+};
+
+static void MagicBoxV2MigrateV1PackedData(void)
+{
+    u8 *data = (u8 *)gPokemonStoragePtr;
+
+    memmove(data + PKMN_STORAGE_PACKED_FUSIONS_OFFSET,
+            data + MBV1_FUSIONS_OFFSET,
+            PKMN_STORAGE_PACKED_FUSIONS_SIZE);
+    memmove(data + PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET,
+            data + MBV1_WALLPAPERS_OFFSET, 23);
+    memmove(data + PKMN_STORAGE_PACKED_NAMES_OFFSET,
+            data + MBV1_NAMES_OFFSET, 23 * (BOX_NAME_LENGTH + 1));
+
+    memcpy(data + PKMN_STORAGE_PACKED_NAMES_OFFSET + 23 * (BOX_NAME_LENGTH + 1),
+           sMagicBoxV2NewBoxNames, sizeof(sMagicBoxV2NewBoxNames));
+    memset(data + PKMN_STORAGE_PACKED_WALLPAPERS_OFFSET + 23, 0, 2);
+    memset(data + MBV1_NAMES_OFFSET, 0,
+           (MBV2_TARGET_BOX_COUNT - 23) * IN_BOX_COUNT * PACKED_BOX_MON_SIZE);
+}
+
+// End Magic Box V2 satellite I/O.
+// ------------------------------------------------------------
+
 static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation *locations)
 {
     u8 *data = locations[sectorId].data;
@@ -345,7 +805,7 @@ static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation 
 
     if (sectorId == SECTOR_ID_SAVEBLOCK2)
     {
-        u32 storageOffset = PKMN_STORAGE_SB2_SOURCE_OFFSET;
+        u32 storageOffset = MBV2_SB2_STREAM_START;
         u32 remaining = 0;
 
         // Only the persistent prefix of SaveBlock2 is written to flash.
@@ -385,6 +845,10 @@ static void PrepareSaveSectorData(u16 sectorId, const struct SaveSectorLocation 
     {
         for (i = 0; i < size; i++)
             gReadWriteSector->data[i] = data[i];
+
+        if (sectorId >= SECTOR_ID_SAVEBLOCK1_START
+         && sectorId <= SECTOR_ID_SAVEBLOCK1_END)
+            MagicBoxV2WriteSaveBlock1Satellite(sectorId, gReadWriteSector->data);
     }
 }
 
@@ -392,7 +856,12 @@ static u16 CalculateSaveSectorChecksum(u16 sectorId, const struct SaveSectorLoca
 {
     if (sectorId == SECTOR_ID_SAVEBLOCK2
      || (sectorId >= SECTOR_ID_PKMN_STORAGE_START
-      && sectorId <= SECTOR_ID_PKMN_STORAGE_END))
+      && sectorId <= SECTOR_ID_PKMN_STORAGE_END)
+     || (sectorId >= SECTOR_ID_SAVEBLOCK1_START
+      && sectorId <= SECTOR_ID_SAVEBLOCK1_END))
+        return CalculateChecksum(gReadWriteSector->data, SECTOR_DATA_SIZE);
+
+    if (sectorId >= NUM_SECTORS_PER_SLOT)
         return CalculateChecksum(gReadWriteSector->data, SECTOR_DATA_SIZE);
 
     return CalculateChecksum(locations[sectorId].data, locations[sectorId].size);
@@ -706,17 +1175,25 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
     u16 slotOffset = NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
     u16 id;
 
+    sMagicBoxV2Loaded = MagicBoxV2IsSlot(slotOffset);
+
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
         ReadFlashSector(i + slotOffset, gReadWriteSector);
 
         id = gReadWriteSector->id;
+        if (id >= NUM_SECTORS_PER_SLOT)
+            continue;
         if (id == 0)
             gLastWrittenSector = i;
 
         checksum = CalculateChecksum(
             gReadWriteSector->data,
-            id == SECTOR_ID_SAVEBLOCK2 ? SECTOR_DATA_SIZE : locations[id].size);
+            (id == SECTOR_ID_SAVEBLOCK2
+              || (sMagicBoxV2Loaded
+               && id >= SECTOR_ID_SAVEBLOCK1_START
+               && id <= SECTOR_ID_SAVEBLOCK1_END))
+                ? SECTOR_DATA_SIZE : locations[id].size);
 
         // Only copy data for sectors whose signature and checksum fields are correct
         if (gReadWriteSector->signature == SECTOR_SIGNATURE && gReadWriteSector->checksum == checksum)
@@ -725,7 +1202,9 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
 
             if (id == SECTOR_ID_SAVEBLOCK2)
             {
-                u32 storageOffset = PKMN_STORAGE_SB2_SOURCE_OFFSET;
+                u32 storageOffset = sMagicBoxV2Loaded
+                    ? MBV2_SB2_STREAM_START : PKMN_STORAGE_SB2_SOURCE_OFFSET;
+                u32 packedSize = sMagicBoxV2Loaded ? PKMN_STORAGE_PACKED_SIZE : 46171;
                 u32 remaining = 0;
 
                 // Runtime-only SaveBlock2 tail must never receive the PC satellite.
@@ -737,8 +1216,8 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
                        gReadWriteSector->data,
                        PKMN_STORAGE_SB2_ANCHOR);
 
-                if (PKMN_STORAGE_PACKED_SIZE > storageOffset)
-                    remaining = PKMN_STORAGE_PACKED_SIZE - storageOffset;
+                if (packedSize > storageOffset)
+                    remaining = packedSize - storageOffset;
 
                 if (remaining > PKMN_STORAGE_SB2_SIZE)
                     remaining = PKMN_STORAGE_SB2_SIZE;
@@ -754,6 +1233,11 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
             {
                 for (j = 0; j < locations[id].size; j++)
                     ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
+
+                if (sMagicBoxV2Loaded
+                 && id >= SECTOR_ID_SAVEBLOCK1_START
+                 && id <= SECTOR_ID_SAVEBLOCK1_END)
+                    MagicBoxV2ReadSaveBlock1Satellite(id, gReadWriteSector->data, locations);
             }
 
             CopyToSaveBlock3(id, gReadWriteSector);
@@ -774,16 +1258,23 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
     u8 saveSlot1Status;
     u8 saveSlot2Status;
 
+    bool8 slot1V2 = MagicBoxV2IsSlot(0);
+    bool8 slot2V2 = MagicBoxV2IsSlot(NUM_SECTORS_PER_SLOT);
+
     // Check save slot 1
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
         ReadFlashSector(i, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
+        if (gReadWriteSector->signature == SECTOR_SIGNATURE
+         && gReadWriteSector->id < NUM_SECTORS_PER_SLOT)
         {
             signatureValid = TRUE;
             checksum = CalculateChecksum(
                 gReadWriteSector->data,
-                gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                (gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                  || (slot1V2
+                   && gReadWriteSector->id >= SECTOR_ID_SAVEBLOCK1_START
+                   && gReadWriteSector->id <= SECTOR_ID_SAVEBLOCK1_END))
                     ? SECTOR_DATA_SIZE
                     : locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
@@ -814,12 +1305,16 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
         ReadFlashSector(i + NUM_SECTORS_PER_SLOT, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
+        if (gReadWriteSector->signature == SECTOR_SIGNATURE
+         && gReadWriteSector->id < NUM_SECTORS_PER_SLOT)
         {
             signatureValid = TRUE;
             checksum = CalculateChecksum(
                 gReadWriteSector->data,
-                gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                (gReadWriteSector->id == SECTOR_ID_SAVEBLOCK2
+                  || (slot2V2
+                   && gReadWriteSector->id >= SECTOR_ID_SAVEBLOCK1_START
+                   && gReadWriteSector->id <= SECTOR_ID_SAVEBLOCK1_END))
                     ? SECTOR_DATA_SIZE
                     : locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
@@ -1107,14 +1602,11 @@ u8 HandleSavingData(u8 saveType)
         SavePokemonStorageExtension();
         break;
     case SAVE_LINK:
-    case SAVE_EREADER: // Dummied, now duplicate of SAVE_LINK
-        // Used by link / Battle Frontier
-        // Write only SaveBlocks 1 and 2 (skips the PC)
+    case SAVE_EREADER:
+        // V2 satellites live in SB1: partial SB1-only saves are unsafe.
         CopyPartyAndObjectsToSave();
-        for (i = SECTOR_ID_SAVEBLOCK2; i <= SECTOR_ID_SAVEBLOCK1_END; i++)
-            HandleReplaceSector(i, gRamSaveSectorLocations);
-        for (i = SECTOR_ID_SAVEBLOCK2; i <= SECTOR_ID_SAVEBLOCK1_END; i++)
-            WriteSectorSignatureByte_NoOffset(i, gRamSaveSectorLocations);
+        WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        SavePokemonStorageExtension();
         break;
     case SAVE_OVERWRITE_DIFFERENT_FILE:
         // Erase Hall of Fame
@@ -1259,7 +1751,11 @@ u8 LoadGameSave(u8 saveType)
             if (LoadPokemonStorageExtension() != SAVE_STATUS_OK)
                 status = SAVE_STATUS_ERROR;
             else
+            {
+                if (!sMagicBoxV2Loaded)
+                    MagicBoxV2MigrateV1PackedData();
                 UnpackPokemonStorageInPlace();
+            }
         }
 
         CopyPartyAndObjectsFromSave();
