@@ -37,6 +37,7 @@ PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	call EventScript_SetDefeatedEliteFourFlagsVars
 	setrespawn HEAL_LOCATION_PALLET_TOWN
 	fadescreenspeed FADE_TO_BLACK, 24
+	setflag FLAG_KANTO_CHAMPION_NEWS_PENDING
 	special EnterHallOfFame
 	waitstate
 	releaseall

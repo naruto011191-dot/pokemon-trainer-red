@@ -824,6 +824,15 @@ u8 FindAnyTVShowOnTheAir(void)
 
 void UpdateTVScreensOnMap(int width, int height)
 {
+#if IS_FRLG
+    SetTVMetatilesOnMap(
+        width,
+        height,
+        FlagGet(FLAG_KANTO_CHAMPION_NEWS_PENDING)
+            ? 0x061 : 0x035
+    );
+    return;
+#endif
     FlagSet(FLAG_SYS_TV_WATCH);
     switch (CheckForPlayersHouseNews())
     {
@@ -860,20 +869,46 @@ static void SetTVMetatilesOnMap(int width, int height, u16 metatileId)
         for (x = 0; x < width; x++)
         {
             if (MapGridGetMetatileBehaviorAt(x, y) == MB_TELEVISION)
-                MapGridSetMetatileIdAt(x, y, metatileId | MAPGRID_COLLISION_MASK);
+            {
+#if IS_FRLG
+                u16 currentTile = MapGridGetMetatileIdAt(x, y);
+
+                if (currentTile != 0x035 && currentTile != 0x061)
+                    continue;
+#endif
+                MapGridSetMetatileIdAt(
+                    x, y, metatileId | MAPGRID_COLLISION_MASK
+                );
+            }
         }
     }
 }
 
 void TurnOffTVScreen(void)
 {
+#if IS_FRLG
+    SetTVMetatilesOnMap(
+        gBackupMapLayout.width,
+        gBackupMapLayout.height,
+        0x035
+    );
+#else
     SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_Building_TV_Off);
+#endif
     DrawWholeMapView();
 }
 
 void TurnOnTVScreen(void)
 {
+#if IS_FRLG
+    SetTVMetatilesOnMap(
+        gBackupMapLayout.width,
+        gBackupMapLayout.height,
+        0x061
+    );
+#else
     SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_Building_TV_On);
+#endif
     DrawWholeMapView();
 }
 

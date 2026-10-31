@@ -33,8 +33,21 @@ EventScript_Burglary::
 	end
 
 EventScript_PlayerFacingTVScreen::
-	msgbox Text_PlayerFacingTVScreen, MSGBOX_SIGN
-	end
+#if IS_FRLG
+    goto_if_set FLAG_KANTO_CHAMPION_NEWS_PENDING, EventScript_KantoChampionNews
+#endif
+    msgbox Text_PlayerFacingTVScreen, MSGBOX_SIGN
+    end
+
+#if IS_FRLG
+EventScript_KantoChampionNews::
+    lockall
+    msgbox Text_KantoChampionTVNews, MSGBOX_DEFAULT
+    clearflag FLAG_KANTO_CHAMPION_NEWS_PENDING
+    special TurnOffTVScreen
+    releaseall
+    end
+#endif
 
 EventScript_Cabinet::
 	msgbox Text_DishesPlatesNeatlyLinedUp, MSGBOX_SIGN
@@ -234,3 +247,14 @@ Text_Burglary::
 Text_PlayerFacingTVScreen::
 	.string "There's a POKéMON on TV!\n"
 	.string "It looks like it's having fun.$"
+
+
+#if IS_FRLG
+Text_KantoChampionTVNews::
+    .string "KANTO NEWS!\p"
+    .string "SPECIAL REPORT!\p"
+    .string "{PLAYER} has defeated the\n"
+    .string "POKéMON LEAGUE and become\n"
+    .string "KANTO's CHAMPION!\p"
+    .string "Congratulations, {PLAYER}!$"
+#endif
