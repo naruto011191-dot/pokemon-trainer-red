@@ -251,10 +251,10 @@ Text_PlayerFacingTVScreen::
 
 #if IS_FRLG
 Text_KantoChampionTVNews::
-    .string "KANTO NEWS!\p"
+    .string "KANTO NEWS!\n"
     .string "SPECIAL REPORT!\p"
     .string "{PLAYER} has defeated the\n"
     .string "POKéMON LEAGUE and become\p"
-    .string "KANTO's CHAMPION!\p"
+    .string "KANTO's CHAMPION!\n"
     .string "Congratulations, {PLAYER}!$"
 #endif
