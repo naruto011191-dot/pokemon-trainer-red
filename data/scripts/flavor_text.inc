@@ -254,7 +254,7 @@ Text_KantoChampionTVNews::
     .string "KANTO NEWS!\p"
     .string "SPECIAL REPORT!\p"
     .string "{PLAYER} has defeated the\n"
-    .string "POKéMON LEAGUE and become\n"
+    .string "POKéMON LEAGUE and become\p"
     .string "KANTO's CHAMPION!\p"
     .string "Congratulations, {PLAYER}!$"
 #endif

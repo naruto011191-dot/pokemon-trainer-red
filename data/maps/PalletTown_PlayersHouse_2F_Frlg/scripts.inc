@@ -62,8 +62,13 @@ PalletTown_PlayersHouse_2F_EventScript_MeltanEnd::
         end
 
 PalletTown_PlayersHouse_2F_EventScript_NES::
-	msgbox PalletTown_PlayersHouse_2F_Text_PlayedWithNES, MSGBOX_SIGN
-	end
+    goto_if_eq VAR_FACING, DIR_SOUTH, PalletTown_PlayersHouse_2F_EventScript_NESWrongSide
+    msgbox PalletTown_PlayersHouse_2F_Text_PlayedWithNES, MSGBOX_SIGN
+    end
+
+PalletTown_PlayersHouse_2F_EventScript_NESWrongSide::
+    msgbox PalletTown_PlayersHouse_2F_Text_NESWrongSide, MSGBOX_SIGN
+    end
 
 PalletTown_PlayersHouse_2F_EventScript_Sign::
 	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
@@ -363,3 +368,7 @@ PalletTown_PlayersHouse_2F_UnlockDecorations_Next_119::
     adddecoration DECOR_REGISTEEL_DOLL
 PalletTown_PlayersHouse_2F_UnlockDecorations_Next_120::
     return
+
+
+PalletTown_PlayersHouse_2F_Text_NESWrongSide::
+    .string "Oops, wrong side...$"
