@@ -870,7 +870,7 @@
 #define FLAG_0x370               0x370
 #define FLAG_0x371               0x371
 #define FLAG_0x372               0x372
-#define FLAG_0x373               0x373
+#define FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED 0x373
 #define FLAG_0x374               0x374
 #define FLAG_0x375               0x375
 #define FLAG_0x376               0x376

@@ -2719,12 +2719,12 @@ static void BadgeChamp_HealParty(u8 taskId)
 static void BadgeChamp_RechargeVsSeeker(u8 taskId)
 {
 #ifdef FIRERED
-    if (FlagGet(FLAG_BADGE_CHAMP_DISCHARGED))
+    if (FlagGet(FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED))
     {
         Debug_DestroyMenu_Full_Script(taskId, BadgeChamp_EventScript_Discharged);
         return;
     }
-    FlagSet(FLAG_BADGE_CHAMP_DISCHARGED);
+    FlagSet(FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED);
 #endif
     DebugAction_Trainers_RechargeVsSeeker(taskId);
 }
