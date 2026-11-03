@@ -14107,7 +14107,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_FAME_CHECKER] =
     {
-        .name = ITEM_NAME("Fame Checker"),
+        .name = ITEM_NAME("Badge Champion"),
         .price = 0,
         .description = COMPOUND_STRING(
             "Stores information\n"

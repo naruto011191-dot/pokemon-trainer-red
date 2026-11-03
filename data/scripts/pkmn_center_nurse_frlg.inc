@@ -38,6 +38,7 @@ EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg::
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	special HealPlayerParty
+	clearflag FLAG_BADGE_CHAMP_DISCHARGED
 	callnative UpdateFollowingPokemon
 	return
 
@@ -94,3 +95,12 @@ Text_RestoredPkmnToFullHealth_Frlg::
 	.string "Thank you for waiting.\n"
 	.string "We've restored your POKéMON to\l"
 	.string "full health.$"
+
+BadgeChamp_EventScript_Discharged::
+    msgbox BadgeChamp_Text_Discharged, MSGBOX_DEFAULT
+    releaseall
+    end
+
+BadgeChamp_Text_Discharged:
+    .string "The Badge Champ is out of power.\n"
+    .string "Recharge it at a POKéMON CENTER.$"

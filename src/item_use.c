@@ -761,6 +761,20 @@ static void Task_OpenRegisteredPokeblockCase(u8 taskId)
 
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)
 {
+    // BEGIN TRAINER_RED_BOX_LINK_SUPER4
+#if IS_FRLG
+    switch ((u8)gSaveBlock1Ptr->location.mapNum
+          | ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8))
+    {
+    case MAP_POKEMON_LEAGUE_LORELEIS_ROOM:
+    case MAP_POKEMON_LEAGUE_BRUNOS_ROOM:
+    case MAP_POKEMON_LEAGUE_AGATHAS_ROOM:
+    case MAP_POKEMON_LEAGUE_LANCES_ROOM:
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+        return;
+    }
+#endif
+    // END TRAINER_RED_BOX_LINK_SUPER4
     sItemUseOnFieldCB = Task_AccessPokemonBoxLink;
     SetUpItemUseOnFieldCallback(taskId);
 }
