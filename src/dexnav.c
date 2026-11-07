@@ -1690,6 +1690,62 @@ static void CreateNoDataIcon(s16 x, s16 y)
     CreateSprite(&sNoDataIconTemplate, x, y, 0);
 }
 
+// TRAINER_RED_HIDDEN_COMPLETAMENTO_V1
+// Hidden unlocked only after every ordinary LAND/WATER species has been seen.
+// Use the ROM version's four time tables. Empty times fall back to a populated
+// time in the encounter engine, so counting actual populated tables includes it.
+// No save flags/VARs are needed: the Pokédex seen flags are already persisted.
+static bool8 DexNavAllNormalMonsSeen(u32 headerId)
+{
+    static const enum TimeOfDay sTimes[] =
+    {
+        TIME_MORNING,
+        TIME_DAY,
+        TIME_EVENING,
+        TIME_NIGHT,
+    };
+    const struct WildPokemonInfo *info;
+    enum Species species;
+    u32 time, i;
+    bool8 hasNormalMons = FALSE;
+
+    if (headerId == HEADER_NONE)
+        return FALSE;
+
+    for (time = 0; time < ARRAY_COUNT(sTimes); time++)
+    {
+        info = gWildMonHeaders[headerId].encounterTypes[sTimes[time]].landMonsInfo;
+        if (info != NULL && info->encounterRate != 0)
+        {
+            for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+            {
+                species = info->wildPokemon[i].species;
+                if (species == SPECIES_NONE || species > NUM_SPECIES)
+                    continue;
+                hasNormalMons = TRUE;
+                if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+                    return FALSE;
+            }
+        }
+
+        info = gWildMonHeaders[headerId].encounterTypes[sTimes[time]].waterMonsInfo;
+        if (info != NULL && info->encounterRate != 0)
+        {
+            for (i = 0; i < NUM_WATER_MONS_ENCOUNTER_SLOTS; i++)
+            {
+                species = info->wildPokemon[i].species;
+                if (species == SPECIES_NONE || species > NUM_SPECIES)
+                    continue;
+                hasNormalMons = TRUE;
+                if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+                    return FALSE;
+            }
+        }
+    }
+
+    return hasNormalMons;
+}
+
 static bool8 CapturedAllLandMons(u32 headerId)
 {
     u16 i, species;
@@ -1948,7 +2004,7 @@ static void DexNavLoadEncounterData(void)
     }
 
     // hidden mons
-    if (hiddenMonsInfo != NULL) // no encounter rate check since 0 means land, 1 means water encounters
+    if (hiddenMonsInfo != NULL && DexNavAllNormalMonsSeen(headerId)) // no encounter rate check since 0 means land, 1 means water encounters
     {
         for (i = 0; i < NUM_HIDDEN_MONS_ENCOUNTER_SLOTS; i++)
         {
@@ -2498,7 +2554,7 @@ bool32 TryFindHiddenPokemon(void)
         enum Species species;
         enum EncounterType environment;
 
-        if (headerId == HEADER_NONE)
+        if (headerId == HEADER_NONE || !DexNavAllNormalMonsSeen(headerId))
             return FALSE;
 
         enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
