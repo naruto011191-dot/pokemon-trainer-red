@@ -22,6 +22,7 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText);
 // mail_data.h
 void ClearAllMail(void);
 void ClearMail(struct Mail *mail);
+void FormatMailSenderName(u8 *dest, const struct Mail *mail, bool32 stripSpaces);
 bool8 MonHasMail(struct Pokemon *mon);
 u8 GiveMailToMonByItemId(struct Pokemon *mon, enum Item itemId);
 u16 SpeciesToMailSpecies(enum Species species, u32 personality);

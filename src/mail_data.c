@@ -5,6 +5,8 @@
 #include "pokemon_icon.h"
 #include "text.h"
 #include "international_string_util.h"
+#include "string_util.h"
+#include "strings.h"
 
 #define UNOWN_OFFSET 30000
 
@@ -31,6 +33,20 @@ void ClearMail(struct Mail *mail)
 
     mail->species = SPECIES_BULBASAUR;
     mail->itemId = ITEM_NONE;
+}
+
+void FormatMailSenderName(u8 *dest, const struct Mail *mail, bool32 stripSpaces)
+{
+    StringCopy(dest, mail->playerName);
+
+    // Mom's unpadded Latin name would otherwise be interpreted as Japanese.
+    if (IS_FRLG && mail->itemId == ITEM_ORANGE_MAIL && StringCompare(dest, gText_Mom) == 0)
+        return;
+
+    if (stripSpaces)
+        ConvertInternationalPlayerNameStripChar(dest, CHAR_SPACE);
+    else
+        ConvertInternationalPlayerName(dest);
 }
 
 bool8 MonHasMail(struct Pokemon *mon)

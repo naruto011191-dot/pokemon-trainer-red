@@ -8,6 +8,7 @@
 #include "event_data.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "mail.h"
 #include "menu.h"
 #include "international_string_util.h"
 #include "menu.h"
@@ -248,16 +249,11 @@ static u8 UNUSED MailboxMenu_GetWindowId(u8 windowIdx)
 static void MailboxMenu_ItemPrintFunc(u8 windowId, u32 itemId, u8 y)
 {
     u8 buffer[30];
-    u16 length;
 
     if (itemId == LIST_CANCEL)
         return;
 
-    StringCopy(buffer, gSaveBlock1Ptr->mail[PARTY_SIZE + itemId].playerName);
-    ConvertInternationalPlayerName(buffer);
-    length = StringLength(buffer);
-    if (length < PLAYER_NAME_LENGTH - 1)
-        ConvertInternationalString(buffer, LANGUAGE_JAPANESE);
+    FormatMailSenderName(buffer, &gSaveBlock1Ptr->mail[PARTY_SIZE + itemId], FALSE);
     AddTextPrinterParameterized4(windowId, FONT_NORMAL, 8, y, 0, 0, sPlayerNameTextColors, TEXT_SKIP_DRAW, buffer);
 }
 

@@ -653,16 +653,16 @@ static void BufferMailText(void)
     }
 
     // Buffer the signature
-    ptr = StringCopy(sMailRead->playerName, sMailRead->mail->playerName);
     if (!sMailRead->international)
     {
+        ptr = StringCopy(sMailRead->playerName, sMailRead->mail->playerName);
         // Never reached
         StringCopy(ptr, sText_FromSpace); // Odd, "From" text is already printed in PrintMailText
         sMailRead->signatureWidth = sMailRead->layout->signatureWidth - (StringLength(sMailRead->playerName) * 8 - 96);
     }
     else
     {
-        ConvertInternationalPlayerName(sMailRead->playerName);
+        FormatMailSenderName(sMailRead->playerName, sMailRead->mail, FALSE);
         sMailRead->signatureWidth = sMailRead->layout->signatureWidth;
     }
 }
