@@ -1205,6 +1205,12 @@ static bool8 IsTeamRocketBroadcastMap(void)
 
 static bool8 IsStationAvailable(u8 station)
 {
+    // TRAINER_RED_UNOWN_TANOBY_OUTSIDE_V1: abilita ???? ANCHE nella mappa esterna, conserva le camere.
+    if (station == RADIO_STATION_UNOWN
+        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEVEN_ISLAND_TANOBY_RUINS)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS))
+        return TRUE;
+
     if (station == RADIO_STATION_EVOLUTION)
         return IsTeamRocketBroadcastMap();
     if (station == RADIO_STATION_UNOWN)
