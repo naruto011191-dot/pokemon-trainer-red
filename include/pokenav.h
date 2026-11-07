@@ -530,4 +530,6 @@ u16 BuenaPassword_PrepareQuiz(void);
 u16 BuenaPassword_CheckAnswer(void);
 u16 BuenaPassword_GivePrize(void);
 
+bool8 IsPokenavUnownRadioActive(void);
+
 #endif // GUARD_POKENAV_H

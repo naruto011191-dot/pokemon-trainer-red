@@ -209,6 +209,11 @@ static u16 GetDailyPokemonMusic(void)
 
 // 0: standard rate, 1: half, 2: double.
 // Apply only to the selected radio station and on maps where radio is active.
+bool8 IsPokenavUnownRadioActive(void)
+{
+    return sTrainerRedRadioTuning == 41 && sTrainerRedRadioMusic == MUS_HG_RADIO_UNOWN;
+}
+
 u8 GetPokenavRadioEncounterModifier(u8 mapType)
 {
     if (sTrainerRedRadioMusic == MUS_NONE || !Overworld_MapTypeAllowsTeleportAndFly(mapType))

@@ -1,4 +1,7 @@
 #include "global.h"
+#include "constants/maps.h"
+#include "pokemon_storage_system.h"
+#include "pokenav.h"
 #if IS_FRLG
 // Implemented in src/pokenav_radio.c; the radio only exists in FRLG.
 extern u8 GetPokenavRadioEncounterModifier(u8 mapType);
@@ -519,10 +522,84 @@ static u8 PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
+static bool8 IsInTanobyUnownChamber(void)
+{
+    u16 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8)
+            | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    switch (map)
+    {
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static u32 GetOwnedUnownFormBit(enum Species species, u32 personality)
+{
+    if (species == SPECIES_UNOWN)
+        return 1u << GET_UNOWN_LETTER(personality);
+    if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QUESTION)
+        return 1u << (species - SPECIES_UNOWN_B + 1);
+    return 0;
+}
+
+static u8 PickTanobyUnownLetter(void)
+{
+    u32 owned = 0;
+    u8 missing[NUM_UNOWN_FORMS];
+    u8 count = 0;
+
+    if (!IsInTanobyUnownChamber() || !IsPokenavUnownRadioActive() || (Random() & 1))
+        return RANDOM_UNOWN_LETTER;
+
+    for (u8 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (!GetMonData(mon, MON_DATA_IS_EGG))
+            owned |= GetOwnedUnownFormBit(GetMonData(mon, MON_DATA_SPECIES),
+                                         GetMonData(mon, MON_DATA_PERSONALITY));
+    }
+
+    for (u8 box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (u8 slot = 0; slot < IN_BOX_COUNT; slot++)
+        {
+            enum Species species = GetBoxMonDataAt(box, slot, MON_DATA_SPECIES);
+            if ((species == SPECIES_UNOWN
+                 || (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QUESTION))
+                && !GetBoxMonDataAt(box, slot, MON_DATA_IS_EGG))
+            {
+                owned |= GetOwnedUnownFormBit(species,
+                                             GetBoxMonDataAt(box, slot, MON_DATA_PERSONALITY));
+            }
+        }
+    }
+
+    for (u8 form = 0; form < NUM_UNOWN_FORMS; form++)
+        if (!(owned & (1u << form)))
+            missing[count++] = form + 1;
+
+    if (count == 0)
+        return RANDOM_UNOWN_LETTER;
+    return missing[Random() % count];
+}
+
 void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
-    u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
+    u8 unownLetter = RANDOM_UNOWN_LETTER;
+    if (species == SPECIES_UNOWN)
+        unownLetter = PickTanobyUnownLetter();
+
+    u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), unownLetter);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
 }
