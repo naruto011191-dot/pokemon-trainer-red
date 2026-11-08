@@ -804,7 +804,7 @@ static void GeneratePokemonMusicContent(struct Pokenav_Radio *radio, u32 *n, u32
 
     dst = radio->lineBuffers[*buf];
     StringCopy(dst, sRadioText_BenFern_TodayIs);
-    StringAppend(dst, sDayOfWeekNames[dayOfWeek]);
+    StringAppend(dst, sDayOfWeekNames[(dayOfWeek + ARRAY_COUNT(sDayOfWeekNames) - 1) % ARRAY_COUNT(sDayOfWeekNames)]);
     {
         u8 *end = dst + StringLength(dst);
         *end++ = CHAR_COMMA;
