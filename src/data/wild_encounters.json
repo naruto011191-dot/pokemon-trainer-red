@@ -13586,17 +13586,17 @@
               {
                 "min_level": 55,
                 "max_level": 58,
-                "species": "SPECIES_TYRANITAR"
+                "species": "SPECIES_PUPITAR"
               },
               {
                 "min_level": 53,
                 "max_level": 56,
-                "species": "SPECIES_TINKATON"
+                "species": "SPECIES_KIRLIA"
               },
               {
                 "min_level": 54,
                 "max_level": 57,
-                "species": "SPECIES_ALAKAZAM"
+                "species": "SPECIES_TINKATON"
               }
             ]
           }
@@ -13764,17 +13764,17 @@
               {
                 "min_level": 56,
                 "max_level": 59,
-                "species": "SPECIES_GIGALITH"
+                "species": "SPECIES_HAKAMO_O"
               },
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_HAXORUS"
+                "species": "SPECIES_FRAXURE"
               },
               {
                 "min_level": 60,
                 "max_level": 63,
-                "species": "SPECIES_KOMMO_O"
+                "species": "SPECIES_GIGALITH"
               }
             ]
           }
@@ -13942,17 +13942,17 @@
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_LAIRON"
               },
               {
                 "min_level": 54,
                 "max_level": 57,
-                "species": "SPECIES_FLYGON"
+                "species": "SPECIES_VIBRAVA"
               },
               {
                 "min_level": 54,
                 "max_level": 57,
-                "species": "SPECIES_FLYGON"
+                "species": "SPECIES_VIBRAVA"
               }
             ]
           }
@@ -16585,12 +16585,12 @@
               {
                 "min_level": 65,
                 "max_level": 69,
-                "species": "SPECIES_METAGROSS"
+                "species": "SPECIES_METANG"
               },
               {
                 "min_level": 63,
                 "max_level": 67,
-                "species": "SPECIES_HATTERENE"
+                "species": "SPECIES_HATTREM"
               },
               {
                 "min_level": 64,
@@ -18279,7 +18279,7 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_YAMASK"
               },
               {
                 "min_level": 18,
@@ -18289,7 +18289,7 @@
               {
                 "min_level": 19,
                 "max_level": 19,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_GOLETT"
               },
               {
                 "min_level": 15,
@@ -18329,12 +18329,12 @@
               {
                 "min_level": 43,
                 "max_level": 46,
-                "species": "SPECIES_MISMAGIUS"
+                "species": "SPECIES_DRIFBLIM"
               },
               {
                 "min_level": 40,
                 "max_level": 44,
-                "species": "SPECIES_DRIFBLIM"
+                "species": "SPECIES_SHIFTRY"
               }
             ]
           }
@@ -18457,7 +18457,7 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_LITWICK"
               },
               {
                 "min_level": 18,
@@ -18635,12 +18635,12 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_PUMPKABOO"
               },
               {
                 "min_level": 18,
                 "max_level": 18,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_PHANTUMP"
               },
               {
                 "min_level": 20,
@@ -18680,17 +18680,17 @@
               {
                 "min_level": 54,
                 "max_level": 57,
-                "species": "SPECIES_AEGISLASH"
+                "species": "SPECIES_DOUBLADE"
               },
               {
                 "min_level": 52,
                 "max_level": 55,
-                "species": "SPECIES_CHANDELURE"
+                "species": "SPECIES_LAMPENT"
               },
               {
                 "min_level": 48,
                 "max_level": 51,
-                "species": "SPECIES_BANETTE"
+                "species": "SPECIES_MALAMAR"
               }
             ]
           }
@@ -18863,7 +18863,7 @@
               {
                 "min_level": 51,
                 "max_level": 54,
-                "species": "SPECIES_POLTEAGEIST"
+                "species": "SPECIES_THIEVUL"
               },
               {
                 "min_level": 54,
@@ -19036,17 +19036,17 @@
               {
                 "min_level": 62,
                 "max_level": 65,
-                "species": "SPECIES_DRAGAPULT"
+                "species": "SPECIES_DRAKLOAK"
               },
               {
                 "min_level": 59,
                 "max_level": 62,
-                "species": "SPECIES_ANNIHILAPE"
+                "species": "SPECIES_MORGREM"
               },
               {
                 "min_level": 60,
                 "max_level": 63,
-                "species": "SPECIES_GHOLDENGO"
+                "species": "SPECIES_GIMMIGHOUL_ROAMING"
               }
             ]
           }
@@ -19427,7 +19427,7 @@
               {
                 "min_level": 59,
                 "max_level": 62,
-                "species": "SPECIES_CENTISKORCH"
+                "species": "SPECIES_CARKOL"
               },
               {
                 "min_level": 55,
@@ -21979,64 +21979,64 @@
             "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 24,
+                "max_level": 26,
                 "species": "SPECIES_CETODDLE"
               },
               {
-                "min_level": 45,
-                "max_level": 45,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 23,
+                "max_level": 34,
+                "species": "SPECIES_SNOM"
               },
               {
-                "min_level": 45,
+                "min_level": 35,
                 "max_level": 45,
                 "species": "SPECIES_SEEL"
               },
               {
-                "min_level": 27,
+                "min_level": 21,
                 "max_level": 27,
                 "species": "SPECIES_EISCUE"
               },
               {
-                "min_level": 40,
-                "max_level": 40,
+                "min_level": 21,
+                "max_level": 27,
                 "species": "SPECIES_ZUBAT"
               },
               {
-                "min_level": 29,
-                "max_level": 29,
+                "min_level": 21,
+                "max_level": 27,
                 "species": "SPECIES_SWINUB"
               },
               {
-                "min_level": 30,
+                "min_level": 27,
                 "max_level": 30,
                 "species": "SPECIES_DELIBIRD"
               },
               {
-                "min_level": 31,
+                "min_level": 28,
                 "max_level": 31,
                 "species": "SPECIES_SWINUB"
               },
               {
-                "min_level": 48,
-                "max_level": 48,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 18,
+                "max_level": 28,
+                "species": "SPECIES_SNORUNT"
+              },
+              {
+                "min_level": 28,
+                "max_level": 35,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 20,
+                "max_level": 22,
+                "species": "SPECIES_FRIGIBAX"
               },
               {
                 "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_SWINUB"
-              },
-              {
-                "min_level": 48,
-                "max_level": 48,
-                "species": "SPECIES_GOLBAT"
-              },
-              {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_SWINUB"
+                "max_level": 31,
+                "species": "SPECIES_ARCTIBAX"
               }
             ]
           },
@@ -22046,17 +22046,17 @@
               {
                 "min_level": 68,
                 "max_level": 72,
-                "species": "SPECIES_BAXCALIBUR"
+                "species": "SPECIES_URSARING"
               },
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_FROSMOTH"
+                "species": "SPECIES_MAMOSWINE"
               },
               {
                 "min_level": 55,
                 "max_level": 58,
-                "species": "SPECIES_CRABOMINABLE"
+                "species": "SPECIES_WYRDEER"
               }
             ]
           }
@@ -22157,64 +22157,64 @@
             "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 43,
+                "min_level": 42,
                 "max_level": 43,
                 "species": "SPECIES_VULPIX_ALOLA"
               },
               {
-                "min_level": 45,
+                "min_level": 44,
                 "max_level": 45,
                 "species": "SPECIES_SANDSLASH_ALOLA"
               },
               {
-                "min_level": 45,
+                "min_level": 44,
                 "max_level": 45,
                 "species": "SPECIES_VULPIX_ALOLA"
               },
               {
-                "min_level": 47,
+                "min_level": 45,
                 "max_level": 47,
                 "species": "SPECIES_SEEL"
               },
               {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_ZUBAT"
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_SNORUNT"
               },
               {
-                "min_level": 49,
+                "min_level": 47,
                 "max_level": 49,
                 "species": "SPECIES_DEWGONG"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
-                "species": "SPECIES_BAXCALIBUR"
+                "min_level": 20,
+                "max_level": 28,
+                "species": "SPECIES_FRIGIBAX"
               },
               {
-                "min_level": 41,
+                "min_level": 36,
                 "max_level": 41,
                 "species": "SPECIES_CRABOMINABLE"
               },
               {
-                "min_level": 48,
+                "min_level": 42,
                 "max_level": 48,
                 "species": "SPECIES_GOLBAT"
               },
               {
-                "min_level": 53,
-                "max_level": 53,
-                "species": "SPECIES_FROSMOTH"
+                "min_level": 20,
+                "max_level": 24,
+                "species": "SPECIES_SNOM"
               },
               {
-                "min_level": 48,
-                "max_level": 48,
-                "species": "SPECIES_FROSMOTH"
+                "min_level": 28,
+                "max_level": 30,
+                "species": "SPECIES_SNOM"
               },
               {
-                "min_level": 53,
-                "max_level": 53,
-                "species": "SPECIES_FROSLASS"
+                "min_level": 32,
+                "max_level": 34,
+                "species": "SPECIES_FROSMOTH"
               }
             ]
           },
@@ -22466,62 +22466,62 @@
             "mons": [
               {
                 "min_level": 9,
-                "max_level": 9,
+                "max_level": 14,
                 "species": "SPECIES_DOTTLER"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
+                "min_level": 10,
+                "max_level": 15,
                 "species": "SPECIES_MINIOR"
               },
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 16,
                 "species": "SPECIES_SPINARAK"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
+                "min_level": 9,
+                "max_level": 12,
                 "species": "SPECIES_BLIPBUG"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
+                "min_level": 16,
+                "max_level": 23,
                 "species": "SPECIES_FLOETTE"
               },
               {
-                "min_level": 15,
+                "min_level": 11,
                 "max_level": 15,
                 "species": "SPECIES_RELLOR"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
-                "species": "SPECIES_SNOM"
+                "min_level": 11,
+                "max_level": 21,
+                "species": "SPECIES_ELGYEM"
               },
               {
-                "min_level": 20,
+                "min_level": 19,
                 "max_level": 20,
                 "species": "SPECIES_SQUAWKABILLY_YELLOW"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
+                "min_level": 29,
+                "max_level": 32,
                 "species": "SPECIES_ORBEETLE"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 14,
+                "max_level": 19,
                 "species": "SPECIES_LEDYBA"
               },
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 20,
                 "species": "SPECIES_IMPIDIMP"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
+                "min_level": 32,
+                "max_level": 34,
                 "species": "SPECIES_HERACROSS"
               }
             ]
@@ -22971,7 +22971,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_GIMMIGHOUL_ROAMING"
+                "species": "SPECIES_GIMMIGHOUL"
               },
               {
                 "min_level": 22,
@@ -46868,67 +46868,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_2_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_MAREEP"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
-                "species": "SPECIES_MAREEP"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAREEP"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
-                "min_level": 11,
-                "max_level": 11,
-                "species": "SPECIES_MAREEP"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_URSALUNA"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_MAREEP"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
-                "species": "SPECIES_MAREEP"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_MAREEP"
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
               },
               {
-                "min_level": 3,
-                "max_level": 3,
-                "species": "SPECIES_MAREEP"
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAREEP"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 11,
-                "max_level": 11,
-                "species": "SPECIES_MAREEP"
+                "min_level": 14,
+                "max_level": 20,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAREEP"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
-                "min_level": 11,
-                "max_level": 11,
-                "species": "SPECIES_MAREEP"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_SAMUROTT_HISUI"
               }
             ]
           }
@@ -46937,67 +46937,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_3_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_PINECO"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 25,
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_SAMUROTT_HISUI"
+              },
+              {
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_WYRDEER"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
+              },
+              {
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_BRAVIARY_HISUI"
+              },
+              {
+                "min_level": 14,
                 "max_level": 25,
-                "species": "SPECIES_PINECO"
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_PINECO"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
-                "min_level": 27,
-                "max_level": 27,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 25,
-                "max_level": 25,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 29,
-                "max_level": 29,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 19,
-                "max_level": 19,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 21,
-                "max_level": 21,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 27,
-                "max_level": 27,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 21,
-                "max_level": 21,
-                "species": "SPECIES_PINECO"
-              },
-              {
-                "min_level": 27,
-                "max_level": 27,
-                "species": "SPECIES_PINECO"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               }
             ]
           }
@@ -47006,67 +47006,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_4_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 16,
-                "max_level": 16,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 16,
-                "max_level": 16,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_HOUNDOUR"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
                 "min_level": 12,
                 "max_level": 12,
-                "species": "SPECIES_HOUNDOUR"
+                "species": "SPECIES_VOLTORB_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_HOUNDOUR"
+                "species": "SPECIES_WYRDEER"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_HOUNDOUR"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_URSALUNA_BLOODMOON"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
+              },
+              {
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_BRAVIARY_HISUI"
+              },
+              {
+                "min_level": 14,
+                "max_level": 22,
+                "species": "SPECIES_SLIGGOO_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_HOUNDOUR"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_HOUNDOUR"
+                "species": "SPECIES_SAMUROTT_HISUI"
               }
             ]
           }
@@ -47075,67 +47075,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_5_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_TEDDIURSA"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 24,
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_DECIDUEYE_HISUI"
+              },
+              {
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_WYRDEER"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_SAMUROTT_HISUI"
+              },
+              {
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYRUNT"
+              },
+              {
+                "min_level": 14,
                 "max_level": 24,
-                "species": "SPECIES_TEDDIURSA"
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_TEDDIURSA"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AMAURA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 28,
-                "max_level": 28,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_TEDDIURSA"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_TEDDIURSA"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               }
             ]
           }
@@ -47144,67 +47144,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_6_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_AIPOM"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_AIPOM"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_AIPOM"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_AIPOM"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_WYRDEER"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_AIPOM"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_AIPOM"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
-                "species": "SPECIES_AIPOM"
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_AIPOM"
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_AIPOM"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_AIPOM"
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_GOODRA_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_AIPOM"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AMAURA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_AIPOM"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               }
             ]
           }
@@ -47216,64 +47216,64 @@
             "encounter_rate": 5,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_ELECTRODE_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 36,
+                "max_level": 36,
+                "species": "SPECIES_TYPHLOSION_HISUI"
+              },
+              {
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_URSALUNA_BLOODMOON"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
+              },
+              {
+                "min_level": 37,
+                "max_level": 37,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_SHUCKLE"
+                "species": "SPECIES_LILLIGANT_HISUI"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_SHUCKLE"
-              },
-              {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
                 "min_level": 28,
                 "max_level": 28,
-                "species": "SPECIES_SHUCKLE"
+                "species": "SPECIES_TYRUNT"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_SHUCKLE"
-              },
-              {
-                "min_level": 20,
+                "min_level": 14,
                 "max_level": 20,
-                "species": "SPECIES_SHUCKLE"
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 38,
+                "max_level": 38,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_SHUCKLE"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_SHUCKLE"
+                "min_level": 44,
+                "max_level": 44,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               }
             ]
           }
@@ -47282,67 +47282,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_8_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 22,
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_GROWLITHE_HISUI"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_DECIDUEYE_HISUI"
+              },
+              {
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_URSALUNA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_SNEASEL_HISUI"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_TYPHLOSION_HISUI"
+              },
+              {
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZOROARK_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_BRAVIARY_HISUI"
+              },
+              {
+                "min_level": 14,
                 "max_level": 22,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_STANTLER"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYRUNT"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 28,
-                "max_level": 28,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_STANTLER"
-              },
-              {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_STANTLER"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_SAMUROTT_HISUI"
               }
             ]
           }
@@ -47351,67 +47351,67 @@
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_9_FireRed",
           "land_mons": {
-            "encounter_rate": 5,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_ARCANINE_HISUI"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_WYRDEER"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_URSALUNA"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 16,
+                "max_level": 16,
+                "species": "SPECIES_LILLIGANT_HISUI"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AMAURA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 14,
+                "max_level": 19,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
-                "species": "SPECIES_SMEARGLE"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_SAMUROTT_HISUI"
               }
             ]
           }

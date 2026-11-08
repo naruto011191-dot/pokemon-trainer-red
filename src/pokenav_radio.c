@@ -73,6 +73,7 @@ enum RadioStation
     RADIO_STATION_EVOLUTION,
     RADIO_STATION_HOENN_BROADCAST,
     RADIO_STATION_HOENN_SOUND,
+    RADIO_STATION_ROCKET_FIVE_ISLAND,
     NUM_RADIO_STATIONS,
 };
 
@@ -227,8 +228,42 @@ u8 GetPokenavRadioEncounterModifier(u8 mapType)
     return 0; // Past Archive and all other radio stations leave encounters unchanged.
 }
 
+static const u8 sRadioName_RocketFiveIsland[] = _("TEAM ROCKET");
+static const u8 sRadioRocketFiveIsland1[] = _("… …Ahem, we are");
+static const u8 sRadioRocketFiveIsland2[] = _("TEAM ROCKET!");
+static const u8 sRadioRocketFiveIsland3[] = _("After much");
+static const u8 sRadioRocketFiveIsland4a[] = _("preparation, we");
+static const u8 sRadioRocketFiveIsland4[] = _("have risen again");
+static const u8 sRadioRocketFiveIsland5[] = _("from the ashes!");
+static const u8 sRadioRocketFiveIsland6[] = _("GIOVANNI!");
+static const u8 sRadioRocketFiveIsland7[] = _("Can you hear?");
+
+static const u8 *const sRadioLines_RocketFiveIsland[] =
+{
+    sRadioRocketFiveIsland1,
+    sRadioRocketFiveIsland2,
+    sRadioRocketFiveIsland3,
+    sRadioRocketFiveIsland4a,
+    sRadioRocketFiveIsland4,
+    sRadioRocketFiveIsland5,
+    sRadioRocketFiveIsland6,
+    sRadioRocketFiveIsland7,
+};
+
+static bool8 IsRocketFiveIslandBroadcastMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 number = gSaveBlock1Ptr->location.mapNum;
+
+    return (group == MAP_GROUP(MAP_FIVE_ISLAND_MEADOW) && number == MAP_NUM(MAP_FIVE_ISLAND_MEADOW))
+        || (group == MAP_GROUP(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE) && number == MAP_NUM(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE));
+}
+
 u16 GetPokenavRadioMusic(u8 mapType)
 {
+    if (sTrainerRedRadioTuning == 62)
+        return IsRocketFiveIslandBroadcastMap() && sTrainerRedRadioMusic == MUS_HG_RADIO_ROCKET
+            ? MUS_HG_RADIO_ROCKET : MUS_NONE;
     // Do not keep playing Rocket's broadcast after leaving an allowed map.
     if (sTrainerRedRadioTuning == 63 && !IsTeamRocketBroadcastMap())
         return MUS_NONE;
@@ -249,6 +284,7 @@ static const struct RadioChannelEntry sRadioChannels[] =
     { .tuningPos = 61, .station = RADIO_STATION_POKE_FLUTE,       .name = sRadioStationName_PokeFlute },
     { .tuningPos = 25, .station = RADIO_STATION_HOENN_BROADCAST,  .name = sRadioStationName_HoennBroadcast },
     // TRAINER_RED_ROCKET_CELADON_20261028: canale Rocket, disponibile solo nelle mappe autorizzate.
+    { .tuningPos = 62, .station = RADIO_STATION_ROCKET_FIVE_ISLAND, .name = sRadioName_RocketFiveIsland },
     { .tuningPos = 63, .station = RADIO_STATION_EVOLUTION, .name = sRadioStationName_Rocket },
 
 };
@@ -257,6 +293,7 @@ static const u8 sRadioText_NoStation[] = _("- - - -");
 
 static const u16 sRadioStationMusic[NUM_RADIO_STATIONS] =
 {
+    [RADIO_STATION_ROCKET_FIVE_ISLAND] = MUS_HG_RADIO_ROCKET,
     [RADIO_STATION_NONE]             = 0,
     [RADIO_STATION_POKEMON_TALK]     = MUS_HG_RADIO_OAK,
     [RADIO_STATION_POKEDEX_SHOW]     = MUS_HG_RADIO_OAK,
@@ -1134,6 +1171,11 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         radio->lines[n++] = sRadioText_Rocket8;
         break;
 
+    case RADIO_STATION_ROCKET_FIVE_ISLAND:
+        for (u8 i = 0; i < ARRAY_COUNT(sRadioLines_RocketFiveIsland); i++)
+            radio->lines[n++] = sRadioLines_RocketFiveIsland[i];
+        break;
+
     case RADIO_STATION_UNOWN:
     case RADIO_STATION_POKE_FLUTE:
         break;
@@ -1210,6 +1252,9 @@ static bool8 IsTeamRocketBroadcastMap(void)
 
 static bool8 IsStationAvailable(u8 station)
 {
+    if (station == RADIO_STATION_ROCKET_FIVE_ISLAND)
+        return IsRocketFiveIslandBroadcastMap();
+
     // TRAINER_RED_UNOWN_TANOBY_OUTSIDE_V1: abilita ???? ANCHE nella mappa esterna, conserva le camere.
     if (station == RADIO_STATION_UNOWN
         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEVEN_ISLAND_TANOBY_RUINS)

@@ -170,3 +170,31 @@ SixIsland_OutcastIsland_Text_HybridComeBackLater:
 SixIsland_OutcastIsland_Text_HybridComplete:
      .string "I've reconstructed every ancient\n"
      .string "Pokémon I could find!$"
+
+@ TRAINER RED - Rotazione delle nove tabelle FireRed di Altering Cave.
+@ Solo fossile esterno (LOCALID_SKIP_CAVE). VAR 0..8, poi torna a 0.
+SixIsland_OutcastIsland_EventScript_AlteringCaveFossil::
+    lock
+    msgbox SixIsland_OutcastIsland_Text_AlteringCaveFossilAsk, MSGBOX_YESNO
+    compare VAR_RESULT, NO
+    goto_if_eq SixIsland_OutcastIsland_EventScript_AlteringCaveFossilEnd
+    compare VAR_ALTERING_CAVE_WILD_SET, 8
+    goto_if_ge SixIsland_OutcastIsland_EventScript_AlteringCaveFossilReset
+    addvar VAR_ALTERING_CAVE_WILD_SET, 1
+    goto SixIsland_OutcastIsland_EventScript_AlteringCaveFossilChanged
+
+SixIsland_OutcastIsland_EventScript_AlteringCaveFossilReset::
+    setvar VAR_ALTERING_CAVE_WILD_SET, 0
+
+SixIsland_OutcastIsland_EventScript_AlteringCaveFossilChanged::
+    msgbox SixIsland_OutcastIsland_Text_AlteringCaveFossilChanged, MSGBOX_DEFAULT
+
+SixIsland_OutcastIsland_EventScript_AlteringCaveFossilEnd::
+    release
+    end
+
+SixIsland_OutcastIsland_Text_AlteringCaveFossilAsk:
+    .string "Rotate the ancient fossil?\nThe cave may change.$"
+
+SixIsland_OutcastIsland_Text_AlteringCaveFossilChanged:
+    .string "The fossil has turned!\nThe cave feels different...$"
