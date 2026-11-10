@@ -64,7 +64,47 @@ def main():
 
     assert OUTPUT_FILE.parent.exists(), f"parent of {OUTPUT_FILE=} does not exist"
 
-    tutors_list = sorted(list(extract_repo_tutors()))
+        # Sostituzioni personalizzate dei duplicati per Pokemon Trainer Red.
+    replacements = [
+        "MOVE_BIDE",
+        "MOVE_FRUSTRATION",
+        "MOVE_NATURAL_GIFT",
+        "MOVE_RAGE",
+        "MOVE_FIRE_PLEDGE",
+        "MOVE_GRASS_PLEDGE",
+        "MOVE_WATER_PLEDGE",
+        "MOVE_X_SCISSOR",
+        "MOVE_BURN_UP",
+        "MOVE_HAPPY_HOUR",
+        "MOVE_TRICK",
+        "MOVE_ROOST",
+        "MOVE_TRICK_ROOM",
+        "MOVE_HEAL_BELL",
+        "MOVE_HELPING_HAND",
+    ]
+
+    original_tutors = sorted(list(extract_repo_tutors()))
+    seen = set()
+    tutors_list = []
+    replacement_index = 0
+
+    for move in original_tutors:
+        if move in seen:
+            if replacement_index >= len(replacements):
+                raise RuntimeError("Troppi duplicati nei tutor")
+            tutors_list.append(replacements[replacement_index])
+            replacement_index += 1
+        else:
+            seen.add(move)
+            tutors_list.append(move)
+
+    if replacement_index != len(replacements):
+        raise RuntimeError("Numero duplicati tutor cambiato")
+
+    if len(tutors_list) != len(set(tutors_list)):
+        raise RuntimeError("Duplicati residui nei tutor")
+
+    tutors_list.sort()
     new_tutors = json.dumps(tutors_list, indent=2)
     old_tutors = ""
     if OUTPUT_FILE.exists() and OUTPUT_FILE.is_file():
