@@ -81,7 +81,7 @@
     F(POLTERGEIST) \
     F(METEOR_BEAM) \
     F(STEEL_BEAM) \
-    F(TERA_BLAST) \
+    F(SKY_DROP) \
     F(FOCUS_BLAST) \
     F(ENERGY_BALL) \
     F(DRAGON_PULSE) \
