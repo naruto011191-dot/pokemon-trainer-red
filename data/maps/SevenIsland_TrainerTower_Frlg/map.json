@@ -150,6 +150,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SevenIsland_TrainerTower_EventScript_TrainerTowerAheadSign"
+    },
+    {
+      "type": "sign",
+      "x": 51,
+      "y": 34,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DynamaxDen_EventScript_Entrance_4"
     }
   ],
   "region": "REGION_KANTO"

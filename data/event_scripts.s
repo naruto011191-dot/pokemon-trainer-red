@@ -1764,3 +1764,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/FrontCity_House2_Frlg/scripts.inc"
 	.include "data/maps/FrontCity_House2_Frlg/text.inc"
+
+	.include "data/maps/DynamaxDen/scripts.inc"
+	.include "data/maps/DynamaxDen/text.inc"

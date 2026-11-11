@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/vars.h"
 #include "pokenav.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -4060,4 +4061,100 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
         SetMainCallback2(CB2_LoadMap);
         DestroyTask(taskId);
     }
+}
+
+void DynamaxDen_SaveReturnWarp(void)
+{
+    SetDynamicWarp(0,
+        gSaveBlock1Ptr->location.mapGroup,
+        gSaveBlock1Ptr->location.mapNum,
+        WARP_ID_NONE);
+}
+
+// Seven saved words: 32-bit RTC anchor, six 11-bit timers, 14-bit marker.
+#define DEN_COOLDOWN_MARKER 0x2D3A
+#define DEN_COOLDOWN_MINUTES (24 * 60 + 1)
+
+static u16 DynamaxDen_ReadTimer(const u16 *words, u32 entrance)
+{
+    u32 bit = 32 + entrance * 11;
+    u32 word = bit / 16;
+    u32 shift = bit % 16;
+    u32 value = words[word] | ((u32)words[word + 1] << 16);
+
+    return (value >> shift) & 0x7FF;
+}
+
+static void DynamaxDen_WriteTimer(u16 *words, u32 entrance, u16 minutes)
+{
+    u32 bit = 32 + entrance * 11;
+    u32 word = bit / 16;
+    u32 shift = bit % 16;
+    u32 value = words[word] | ((u32)words[word + 1] << 16);
+
+    value = (value & ~(0x7FFu << shift)) | ((u32)minutes << shift);
+    words[word] = value & 0xFFFF;
+    words[word + 1] = value >> 16;
+}
+
+static bool32 DynamaxDen_TryAccess(bool32 consume)
+{
+    u16 words[7];
+    u32 entrance = gSpecialVar_0x8004;
+    u32 now;
+    u32 previous;
+    u32 elapsed;
+    bool32 available;
+
+    if (!IS_FRLG || entrance >= 6)
+        return FALSE;
+
+    for (u32 i = 0; i < ARRAY_COUNT(words); i++)
+        words[i] = VarGet(VAR_DEN_COOLDOWN_0 + i);
+
+    now = RtcGetMinuteCount();
+
+    if ((words[6] >> 2) != DEN_COOLDOWN_MARKER)
+    {
+        memset(words, 0, sizeof(words));
+        words[6] = DEN_COOLDOWN_MARKER << 2;
+        words[0] = now & 0xFFFF;
+        words[1] = now >> 16;
+    }
+
+    previous = words[0] | ((u32)words[1] << 16);
+    elapsed = now >= previous ? now - previous : 0;
+
+    for (u32 i = 0; i < 6; i++)
+    {
+        u16 remaining = DynamaxDen_ReadTimer(words, i);
+        remaining = elapsed >= remaining ? 0 : remaining - elapsed;
+        DynamaxDen_WriteTimer(words, i, remaining);
+    }
+
+    // Moving the RTC backwards freezes elapsed time until it catches up.
+    if (now >= previous)
+    {
+        words[0] = now & 0xFFFF;
+        words[1] = now >> 16;
+    }
+
+    available = DynamaxDen_ReadTimer(words, entrance) == 0;
+    if (consume && available)
+        DynamaxDen_WriteTimer(words, entrance, DEN_COOLDOWN_MINUTES);
+
+    for (u32 i = 0; i < ARRAY_COUNT(words); i++)
+        VarSet(VAR_DEN_COOLDOWN_0 + i, words[i]);
+
+    return available;
+}
+
+void DynamaxDen_CheckAccess(void)
+{
+    gSpecialVar_Result = DynamaxDen_TryAccess(FALSE);
+}
+
+void DynamaxDen_ConsumeAccess(void)
+{
+    gSpecialVar_Result = DynamaxDen_TryAccess(TRUE);
 }

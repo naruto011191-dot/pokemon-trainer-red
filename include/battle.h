@@ -580,8 +580,25 @@ struct EventStates
 };
 
 // Cleared at the beginning of the battle. Fields need to be cleared when needed manually otherwise.
+enum DenVictoryCatchState
+{
+    DEN_CATCH_NONE,
+    DEN_CATCH_READY,
+    DEN_CATCH_BAG,
+    DEN_CATCH_DECLINED,
+    DEN_CATCH_DONE,
+};
+
 struct BattleStruct
 {
+    // Battle-local capture state, never written to the save blocks.
+    u8 denCatchState;
+    bool8 denFirstBarBroken;
+    u8 denCatchSavedAttacker;
+    u8 denCatchSavedTarget;
+    u8 denCatchSavedScripting;
+    u8 denCatchSavedState;
+    u8 denCatchSavedCursor;
     struct BattlerState battlerState[MAX_BATTLERS_COUNT];
     struct PartyState partyState[MAX_BATTLE_TRAINERS][PARTY_SIZE];
     struct EventStates eventState;

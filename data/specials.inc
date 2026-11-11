@@ -681,3 +681,8 @@ def_special FrontCityGym_PrepareBattle
 	def_special Mom_ClearGiftNotice
 	def_special Mom_CanDeposit
 	def_special Mom_CanWithdraw
+
+	def_special DynamaxDen_SaveReturnWarp
+
+	def_special DynamaxDen_CheckAccess
+	def_special DynamaxDen_ConsumeAccess

@@ -305,4 +305,14 @@
 #define NPC_TEXT_COLOR_NEUTRAL   3 // Black, for inanimate objects and messages from the game
 #define NPC_TEXT_COLOR_DEFAULT 255 // If an NPC is selected, use the color specified by GetColorFromTextColorTable, otherwise use Neutral.
 
+
+// Persistent Dynamax Den cooldown storage, FireRed only.
+#define VAR_DEN_COOLDOWN_0 0x40DE
+#define VAR_DEN_COOLDOWN_1 0x40DF
+#define VAR_DEN_COOLDOWN_2 0x40E0
+#define VAR_DEN_COOLDOWN_3 0x40E1
+#define VAR_DEN_COOLDOWN_4 0x40E2
+#define VAR_DEN_COOLDOWN_5 0x40E3
+#define VAR_DEN_COOLDOWN_6 0x40E4
+
 #endif // GUARD_CONSTANTS_VARS_FRLG_H

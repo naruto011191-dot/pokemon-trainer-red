@@ -63,4 +63,10 @@ bool32 CanFireMoveThawTarget(enum Move move, enum Type moveType);
 extern void (*const gBattleScriptingCommandsTable[])(void);
 extern const struct StatFractions gAccuracyStageRatios[];
 
+bool32 TryDynamaxDenFaint(enum BattlerId battler);
+void BS_DenRefreshBossHealthbox(void);
+void BS_DenPrepareVictoryCatch(void);
+void BS_DenChooseVictoryBall(void);
+void BS_DenDeclineVictoryCatch(void);
+
 #endif // GUARD_BATTLE_SCRIPT_COMMANDS_H

@@ -572,6 +572,25 @@ void StartOldManTutorialBattle(void)
 
 void BattleSetup_StartScriptedWildBattle(void)
 {
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+    {
+        struct Pokemon *boss = &gParties[B_TRAINER_OPPONENT_A][0];
+
+        // Clear incidental perfect IVs before selecting exactly four.
+        for (u32 i = 0; i < NUM_STATS; i++)
+        {
+            if (GetMonData(boss, MON_DATA_HP_IV + i) == MAX_PER_STAT_IVS)
+            {
+                u32 iv = Random() % MAX_PER_STAT_IVS;
+                SetMonData(boss, MON_DATA_HP_IV + i, &iv);
+            }
+        }
+
+        SetBoxMonPerfectIVs(&boss->box, 4);
+        CalculateMonStats(boss);
+    }
+
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = 0;

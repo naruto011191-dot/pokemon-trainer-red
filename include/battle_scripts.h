@@ -735,4 +735,10 @@ extern const u8 BattleScript_Stockpile[];
 extern const u8 BattleScript_Memento[];
 extern const u8 BattleScript_TakeHeart[];
 
+extern const u8 BattleScript_DenFirstBarBreak[];
+extern const u8 BattleScript_DenVictoryCatch[];
+extern const u8 BattleScript_DenVictoryCatchPrompt[];
+extern const u8 BattleScript_DenVictoryCatchDeclined[];
+extern const u8 BattleScript_DenVictoryCatchUnavailable[];
+
 #endif // GUARD_BATTLE_SCRIPTS_H

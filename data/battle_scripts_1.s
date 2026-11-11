@@ -6375,3 +6375,29 @@ BattleScript_SilphScopeUnveiled::
 	printstring STRINGID_GHOSTWASMAROWAK
 	waitmessage B_WAIT_TIME_LONG
 	end2
+
+@ SoulGold-style post-victory capture for Dynamax Den bosses.
+BattleScript_DenVictoryCatch::
+	callnative BS_DenPrepareVictoryCatch
+	call BattleScript_DynamaxEnds
+BattleScript_DenVictoryCatchPrompt::
+	printstring STRINGID_DEN_VICTORY_CATCH
+	waitmessage B_WAIT_TIME_LONG
+	setbyte gBattleCommunication, 0
+	yesnobox
+	jumpifbyte CMP_NOT_EQUAL, gBattleCommunication + 1, 0, BattleScript_DenVictoryCatchDeclined
+	callnative BS_DenChooseVictoryBall
+	return
+
+BattleScript_DenVictoryCatchUnavailable::
+	printstring STRINGID_DEN_CATCH_UNAVAILABLE
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_DenVictoryCatchDeclined::
+	callnative BS_DenDeclineVictoryCatch
+	return
+
+BattleScript_DenFirstBarBreak::
+	callnative BS_DenRefreshBossHealthbox
+	printstring STRINGID_DEN_FIRST_BAR_BREAK
+	waitmessage B_WAIT_TIME_LONG
+	return

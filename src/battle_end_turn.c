@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -1529,6 +1530,15 @@ static bool32 HandleEndTurnDynamax(enum BattlerId battler)
     bool32 effect = FALSE;
 
     gBattleStruct->eventState.endTurnBattler++;
+
+    // DYNAMAX_DEN_BOSS_TEST
+    if (!TESTING
+     && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
+                            | BATTLE_TYPE_SAFARI))
+     && !IsOnPlayerSide(battler)
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+        return FALSE;
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
      && gBattleStruct->dynamax.dynamaxTurns[battler] > 0)

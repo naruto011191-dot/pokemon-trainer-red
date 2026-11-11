@@ -10296,6 +10296,19 @@
       "border_filepath": "data/layouts/FrontCity_Gym_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/FrontCity_Gym_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DYNAMAX_DEN",
+      "name": "DynamaxDen_Layout",
+      "width": 10,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_DiglettsCave",
+      "border_filepath": "data/layouts/DynamaxDen/border.bin",
+      "blockdata_filepath": "data/layouts/DynamaxDen/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

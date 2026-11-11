@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -9563,6 +9564,17 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
     }
     CopyMonLevelAndBaseStatsToBattleMon(battler, mon);
     CopyMonAbilityAndTypesToBattleMon(battler, mon);
+
+    // Apply the den boss bonus to freshly recalculated battle stats.
+    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
+     && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+     && IsDynamaxDenBattle())
+    {
+        gBattleMons[battler].attack = gBattleMons[battler].attack * 125 / 100;
+        gBattleMons[battler].spAttack = gBattleMons[battler].spAttack * 125 / 100;
+        gBattleMons[battler].defense = gBattleMons[battler].defense * 150 / 100;
+        gBattleMons[battler].spDefense = gBattleMons[battler].spDefense * 150 / 100;
+    }
 }
 
 void RemoveConfusionStatus(enum BattlerId battler)
@@ -11192,4 +11204,16 @@ void SetValuesOnFaint(enum BattlerId battler)
         gBattleResults.lastOpponentSpecies = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
         gSideTimers[B_SIDE_OPPONENT].retaliateTimer = 2;
     }
+}
+
+// Dynamax Den capture rules apply only to ordinary single wild encounters here.
+bool32 IsDynamaxDenBattle(void)
+{
+    return !TESTING
+        && gBattleStruct != NULL
+        && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
+                               | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_SAFARI
+                               | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_GHOST))
+        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN);
 }

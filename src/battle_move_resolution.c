@@ -2915,6 +2915,9 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_CONTINUE;
             }
 
+            if (TryDynamaxDenFaint(cv->battlerDef))
+                return MOVEEND_RESULT_RUN_SCRIPT;
+
             gBattleStruct->eventState.moveEndBlock++;
             break;
         case FAINT_BLOCK_END_NEUTRALIZING_GAS:

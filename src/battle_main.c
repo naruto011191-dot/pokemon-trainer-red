@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/maps.h"
+#include "battle_dynamax.h"
 #include "constants/vars.h"
 #include "constants/species.h"
 #include "constants/map_groups.h"
@@ -3783,6 +3785,36 @@ static void TryDoEventsBeforeFirstTurn(void)
         break;
     case FIRST_TURN_EVENTS_OVERWORLD_WEATHER:
         gBattleStruct->eventState.beforeFirstTurn++;
+        // DYNAMAX_DEN_BOSS_TEST
+        if (!TESTING
+         && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
+                                | BATTLE_TYPE_SAFARI))
+         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+        {
+            enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            struct Pokemon *mon = GetBattlerMon(boss);
+            u32 factor = gBattleMons[boss].species == SPECIES_BUTTERFREE
+                || gBattleMons[boss].species == SPECIES_PIKACHU
+                || gBattleMons[boss].species == SPECIES_MEOWTH
+                || gBattleMons[boss].species == SPECIES_KINGLER
+                || gBattleMons[boss].species == SPECIES_EEVEE
+                || gBattleMons[boss].species == SPECIES_GARBODOR
+                || gBattleMons[boss].species == SPECIES_ORBEETLE
+                || gBattleMons[boss].species == SPECIES_DREDNAW
+                || gBattleMons[boss].species == SPECIES_COALOSSAL
+                || gBattleMons[boss].species == SPECIES_SANDACONDA
+                || gBattleMons[boss].species == SPECIES_CENTISKORCH
+                || gBattleMons[boss].species == SPECIES_DURALUDON;
+            u32 level = 10;
+
+            SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &factor);
+            SetMonData(mon, MON_DATA_DYNAMAX_LEVEL, &level);
+            gBattleScripting.battler = boss;
+            gBattlerAttacker = boss;
+            ActivateDynamax(boss);
+            return;
+        }
         if (TryFieldEffects(FIELD_EFFECT_OVERWORLD_WEATHER))
             return;
         break;
@@ -6316,4 +6348,12 @@ void BattleDebug_WonBattle(void)
 {
     gBattleOutcome |= B_OUTCOME_WON;
     gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];
+}
+
+// A den capture can finish from a move or a nested end-turn script.
+void FinishCaughtDenBattle(void)
+{
+    gBattleResources->battleScriptsStack->size = 0;
+    gBattleResources->battleCallbackStack->size = 0;
+    gBattleMainFunc = HandleEndTurn_FinishBattle;
 }

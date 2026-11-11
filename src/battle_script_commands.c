@@ -13,6 +13,7 @@
 #include "battle_stat_change.h"
 #include "battle_move_resolution.h"
 #include "item.h"
+#include "item_menu.h"
 #include "util.h"
 #include "pokemon.h"
 #include "random.h"
@@ -3613,6 +3614,9 @@ static void Cmd_tryfaintmon(void)
         if (!IsBattlerAlive(battler)
          && !(gBattleStruct->battlerState[battler].notOnField))
         {
+            if (TryDynamaxDenFaint(battler))
+                return;
+
             if (gBattleMons[battler].volatiles.neutralizingGas)
             {
                 gBattleMons[battler].volatiles.neutralizingGas = FALSE;
@@ -10060,8 +10064,11 @@ static void Cmd_handleballthrow(void)
         gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
 
         //Master Ball check occurs before critical capture check
-        if (odds == CAPTURE_GUARANTEED)
+        if (odds == CAPTURE_GUARANTEED
+         || (IsDynamaxDenBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG))
         {
+            if (IsDynamaxDenBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
+                gBattleStruct->denCatchState = DEN_CATCH_DONE;
             FinalizeCapture();
             return;
         }
@@ -10530,6 +10537,8 @@ static void Cmd_finishturn(void)
 {
     gCurrentActionFuncId = B_ACTION_FINISHED;
     gCurrentTurnActionNumber = gBattlersCount;
+    if (gBattleOutcome == B_OUTCOME_CAUGHT && gBattleStruct->denCatchState == DEN_CATCH_DONE)
+        FinishCaughtDenBattle();
 }
 
 static void Cmd_trainerslideout(void)
@@ -13931,3 +13940,134 @@ void BS_RestoreStatChangeQueue(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+
+// Both the move resolver and residual-damage scripts enter here before fainting.
+bool32 TryDynamaxDenFaint(enum BattlerId battler)
+{
+    if (!IsDynamaxDenBattle()
+     || battler != GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+     || IsBattlerAlive(battler)
+     || gBattleStruct->denCatchState != DEN_CATCH_NONE
+     || gBattleOutcome != 0
+     || NoAliveMonsForPlayer())
+        return FALSE;
+
+    if (gMultiHitCounter > 1)
+        gMultiHitCounter = 1;
+
+    if (!gBattleStruct->denFirstBarBroken)
+    {
+        u16 hp = gBattleMons[battler].maxHP;
+
+        gBattleStruct->denFirstBarBroken = TRUE;
+        gBattleMons[battler].hp = hp;
+        SetMonData(GetBattlerMon(battler), MON_DATA_HP, &hp);
+        BattleScriptCall(BattleScript_DenFirstBarBreak);
+        return TRUE;
+    }
+
+    gBattleStruct->denCatchState = DEN_CATCH_READY;
+    gBattleStruct->denCatchSavedAttacker = gBattlerAttacker;
+    gBattleStruct->denCatchSavedTarget = gBattlerTarget;
+    gBattleStruct->denCatchSavedScripting = gBattleScripting.battler;
+    gBattleStruct->denCatchSavedState = gBattleCommunication[MULTIUSE_STATE];
+    gBattleStruct->denCatchSavedCursor = gBattleCommunication[CURSOR_POSITION];
+    BattleScriptCall(BattleScript_DenVictoryCatch);
+    return TRUE;
+}
+
+void BS_DenRefreshBossHealthbox(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+
+    UpdateHealthboxAttribute(gHealthboxSpriteIds[boss], GetBattlerMon(boss), HEALTHBOX_ALL);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Adapted from SoulGold's victory-catch flow. The enemy mon is never recreated.
+void BS_DenPrepareVictoryCatch(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    struct Pokemon *mon = GetBattlerMon(boss);
+    u16 hp = 1;
+
+    if (gBattleControllerExecFlags)
+        return;
+
+    if (!IsBagPocketNonEmpty(POCKET_POKE_BALLS)
+     || IsPlayerPartyAndPokemonStorageFull()
+     || FlagGet(WE_FLAG_NO_CATCHING)
+     || !IsAllowedToUseBag())
+    {
+        gBattlescriptCurrInstr = BattleScript_DenVictoryCatchUnavailable;
+        return;
+    }
+
+    if (GetActiveGimmick(boss) == GIMMICK_DYNAMAX)
+    {
+        gBattleStruct->dynamax.dynamaxTurns[boss] = 0;
+        UndoDynamax(boss);
+    }
+    RecalcBattlerStats(boss, mon, FALSE);
+    gBattleMons[boss].hp = hp;
+    SetMonData(mon, MON_DATA_HP, &hp);
+    gBattlerAttacker = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+    gBattlerTarget = boss;
+    gBattleScripting.battler = boss;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_DenChooseVictoryBall(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+    enum Item ball;
+
+    if (gBattleControllerExecFlags)
+        return;
+
+    if (gBattleStruct->denCatchState != DEN_CATCH_BAG)
+    {
+        gBattleStruct->denCatchState = DEN_CATCH_BAG;
+        gSpecialVar_ItemId = ITEM_NONE;
+        BtlController_EmitChooseItem(player, B_COMM_TO_CONTROLLER,
+                                    gBattleStruct->battlerPartyOrders[player]);
+        MarkBattlerForControllerExec(player);
+        return;
+    }
+
+    ball = gBattleResources->bufferB[player][1]
+         | (gBattleResources->bufferB[player][2] << 8);
+    if (ball == ITEM_NONE || GetItemBattleUsage(ball) != EFFECT_ITEM_THROW_BALL)
+    {
+        gBattleStruct->denCatchState = DEN_CATCH_READY;
+        gBattlescriptCurrInstr = BattleScript_DenVictoryCatchPrompt;
+        return;
+    }
+
+    gBattlerAttacker = player;
+    gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    // The ordinary bag callback already consumed exactly one selected Ball.
+    gLastUsedItem = ball;
+    gBattle_BG0_X = 0;
+    gBattlescriptCurrInstr = BattleScript_BallThrow;
+}
+
+void BS_DenDeclineVictoryCatch(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    u16 hp = 0;
+
+    gBattleStruct->denCatchState = DEN_CATCH_DECLINED;
+    gBattleMons[boss].hp = hp;
+    SetMonData(GetBattlerMon(boss), MON_DATA_HP, &hp);
+    gBattlerAttacker = gBattleStruct->denCatchSavedAttacker;
+    gBattlerTarget = gBattleStruct->denCatchSavedTarget;
+    gBattleScripting.battler = gBattleStruct->denCatchSavedScripting;
+    gBattleCommunication[MULTIUSE_STATE] = gBattleStruct->denCatchSavedState;
+    gBattleCommunication[CURSOR_POSITION] = gBattleStruct->denCatchSavedCursor;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
