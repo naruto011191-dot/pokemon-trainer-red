@@ -28,7 +28,7 @@ FrontCity_EventScript_FerrySailor::
 FrontCity_EventScript_SailToVermilion::
         closemessage
         fadescreen FADE_TO_BLACK
-        warp MAP_VERMILION_CITY, 23, 32
+        warp MAP_SSANNE_1F_CORRIDOR, 19, 2
         waitstate
         end
 
