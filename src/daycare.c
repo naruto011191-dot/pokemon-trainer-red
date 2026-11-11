@@ -1621,7 +1621,7 @@ void PutMonInRoute5Daycare(void)
 static u8 GetFriendshipGainedForRoute5DaycareMon(void)
 {
 #if IS_FRLG
-    u32 gain = gSaveBlock1Ptr->route5DayCareMon.steps / 128;
+    u32 gain = (gSaveBlock1Ptr->route5DayCareMon.steps / 128) * 4;
     u32 friendship = GetBoxMonData(
         &gSaveBlock1Ptr->route5DayCareMon.mon,
         MON_DATA_FRIENDSHIP
@@ -1689,7 +1689,7 @@ u16 TakePokemonFromRoute5Daycare(void)
     TryFormChange(&pokemon, FORM_CHANGE_WITHDRAW, B_TRAINER_PLAYER);
 
     friendship = GetMonData(&pokemon, MON_DATA_FRIENDSHIP);
-    gain = daycareMon->steps / 128;
+    gain = (daycareMon->steps / 128) * 4;
 
     if (gain > MAX_FRIENDSHIP - friendship)
         friendship = MAX_FRIENDSHIP;
