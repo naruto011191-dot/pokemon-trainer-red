@@ -3504,6 +3504,7 @@ static void Task_PrintInfoPage(u8 taskId)
     {
     case 1:
         PrintMonOTName();
+        DrawGigantamaxFactorIcon();
         break;
     case 2:
         PrintMonOTID();
