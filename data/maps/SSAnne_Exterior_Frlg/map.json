@@ -46,6 +46,7 @@
       "flag": "FLAG_MOVED_MEW_TRUCK"
     },
     {
+      "local_id": "LOCALID_SS_ANNE_MEW",
       "type": "object",
       "graphics_id": "(151 + OBJ_EVENT_MON)",
       "x": 56,
@@ -57,8 +58,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SSAnne_Exterior_EventScript_Mew",
-      "flag": "FLAG_DEFEATED_MEW_TRUCK",
-      "local_id": "LOCALID_SS_ANNE_MEW"
+      "flag": "FLAG_DEFEATED_MEW_TRUCK"
     }
   ],
   "warp_events": [
