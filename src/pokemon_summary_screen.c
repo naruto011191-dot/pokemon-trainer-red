@@ -259,6 +259,7 @@ static void PrintInfoPageText(void);
 static void Task_PrintInfoPage(u8);
 static void PrintMonOTName(void);
 static void PrintMonOTID(void);
+static void DrawGigantamaxFactorIcon(void);
 static void PrintMonAbilityName(void);
 static void PrintMonAbilityDescription(void);
 static void BufferMonTrainerMemo(void);
@@ -752,6 +753,9 @@ static const u8 sButtons_Gfx[][4 * TILE_SIZE_4BPP] = {
     INCGFX_U8("graphics/summary_screen/a_button.png", ".4bpp"),
     INCGFX_U8("graphics/summary_screen/b_button.png", ".4bpp"),
 };
+
+static const u8 sSummaryGigantamaxFactorGfx[] =
+    INCGFX_U8("graphics/summary_screen/gmax_factor.png", ".4bpp");
 
 static void (*const sTextPrinterFunctions[])(void) =
 {
@@ -3484,6 +3488,7 @@ static void PrintInfoPageText(void)
     else
     {
         PrintMonOTName();
+        DrawGigantamaxFactorIcon();
         PrintMonOTID();
         PrintMonAbilityName();
         PrintMonAbilityDescription();
@@ -3546,6 +3551,27 @@ static void PrintMonOTID(void)
         xPos = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar1, 56);
         PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ID), gStringVar1, xPos, 1, 0, 1);
     }
+}
+
+static void DrawGigantamaxFactorIcon(void)
+{
+    u8 windowId;
+
+    if (InBattleFactory() == TRUE || InSlateportBattleTent() == TRUE)
+        return;
+
+    if (!GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_GIGANTAMAX_FACTOR))
+        return;
+
+    windowId = AddWindowFromTemplateList(
+        sPageInfoTemplate,
+        PSS_DATA_WINDOW_INFO_ORIGINAL_TRAINER);
+
+    BlitBitmapToWindow(
+        windowId,
+        sSummaryGigantamaxFactorGfx,
+        80, 0,
+        8, 16);
 }
 
 static void PrintMonAbilityName(void)
