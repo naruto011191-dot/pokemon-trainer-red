@@ -11,8 +11,8 @@ FrontCity_Text_Sailor::
         .string "with the rest of KANTO.$"
 
 FrontCity_Text_FerrySailor::
-        .string "Ferry service is not available\n"
-        .string "right now.$"
+        .string "Hi! The S.S Anne is setting\n"
+        .string "sail for KANTO.$"
 
 FrontCity_Text_OldMan2::
         .string "You've come a very long way,\n"
