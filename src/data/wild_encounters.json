@@ -46803,31 +46803,31 @@
             "mons": [
               {
                 "min_level": 10,
-                "max_level": 10,
+                "max_level": 14,
                 "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 12,
+                "min_level": 9,
                 "max_level": 12,
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 36,
+                "min_level": 33,
                 "max_level": 36,
                 "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
-                "min_level": 40,
-                "max_level": 40,
+                "min_level": 37,
+                "max_level": 42,
                 "species": "SPECIES_URSALUNA_BLOODMOON"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 16,
+                "max_level": 21,
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 37,
+                "min_level": 33,
                 "max_level": 37,
                 "species": "SPECIES_SAMUROTT_HISUI"
               },
@@ -46838,27 +46838,27 @@
               },
               {
                 "min_level": 6,
-                "max_level": 6,
+                "max_level": 10,
                 "species": "SPECIES_ZORUA_HISUI"
               },
               {
-                "min_level": 28,
+                "min_level": 21,
                 "max_level": 28,
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
                 "min_level": 14,
-                "max_level": 14,
+                "max_level": 20,
                 "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
-                "min_level": 38,
+                "min_level": 28,
                 "max_level": 38,
                 "species": "SPECIES_AVALUGG_HISUI"
               },
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 33,
+                "max_level": 38,
                 "species": "SPECIES_DECIDUEYE_HISUI"
               }
             ]
@@ -46876,9 +46876,9 @@
                 "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 12,
+                "min_level": 9,
                 "max_level": 12,
-                "species": "SPECIES_VOLTORB_HISUI"
+                "species": "SPECIES_VOLTORB"
               },
               {
                 "min_level": 21,
@@ -46907,8 +46907,8 @@
               },
               {
                 "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_ZORUA_HISUI"
+                "max_level": 8,
+                "species": "SPECIES_KABUTO"
               },
               {
                 "min_level": 13,
@@ -47014,9 +47014,9 @@
                 "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 12,
+                "min_level": 8,
                 "max_level": 12,
-                "species": "SPECIES_VOLTORB_HISUI"
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
                 "min_level": 20,
@@ -47046,7 +47046,7 @@
               {
                 "min_level": 6,
                 "max_level": 12,
-                "species": "SPECIES_ZORUA_HISUI"
+                "species": "SPECIES_OMANYTE"
               },
               {
                 "min_level": 8,
@@ -47148,11 +47148,11 @@
             "mons": [
               {
                 "min_level": 10,
-                "max_level": 10,
+                "max_level": 12,
                 "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
-                "min_level": 12,
+                "min_level": 10,
                 "max_level": 12,
                 "species": "SPECIES_VOLTORB_HISUI"
               },
