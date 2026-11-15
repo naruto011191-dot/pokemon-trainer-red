@@ -44,7 +44,9 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_WINONA_MATCH_CALL
+#if !IS_FRLG
 	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
+#endif
 	setflag FLAG_SCOTT_CALL_FORTREE_GYM
 	release
 	end
