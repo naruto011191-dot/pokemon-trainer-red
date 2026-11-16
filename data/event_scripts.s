@@ -1773,3 +1773,31 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
     .include "data/maps/OlivineCity/text.inc"
     .include "data/maps/Route39/scripts.inc"
     .include "data/maps/Route39/text.inc"
+
+@ Trainer Red Johto World LAB 3A: Route38 and Route40
+    .include "data/maps/Route38/scripts.inc"
+    .include "data/maps/Route38/text.inc"
+    .include "data/maps/Route40/scripts.inc"
+    .include "data/maps/Route40/text.inc"
+
+@ Trainer Red Johto World LAB 3B: EcruteakCity and Route41
+    .include "data/maps/EcruteakCity/scripts.inc"
+    .include "data/maps/EcruteakCity/text.inc"
+    .include "data/maps/Route41/scripts.inc"
+    .include "data/maps/Route41/text.inc"
+
+@ Trainer Red Johto World LAB 3G1: Ecruteak-Route38 gate
+    .include "data/maps/Gate_EcruteakCity_Route38/scripts.inc"
+    .include "data/maps/Gate_EcruteakCity_Route38/text.inc"
+
+@ Trainer Red Johto World LAB V4 batch 5: Route42, CianwoodCity, Gate_EcruteakCity_Route42, Route37, Route36
+    .include "data/maps/Route42/scripts.inc"
+    .include "data/maps/Route42/text.inc"
+    .include "data/maps/CianwoodCity/scripts.inc"
+    .include "data/maps/CianwoodCity/text.inc"
+    .include "data/maps/Gate_EcruteakCity_Route42/scripts.inc"
+    .include "data/maps/Gate_EcruteakCity_Route42/text.inc"
+    .include "data/maps/Route37/scripts.inc"
+    .include "data/maps/Route37/text.inc"
+    .include "data/maps/Route36/scripts.inc"
+    .include "data/maps/Route36/text.inc"

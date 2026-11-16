@@ -1172,6 +1172,16 @@
   ],
   "gMapGroup_JohtoLabTest": [
     "OlivineCity",
-    "Route39"
+    "Route39",
+    "Route38",
+    "Route40",
+    "EcruteakCity",
+    "Route41",
+    "Gate_EcruteakCity_Route38",
+    "Route42",
+    "CianwoodCity",
+    "Gate_EcruteakCity_Route42",
+    "Route37",
+    "Route36"
   ]
 }

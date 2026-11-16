@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE39",
       "offset": -6,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE40",
+      "offset": 32,
+      "direction": "left"
     }
   ],
   "object_events": [],

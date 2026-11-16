@@ -67,4 +67,21 @@ extern const struct Tileset gTileset_Johto_General;
 extern const struct Tileset gTileset_OlivineCity;
 extern const struct Tileset gTileset_Route38_Farmland;
 
+
+// JOHTO WORLD LAB 3B
+extern const struct Tileset gTileset_CianwoodCity;
+extern const struct Tileset gTileset_Ecruteak_City;
+extern const struct Tileset gTileset_Johto_NorthEast;
+extern const struct Tileset gTileset_Johto_NorthWest;
+
+
+// JOHTO WORLD LAB 3G1
+extern const struct Tileset gTileset_Gate_Standard;
+extern const struct Tileset gTileset_Johto_Building;
+
+
+// @ Trainer Red Johto World LAB V4 batch 5: Route42, CianwoodCity, Gate_EcruteakCity_Route42, Route37, Route36
+extern const struct Tileset gTileset_MahoganyTown;
+extern const struct Tileset gTileset_VioletCity;
+
 #endif //GUARD_tilesets_H
