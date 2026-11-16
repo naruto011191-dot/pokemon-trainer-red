@@ -1822,3 +1822,47 @@ const struct Tileset gTileset_VioletCity =
     .hasFrlgAttributes = FALSE,
     .callback = NULL,
 };
+
+// @ Trainer Red Johto World LAB V4 batch 15: Gate_MahoganyTown_Route43, Route43, Gate_Route43, LakeOfRage, Route35, GoldenrodCity, Route34, Route32, VioletCity, Route31, Route30, CherrygroveCity, Route29, NewBarkTown, Route44
+const struct Tileset gTileset_CherrygroveCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .swapPalettes = (1 << 1) | (1 << 4), // Johto physical bank 8; alternate palette 1.
+    .tiles = gTilesetTiles_CherrygroveCity,
+    .palettes = gTilesetPalettes_CherrygroveCity,
+    TILESET_METATILES(gMetatiles_CherrygroveCity, gMetatileAttributes_CherrygroveCity),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Goldenrod =
+{
+    .isCompressed = TRUE,
+    .swapPalettes = (1 << 2) | (1 << 1) | (1 << 3) | (1 << 5) | (1 << 0),
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Goldenrod,
+    .palettes = gTilesetPalettes_Goldenrod,
+    TILESET_METATILES(gMetatiles_Goldenrod, gMetatileAttributes_Goldenrod),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NewBarkTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .swapPalettes = (1 << 1) | (1 << 2), // Johto physical bank 8; alternate palette 1.
+    .tiles = gTilesetTiles_NewBarkTown,
+    .palettes = gTilesetPalettes_NewBarkTown,
+    TILESET_METATILES(gMetatiles_NewBarkTown, gMetatileAttributes_NewBarkTown),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Route32 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Route32,
+    .palettes = gTilesetPalettes_Route32,
+    TILESET_METATILES(gMetatiles_Route32, gMetatileAttributes_Route32),
+    .callback = NULL,
+};

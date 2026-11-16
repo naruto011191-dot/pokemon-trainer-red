@@ -84,4 +84,11 @@ extern const struct Tileset gTileset_Johto_Building;
 extern const struct Tileset gTileset_MahoganyTown;
 extern const struct Tileset gTileset_VioletCity;
 
+
+// @ Trainer Red Johto World LAB V4 batch 15: Gate_MahoganyTown_Route43, Route43, Gate_Route43, LakeOfRage, Route35, GoldenrodCity, Route34, Route32, VioletCity, Route31, Route30, CherrygroveCity, Route29, NewBarkTown, Route44
+extern const struct Tileset gTileset_CherrygroveCity;
+extern const struct Tileset gTileset_Goldenrod;
+extern const struct Tileset gTileset_NewBarkTown;
+extern const struct Tileset gTileset_Route32;
+
 #endif //GUARD_tilesets_H

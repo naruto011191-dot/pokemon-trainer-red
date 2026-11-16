@@ -1670,6 +1670,58 @@
     {
       "id": "MAPSEC_ROUTE_42",
       "name": "ROUTE 42"
+    },
+    {
+      "id": "MAPSEC_CHERRYGROVE_CITY",
+      "name": "CHERRYGROVE CITY"
+    },
+    {
+      "id": "MAPSEC_GOLDENROD_CITY",
+      "name": "GOLDENROD CITY"
+    },
+    {
+      "id": "MAPSEC_LAKE_OF_RAGE",
+      "name": "LAKE OF RAGE"
+    },
+    {
+      "id": "MAPSEC_NEW_BARK_TOWN",
+      "name": "NEW BARK TOWN"
+    },
+    {
+      "id": "MAPSEC_ROUTE_29",
+      "name": "ROUTE 29"
+    },
+    {
+      "id": "MAPSEC_ROUTE_30",
+      "name": "ROUTE 30"
+    },
+    {
+      "id": "MAPSEC_ROUTE_31",
+      "name": "ROUTE 31"
+    },
+    {
+      "id": "MAPSEC_ROUTE_32",
+      "name": "ROUTE 32"
+    },
+    {
+      "id": "MAPSEC_ROUTE_34",
+      "name": "ROUTE 34"
+    },
+    {
+      "id": "MAPSEC_ROUTE_35",
+      "name": "ROUTE 35"
+    },
+    {
+      "id": "MAPSEC_ROUTE_43",
+      "name": "ROUTE 43"
+    },
+    {
+      "id": "MAPSEC_ROUTE_44",
+      "name": "ROUTE 44"
+    },
+    {
+      "id": "MAPSEC_VIOLET_CITY",
+      "name": "VIOLET CITY"
     }
   ]
 }

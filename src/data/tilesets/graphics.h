@@ -3276,3 +3276,80 @@ const u16 gTilesetPalettes_MahoganyTown[][16] =
 };
 
 const u32 gTilesetTiles_MahoganyTown[] = INCGFX_U32("data/tilesets/secondary/mahogany_town/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 15: Gate_MahoganyTown_Route43, Route43, Gate_Route43, LakeOfRage, Route35, GoldenrodCity, Route34, Route32, VioletCity, Route31, Route30, CherrygroveCity, Route29, NewBarkTown, Route44
+const u16 gTilesetPalettes_Route32[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/route_32/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Route32[] = INCGFX_U32("data/tilesets/secondary/route_32/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_NewBarkTown[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_NewBarkTown[] = INCGFX_U32("data/tilesets/secondary/new_bark_town/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Goldenrod[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Goldenrod[] = INCGFX_U32("data/tilesets/secondary/goldenrod/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_CherrygroveCity[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cherrygrove_city/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CherrygroveCity[] = INCGFX_U32("data/tilesets/secondary/cherrygrove_city/tiles.png", ".4bpp.fastSmol");
