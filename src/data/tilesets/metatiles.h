@@ -567,3 +567,8 @@ const u16 gMetatiles_Cave_Default[] = INCBIN_U16("data/tilesets/secondary/cave_d
 const u16 gMetatileAttributes_BellchimeTrail[] = INCBIN_U16("data/tilesets/secondary/bellchime_trail/metatile_attributes.bin");
 
 const u16 gMetatiles_BellchimeTrail[] = INCBIN_U16("data/tilesets/secondary/bellchime_trail/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 15: IcePath_B2F, IcePath_B3F, IcePath_B4F, MtMortar_1F_South, MtMortar_1F_North, MtMortar_2F, MtMortar_B1F, MtSilver_1F_WaterfallRoom, MtSilver_MountainSide, MtSilver_1F_ItemRoom, MtSilver_1F_MoltresRoom, MtSilver_2F, MtSilver_Snow, MtSilver_3F, MtSilver_SummitDay
+const u16 gMetatileAttributes_MtSilverSnow[] = INCBIN_U16("data/tilesets/secondary/mt_silver_snow/metatile_attributes.bin");
+
+const u16 gMetatiles_MtSilverSnow[] = INCBIN_U16("data/tilesets/secondary/mt_silver_snow/metatiles.bin");

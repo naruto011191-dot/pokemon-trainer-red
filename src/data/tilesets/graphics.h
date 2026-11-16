@@ -3798,3 +3798,23 @@ const u16 gTilesetPalettes_BellchimeTrail[][16] =
 };
 
 const u32 gTilesetTiles_BellchimeTrail[] = INCGFX_U32("data/tilesets/secondary/bellchime_trail/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 15: IcePath_B2F, IcePath_B3F, IcePath_B4F, MtMortar_1F_South, MtMortar_1F_North, MtMortar_2F, MtMortar_B1F, MtSilver_1F_WaterfallRoom, MtSilver_MountainSide, MtSilver_1F_ItemRoom, MtSilver_1F_MoltresRoom, MtSilver_2F, MtSilver_Snow, MtSilver_3F, MtSilver_SummitDay
+const u16 gTilesetPalettes_MtSilverSnow[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_silver_snow/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MtSilverSnow[] = INCGFX_U32("data/tilesets/secondary/mt_silver_snow/tiles.png", ".4bpp.fastSmol");

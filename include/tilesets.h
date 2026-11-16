@@ -120,4 +120,8 @@ extern const struct Tileset gTileset_PortIndoor;
 extern const struct Tileset gTileset_RuinsOfAlph_Outside;
 extern const struct Tileset gTileset_SafariZoneJohto;
 
+
+// @ Trainer Red Johto World LAB V4 batch 15: IcePath_B2F, IcePath_B3F, IcePath_B4F, MtMortar_1F_South, MtMortar_1F_North, MtMortar_2F, MtMortar_B1F, MtSilver_1F_WaterfallRoom, MtSilver_MountainSide, MtSilver_1F_ItemRoom, MtSilver_1F_MoltresRoom, MtSilver_2F, MtSilver_Snow, MtSilver_3F, MtSilver_SummitDay
+extern const struct Tileset gTileset_MtSilverSnow;
+
 #endif //GUARD_tilesets_H
