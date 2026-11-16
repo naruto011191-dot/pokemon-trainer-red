@@ -1767,3 +1767,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/DynamaxDen/scripts.inc"
 	.include "data/maps/DynamaxDen/text.inc"
+
+@ Trainer Red Johto World LAB 2C: Olivine City and Route 39
+    .include "data/maps/OlivineCity/scripts.inc"
+    .include "data/maps/OlivineCity/text.inc"
+    .include "data/maps/Route39/scripts.inc"
+    .include "data/maps/Route39/text.inc"

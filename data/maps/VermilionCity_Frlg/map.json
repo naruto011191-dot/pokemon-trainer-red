@@ -284,6 +284,13 @@
       "elevation": 0,
       "dest_map": "MAP_VERMILION_CITY_GYM",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 31,
+      "y": 29,
+      "elevation": "0",
+      "dest_map": "MAP_OLIVINE_CITY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

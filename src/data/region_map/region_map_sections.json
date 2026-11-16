@@ -1630,6 +1630,14 @@
     {
       "id": "MAPSEC_FRONT_CITY",
       "name": "FRONT CITY"
+    },
+    {
+      "id": "MAPSEC_OLIVINE_CITY",
+      "name": "OLIVINE CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_39",
+      "name": "ROUTE 39"
     }
   ]
 }

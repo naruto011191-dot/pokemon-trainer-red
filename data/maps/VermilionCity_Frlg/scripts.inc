@@ -98,13 +98,21 @@ VermilionCity_EventScript_ChooseFrontCity::
 	case 1, EventScript_SailToNavelRock
 	case 2, EventScript_SailToBirthIsland
 	case 3, VermilionCity_EventScript_SailToFrontCity
-	case 4, EventScript_CancelSail
+	case 4, VermilionCity_EventScript_SailToJohtoLab
+	case 5, EventScript_CancelSail
 	case 127, EventScript_CancelSail
 	end
 
 VermilionCity_EventScript_SailToFrontCity::
     setvar VAR_0x8006, SEAGALLOP_FRONT_CITY
     goto EventScript_SailToDest
+    end
+
+@ --- JOHTO WORLD LAB V2C2 FRONT CITY 24_33 ---
+VermilionCity_EventScript_SailToJohtoLab::
+    closemessage
+    warp MAP_OLIVINE_CITY, 33, 45
+    waitstate
     end
 
 VermilionCity_EventScript_ChooseSeagallopDestRainbowPass::

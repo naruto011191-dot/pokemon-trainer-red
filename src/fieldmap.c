@@ -409,17 +409,17 @@ u8 MapGridGetCollisionAt(s32 x, s32 y)
 
 u32 GetNumTilesInPrimary(struct MapLayout const *mapLayout)
 {
-    return mapLayout->isFrlg ? NUM_TILES_IN_PRIMARY_FRLG : NUM_TILES_IN_PRIMARY;
+    return (mapLayout->isFrlg || mapLayout->isJohto) ? NUM_TILES_IN_PRIMARY_FRLG : NUM_TILES_IN_PRIMARY;
 }
 
 u32 GetNumMetatilesInPrimary(struct MapLayout const *mapLayout)
 {
-    return mapLayout->isFrlg ? NUM_METATILES_IN_PRIMARY_FRLG : NUM_METATILES_IN_PRIMARY;
+    return (mapLayout->isFrlg || mapLayout->isJohto) ? NUM_METATILES_IN_PRIMARY_FRLG : NUM_METATILES_IN_PRIMARY;
 }
 
 u32 GetNumPalsInPrimary(struct MapLayout const *mapLayout)
 {
-    return mapLayout->isFrlg ? NUM_PALS_IN_PRIMARY_FRLG : NUM_PALS_IN_PRIMARY;
+    return (mapLayout->isFrlg || mapLayout->isJohto) ? NUM_PALS_IN_PRIMARY_FRLG : NUM_PALS_IN_PRIMARY;
 }
 
 u32 MapGridGetMetatileIdAt(s32 x, s32 y)
@@ -477,52 +477,28 @@ u32 ExtractMetatileAttribute(u32 attributes, u8 attributeType, bool32 isFrlg)
     return (attributes & sMetatileAttrMasksEmerald[attributeType]) >> sMetatileAttrShiftsEmerald[attributeType];
 }
 
-static u32 GetAttributeByMetatileIdAndMapLayoutFrlg(u16 metatile, u8 attributeType)
-{
-    u32 attribute;
-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
-    {
-        const u32 *attributes = (const u32*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
-        attribute = attributes[metatile];
-    }
-    else if (metatile < NUM_METATILES_TOTAL)
-    {
-        const u32 *attributes = (const u32*) gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
-        attribute = attributes[metatile];
-    }
-    else
-    {
-        return MB_INVALID;
-    }
 
-    return ExtractMetatileAttribute(attribute, attributeType, TRUE);
+
+static u32 GetTilesetMetatileAttribute(const struct Tileset *tileset, u16 metatile, u8 attributeType)
+{
+    if (tileset->hasFrlgAttributes)
+        return ExtractMetatileAttribute(((const u32 *)tileset->metatileAttributes)[metatile], attributeType, TRUE);
+
+    return ExtractMetatileAttribute(tileset->metatileAttributes[metatile], attributeType, FALSE);
 }
 
 u32 GetAttributeByMetatileIdAndMapLayout(u16 metatile, u8 attributeType, bool32 isFrlg)
 {
-    u32 attribute;
+    (void)isFrlg; // Parametro mantenuto per non alterare le API di Trainer Red.
+    u32 numMetatilesInPrimary = GetNumMetatilesInPrimary(gMapHeader.mapLayout);
 
-    if (isFrlg)
-        return GetAttributeByMetatileIdAndMapLayoutFrlg(metatile, attributeType);
+    if (metatile < numMetatilesInPrimary)
+        return GetTilesetMetatileAttribute(gMapHeader.mapLayout->primaryTileset, metatile, attributeType);
 
-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
-    {
-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
-        attribute = attributes[metatile];
-    }
-    else if (metatile < NUM_METATILES_TOTAL)
-    {
-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
-        attribute = attributes[metatile];
-    }
-    else
-    {
-        return MB_INVALID;
-    }
+    if (metatile < NUM_METATILES_TOTAL)
+        return GetTilesetMetatileAttribute(gMapHeader.mapLayout->secondaryTileset, metatile - numMetatilesInPrimary, attributeType);
 
-    return ExtractMetatileAttribute(attribute, attributeType, FALSE);
+    return MB_INVALID;
 }
 
 void SaveMapView(void)

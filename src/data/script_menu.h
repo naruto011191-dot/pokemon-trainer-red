@@ -910,6 +910,7 @@ static const struct MenuAction sMultichoiceList_FrontCity[] = {
     {gText_NavelRock},
     {gText_BirthIsland},
     {COMPOUND_STRING("FRONT CITY")},
+    { COMPOUND_STRING("Johto") },
     {gText_Exit}
 };
 

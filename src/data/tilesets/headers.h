@@ -9,8 +9,7 @@ const struct Tileset gTileset_SecretBase =
     .isSecondary = FALSE,
     .tiles = gTilesetTiles_SecretBase,
     .palettes = gTilesetPalettes_SecretBase,
-    .metatiles = gMetatiles_SecretBasePrimary,
-    .metatileAttributes = gMetatileAttributes_SecretBasePrimary,
+    TILESET_METATILES(gMetatiles_SecretBasePrimary, gMetatileAttributes_SecretBasePrimary),
     .callback = NULL,
 };
 
@@ -20,8 +19,7 @@ const struct Tileset gTileset_SecretBaseRedCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseRedCave,
     .palettes = gTilesetPalettes_SecretBaseRedCave,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -36,8 +34,7 @@ const struct Tileset gTileset_General =
     .isSecondary = FALSE,
     .tiles = gTilesetTiles_General,
     .palettes = gTilesetPalettes_General,
-    .metatiles = gMetatiles_General,
-    .metatileAttributes = gMetatileAttributes_General,
+    TILESET_METATILES(gMetatiles_General, gMetatileAttributes_General),
     .callback = InitTilesetAnim_General,
 };
 
@@ -47,8 +44,7 @@ const struct Tileset gTileset_Petalburg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Petalburg,
     .palettes = gTilesetPalettes_Petalburg,
-    .metatiles = gMetatiles_Petalburg,
-    .metatileAttributes = gMetatileAttributes_Petalburg,
+    TILESET_METATILES(gMetatiles_Petalburg, gMetatileAttributes_Petalburg),
     .callback = InitTilesetAnim_Petalburg,
 };
 
@@ -58,8 +54,7 @@ const struct Tileset gTileset_Rustboro =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Rustboro,
     .palettes = gTilesetPalettes_Rustboro,
-    .metatiles = gMetatiles_Rustboro,
-    .metatileAttributes = gMetatileAttributes_Rustboro,
+    TILESET_METATILES(gMetatiles_Rustboro, gMetatileAttributes_Rustboro),
     .callback = InitTilesetAnim_Rustboro,
 };
 
@@ -69,8 +64,7 @@ const struct Tileset gTileset_Dewford =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Dewford,
     .palettes = gTilesetPalettes_Dewford,
-    .metatiles = gMetatiles_Dewford,
-    .metatileAttributes = gMetatileAttributes_Dewford,
+    TILESET_METATILES(gMetatiles_Dewford, gMetatileAttributes_Dewford),
     .callback = InitTilesetAnim_Dewford,
 };
 
@@ -80,8 +74,7 @@ const struct Tileset gTileset_Slateport =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Slateport,
     .palettes = gTilesetPalettes_Slateport,
-    .metatiles = gMetatiles_Slateport,
-    .metatileAttributes = gMetatileAttributes_Slateport,
+    TILESET_METATILES(gMetatiles_Slateport, gMetatileAttributes_Slateport),
     .callback = InitTilesetAnim_Slateport,
 };
 
@@ -91,8 +84,7 @@ const struct Tileset gTileset_Mauville =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Mauville,
     .palettes = gTilesetPalettes_Mauville,
-    .metatiles = gMetatiles_Mauville,
-    .metatileAttributes = gMetatileAttributes_Mauville,
+    TILESET_METATILES(gMetatiles_Mauville, gMetatileAttributes_Mauville),
     .callback = InitTilesetAnim_Mauville,
 };
 
@@ -102,8 +94,7 @@ const struct Tileset gTileset_Lavaridge =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Lavaridge,
     .palettes = gTilesetPalettes_Lavaridge,
-    .metatiles = gMetatiles_Lavaridge,
-    .metatileAttributes = gMetatileAttributes_Lavaridge,
+    TILESET_METATILES(gMetatiles_Lavaridge, gMetatileAttributes_Lavaridge),
     .callback = InitTilesetAnim_Lavaridge,
 };
 
@@ -113,8 +104,7 @@ const struct Tileset gTileset_Fallarbor =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Fallarbor,
     .palettes = gTilesetPalettes_Fallarbor,
-    .metatiles = gMetatiles_Fallarbor,
-    .metatileAttributes = gMetatileAttributes_Fallarbor,
+    TILESET_METATILES(gMetatiles_Fallarbor, gMetatileAttributes_Fallarbor),
     .callback = InitTilesetAnim_Fallarbor,
 };
 
@@ -124,8 +114,7 @@ const struct Tileset gTileset_Fortree =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Fortree,
     .palettes = gTilesetPalettes_Fortree,
-    .metatiles = gMetatiles_Fortree,
-    .metatileAttributes = gMetatileAttributes_Fortree,
+    TILESET_METATILES(gMetatiles_Fortree, gMetatileAttributes_Fortree),
     .callback = InitTilesetAnim_Fortree,
 };
 
@@ -135,8 +124,7 @@ const struct Tileset gTileset_Lilycove =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Lilycove,
     .palettes = gTilesetPalettes_Lilycove,
-    .metatiles = gMetatiles_Lilycove,
-    .metatileAttributes = gMetatileAttributes_Lilycove,
+    TILESET_METATILES(gMetatiles_Lilycove, gMetatileAttributes_Lilycove),
     .callback = InitTilesetAnim_Lilycove,
 };
 
@@ -146,8 +134,7 @@ const struct Tileset gTileset_Mossdeep =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Mossdeep,
     .palettes = gTilesetPalettes_Mossdeep,
-    .metatiles = gMetatiles_Mossdeep,
-    .metatileAttributes = gMetatileAttributes_Mossdeep,
+    TILESET_METATILES(gMetatiles_Mossdeep, gMetatileAttributes_Mossdeep),
     .callback = InitTilesetAnim_Mossdeep,
 };
 
@@ -157,8 +144,7 @@ const struct Tileset gTileset_EverGrande =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_EverGrande,
     .palettes = gTilesetPalettes_EverGrande,
-    .metatiles = gMetatiles_EverGrande,
-    .metatileAttributes = gMetatileAttributes_EverGrande,
+    TILESET_METATILES(gMetatiles_EverGrande, gMetatileAttributes_EverGrande),
     .callback = InitTilesetAnim_EverGrande,
 };
 
@@ -168,8 +154,7 @@ const struct Tileset gTileset_Pacifidlog =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Pacifidlog,
     .palettes = gTilesetPalettes_Pacifidlog,
-    .metatiles = gMetatiles_Pacifidlog,
-    .metatileAttributes = gMetatileAttributes_Pacifidlog,
+    TILESET_METATILES(gMetatiles_Pacifidlog, gMetatileAttributes_Pacifidlog),
     .callback = InitTilesetAnim_Pacifidlog,
 };
 
@@ -179,8 +164,7 @@ const struct Tileset gTileset_Sootopolis =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Sootopolis,
     .palettes = gTilesetPalettes_Sootopolis,
-    .metatiles = gMetatiles_Sootopolis,
-    .metatileAttributes = gMetatileAttributes_Sootopolis,
+    TILESET_METATILES(gMetatiles_Sootopolis, gMetatileAttributes_Sootopolis),
     .callback = InitTilesetAnim_Sootopolis,
 };
 
@@ -190,8 +174,7 @@ const struct Tileset gTileset_BattleFrontierOutsideWest =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleFrontierOutsideWest,
     .palettes = gTilesetPalettes_BattleFrontierOutsideWest,
-    .metatiles = gMetatiles_BattleFrontierOutsideWest,
-    .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideWest,
+    TILESET_METATILES(gMetatiles_BattleFrontierOutsideWest, gMetatileAttributes_BattleFrontierOutsideWest),
     .callback = InitTilesetAnim_BattleFrontierOutsideWest,
 };
 
@@ -201,8 +184,7 @@ const struct Tileset gTileset_BattleFrontierOutsideEast =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleFrontierOutsideEast,
     .palettes = gTilesetPalettes_BattleFrontierOutsideEast,
-    .metatiles = gMetatiles_BattleFrontierOutsideEast,
-    .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideEast,
+    TILESET_METATILES(gMetatiles_BattleFrontierOutsideEast, gMetatileAttributes_BattleFrontierOutsideEast),
     .callback = InitTilesetAnim_BattleFrontierOutsideEast,
 };
 
@@ -212,8 +194,7 @@ const struct Tileset gTileset_Building =
     .isSecondary = FALSE,
     .tiles = gTilesetTiles_InsideBuilding,
     .palettes = gTilesetPalettes_InsideBuilding,
-    .metatiles = gMetatiles_InsideBuilding,
-    .metatileAttributes = gMetatileAttributes_InsideBuilding,
+    TILESET_METATILES(gMetatiles_InsideBuilding, gMetatileAttributes_InsideBuilding),
     .callback = InitTilesetAnim_Building,
 };
 
@@ -223,8 +204,7 @@ const struct Tileset gTileset_Shop =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Shop,
     .palettes = gTilesetPalettes_Shop,
-    .metatiles = gMetatiles_Shop,
-    .metatileAttributes = gMetatileAttributes_Shop,
+    TILESET_METATILES(gMetatiles_Shop, gMetatileAttributes_Shop),
     .callback = NULL,
 };
 
@@ -234,8 +214,7 @@ const struct Tileset gTileset_PokemonCenter =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonCenter,
     .palettes = gTilesetPalettes_PokemonCenter,
-    .metatiles = gMetatiles_PokemonCenter,
-    .metatileAttributes = gMetatileAttributes_PokemonCenter,
+    TILESET_METATILES(gMetatiles_PokemonCenter, gMetatileAttributes_PokemonCenter),
     .callback = NULL,
 };
 
@@ -245,8 +224,7 @@ const struct Tileset gTileset_Cave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Cave,
     .palettes = gTilesetPalettes_Cave,
-    .metatiles = gMetatiles_Cave,
-    .metatileAttributes = gMetatileAttributes_Cave,
+    TILESET_METATILES(gMetatiles_Cave, gMetatileAttributes_Cave),
     .callback = InitTilesetAnim_Cave,
 };
 
@@ -256,8 +234,7 @@ const struct Tileset gTileset_PokemonSchool =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonSchool,
     .palettes = gTilesetPalettes_PokemonSchool,
-    .metatiles = gMetatiles_PokemonSchool,
-    .metatileAttributes = gMetatileAttributes_PokemonSchool,
+    TILESET_METATILES(gMetatiles_PokemonSchool, gMetatileAttributes_PokemonSchool),
     .callback = NULL,
 };
 
@@ -267,8 +244,7 @@ const struct Tileset gTileset_PokemonFanClub =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonFanClub,
     .palettes = gTilesetPalettes_PokemonFanClub,
-    .metatiles = gMetatiles_PokemonFanClub,
-    .metatileAttributes = gMetatileAttributes_PokemonFanClub,
+    TILESET_METATILES(gMetatiles_PokemonFanClub, gMetatileAttributes_PokemonFanClub),
     .callback = NULL,
 };
 
@@ -278,8 +254,7 @@ const struct Tileset gTileset_Unused1 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Unused1,
     .palettes = gTilesetPalettes_Unused1,
-    .metatiles = gMetatiles_Unused1,
-    .metatileAttributes = gMetatileAttributes_Unused1,
+    TILESET_METATILES(gMetatiles_Unused1, gMetatileAttributes_Unused1),
     .callback = NULL,
 };
 
@@ -289,8 +264,7 @@ const struct Tileset gTileset_MeteorFalls =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MeteorFalls,
     .palettes = gTilesetPalettes_MeteorFalls,
-    .metatiles = gMetatiles_MeteorFalls,
-    .metatileAttributes = gMetatileAttributes_MeteorFalls,
+    TILESET_METATILES(gMetatiles_MeteorFalls, gMetatileAttributes_MeteorFalls),
     .callback = NULL,
 };
 
@@ -300,8 +274,7 @@ const struct Tileset gTileset_OceanicMuseum =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_OceanicMuseum,
     .palettes = gTilesetPalettes_OceanicMuseum,
-    .metatiles = gMetatiles_OceanicMuseum,
-    .metatileAttributes = gMetatileAttributes_OceanicMuseum,
+    TILESET_METATILES(gMetatiles_OceanicMuseum, gMetatileAttributes_OceanicMuseum),
     .callback = NULL,
 };
 
@@ -311,8 +284,7 @@ const struct Tileset gTileset_CableClub =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CableClub,
     .palettes = gTilesetPalettes_CableClub,
-    .metatiles = gMetatiles_CableClub,
-    .metatileAttributes = gMetatileAttributes_CableClub,
+    TILESET_METATILES(gMetatiles_CableClub, gMetatileAttributes_CableClub),
     .callback = NULL,
 };
 
@@ -322,8 +294,7 @@ const struct Tileset gTileset_SeashoreHouse =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeashoreHouse,
     .palettes = gTilesetPalettes_SeashoreHouse,
-    .metatiles = gMetatiles_SeashoreHouse,
-    .metatileAttributes = gMetatileAttributes_SeashoreHouse,
+    TILESET_METATILES(gMetatiles_SeashoreHouse, gMetatileAttributes_SeashoreHouse),
     .callback = NULL,
 };
 
@@ -333,8 +304,7 @@ const struct Tileset gTileset_PrettyPetalFlowerShop =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PrettyPetalFlowerShop,
     .palettes = gTilesetPalettes_PrettyPetalFlowerShop,
-    .metatiles = gMetatiles_PrettyPetalFlowerShop,
-    .metatileAttributes = gMetatileAttributes_PrettyPetalFlowerShop,
+    TILESET_METATILES(gMetatiles_PrettyPetalFlowerShop, gMetatileAttributes_PrettyPetalFlowerShop),
     .callback = NULL,
 };
 
@@ -344,8 +314,7 @@ const struct Tileset gTileset_PokemonDayCare =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonDayCare,
     .palettes = gTilesetPalettes_PokemonDayCare,
-    .metatiles = gMetatiles_PokemonDayCare,
-    .metatileAttributes = gMetatileAttributes_PokemonDayCare,
+    TILESET_METATILES(gMetatiles_PokemonDayCare, gMetatileAttributes_PokemonDayCare),
     .callback = NULL,
 };
 
@@ -355,8 +324,7 @@ const struct Tileset gTileset_Facility =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Facility,
     .palettes = gTilesetPalettes_Facility,
-    .metatiles = gMetatiles_Facility,
-    .metatileAttributes = gMetatileAttributes_Facility,
+    TILESET_METATILES(gMetatiles_Facility, gMetatileAttributes_Facility),
     .callback = NULL,
 };
 
@@ -366,8 +334,7 @@ const struct Tileset gTileset_BikeShop =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BikeShop,
     .palettes = gTilesetPalettes_BikeShop,
-    .metatiles = gMetatiles_BikeShop,
-    .metatileAttributes = gMetatileAttributes_BikeShop,
+    TILESET_METATILES(gMetatiles_BikeShop, gMetatileAttributes_BikeShop),
     .callback = InitTilesetAnim_BikeShop,
 };
 
@@ -377,8 +344,7 @@ const struct Tileset gTileset_RusturfTunnel =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_RusturfTunnel,
     .palettes = gTilesetPalettes_RusturfTunnel,
-    .metatiles = gMetatiles_RusturfTunnel,
-    .metatileAttributes = gMetatileAttributes_RusturfTunnel,
+    TILESET_METATILES(gMetatiles_RusturfTunnel, gMetatileAttributes_RusturfTunnel),
     .callback = NULL,
 };
 
@@ -388,8 +354,7 @@ const struct Tileset gTileset_SecretBaseBrownCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseBrownCave,
     .palettes = gTilesetPalettes_SecretBaseBrownCave,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -399,8 +364,7 @@ const struct Tileset gTileset_SecretBaseTree =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseTree,
     .palettes = gTilesetPalettes_SecretBaseTree,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -410,8 +374,7 @@ const struct Tileset gTileset_SecretBaseShrub =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseShrub,
     .palettes = gTilesetPalettes_SecretBaseShrub,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -421,8 +384,7 @@ const struct Tileset gTileset_SecretBaseBlueCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseBlueCave,
     .palettes = gTilesetPalettes_SecretBaseBlueCave,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -432,8 +394,7 @@ const struct Tileset gTileset_SecretBaseYellowCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SecretBaseYellowCave,
     .palettes = gTilesetPalettes_SecretBaseYellowCave,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    TILESET_METATILES(gMetatiles_SecretBaseSecondary, gMetatileAttributes_SecretBaseSecondary),
     .callback = NULL,
 };
 
@@ -443,8 +404,7 @@ const struct Tileset gTileset_InsideOfTruck =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_InsideOfTruck,
     .palettes = gTilesetPalettes_InsideOfTruck,
-    .metatiles = gMetatiles_InsideOfTruck,
-    .metatileAttributes = gMetatileAttributes_InsideOfTruck,
+    TILESET_METATILES(gMetatiles_InsideOfTruck, gMetatileAttributes_InsideOfTruck),
     .callback = NULL,
 };
 
@@ -454,8 +414,7 @@ const struct Tileset gTileset_Unused2 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Unused2,
     .palettes = gTilesetPalettes_Unused2,
-    .metatiles = gMetatiles_Unused2,
-    .metatileAttributes = gMetatileAttributes_Unused2,
+    TILESET_METATILES(gMetatiles_Unused2, gMetatileAttributes_Unused2),
     .callback = NULL,
 };
 
@@ -465,8 +424,7 @@ const struct Tileset gTileset_Contest =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Contest,
     .palettes = gTilesetPalettes_Contest,
-    .metatiles = gMetatiles_Contest,
-    .metatileAttributes = gMetatileAttributes_Contest,
+    TILESET_METATILES(gMetatiles_Contest, gMetatileAttributes_Contest),
     .callback = NULL,
 };
 
@@ -476,8 +434,7 @@ const struct Tileset gTileset_LilycoveMuseum =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_LilycoveMuseum,
     .palettes = gTilesetPalettes_LilycoveMuseum,
-    .metatiles = gMetatiles_LilycoveMuseum,
-    .metatileAttributes = gMetatileAttributes_LilycoveMuseum,
+    TILESET_METATILES(gMetatiles_LilycoveMuseum, gMetatileAttributes_LilycoveMuseum),
     .callback = NULL,
 };
 
@@ -487,8 +444,7 @@ const struct Tileset gTileset_BrendansMaysHouse =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BrendansMaysHouse,
     .palettes = gTilesetPalettes_BrendansMaysHouse,
-    .metatiles = gMetatiles_BrendansMaysHouse,
-    .metatileAttributes = gMetatileAttributes_BrendansMaysHouse,
+    TILESET_METATILES(gMetatiles_BrendansMaysHouse, gMetatileAttributes_BrendansMaysHouse),
     .callback = NULL,
 };
 
@@ -498,8 +454,7 @@ const struct Tileset gTileset_Lab =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Lab,
     .palettes = gTilesetPalettes_Lab,
-    .metatiles = gMetatiles_Lab,
-    .metatileAttributes = gMetatileAttributes_Lab,
+    TILESET_METATILES(gMetatiles_Lab, gMetatileAttributes_Lab),
     .callback = NULL,
 };
 
@@ -509,8 +464,7 @@ const struct Tileset gTileset_Underwater =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Underwater,
     .palettes = gTilesetPalettes_Underwater,
-    .metatiles = gMetatiles_Underwater,
-    .metatileAttributes = gMetatileAttributes_Underwater,
+    TILESET_METATILES(gMetatiles_Underwater, gMetatileAttributes_Underwater),
     .callback = InitTilesetAnim_Underwater,
 };
 
@@ -520,8 +474,7 @@ const struct Tileset gTileset_PetalburgGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PetalburgGym,
     .palettes = gTilesetPalettes_PetalburgGym,
-    .metatiles = gMetatiles_PetalburgGym,
-    .metatileAttributes = gMetatileAttributes_PetalburgGym,
+    TILESET_METATILES(gMetatiles_PetalburgGym, gMetatileAttributes_PetalburgGym),
     .callback = NULL,
 };
 
@@ -531,8 +484,7 @@ const struct Tileset gTileset_SootopolisGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SootopolisGym,
     .palettes = gTilesetPalettes_SootopolisGym,
-    .metatiles = gMetatiles_SootopolisGym,
-    .metatileAttributes = gMetatileAttributes_SootopolisGym,
+    TILESET_METATILES(gMetatiles_SootopolisGym, gMetatileAttributes_SootopolisGym),
     .callback = InitTilesetAnim_SootopolisGym,
 };
 
@@ -542,8 +494,7 @@ const struct Tileset gTileset_GenericBuilding =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_GenericBuilding,
     .palettes = gTilesetPalettes_GenericBuilding,
-    .metatiles = gMetatiles_GenericBuilding,
-    .metatileAttributes = gMetatileAttributes_GenericBuilding,
+    TILESET_METATILES(gMetatiles_GenericBuilding, gMetatileAttributes_GenericBuilding),
     .callback = NULL,
 };
 
@@ -553,8 +504,7 @@ const struct Tileset gTileset_MauvilleGameCorner =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MauvilleGameCorner,
     .palettes = gTilesetPalettes_MauvilleGameCorner,
-    .metatiles = gMetatiles_MauvilleGameCorner,
-    .metatileAttributes = gMetatileAttributes_MauvilleGameCorner,
+    TILESET_METATILES(gMetatiles_MauvilleGameCorner, gMetatileAttributes_MauvilleGameCorner),
     .callback = NULL,
 };
 
@@ -564,8 +514,7 @@ const struct Tileset gTileset_RustboroGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_RustboroGym,
     .palettes = gTilesetPalettes_RustboroGym,
-    .metatiles = gMetatiles_RustboroGym,
-    .metatileAttributes = gMetatileAttributes_RustboroGym,
+    TILESET_METATILES(gMetatiles_RustboroGym, gMetatileAttributes_RustboroGym),
     .callback = NULL,
 };
 
@@ -575,8 +524,7 @@ const struct Tileset gTileset_DewfordGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_DewfordGym,
     .palettes = gTilesetPalettes_DewfordGym,
-    .metatiles = gMetatiles_DewfordGym,
-    .metatileAttributes = gMetatileAttributes_DewfordGym,
+    TILESET_METATILES(gMetatiles_DewfordGym, gMetatileAttributes_DewfordGym),
     .callback = NULL,
 };
 
@@ -586,8 +534,7 @@ const struct Tileset gTileset_MauvilleGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MauvilleGym,
     .palettes = gTilesetPalettes_MauvilleGym,
-    .metatiles = gMetatiles_MauvilleGym,
-    .metatileAttributes = gMetatileAttributes_MauvilleGym,
+    TILESET_METATILES(gMetatiles_MauvilleGym, gMetatileAttributes_MauvilleGym),
     .callback = InitTilesetAnim_MauvilleGym,
 };
 
@@ -597,8 +544,7 @@ const struct Tileset gTileset_LavaridgeGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_LavaridgeGym,
     .palettes = gTilesetPalettes_LavaridgeGym,
-    .metatiles = gMetatiles_LavaridgeGym,
-    .metatileAttributes = gMetatileAttributes_LavaridgeGym,
+    TILESET_METATILES(gMetatiles_LavaridgeGym, gMetatileAttributes_LavaridgeGym),
     .callback = NULL,
 };
 
@@ -608,8 +554,7 @@ const struct Tileset gTileset_TrickHousePuzzle =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_TrickHousePuzzle,
     .palettes = gTilesetPalettes_TrickHousePuzzle,
-    .metatiles = gMetatiles_TrickHousePuzzle,
-    .metatileAttributes = gMetatileAttributes_TrickHousePuzzle,
+    TILESET_METATILES(gMetatiles_TrickHousePuzzle, gMetatileAttributes_TrickHousePuzzle),
     .callback = NULL,
 };
 
@@ -619,8 +564,7 @@ const struct Tileset gTileset_FortreeGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_FortreeGym,
     .palettes = gTilesetPalettes_FortreeGym,
-    .metatiles = gMetatiles_FortreeGym,
-    .metatileAttributes = gMetatileAttributes_FortreeGym,
+    TILESET_METATILES(gMetatiles_FortreeGym, gMetatileAttributes_FortreeGym),
     .callback = NULL,
 };
 
@@ -630,8 +574,7 @@ const struct Tileset gTileset_MossdeepGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MossdeepGym,
     .palettes = gTilesetPalettes_MossdeepGym,
-    .metatiles = gMetatiles_MossdeepGym,
-    .metatileAttributes = gMetatileAttributes_MossdeepGym,
+    TILESET_METATILES(gMetatiles_MossdeepGym, gMetatileAttributes_MossdeepGym),
     .callback = NULL,
 };
 
@@ -641,8 +584,7 @@ const struct Tileset gTileset_InsideShip =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_InsideShip,
     .palettes = gTilesetPalettes_InsideShip,
-    .metatiles = gMetatiles_InsideShip,
-    .metatileAttributes = gMetatileAttributes_InsideShip,
+    TILESET_METATILES(gMetatiles_InsideShip, gMetatileAttributes_InsideShip),
     .callback = NULL,
 };
 
@@ -652,8 +594,7 @@ const struct Tileset gTileset_EliteFour =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_EliteFour,
     .palettes = gTilesetPalettes_EliteFour,
-    .metatiles = gMetatiles_EliteFour,
-    .metatileAttributes = gMetatileAttributes_EliteFour,
+    TILESET_METATILES(gMetatiles_EliteFour, gMetatileAttributes_EliteFour),
     .callback = InitTilesetAnim_EliteFour,
 };
 
@@ -663,8 +604,7 @@ const struct Tileset gTileset_BattleFrontier =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleFrontier,
     .palettes = gTilesetPalettes_BattleFrontier,
-    .metatiles = gMetatiles_BattleFrontier,
-    .metatileAttributes = gMetatileAttributes_BattleFrontier,
+    TILESET_METATILES(gMetatiles_BattleFrontier, gMetatileAttributes_BattleFrontier),
     .callback = NULL,
 };
 
@@ -674,8 +614,7 @@ const struct Tileset gTileset_BattlePalace =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattlePalace,
     .palettes = gTilesetPalettes_BattlePalace,
-    .metatiles = gMetatiles_BattlePalace,
-    .metatileAttributes = gMetatileAttributes_BattlePalace,
+    TILESET_METATILES(gMetatiles_BattlePalace, gMetatileAttributes_BattlePalace),
     .callback = NULL,
 };
 
@@ -685,8 +624,7 @@ const struct Tileset gTileset_BattleDome =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleDome,
     .palettes = gTilesetPalettes_BattleDome,
-    .metatiles = gMetatiles_BattleDome,
-    .metatileAttributes = gMetatileAttributes_BattleDome,
+    TILESET_METATILES(gMetatiles_BattleDome, gMetatileAttributes_BattleDome),
     .callback = InitTilesetAnim_BattleDome,
 };
 
@@ -696,8 +634,7 @@ const struct Tileset gTileset_BattleFactory =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleFactory,
     .palettes = gTilesetPalettes_BattleFactory,
-    .metatiles = gMetatiles_BattleFactory,
-    .metatileAttributes = gMetatileAttributes_BattleFactory,
+    TILESET_METATILES(gMetatiles_BattleFactory, gMetatileAttributes_BattleFactory),
     .callback = NULL,
 };
 
@@ -707,8 +644,7 @@ const struct Tileset gTileset_BattlePike =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattlePike,
     .palettes = gTilesetPalettes_BattlePike,
-    .metatiles = gMetatiles_BattlePike,
-    .metatileAttributes = gMetatileAttributes_BattlePike,
+    TILESET_METATILES(gMetatiles_BattlePike, gMetatileAttributes_BattlePike),
     .callback = NULL,
 };
 
@@ -718,8 +654,7 @@ const struct Tileset gTileset_BattleArena =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleArena,
     .palettes = gTilesetPalettes_BattleArena,
-    .metatiles = gMetatiles_BattleArena,
-    .metatileAttributes = gMetatileAttributes_BattleArena,
+    TILESET_METATILES(gMetatiles_BattleArena, gMetatileAttributes_BattleArena),
     .callback = NULL,
 };
 
@@ -729,8 +664,7 @@ const struct Tileset gTileset_BattlePyramid =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattlePyramid,
     .palettes = gTilesetPalettes_BattlePyramid,
-    .metatiles = gMetatiles_BattlePyramid,
-    .metatileAttributes = gMetatileAttributes_BattlePyramid,
+    TILESET_METATILES(gMetatiles_BattlePyramid, gMetatileAttributes_BattlePyramid),
     .callback = InitTilesetAnim_BattlePyramid,
 };
 
@@ -740,8 +674,7 @@ const struct Tileset gTileset_MirageTower =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MirageTower,
     .palettes = gTilesetPalettes_MirageTower,
-    .metatiles = gMetatiles_MirageTower,
-    .metatileAttributes = gMetatileAttributes_MirageTower,
+    TILESET_METATILES(gMetatiles_MirageTower, gMetatileAttributes_MirageTower),
     .callback = NULL,
 };
 
@@ -751,8 +684,7 @@ const struct Tileset gTileset_MossdeepGameCorner =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MossdeepGameCorner,
     .palettes = gTilesetPalettes_MossdeepGameCorner,
-    .metatiles = gMetatiles_MossdeepGameCorner,
-    .metatileAttributes = gMetatileAttributes_MossdeepGameCorner,
+    TILESET_METATILES(gMetatiles_MossdeepGameCorner, gMetatileAttributes_MossdeepGameCorner),
     .callback = NULL,
 };
 
@@ -762,8 +694,7 @@ const struct Tileset gTileset_IslandHarbor =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_IslandHarbor,
     .palettes = gTilesetPalettes_IslandHarbor,
-    .metatiles = gMetatiles_IslandHarbor,
-    .metatileAttributes = gMetatileAttributes_IslandHarbor,
+    TILESET_METATILES(gMetatiles_IslandHarbor, gMetatileAttributes_IslandHarbor),
     .callback = NULL,
 };
 
@@ -773,8 +704,7 @@ const struct Tileset gTileset_TrainerHill =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_TrainerHill,
     .palettes = gTilesetPalettes_TrainerHill,
-    .metatiles = gMetatiles_TrainerHill,
-    .metatileAttributes = gMetatileAttributes_TrainerHill,
+    TILESET_METATILES(gMetatiles_TrainerHill, gMetatileAttributes_TrainerHill),
     .callback = NULL,
 };
 
@@ -784,8 +714,7 @@ const struct Tileset gTileset_NavelRock =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_NavelRock,
     .palettes = gTilesetPalettes_NavelRock,
-    .metatiles = gMetatiles_NavelRock,
-    .metatileAttributes = gMetatileAttributes_NavelRock,
+    TILESET_METATILES(gMetatiles_NavelRock, gMetatileAttributes_NavelRock),
     .callback = NULL,
 };
 
@@ -795,8 +724,7 @@ const struct Tileset gTileset_BattleFrontierRankingHall =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleFrontierRankingHall,
     .palettes = gTilesetPalettes_BattleFrontierRankingHall,
-    .metatiles = gMetatiles_BattleFrontierRankingHall,
-    .metatileAttributes = gMetatileAttributes_BattleFrontierRankingHall,
+    TILESET_METATILES(gMetatiles_BattleFrontierRankingHall, gMetatileAttributes_BattleFrontierRankingHall),
     .callback = NULL,
 };
 
@@ -806,8 +734,7 @@ const struct Tileset gTileset_BattleTent =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BattleTent,
     .palettes = gTilesetPalettes_BattleTent,
-    .metatiles = gMetatiles_BattleTent,
-    .metatileAttributes = gMetatileAttributes_BattleTent,
+    TILESET_METATILES(gMetatiles_BattleTent, gMetatileAttributes_BattleTent),
     .callback = NULL,
 };
 
@@ -817,8 +744,7 @@ const struct Tileset gTileset_MysteryEventsHouse =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MysteryEventsHouse,
     .palettes = gTilesetPalettes_MysteryEventsHouse,
-    .metatiles = gMetatiles_MysteryEventsHouse,
-    .metatileAttributes = gMetatileAttributes_MysteryEventsHouse,
+    TILESET_METATILES(gMetatiles_MysteryEventsHouse, gMetatileAttributes_MysteryEventsHouse),
     .callback = NULL,
 };
 
@@ -828,8 +754,7 @@ const struct Tileset gTileset_UnionRoom =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_UnionRoom,
     .palettes = gTilesetPalettes_UnionRoom,
-    .metatiles = gMetatiles_UnionRoom,
-    .metatileAttributes = gMetatileAttributes_UnionRoom,
+    TILESET_METATILES(gMetatiles_UnionRoom, gMetatileAttributes_UnionRoom),
     .callback = NULL,
 };
 
@@ -842,8 +767,7 @@ const struct Tileset gTileset_BuildingFrlg =
     .isSecondary = FALSE,
     .tiles = gTilesetTiles_Building_Frlg,
     .palettes = gTilesetPalettes_Building_Frlg,
-    .metatiles = gMetatiles_Building_Frlg,
-    .metatileAttributes = gMetatileAttributes_Building_Frlg,
+    TILESET_METATILES(gMetatiles_Building_Frlg, gMetatileAttributes_Building_Frlg),
     .callback = NULL,
 };
 
@@ -853,8 +777,7 @@ const struct Tileset gTileset_General_Frlg =
     .isSecondary = FALSE,
     .tiles = gTilesetTiles_General_Frlg,
     .palettes = gTilesetPalettes_General_Frlg,
-    .metatiles = gMetatiles_General_Frlg,
-    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    TILESET_METATILES(gMetatiles_General_Frlg, gMetatileAttributes_General_Frlg),
     .callback = InitTilesetAnim_General_Frlg,
 };
 
@@ -864,8 +787,7 @@ const struct Tileset gTileset_PalletTown =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PalletTown,
     .palettes = gTilesetPalettes_PalletTown,
-    .metatiles = gMetatiles_PalletTown,
-    .metatileAttributes = gMetatileAttributes_PalletTown,
+    TILESET_METATILES(gMetatiles_PalletTown, gMetatileAttributes_PalletTown),
     .callback = NULL,
 };
 
@@ -875,8 +797,7 @@ const struct Tileset gTileset_ViridianCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_ViridianCity,
     .palettes = gTilesetPalettes_ViridianCity,
-    .metatiles = gMetatiles_ViridianCity,
-    .metatileAttributes = gMetatileAttributes_ViridianCity,
+    TILESET_METATILES(gMetatiles_ViridianCity, gMetatileAttributes_ViridianCity),
     .callback = NULL,
 };
 
@@ -886,8 +807,7 @@ const struct Tileset gTileset_PewterCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PewterCity,
     .palettes = gTilesetPalettes_PewterCity,
-    .metatiles = gMetatiles_PewterCity,
-    .metatileAttributes = gMetatileAttributes_PewterCity,
+    TILESET_METATILES(gMetatiles_PewterCity, gMetatileAttributes_PewterCity),
     .callback = NULL,
 };
 
@@ -897,8 +817,7 @@ const struct Tileset gTileset_CeruleanCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CeruleanCity,
     .palettes = gTilesetPalettes_CeruleanCity,
-    .metatiles = gMetatiles_CeruleanCity,
-    .metatileAttributes = gMetatileAttributes_CeruleanCity,
+    TILESET_METATILES(gMetatiles_CeruleanCity, gMetatileAttributes_CeruleanCity),
     .callback = NULL,
 };
 
@@ -908,8 +827,7 @@ const struct Tileset gTileset_LavenderTown =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_LavenderTown,
     .palettes = gTilesetPalettes_LavenderTown,
-    .metatiles = gMetatiles_LavenderTown,
-    .metatileAttributes = gMetatileAttributes_LavenderTown,
+    TILESET_METATILES(gMetatiles_LavenderTown, gMetatileAttributes_LavenderTown),
     .callback = NULL,
 };
 
@@ -919,8 +837,7 @@ const struct Tileset gTileset_VermilionCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_VermilionCity,
     .palettes = gTilesetPalettes_VermilionCity,
-    .metatiles = gMetatiles_VermilionCity,
-    .metatileAttributes = gMetatileAttributes_VermilionCity,
+    TILESET_METATILES(gMetatiles_VermilionCity, gMetatileAttributes_VermilionCity),
     .callback = NULL,
 };
 
@@ -930,8 +847,7 @@ const struct Tileset gTileset_CeladonCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CeladonCity,
     .palettes = gTilesetPalettes_CeladonCity,
-    .metatiles = gMetatiles_CeladonCity,
-    .metatileAttributes = gMetatileAttributes_CeladonCity,
+    TILESET_METATILES(gMetatiles_CeladonCity, gMetatileAttributes_CeladonCity),
     .callback = InitTilesetAnim_CeladonCity,
 };
 
@@ -941,8 +857,7 @@ const struct Tileset gTileset_FuchsiaCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_FuchsiaCity,
     .palettes = gTilesetPalettes_FuchsiaCity,
-    .metatiles = gMetatiles_FuchsiaCity,
-    .metatileAttributes = gMetatileAttributes_FuchsiaCity,
+    TILESET_METATILES(gMetatiles_FuchsiaCity, gMetatileAttributes_FuchsiaCity),
     .callback = NULL,
 };
 
@@ -952,8 +867,7 @@ const struct Tileset gTileset_CinnabarIsland =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CinnabarIsland,
     .palettes = gTilesetPalettes_CinnabarIsland,
-    .metatiles = gMetatiles_CinnabarIsland,
-    .metatileAttributes = gMetatileAttributes_CinnabarIsland,
+    TILESET_METATILES(gMetatiles_CinnabarIsland, gMetatileAttributes_CinnabarIsland),
     .callback = NULL,
 };
 
@@ -963,8 +877,7 @@ const struct Tileset gTileset_IndigoPlateau =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_IndigoPlateau,
     .palettes = gTilesetPalettes_IndigoPlateau,
-    .metatiles = gMetatiles_IndigoPlateau,
-    .metatileAttributes = gMetatileAttributes_IndigoPlateau,
+    TILESET_METATILES(gMetatiles_IndigoPlateau, gMetatileAttributes_IndigoPlateau),
     .callback = NULL,
 };
 
@@ -974,8 +887,7 @@ const struct Tileset gTileset_SaffronCity =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SaffronCity,
     .palettes = gTilesetPalettes_SaffronCity,
-    .metatiles = gMetatiles_SaffronCity,
-    .metatileAttributes = gMetatileAttributes_SaffronCity,
+    TILESET_METATILES(gMetatiles_SaffronCity, gMetatileAttributes_SaffronCity),
     .callback = NULL,
 };
 
@@ -985,8 +897,7 @@ const struct Tileset gTileset_Mart =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Mart,
     .palettes = gTilesetPalettes_Mart,
-    .metatiles = gMetatiles_Mart,
-    .metatileAttributes = gMetatileAttributes_Mart,
+    TILESET_METATILES(gMetatiles_Mart, gMetatileAttributes_Mart),
     .callback = NULL,
 };
 
@@ -996,8 +907,7 @@ const struct Tileset gTileset_PokemonCenterFrlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonCenter_Frlg,
     .palettes = gTilesetPalettes_PokemonCenter_Frlg,
-    .metatiles = gMetatiles_PokemonCenter_Frlg,
-    .metatileAttributes = gMetatileAttributes_PokemonCenter_Frlg,
+    TILESET_METATILES(gMetatiles_PokemonCenter_Frlg, gMetatileAttributes_PokemonCenter_Frlg),
     .callback = NULL,
 };
 
@@ -1007,8 +917,7 @@ const struct Tileset gTileset_Cave_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Cave_Frlg,
     .palettes = gTilesetPalettes_Cave_Frlg,
-    .metatiles = gMetatiles_Cave_Frlg,
-    .metatileAttributes = gMetatileAttributes_Cave_Frlg,
+    TILESET_METATILES(gMetatiles_Cave_Frlg, gMetatileAttributes_Cave_Frlg),
     .callback = NULL,
 };
 
@@ -1018,8 +927,7 @@ const struct Tileset gTileset_Museum =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Museum,
     .palettes = gTilesetPalettes_Museum,
-    .metatiles = gMetatiles_Museum,
-    .metatileAttributes = gMetatileAttributes_Museum,
+    TILESET_METATILES(gMetatiles_Museum, gMetatileAttributes_Museum),
     .callback = NULL,
 };
 
@@ -1029,8 +937,7 @@ const struct Tileset gTileset_CableClub_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CableClub_Frlg,
     .palettes = gTilesetPalettes_CableClub_Frlg,
-    .metatiles = gMetatiles_CableClub_Frlg,
-    .metatileAttributes = gMetatileAttributes_CableClub_Frlg,
+    TILESET_METATILES(gMetatiles_CableClub_Frlg, gMetatileAttributes_CableClub_Frlg),
     .callback = NULL,
 };
 
@@ -1040,8 +947,7 @@ const struct Tileset gTileset_BikeShop_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BikeShop_Frlg,
     .palettes = gTilesetPalettes_BikeShop_Frlg,
-    .metatiles = gMetatiles_BikeShop_Frlg,
-    .metatileAttributes = gMetatileAttributes_BikeShop_Frlg,
+    TILESET_METATILES(gMetatiles_BikeShop_Frlg, gMetatileAttributes_BikeShop_Frlg),
     .callback = NULL,
 };
 
@@ -1051,8 +957,7 @@ const struct Tileset gTileset_GenericBuilding1 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_GenericBuilding1,
     .palettes = gTilesetPalettes_GenericBuilding1,
-    .metatiles = gMetatiles_GenericBuilding1,
-    .metatileAttributes = gMetatileAttributes_GenericBuilding1,
+    TILESET_METATILES(gMetatiles_GenericBuilding1, gMetatileAttributes_GenericBuilding1),
     .callback = NULL,
 };
 
@@ -1062,8 +967,7 @@ const struct Tileset gTileset_Lab_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Lab_Frlg,
     .palettes = gTilesetPalettes_Lab_Frlg,
-    .metatiles = gMetatiles_Lab_Frlg,
-    .metatileAttributes = gMetatileAttributes_Lab_Frlg,
+    TILESET_METATILES(gMetatiles_Lab_Frlg, gMetatileAttributes_Lab_Frlg),
     .callback = NULL,
 };
 
@@ -1073,8 +977,7 @@ const struct Tileset gTileset_FuchsiaGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_FuchsiaGym,
     .palettes = gTilesetPalettes_FuchsiaGym,
-    .metatiles = gMetatiles_FuchsiaGym,
-    .metatileAttributes = gMetatileAttributes_FuchsiaGym,
+    TILESET_METATILES(gMetatiles_FuchsiaGym, gMetatileAttributes_FuchsiaGym),
     .callback = NULL,
 };
 
@@ -1084,8 +987,7 @@ const struct Tileset gTileset_ViridianGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_ViridianGym,
     .palettes = gTilesetPalettes_ViridianGym,
-    .metatiles = gMetatiles_ViridianGym,
-    .metatileAttributes = gMetatileAttributes_ViridianGym,
+    TILESET_METATILES(gMetatiles_ViridianGym, gMetatileAttributes_ViridianGym),
     .callback = NULL,
 };
 
@@ -1095,8 +997,7 @@ const struct Tileset gTileset_HoennBuilding =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_HoennBuilding,
     .palettes = gTilesetPalettes_HoennBuilding,
-    .metatiles = gMetatiles_HoennBuilding,
-    .metatileAttributes = gMetatileAttributes_HoennBuilding,
+    TILESET_METATILES(gMetatiles_HoennBuilding, gMetatileAttributes_HoennBuilding),
     .callback = NULL,
 };
 
@@ -1106,8 +1007,7 @@ const struct Tileset gTileset_GameCorner =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_GameCorner,
     .palettes = gTilesetPalettes_GameCorner,
-    .metatiles = gMetatiles_GameCorner,
-    .metatileAttributes = gMetatileAttributes_GameCorner,
+    TILESET_METATILES(gMetatiles_GameCorner, gMetatileAttributes_GameCorner),
     .callback = NULL,
 };
 
@@ -1117,8 +1017,7 @@ const struct Tileset gTileset_PewterGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PewterGym,
     .palettes = gTilesetPalettes_PewterGym,
-    .metatiles = gMetatiles_PewterGym,
-    .metatileAttributes = gMetatileAttributes_PewterGym,
+    TILESET_METATILES(gMetatiles_PewterGym, gMetatileAttributes_PewterGym),
     .callback = NULL,
 };
 
@@ -1128,8 +1027,7 @@ const struct Tileset gTileset_CeruleanGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CeruleanGym,
     .palettes = gTilesetPalettes_CeruleanGym,
-    .metatiles = gMetatiles_CeruleanGym,
-    .metatileAttributes = gMetatileAttributes_CeruleanGym,
+    TILESET_METATILES(gMetatiles_CeruleanGym, gMetatileAttributes_CeruleanGym),
     .callback = NULL,
 };
 
@@ -1139,8 +1037,7 @@ const struct Tileset gTileset_VermilionGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_VermilionGym,
     .palettes = gTilesetPalettes_VermilionGym,
-    .metatiles = gMetatiles_VermilionGym,
-    .metatileAttributes = gMetatileAttributes_VermilionGym,
+    TILESET_METATILES(gMetatiles_VermilionGym, gMetatileAttributes_VermilionGym),
     .callback = InitTilesetAnim_VermilionGym,
 };
 
@@ -1150,8 +1047,7 @@ const struct Tileset gTileset_CeladonGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CeladonGym,
     .palettes = gTilesetPalettes_CeladonGym,
-    .metatiles = gMetatiles_CeladonGym,
-    .metatileAttributes = gMetatileAttributes_CeladonGym,
+    TILESET_METATILES(gMetatiles_CeladonGym, gMetatileAttributes_CeladonGym),
     .callback = InitTilesetAnim_CeladonGym,
 };
 
@@ -1161,8 +1057,7 @@ const struct Tileset gTileset_SaffronGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SaffronGym,
     .palettes = gTilesetPalettes_SaffronGym,
-    .metatiles = gMetatiles_SaffronGym,
-    .metatileAttributes = gMetatileAttributes_SaffronGym,
+    TILESET_METATILES(gMetatiles_SaffronGym, gMetatileAttributes_SaffronGym),
     .callback = NULL,
 };
 
@@ -1172,8 +1067,7 @@ const struct Tileset gTileset_CinnabarGym =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CinnabarGym,
     .palettes = gTilesetPalettes_CinnabarGym,
-    .metatiles = gMetatiles_CinnabarGym,
-    .metatileAttributes = gMetatileAttributes_CinnabarGym,
+    TILESET_METATILES(gMetatiles_CinnabarGym, gMetatileAttributes_CinnabarGym),
     .callback = NULL,
 };
 
@@ -1183,8 +1077,7 @@ const struct Tileset gTileset_SSAnne =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SSAnne,
     .palettes = gTilesetPalettes_SSAnne,
-    .metatiles = gMetatiles_SSAnne,
-    .metatileAttributes = gMetatileAttributes_SSAnne,
+    TILESET_METATILES(gMetatiles_SSAnne, gMetatileAttributes_SSAnne),
     .callback = NULL,
 };
 
@@ -1194,8 +1087,7 @@ const struct Tileset gTileset_ViridianForest =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_ViridianForest,
     .palettes = gTilesetPalettes_ViridianForest,
-    .metatiles = gMetatiles_ViridianForest,
-    .metatileAttributes = gMetatileAttributes_ViridianForest,
+    TILESET_METATILES(gMetatiles_ViridianForest, gMetatileAttributes_ViridianForest),
     .callback = NULL,
 };
 
@@ -1205,8 +1097,7 @@ const struct Tileset gTileset_UnusedGatehouse1 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_UnusedGatehouse1,
     .palettes = gTilesetPalettes_UnusedGatehouse1,
-    .metatiles = gMetatiles_UnusedGatehouse1,
-    .metatileAttributes = gMetatileAttributes_UnusedGatehouse1,
+    TILESET_METATILES(gMetatiles_UnusedGatehouse1, gMetatileAttributes_UnusedGatehouse1),
     .callback = NULL,
 };
 
@@ -1216,8 +1107,7 @@ const struct Tileset gTileset_RockTunnel =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_RockTunnel,
     .palettes = gTilesetPalettes_RockTunnel,
-    .metatiles = gMetatiles_RockTunnel,
-    .metatileAttributes = gMetatileAttributes_RockTunnel,
+    TILESET_METATILES(gMetatiles_RockTunnel, gMetatileAttributes_RockTunnel),
     .callback = NULL,
 };
 
@@ -1227,8 +1117,7 @@ const struct Tileset gTileset_DiglettsCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_DiglettsCave,
     .palettes = gTilesetPalettes_DiglettsCave,
-    .metatiles = gMetatiles_DiglettsCave,
-    .metatileAttributes = gMetatileAttributes_DiglettsCave,
+    TILESET_METATILES(gMetatiles_DiglettsCave, gMetatileAttributes_DiglettsCave),
     .callback = NULL,
 };
 
@@ -1238,8 +1127,7 @@ const struct Tileset gTileset_SeafoamIslands =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeafoamIslands,
     .palettes = gTilesetPalettes_SeafoamIslands,
-    .metatiles = gMetatiles_SeafoamIslands,
-    .metatileAttributes = gMetatileAttributes_SeafoamIslands,
+    TILESET_METATILES(gMetatiles_SeafoamIslands, gMetatileAttributes_SeafoamIslands),
     .callback = NULL,
 };
 
@@ -1249,8 +1137,7 @@ const struct Tileset gTileset_UnusedGatehouse2 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_UnusedGatehouse2,
     .palettes = gTilesetPalettes_UnusedGatehouse2,
-    .metatiles = gMetatiles_UnusedGatehouse2,
-    .metatileAttributes = gMetatileAttributes_UnusedGatehouse2,
+    TILESET_METATILES(gMetatiles_UnusedGatehouse2, gMetatileAttributes_UnusedGatehouse2),
     .callback = NULL,
 };
 
@@ -1260,8 +1147,7 @@ const struct Tileset gTileset_CeruleanCave =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CeruleanCave,
     .palettes = gTilesetPalettes_CeruleanCave,
-    .metatiles = gMetatiles_CeruleanCave,
-    .metatileAttributes = gMetatileAttributes_CeruleanCave,
+    TILESET_METATILES(gMetatiles_CeruleanCave, gMetatileAttributes_CeruleanCave),
     .callback = NULL,
 };
 
@@ -1271,8 +1157,7 @@ const struct Tileset gTileset_DepartmentStore =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_DepartmentStore,
     .palettes = gTilesetPalettes_DepartmentStore,
-    .metatiles = gMetatiles_DepartmentStore,
-    .metatileAttributes = gMetatileAttributes_DepartmentStore,
+    TILESET_METATILES(gMetatiles_DepartmentStore, gMetatileAttributes_DepartmentStore),
     .callback = NULL,
 };
 
@@ -1282,8 +1167,7 @@ const struct Tileset gTileset_GenericBuilding2 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_GenericBuilding2,
     .palettes = gTilesetPalettes_GenericBuilding2,
-    .metatiles = gMetatiles_GenericBuilding2,
-    .metatileAttributes = gMetatileAttributes_GenericBuilding2,
+    TILESET_METATILES(gMetatiles_GenericBuilding2, gMetatileAttributes_GenericBuilding2),
     .callback = NULL,
 };
 
@@ -1293,8 +1177,7 @@ const struct Tileset gTileset_PowerPlant =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PowerPlant,
     .palettes = gTilesetPalettes_PowerPlant,
-    .metatiles = gMetatiles_PowerPlant,
-    .metatileAttributes = gMetatileAttributes_PowerPlant,
+    TILESET_METATILES(gMetatiles_PowerPlant, gMetatileAttributes_PowerPlant),
     .callback = NULL,
 };
 
@@ -1304,8 +1187,7 @@ const struct Tileset gTileset_SeaCottage =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeaCottage,
     .palettes = gTilesetPalettes_SeaCottage,
-    .metatiles = gMetatiles_SeaCottage,
-    .metatileAttributes = gMetatileAttributes_SeaCottage,
+    TILESET_METATILES(gMetatiles_SeaCottage, gMetatileAttributes_SeaCottage),
     .callback = NULL,
 };
 
@@ -1315,8 +1197,7 @@ const struct Tileset gTileset_SilphCo =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Condominiums,
     .palettes = gTilesetPalettes_Condominiums,
-    .metatiles = gMetatiles_SilphCo,
-    .metatileAttributes = gMetatileAttributes_SilphCo,
+    TILESET_METATILES(gMetatiles_SilphCo, gMetatileAttributes_SilphCo),
     .callback = InitTilesetAnim_SilphCo,
 };
 
@@ -1326,8 +1207,7 @@ const struct Tileset gTileset_UndergroundPath =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_UndergroundPath,
     .palettes = gTilesetPalettes_UndergroundPath,
-    .metatiles = gMetatiles_UndergroundPath,
-    .metatileAttributes = gMetatileAttributes_UndergroundPath,
+    TILESET_METATILES(gMetatiles_UndergroundPath, gMetatileAttributes_UndergroundPath),
     .callback = NULL,
 };
 
@@ -1337,8 +1217,7 @@ const struct Tileset gTileset_PokemonTower =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonTower,
     .palettes = gTilesetPalettes_PokemonTower,
-    .metatiles = gMetatiles_PokemonTower,
-    .metatileAttributes = gMetatileAttributes_PokemonTower,
+    TILESET_METATILES(gMetatiles_PokemonTower, gMetatileAttributes_PokemonTower),
     .callback = NULL,
 };
 
@@ -1348,8 +1227,7 @@ const struct Tileset gTileset_SafariZoneBuilding =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SafariZoneBuilding,
     .palettes = gTilesetPalettes_SafariZoneBuilding,
-    .metatiles = gMetatiles_SafariZoneBuilding,
-    .metatileAttributes = gMetatileAttributes_SafariZoneBuilding,
+    TILESET_METATILES(gMetatiles_SafariZoneBuilding, gMetatileAttributes_SafariZoneBuilding),
     .callback = NULL,
 };
 
@@ -1359,8 +1237,7 @@ const struct Tileset gTileset_PokemonMansion =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonMansion,
     .palettes = gTilesetPalettes_PokemonMansion,
-    .metatiles = gMetatiles_PokemonMansion,
-    .metatileAttributes = gMetatileAttributes_PokemonMansion,
+    TILESET_METATILES(gMetatiles_PokemonMansion, gMetatileAttributes_PokemonMansion),
     .callback = NULL,
 };
 
@@ -1370,8 +1247,7 @@ const struct Tileset gTileset_RestaurantHotel =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_RestaurantHotel,
     .palettes = gTilesetPalettes_RestaurantHotel,
-    .metatiles = gMetatiles_RestaurantHotel,
-    .metatileAttributes = gMetatileAttributes_RestaurantHotel,
+    TILESET_METATILES(gMetatiles_RestaurantHotel, gMetatileAttributes_RestaurantHotel),
     .callback = NULL,
 };
 
@@ -1381,8 +1257,7 @@ const struct Tileset gTileset_School =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_School,
     .palettes = gTilesetPalettes_School,
-    .metatiles = gMetatiles_School,
-    .metatileAttributes = gMetatileAttributes_School,
+    TILESET_METATILES(gMetatiles_School, gMetatileAttributes_School),
     .callback = NULL,
 };
 
@@ -1392,8 +1267,7 @@ const struct Tileset gTileset_FanClubDaycare =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_FanClubDaycare,
     .palettes = gTilesetPalettes_FanClubDaycare,
-    .metatiles = gMetatiles_FanClubDaycare,
-    .metatileAttributes = gMetatileAttributes_FanClubDaycare,
+    TILESET_METATILES(gMetatiles_FanClubDaycare, gMetatileAttributes_FanClubDaycare),
     .callback = NULL,
 };
 
@@ -1403,8 +1277,7 @@ const struct Tileset gTileset_Condominiums =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Condominiums,
     .palettes = gTilesetPalettes_Condominiums,
-    .metatiles = gMetatiles_Condominiums,
-    .metatileAttributes = gMetatileAttributes_Condominiums,
+    TILESET_METATILES(gMetatiles_Condominiums, gMetatileAttributes_Condominiums),
     .callback = NULL,
 };
 
@@ -1414,8 +1287,7 @@ const struct Tileset gTileset_BurgledHouse =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BurgledHouse,
     .palettes = gTilesetPalettes_BurgledHouse,
-    .metatiles = gMetatiles_BurgledHouse,
-    .metatileAttributes = gMetatileAttributes_BurgledHouse,
+    TILESET_METATILES(gMetatiles_BurgledHouse, gMetatileAttributes_BurgledHouse),
     .callback = NULL,
 };
 
@@ -1425,8 +1297,7 @@ const struct Tileset gTileset_MtEmber =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_MtEmber,
     .palettes = gTilesetPalettes_MtEmber,
-    .metatiles = gMetatiles_MtEmber,
-    .metatileAttributes = gMetatileAttributes_MtEmber,
+    TILESET_METATILES(gMetatiles_MtEmber, gMetatileAttributes_MtEmber),
     .callback = InitTilesetAnim_MtEmber,
 };
 
@@ -1436,8 +1307,7 @@ const struct Tileset gTileset_BerryForest =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_BerryForest,
     .palettes = gTilesetPalettes_BerryForest,
-    .metatiles = gMetatiles_BerryForest,
-    .metatileAttributes = gMetatileAttributes_BerryForest,
+    TILESET_METATILES(gMetatiles_BerryForest, gMetatileAttributes_BerryForest),
     .callback = NULL,
 };
 
@@ -1447,8 +1317,7 @@ const struct Tileset gTileset_NavelRock_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_NavelRock_Frlg,
     .palettes = gTilesetPalettes_NavelRock_Frlg,
-    .metatiles = gMetatiles_NavelRock_Frlg,
-    .metatileAttributes = gMetatileAttributes_NavelRock_Frlg,
+    TILESET_METATILES(gMetatiles_NavelRock_Frlg, gMetatileAttributes_NavelRock_Frlg),
     .callback = NULL,
 };
 
@@ -1458,8 +1327,7 @@ const struct Tileset gTileset_TanobyRuins =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_TanobyRuins,
     .palettes = gTilesetPalettes_TanobyRuins,
-    .metatiles = gMetatiles_TanobyRuins,
-    .metatileAttributes = gMetatileAttributes_TanobyRuins,
+    TILESET_METATILES(gMetatiles_TanobyRuins, gMetatileAttributes_TanobyRuins),
     .callback = NULL,
 };
 
@@ -1469,8 +1337,7 @@ const struct Tileset gTileset_SeviiIslands123 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeviiIslands123,
     .palettes = gTilesetPalettes_SeviiIslands123,
-    .metatiles = gMetatiles_SeviiIslands123,
-    .metatileAttributes = gMetatileAttributes_SeviiIslands123,
+    TILESET_METATILES(gMetatiles_SeviiIslands123, gMetatileAttributes_SeviiIslands123),
     .callback = NULL,
 };
 
@@ -1480,8 +1347,7 @@ const struct Tileset gTileset_SeviiIslands45 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeviiIslands45,
     .palettes = gTilesetPalettes_SeviiIslands45,
-    .metatiles = gMetatiles_SeviiIslands45,
-    .metatileAttributes = gMetatileAttributes_SeviiIslands45,
+    TILESET_METATILES(gMetatiles_SeviiIslands45, gMetatileAttributes_SeviiIslands45),
     .callback = NULL,
 };
 
@@ -1491,8 +1357,7 @@ const struct Tileset gTileset_SeviiIslands67 =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_SeviiIslands67,
     .palettes = gTilesetPalettes_SeviiIslands67,
-    .metatiles = gMetatiles_SeviiIslands67,
-    .metatileAttributes = gMetatileAttributes_SeviiIslands67,
+    TILESET_METATILES(gMetatiles_SeviiIslands67, gMetatileAttributes_SeviiIslands67),
     .callback = NULL,
 };
 
@@ -1502,8 +1367,7 @@ const struct Tileset gTileset_TrainerTower =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_TrainerTower,
     .palettes = gTilesetPalettes_TrainerTower,
-    .metatiles = gMetatiles_TrainerTower,
-    .metatileAttributes = gMetatileAttributes_TrainerTower,
+    TILESET_METATILES(gMetatiles_TrainerTower, gMetatileAttributes_TrainerTower),
     .callback = NULL,
 };
 
@@ -1513,8 +1377,7 @@ const struct Tileset gTileset_IslandHarbor_Frlg =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_IslandHarbor_Frlg,
     .palettes = gTilesetPalettes_IslandHarbor_Frlg,
-    .metatiles = gMetatiles_IslandHarbor_Frlg,
-    .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    TILESET_METATILES(gMetatiles_IslandHarbor_Frlg, gMetatileAttributes_IslandHarbor_Frlg),
     .callback = NULL,
 };
 
@@ -1524,8 +1387,7 @@ const struct Tileset gTileset_PokemonLeague =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonLeague,
     .palettes = gTilesetPalettes_PokemonLeague,
-    .metatiles = gMetatiles_PokemonLeague,
-    .metatileAttributes = gMetatileAttributes_PokemonLeague,
+    TILESET_METATILES(gMetatiles_PokemonLeague, gMetatileAttributes_PokemonLeague),
     .callback = NULL,
 };
 
@@ -1535,9 +1397,41 @@ const struct Tileset gTileset_HallOfFame =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_HallOfFame,
     .palettes = gTilesetPalettes_HallOfFame,
-    .metatiles = gMetatiles_HallOfFame,
-    .metatileAttributes = gMetatileAttributes_HallOfFame,
+    TILESET_METATILES(gMetatiles_HallOfFame, gMetatileAttributes_HallOfFame),
     .callback = NULL,
 };
 
 #endif // IS_FRLG
+
+// JOHTO WORLD LAB V2C
+const struct Tileset gTileset_Johto_General =
+{
+    .isCompressed = TRUE,
+    .swapPalettes = (1 << 3),
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Johto_General,
+    .palettes = gTilesetPalettes_Johto_General,
+    TILESET_METATILES(gMetatiles_Johto_General, gMetatileAttributes_Johto_General),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_OlivineCity =
+{
+    .isCompressed = TRUE,
+    .swapPalettes = (1 << 2) | (1 << 1),
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OlivineCity,
+    .palettes = gTilesetPalettes_OlivineCity,
+    TILESET_METATILES(gMetatiles_OlivineCity, gMetatileAttributes_OlivineCity),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Route38_Farmland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Route38_Farmland,
+    .palettes = gTilesetPalettes_Route38_Farmland,
+    TILESET_METATILES(gMetatiles_Route38_Farmland, gMetatileAttributes_Route38_Farmland),
+    .callback = NULL,
+};

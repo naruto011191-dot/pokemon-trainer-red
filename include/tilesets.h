@@ -61,4 +61,10 @@ extern const struct Tileset gTileset_SSAnne;
 extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
 
+
+// JOHTO WORLD LAB V2C
+extern const struct Tileset gTileset_Johto_General;
+extern const struct Tileset gTileset_OlivineCity;
+extern const struct Tileset gTileset_Route38_Farmland;
+
 #endif //GUARD_tilesets_H

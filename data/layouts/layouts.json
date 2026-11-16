@@ -10309,6 +10309,32 @@
       "border_filepath": "data/layouts/DynamaxDen/border.bin",
       "blockdata_filepath": "data/layouts/DynamaxDen/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_OLIVINE_CITY",
+      "name": "OlivineCity_Layout",
+      "width": 52,
+      "height": 72,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_OlivineCity",
+      "border_filepath": "data/layouts/OlivineCity/border.bin",
+      "blockdata_filepath": "data/layouts/OlivineCity/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_ROUTE39",
+      "name": "Route39_Layout",
+      "width": 40,
+      "height": 54,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Route38_Farmland",
+      "border_filepath": "data/layouts/Route39/border.bin",
+      "blockdata_filepath": "data/layouts/Route39/map.bin",
+      "layout_version": "johto"
     }
   ]
 }
