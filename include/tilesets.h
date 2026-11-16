@@ -91,4 +91,22 @@ extern const struct Tileset gTileset_Goldenrod;
 extern const struct Tileset gTileset_NewBarkTown;
 extern const struct Tileset gTileset_Route32;
 
+
+// @ Trainer Red Johto World LAB V4 batch 30: IcePath_1F, BlackthornCity, Route45, Route46, Route33, AzaleaTown, IlexForest, Gate_AzaleaTown_IlexForest, AzaleaTown_Gym, AzaleaTown_House1, AzaleaTown_KurtsHouse, AzaleaTown_Mart, AzaleaTown_PokemonCenter, SlowpokeWell_B1F, BlackthornCity_Gym, BlackthornCity_House1, BlackthornCity_House2, BlackthornCity_House3, BlackthornCity_Mart, BlackthornCity_PokemonCenter, DragonsDen_Entrance, CherrygroveCity_House1, CherrygroveCity_House2, CherrygroveCity_House3, CherrygroveCity_Mart, CherrygroveCity_PokemonCenter, CianwoodGym, CianwoodHouse1, CianwoodHouse2, CianwoodHouse3
+extern const struct Tileset gTileset_AzaleaTown;
+extern const struct Tileset gTileset_AzaleaTown_Gym;
+extern const struct Tileset gTileset_Barn;
+extern const struct Tileset gTileset_Blackthorn;
+extern const struct Tileset gTileset_BlackthornGym;
+extern const struct Tileset gTileset_Cave_DragonsDen;
+extern const struct Tileset gTileset_Cave_Gray;
+extern const struct Tileset gTileset_Cave_Ice;
+extern const struct Tileset gTileset_CianwoodCity_Gym;
+extern const struct Tileset gTileset_House_Lab;
+extern const struct Tileset gTileset_IlexForest;
+extern const struct Tileset gTileset_JohtoMart;
+extern const struct Tileset gTileset_Johto_South;
+extern const struct Tileset gTileset_Kanto_PokemonCenter;
+extern const struct Tileset gTileset_KurtsHouse;
+
 #endif //GUARD_tilesets_H

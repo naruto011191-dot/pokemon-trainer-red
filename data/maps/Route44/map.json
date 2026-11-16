@@ -13,9 +13,23 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_BLACKTHORN_CITY",
+      "offset": 9,
+      "direction": "right"
+    }
+  ],
   "object_events": [],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 68,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_ICE_PATH_1F",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [],
   "region": "REGION_KANTO"

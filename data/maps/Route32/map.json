@@ -18,6 +18,11 @@
       "map": "MAP_VIOLET_CITY",
       "offset": 4,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE33",
+      "offset": -1,
+      "direction": "down"
     }
   ],
   "object_events": [],

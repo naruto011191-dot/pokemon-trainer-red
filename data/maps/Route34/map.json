@@ -18,6 +18,11 @@
       "map": "MAP_GOLDENROD_CITY",
       "offset": -7,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ILEX_FOREST",
+      "offset": 39,
+      "direction": "down"
     }
   ],
   "object_events": [],
