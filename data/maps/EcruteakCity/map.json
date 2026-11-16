@@ -28,6 +28,11 @@
       "map": "MAP_ROUTE37",
       "offset": 16,
       "direction": "down"
+    },
+    {
+      "map": "MAP_BELLCHIME_TRAIL",
+      "offset": 34,
+      "direction": "up"
     }
   ],
   "object_events": [],

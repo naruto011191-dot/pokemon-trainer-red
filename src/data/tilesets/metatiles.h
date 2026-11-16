@@ -534,3 +534,36 @@ const u16 gMetatiles_AzaleaTown_Gym[] = INCBIN_U16("data/tilesets/secondary/azal
 const u16 gMetatileAttributes_AzaleaTown[] = INCBIN_U16("data/tilesets/secondary/azalea_town/metatile_attributes.bin");
 
 const u16 gMetatiles_AzaleaTown[] = INCBIN_U16("data/tilesets/secondary/azalea_town/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 30: Mahoganytown, RuinsOfAlph_Outside, Gate_GoldenrodCity_Route35, Gate_IlexForest_Route34, Gate_NationalPark, Gate_Route29_Route46, Gate_Route31_VioletCity, Gate_RuinsOfAlph_Route32, Gate_RuinsOfAlph_Route36, DarkCave_SouthSide, DarkCave_NorthSide, UnionCave_1F, UnionCave_B1F, BellchimeTrail, LakeOfRageLowTide, NationalPark_Normal, OlivineCity_PortOutside, Route27, Route26, Route26North, Route28, MtSilver_Outside, CliffEdgeGate, Route47, Route48, SafariZoneGate, Gate_Route40_TrainerHill_Courtyard, DragonsDen_Cavern, DragonsDen_Shrine, IcePath_B1F
+const u16 gMetatileAttributes_SafariZoneJohto[] = INCBIN_U16("data/tilesets/secondary/safari_zone_johto/metatile_attributes.bin");
+
+const u16 gMetatiles_SafariZoneJohto[] = INCBIN_U16("data/tilesets/secondary/safari_zone_johto/metatiles.bin");
+
+const u16 gMetatileAttributes_RuinsOfAlph_Outside[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_outside/metatile_attributes.bin");
+
+const u16 gMetatiles_RuinsOfAlph_Outside[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_outside/metatiles.bin");
+
+const u16 gMetatileAttributes_PortIndoor[] = INCBIN_U16("data/tilesets/secondary/port_indoor/metatile_attributes.bin");
+
+const u16 gMetatiles_PortIndoor[] = INCBIN_U16("data/tilesets/secondary/port_indoor/metatiles.bin");
+
+const u16 gMetatileAttributes_NationalPark[] = INCBIN_U16("data/tilesets/secondary/national_park/metatile_attributes.bin");
+
+const u16 gMetatiles_NationalPark[] = INCBIN_U16("data/tilesets/secondary/national_park/metatiles.bin");
+
+const u16 gMetatileAttributes_JohtoViridianCity[] = INCBIN_U16("data/tilesets/secondary/johto_viridian_city/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoViridianCity[] = INCBIN_U16("data/tilesets/secondary/johto_viridian_city/metatiles.bin");
+
+const u16 gMetatileAttributes_DragonsDen_Shrine[] = INCBIN_U16("data/tilesets/secondary/dragons_den_shrine/metatile_attributes.bin");
+
+const u16 gMetatiles_DragonsDen_Shrine[] = INCBIN_U16("data/tilesets/secondary/dragons_den_shrine/metatiles.bin");
+
+const u16 gMetatileAttributes_Cave_Default[] = INCBIN_U16("data/tilesets/secondary/cave_default/metatile_attributes.bin");
+
+const u16 gMetatiles_Cave_Default[] = INCBIN_U16("data/tilesets/secondary/cave_default/metatiles.bin");
+
+const u16 gMetatileAttributes_BellchimeTrail[] = INCBIN_U16("data/tilesets/secondary/bellchime_trail/metatile_attributes.bin");
+
+const u16 gMetatiles_BellchimeTrail[] = INCBIN_U16("data/tilesets/secondary/bellchime_trail/metatiles.bin");

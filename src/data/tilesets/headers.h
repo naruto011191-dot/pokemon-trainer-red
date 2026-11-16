@@ -2019,3 +2019,85 @@ const struct Tileset gTileset_KurtsHouse =
     TILESET_METATILES(gMetatiles_KurtsHouse, gMetatileAttributes_KurtsHouse),
     .callback = NULL,
 };
+
+// @ Trainer Red Johto World LAB V4 batch 30: Mahoganytown, RuinsOfAlph_Outside, Gate_GoldenrodCity_Route35, Gate_IlexForest_Route34, Gate_NationalPark, Gate_Route29_Route46, Gate_Route31_VioletCity, Gate_RuinsOfAlph_Route32, Gate_RuinsOfAlph_Route36, DarkCave_SouthSide, DarkCave_NorthSide, UnionCave_1F, UnionCave_B1F, BellchimeTrail, LakeOfRageLowTide, NationalPark_Normal, OlivineCity_PortOutside, Route27, Route26, Route26North, Route28, MtSilver_Outside, CliffEdgeGate, Route47, Route48, SafariZoneGate, Gate_Route40_TrainerHill_Courtyard, DragonsDen_Cavern, DragonsDen_Shrine, IcePath_B1F
+const struct Tileset gTileset_BellchimeTrail =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BellchimeTrail,
+    .palettes = gTilesetPalettes_BellchimeTrail,
+    TILESET_METATILES(gMetatiles_BellchimeTrail, gMetatileAttributes_BellchimeTrail),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Cave_Default =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Default,
+    .palettes = gTilesetPalettes_Cave_Default,
+    TILESET_METATILES(gMetatiles_Cave_Default, gMetatileAttributes_Cave_Default),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DragonsDen_Shrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DragonsDen_Shrine,
+    .palettes = gTilesetPalettes_DragonsDen_Shrine,
+    TILESET_METATILES(gMetatiles_DragonsDen_Shrine, gMetatileAttributes_DragonsDen_Shrine),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoViridianCity =
+{
+    .isCompressed = TRUE,
+    .swapPalettes = (1 << 5),
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoViridianCity,
+    .palettes = gTilesetPalettes_JohtoViridianCity,
+    TILESET_METATILES(gMetatiles_JohtoViridianCity, gMetatileAttributes_JohtoViridianCity),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NationalPark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NationalPark,
+    .palettes = gTilesetPalettes_NationalPark,
+    TILESET_METATILES(gMetatiles_NationalPark, gMetatileAttributes_NationalPark),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PortIndoor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PortIndoor,
+    .palettes = gTilesetPalettes_PortIndoor,
+    TILESET_METATILES(gMetatiles_PortIndoor, gMetatileAttributes_PortIndoor),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RuinsOfAlph_Outside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RuinsOfAlph_Outside,
+    .palettes = gTilesetPalettes_RuinsOfAlph_Outside,
+    TILESET_METATILES(gMetatiles_RuinsOfAlph_Outside, gMetatileAttributes_RuinsOfAlph_Outside),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SafariZoneJohto =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SafariZoneJohto,
+    .palettes = gTilesetPalettes_SafariZoneJohto,
+    TILESET_METATILES(gMetatiles_SafariZoneJohto, gMetatileAttributes_SafariZoneJohto),
+    .callback = NULL,
+};

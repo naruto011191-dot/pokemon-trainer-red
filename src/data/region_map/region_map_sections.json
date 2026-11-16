@@ -1758,6 +1758,58 @@
     {
       "id": "MAPSEC_SLOWPOKE_WELL",
       "name": "SLOWPOKE WELL"
+    },
+    {
+      "id": "MAPSEC_CLIFF_CAVE",
+      "name": "CLIFF CAVE"
+    },
+    {
+      "id": "MAPSEC_DARK_CAVE",
+      "name": "DARK CAVE"
+    },
+    {
+      "id": "MAPSEC_MAHOGANY_TOWN",
+      "name": "MAHOGANY TOWN"
+    },
+    {
+      "id": "MAPSEC_MT_SILVER",
+      "name": "MT. SILVER"
+    },
+    {
+      "id": "MAPSEC_NATIONAL_PARK",
+      "name": "NATIONAL PARK"
+    },
+    {
+      "id": "MAPSEC_ROUTE_26",
+      "name": "ROUTE 26"
+    },
+    {
+      "id": "MAPSEC_ROUTE_27",
+      "name": "ROUTE 27"
+    },
+    {
+      "id": "MAPSEC_ROUTE_28",
+      "name": "ROUTE 28"
+    },
+    {
+      "id": "MAPSEC_ROUTE_47",
+      "name": "ROUTE 47"
+    },
+    {
+      "id": "MAPSEC_ROUTE_48",
+      "name": "ROUTE 48"
+    },
+    {
+      "id": "MAPSEC_RUINS_OF_ALPH",
+      "name": "RUINS OF ALPH"
+    },
+    {
+      "id": "MAPSEC_SAFARI_ZONE_GATE",
+      "name": "SAFARI ZONE GATE"
+    },
+    {
+      "id": "MAPSEC_UNION_CAVE",
+      "name": "UNION CAVE"
     }
   ]
 }
