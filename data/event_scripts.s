@@ -1989,3 +1989,13 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
     .include "data/maps/MtSilver_3F/text.inc"
     .include "data/maps/MtSilver_SummitDay/scripts.inc"
     .include "data/maps/MtSilver_SummitDay/text.inc"
+
+@ Trainer Red Johto World LAB V4 batch 4: UnionCave_B2F, SlowpokeWell_B2F, RuinsOfAlph_B1F, CliffEdgeCave
+    .include "data/maps/UnionCave_B2F/scripts.inc"
+    .include "data/maps/UnionCave_B2F/text.inc"
+    .include "data/maps/SlowpokeWell_B2F/scripts.inc"
+    .include "data/maps/SlowpokeWell_B2F/text.inc"
+    .include "data/maps/RuinsOfAlph_B1F/scripts.inc"
+    .include "data/maps/RuinsOfAlph_B1F/text.inc"
+    .include "data/maps/CliffEdgeCave/scripts.inc"
+    .include "data/maps/CliffEdgeCave/text.inc"

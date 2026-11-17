@@ -11635,6 +11635,58 @@
       "border_filepath": "data/layouts/MtSilver_SummitDay/border.bin",
       "blockdata_filepath": "data/layouts/MtSilver_SummitDay/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_UNION_CAVE_B2F",
+      "name": "UnionCave_B2F_Layout",
+      "width": 40,
+      "height": 50,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/UnionCave_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/UnionCave_B2F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_SLOWPOKE_WELL_B2F",
+      "name": "SlowpokeWell_B2F_Layout",
+      "width": 34,
+      "height": 30,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/SlowpokeWell_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/SlowpokeWell_B2F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_B1F",
+      "name": "RuinsOfAlph_B1F_Layout",
+      "width": 29,
+      "height": 32,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_RuinsOfAlph_B1F",
+      "border_filepath": "data/layouts/RuinsOfAlph_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_B1F/map.bin",
+      "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_CLIFF_EDGE_CAVE",
+      "name": "CliffEdgeCave_Layout",
+      "width": 44,
+      "height": 34,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/CliffEdgeCave/border.bin",
+      "blockdata_filepath": "data/layouts/CliffEdgeCave/map.bin",
+      "layout_version": "johto"
     }
   ]
 }

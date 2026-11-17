@@ -2112,3 +2112,14 @@ const struct Tileset gTileset_MtSilverSnow =
     TILESET_METATILES(gMetatiles_MtSilverSnow, gMetatileAttributes_MtSilverSnow),
     .callback = NULL,
 };
+
+// @ Trainer Red Johto World LAB V4 batch 4: UnionCave_B2F, SlowpokeWell_B2F, RuinsOfAlph_B1F, CliffEdgeCave
+const struct Tileset gTileset_RuinsOfAlph_B1F =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RuinsOfAlph_B1F,
+    .palettes = gTilesetPalettes_RuinsOfAlph_B1F,
+    TILESET_METATILES(gMetatiles_RuinsOfAlph_B1F, gMetatileAttributes_RuinsOfAlph_B1F),
+    .callback = NULL,
+};

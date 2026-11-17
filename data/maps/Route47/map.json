@@ -28,6 +28,27 @@
       "elevation": 0,
       "dest_map": "MAP_CLIFF_EDGE_GATE",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 85,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_CLIFF_EDGE_CAVE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 85,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_CLIFF_EDGE_CAVE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 85,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_CLIFF_EDGE_CAVE",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

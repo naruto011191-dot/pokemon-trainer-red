@@ -54,6 +54,13 @@
       "elevation": 0,
       "dest_map": "MAP_UNION_CAVE_B1F",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 21,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_B1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
