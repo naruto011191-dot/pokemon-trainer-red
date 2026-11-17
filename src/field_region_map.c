@@ -10,6 +10,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
+#include "regions.h"
 #include "sound.h"
 #include "strings.h"
 #include "text.h"
@@ -231,7 +232,9 @@ static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{A_BUTTON} FLY");
     const u8 *region;
-    if (IS_FRLG)
+    if (GetCurrentRegion() == REGION_JOHTO)
+        region = gText_Johto;
+    else if (IS_FRLG)
         region = gText_Kanto;
     else
         region = gText_Hoenn;

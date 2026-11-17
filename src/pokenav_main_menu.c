@@ -8,6 +8,7 @@
 #include "window.h"
 #include "strings.h"
 #include "graphics.h"
+#include "regions.h"
 #include "decompress.h"
 #include "gpu_regs.h"
 #include "menu.h"
@@ -666,6 +667,7 @@ void UpdateRegionMapRightHeaderTiles(u32 menuGfxId)
 static void LoadLeftHeaderGfxForMenu(u32 menuGfxId)
 {
     struct Pokenav_MainMenu *menu;
+    const u32 *gfx;
     u32 size, tag;
 
     if (menuGfxId >= POKENAV_GFX_SUBMENUS_START)
@@ -673,9 +675,14 @@ static void LoadLeftHeaderGfxForMenu(u32 menuGfxId)
 
     menu = GetSubstructPtr(POKENAV_SUBSTRUCT_MAIN_MENU);
     tag = sMenuLeftHeaderSpriteSheets[menuGfxId].tag;
-    size = GetDecompressedDataSize(sMenuLeftHeaderSpriteSheets[menuGfxId].data);
+    gfx = sMenuLeftHeaderSpriteSheets[menuGfxId].data;
+    if ((menuGfxId == POKENAV_GFX_MAP_MENU_ZOOMED_OUT
+      || menuGfxId == POKENAV_GFX_MAP_MENU_ZOOMED_IN)
+     && GetCurrentRegion() == REGION_JOHTO)
+        gfx = gPokenavLeftHeaderJohtoMap_Gfx;
+    size = GetDecompressedDataSize(gfx);
     LoadPalette(&gPokenavLeftHeader_Pal[tag * 16], OBJ_PLTT_ID(IndexOfSpritePaletteTag(1)), PLTT_SIZE_4BPP);
-    DecompressDataWithHeaderWram(sMenuLeftHeaderSpriteSheets[menuGfxId].data, menu->leftHeaderMenuBuffer);
+    DecompressDataWithHeaderWram(gfx, menu->leftHeaderMenuBuffer);
     RequestDma3Copy(menu->leftHeaderMenuBuffer, (void *)OBJ_VRAM0 + (GetSpriteTileStartByTag(2) * 32), size, 1);
     menu->leftHeaderSprites[1]->oam.tileNum = GetSpriteTileStartByTag(2) + sMenuLeftHeaderSpriteSheets[menuGfxId].size;
 
