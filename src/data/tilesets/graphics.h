@@ -3858,3 +3858,23 @@ const u16 gTilesetPalettes_WhirlIslands[][16] =
 };
 
 const u32 gTilesetTiles_WhirlIslands[] = INCGFX_U32("data/tilesets/secondary/whirl_islands/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 8: MtSilver_PokemonCenter, Route26_House1, Route26_House2, Route27_House, Route28_House, TohjoFalls_Cavern, TohjoFalls_GiovanniRoom, ReceptionGate
+const u16 gTilesetPalettes_PokemonCenter_White[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokemon_center_white/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_PokemonCenter_White[] = INCGFX_U32("data/tilesets/secondary/pokemon_center_white/tiles.png", ".4bpp.fastSmol");

@@ -1838,8 +1838,8 @@ const struct Tileset gTileset_CherrygroveCity =
 const struct Tileset gTileset_Goldenrod =
 {
     .isCompressed = TRUE,
-    .swapPalettes = (1 << 2) | (1 << 1) | (1 << 3) | (1 << 5) | (1 << 0),
     .isSecondary = TRUE,
+    .swapPalettes = (1 << 2) | (1 << 1) | (1 << 3) | (1 << 5) | (1 << 0),
     .tiles = gTilesetTiles_Goldenrod,
     .palettes = gTilesetPalettes_Goldenrod,
     TILESET_METATILES(gMetatiles_Goldenrod, gMetatileAttributes_Goldenrod),
@@ -1871,8 +1871,8 @@ const struct Tileset gTileset_Route32 =
 const struct Tileset gTileset_AzaleaTown =
 {
     .isCompressed = TRUE,
-    .swapPalettes = (1 << 3),
     .isSecondary = TRUE,
+    .swapPalettes = (1 << 3),
     .tiles = gTilesetTiles_AzaleaTown,
     .palettes = gTilesetPalettes_AzaleaTown,
     TILESET_METATILES(gMetatiles_AzaleaTown, gMetatileAttributes_AzaleaTown),
@@ -1992,8 +1992,8 @@ const struct Tileset gTileset_JohtoMart =
 const struct Tileset gTileset_Johto_South =
 {
     .isCompressed = TRUE,
-    .swapPalettes = (1 << 3),
     .isSecondary = FALSE,
+    .swapPalettes = (1 << 3),
     .tiles = gTilesetTiles_Johto_South,
     .palettes = gTilesetPalettes_Johto_South,
     TILESET_METATILES(gMetatiles_Johto_South, gMetatileAttributes_Johto_South),
@@ -2054,8 +2054,8 @@ const struct Tileset gTileset_DragonsDen_Shrine =
 const struct Tileset gTileset_JohtoViridianCity =
 {
     .isCompressed = TRUE,
-    .swapPalettes = (1 << 5),
     .isSecondary = TRUE,
+    .swapPalettes = (1 << 5),
     .tiles = gTilesetTiles_JohtoViridianCity,
     .palettes = gTilesetPalettes_JohtoViridianCity,
     TILESET_METATILES(gMetatiles_JohtoViridianCity, gMetatileAttributes_JohtoViridianCity),
@@ -2132,5 +2132,16 @@ const struct Tileset gTileset_WhirlIslands =
     .tiles = gTilesetTiles_WhirlIslands,
     .palettes = gTilesetPalettes_WhirlIslands,
     TILESET_METATILES(gMetatiles_WhirlIslands, gMetatileAttributes_WhirlIslands),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 8: MtSilver_PokemonCenter, Route26_House1, Route26_House2, Route27_House, Route28_House, TohjoFalls_Cavern, TohjoFalls_GiovanniRoom, ReceptionGate
+const struct Tileset gTileset_PokemonCenter_White =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonCenter_White,
+    .palettes = gTilesetPalettes_PokemonCenter_White,
+    TILESET_METATILES(gMetatiles_PokemonCenter_White, gMetatileAttributes_PokemonCenter_White),
     .callback = NULL,
 };

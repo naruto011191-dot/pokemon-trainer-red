@@ -28,6 +28,13 @@
       "elevation": 0,
       "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_MT_SILVER_POKEMON_CENTER",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
