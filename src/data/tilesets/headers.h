@@ -2123,3 +2123,14 @@ const struct Tileset gTileset_RuinsOfAlph_B1F =
     TILESET_METATILES(gMetatiles_RuinsOfAlph_B1F, gMetatileAttributes_RuinsOfAlph_B1F),
     .callback = NULL,
 };
+
+// @ Trainer Red Johto World LAB V4 batch 7: WhirlIslands_1F, WhirlIslands_B1F, WhirlIslands_B1F_Inner, WhirlIslands_B2F, WhirlIslands_B3F, WhirlIslands_Descent, WhirlIslands_LugiaChamber
+const struct Tileset gTileset_WhirlIslands =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WhirlIslands,
+    .palettes = gTilesetPalettes_WhirlIslands,
+    TILESET_METATILES(gMetatiles_WhirlIslands, gMetatileAttributes_WhirlIslands),
+    .callback = NULL,
+};

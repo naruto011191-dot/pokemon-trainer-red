@@ -1276,6 +1276,13 @@
     "UnionCave_B2F",
     "SlowpokeWell_B2F",
     "RuinsOfAlph_B1F",
-    "CliffEdgeCave"
+    "CliffEdgeCave",
+    "WhirlIslands_1F",
+    "WhirlIslands_B1F",
+    "WhirlIslands_B1F_Inner",
+    "WhirlIslands_B2F",
+    "WhirlIslands_B3F",
+    "WhirlIslands_Descent",
+    "WhirlIslands_LugiaChamber"
   ]
 }

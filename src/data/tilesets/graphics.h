@@ -3838,3 +3838,23 @@ const u16 gTilesetPalettes_RuinsOfAlph_B1F[][16] =
 };
 
 const u32 gTilesetTiles_RuinsOfAlph_B1F[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_b1_f/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 7: WhirlIslands_1F, WhirlIslands_B1F, WhirlIslands_B1F_Inner, WhirlIslands_B2F, WhirlIslands_B3F, WhirlIslands_Descent, WhirlIslands_LugiaChamber
+const u16 gTilesetPalettes_WhirlIslands[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/whirl_islands/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WhirlIslands[] = INCGFX_U32("data/tilesets/secondary/whirl_islands/tiles.png", ".4bpp.fastSmol");

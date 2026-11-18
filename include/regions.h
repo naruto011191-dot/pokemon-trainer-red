@@ -58,7 +58,8 @@ static inline enum Region GetRegionForSectionId(u32 sectionId)
         sectionId == MAPSEC_ROUTE_28 ||
         sectionId == MAPSEC_ROUTE_47 ||
         sectionId == MAPSEC_ROUTE_48 ||
-        sectionId == MAPSEC_RUINS_OF_ALPH
+        sectionId == MAPSEC_RUINS_OF_ALPH ||
+        sectionId == MAPSEC_WHIRL_ISLANDS
     )
         return REGION_JOHTO;
     return REGION_HOENN;

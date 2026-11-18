@@ -128,4 +128,8 @@ extern const struct Tileset gTileset_MtSilverSnow;
 // @ Trainer Red Johto World LAB V4 batch 4: UnionCave_B2F, SlowpokeWell_B2F, RuinsOfAlph_B1F, CliffEdgeCave
 extern const struct Tileset gTileset_RuinsOfAlph_B1F;
 
+
+// @ Trainer Red Johto World LAB V4 batch 7: WhirlIslands_1F, WhirlIslands_B1F, WhirlIslands_B1F_Inner, WhirlIslands_B2F, WhirlIslands_B3F, WhirlIslands_Descent, WhirlIslands_LugiaChamber
+extern const struct Tileset gTileset_WhirlIslands;
+
 #endif //GUARD_tilesets_H
