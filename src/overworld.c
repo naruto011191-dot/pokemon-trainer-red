@@ -657,7 +657,8 @@ static bool32 IsDummyWarp(struct WarpData *warp)
         return TRUE;
 }
 
-struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum)
+// WarpData stores these IDs in signed bytes. Use the unsigned byte values as indices.
+struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u8 mapGroup, u8 mapNum)
 {
     return gMapGroups[mapGroup][mapNum];
 }
