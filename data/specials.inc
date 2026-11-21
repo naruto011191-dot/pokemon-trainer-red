@@ -705,3 +705,5 @@ def_special FrontCityGym_PrepareBattle
 	def_special StartJohtoBattleNet
 	def_special ColosseumRewards_RollItem
 	def_special PrepareOlivinePirateTotodileEncounter
+	def_special IsShinyCelebiFollowing
+	def_special SetScriptedWildMonShiny

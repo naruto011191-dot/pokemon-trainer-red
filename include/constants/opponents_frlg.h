@@ -762,7 +762,8 @@
 #define TRAINER_BLACKTHORN_GYM_MIKE                 750
 #define TRAINER_BLACKTHORN_GYM_LOLA                 751
 #define TRAINER_JOHTO_BATTLE_NET                   752
-#define TRAINERS_COUNT_FRLG                         753
+#define TRAINER_TOHJO_GIOVANNI                      753
+#define TRAINERS_COUNT_FRLG                         754
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

@@ -6183,3 +6183,21 @@ u16 GiveCianwoodShuckie(void)
     SetMonData(&mon, MON_DATA_HELD_ITEM, &heldItem);
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
+
+bool8 IsShinyCelebiFollowing(void)
+{
+    struct Pokemon *lead = &gParties[B_TRAINER_PLAYER][0];
+    const struct ObjectEvent *follower = GetFollowerObject();
+
+    return GetMonData(lead, MON_DATA_SPECIES_OR_EGG) == SPECIES_CELEBI
+        && GetMonData(lead, MON_DATA_HP) == GetMonData(lead, MON_DATA_MAX_HP)
+        && IsMonShiny(lead)
+        && follower != NULL
+        && !follower->invisible;
+}
+
+void SetScriptedWildMonShiny(void)
+{
+    bool32 shiny = TRUE;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
+}
