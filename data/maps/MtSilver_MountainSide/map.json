@@ -39,6 +39,17 @@
     }
   ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 19,
+      "elevation": 3,
+      "item": "ITEM_STAR_PIECE",
+      "flag": "FLAG_HIDDEN_ITEM_MT_SILVER_STAR_PIECE",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
   "region": "REGION_KANTO"
 }
