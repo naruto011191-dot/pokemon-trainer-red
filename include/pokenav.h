@@ -523,7 +523,8 @@ bool32 IsRadioLoopedTaskActive(void);
 void FreeRadioSubstruct1(void);
 void FreeRadioSubstruct2(void);
 s32 GetRadioTuningPos(void);
-u16 GetPokenavRadioMusic(u8 mapType);
+struct MapHeader;
+u16 GetPokenavRadioMusic(const struct MapHeader *header);
 #endif
 // Radio password prize desk (script specials; harmless stubs outside FRLG).
 u16 BuenaPassword_PrepareQuiz(void);

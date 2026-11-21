@@ -1,4 +1,3 @@
-@ Johto V4: MtSilver_PokemonCenter, geografia; nessuna storia o NPC
 MtSilver_PokemonCenter_MapScripts::
     map_script MAP_SCRIPT_ON_TRANSITION, MtSilver_PokemonCenter_OnTransition
     .byte 0

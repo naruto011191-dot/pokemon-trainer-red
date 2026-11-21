@@ -529,7 +529,7 @@
 #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_GOT_ROUTE27_FRIENDSHIP_GIFT    0x1E3
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -2084,7 +2084,6 @@
 #define FLAG_SEVII_DETOUR_FINISHED                       0
 #define FLAG_VISITED_TWO_ISLAND                          0
 #define FLAG_RESCUED_LOSTELLE                            0
-#define FLAG_0x2A4                                       0
 #define FLAG_CAN_USE_ROCKET_HIDEOUT_LIFT                 0
 #define FLAG_GOT_TEA                                     0
 #define FLAG_GOT_POWDER_JAR                              0

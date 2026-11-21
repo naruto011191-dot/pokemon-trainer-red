@@ -1235,7 +1235,7 @@ u16 GetLocationMusic(struct WarpData *warp)
     {
         const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
 #if IS_FRLG
-        u16 radioMusic = GetPokenavRadioMusic(header->mapType);
+        u16 radioMusic = GetPokenavRadioMusic(header);
         if (radioMusic != MUS_NONE)
             return radioMusic;
 #endif

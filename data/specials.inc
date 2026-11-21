@@ -707,3 +707,4 @@ def_special FrontCityGym_PrepareBattle
 	def_special PrepareOlivinePirateTotodileEncounter
 	def_special IsShinyCelebiFollowing
 	def_special SetScriptedWildMonShiny
+	def_special GetElmHouseFriendshipScore

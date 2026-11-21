@@ -565,13 +565,52 @@ static u32 GetOwnedUnownFormBit(enum Species species, u32 personality)
     return 0;
 }
 
-static u8 PickTanobyUnownLetter(void)
+bool8 IsAlphUnownChamber(u16 layoutId)
+{
+    switch (layoutId)
+    {
+    case LAYOUT_RUINS_OF_ALPH_B1F:
+    case LAYOUT_RUINS_OF_ALPH_B1F_2:
+    case LAYOUT_RUINS_OF_ALPH_B1F_3:
+    case LAYOUT_RUINS_OF_ALPH_B1F_4:
+    case LAYOUT_RUINS_OF_ALPH_B1F_5:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static u32 GetAlphEncounterUnownForms(void)
+{
+    u16 headerId = GetCurrentMapWildMonHeaderId();
+    if (headerId == HEADER_NONE)
+        return 0;
+
+    enum TimeOfDay time = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+    const struct WildPokemonInfo *info = gWildMonHeaders[headerId].encounterTypes[time].landMonsInfo;
+    if (info == NULL)
+        return 0;
+
+    u32 forms = 0;
+    for (u8 i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        enum Species species = info->wildPokemon[i].species;
+        // The generic species slot contributes A to the radio's eligible forms.
+        if (species == SPECIES_UNOWN)
+            forms |= 1u;
+        else
+            forms |= GetOwnedUnownFormBit(species, 0);
+    }
+    return forms;
+}
+
+static u8 PickMissingUnownLetter(u32 eligibleForms)
 {
     u32 owned = 0;
     u8 missing[NUM_UNOWN_FORMS];
     u8 count = 0;
 
-    if (!IsInTanobyUnownChamber() || !IsPokenavUnownRadioActive() || (Random() & 1))
+    if (eligibleForms == 0)
         return RANDOM_UNOWN_LETTER;
 
     for (u8 i = 0; i < PARTY_SIZE; i++)
@@ -598,7 +637,7 @@ static u8 PickTanobyUnownLetter(void)
     }
 
     for (u8 form = 0; form < NUM_UNOWN_FORMS; form++)
-        if (!(owned & (1u << form)))
+        if ((eligibleForms & ~owned) & (1u << form))
             missing[count++] = form + 1;
 
     if (count == 0)
@@ -610,8 +649,21 @@ void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
     u8 unownLetter = RANDOM_UNOWN_LETTER;
-    if (species == SPECIES_UNOWN)
-        unownLetter = PickTanobyUnownLetter();
+    if (IsPokenavUnownRadioActive())
+    {
+        if (species == SPECIES_UNOWN && IsInTanobyUnownChamber() && !(Random() & 1))
+        {
+            unownLetter = PickMissingUnownLetter((1u << NUM_UNOWN_FORMS) - 1);
+        }
+        else if (GetOwnedUnownFormBit(species, 0)
+              && IsAlphUnownChamber(gSaveBlock1Ptr->mapLayoutId)
+              && !(Random() & 1))
+        {
+            unownLetter = PickMissingUnownLetter(GetAlphEncounterUnownForms());
+            if (unownLetter != RANDOM_UNOWN_LETTER)
+                species = unownLetter == 1 ? SPECIES_UNOWN : SPECIES_UNOWN_B + unownLetter - 2;
+        }
+    }
 
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), unownLetter);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);

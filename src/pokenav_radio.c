@@ -25,6 +25,7 @@
 #include "script_menu.h"
 #include "strings.h"
 #include "wild_encounter.h"
+#include "constants/layouts.h"
 #include "kanto_swarm.h"
 #include "overworld.h"
 #include "region_map.h"
@@ -143,6 +144,7 @@ static u32 LoopedTask_ScrollRadio(s32 state);
 static bool32 GetCurrentRadioLoopedTaskActive(void);
 static u8 FindStation(s32 tuningPos);
 static bool8 IsTeamRocketBroadcastMap(void);
+static bool8 IsUnownBroadcastMap(const struct MapHeader *header);
 static void PrintStationName(struct Pokenav_RadioGfx *gfx, u8 station);
 static void PrintRadioText(struct Pokenav_RadioGfx *gfx, const u8 *text);
 static void ClearRadioText(struct Pokenav_RadioGfx *gfx);
@@ -259,15 +261,19 @@ static bool8 IsRocketFiveIslandBroadcastMap(void)
         || (group == MAP_GROUP(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE) && number == MAP_NUM(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE));
 }
 
-u16 GetPokenavRadioMusic(u8 mapType)
+u16 GetPokenavRadioMusic(const struct MapHeader *header)
 {
+    if (IsPokenavUnownRadioActive())
+        return IsUnownBroadcastMap(header)
+            && (IsAlphUnownChamber(header->mapLayoutId) || Overworld_MapTypeAllowsTeleportAndFly(header->mapType))
+            ? MUS_HG_RADIO_UNOWN : MUS_NONE;
     if (sTrainerRedRadioTuning == 62)
         return IsRocketFiveIslandBroadcastMap() && sTrainerRedRadioMusic == MUS_HG_RADIO_ROCKET
             ? MUS_HG_RADIO_ROCKET : MUS_NONE;
     // Do not keep playing Rocket's broadcast after leaving an allowed map.
     if (sTrainerRedRadioTuning == 63 && !IsTeamRocketBroadcastMap())
         return MUS_NONE;
-    if (sTrainerRedRadioMusic != 0 && Overworld_MapTypeAllowsTeleportAndFly(mapType))
+    if (sTrainerRedRadioMusic != 0 && Overworld_MapTypeAllowsTeleportAndFly(header->mapType))
         return sTrainerRedRadioDailyMusic ? GetDailyPokemonMusic() : sTrainerRedRadioMusic;
     return MUS_NONE;
 }
@@ -1251,38 +1257,37 @@ static bool8 IsTeamRocketBroadcastMap(void)
      || (group == MAP_GROUP(MAP_ROCKET_HIDEOUT_ELEVATOR) && number == MAP_NUM(MAP_ROCKET_HIDEOUT_ELEVATOR));
 }
 
+static bool8 IsUnownBroadcastMap(const struct MapHeader *header)
+{
+    if (IsAlphUnownChamber(header->mapLayoutId)
+     || header->mapLayoutId == LAYOUT_RUINS_OF_ALPH_OUTSIDE
+     || header->mapLayoutId == LAYOUT_SEVEN_ISLAND_TANOBY_RUINS)
+        return TRUE;
+
+    switch (header->regionMapSectionId)
+    {
+    case MAPSEC_TANOBY_CHAMBERS:
+    case MAPSEC_MONEAN_CHAMBER:
+    case MAPSEC_LIPTOO_CHAMBER:
+    case MAPSEC_WEEPTH_CHAMBER:
+    case MAPSEC_DILFORD_CHAMBER:
+    case MAPSEC_SCUFIB_CHAMBER:
+    case MAPSEC_RIXY_CHAMBER:
+    case MAPSEC_VIAPOIS_CHAMBER:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 static bool8 IsStationAvailable(u8 station)
 {
     if (station == RADIO_STATION_ROCKET_FIVE_ISLAND)
         return IsRocketFiveIslandBroadcastMap();
-
-    // TRAINER_RED_UNOWN_TANOBY_OUTSIDE_V1: abilita ???? ANCHE nella mappa esterna, conserva le camere.
-    if (station == RADIO_STATION_UNOWN
-        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEVEN_ISLAND_TANOBY_RUINS)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS))
-        return TRUE;
-
     if (station == RADIO_STATION_EVOLUTION)
         return IsTeamRocketBroadcastMap();
     if (station == RADIO_STATION_UNOWN)
-    {
-        // Mysterious Transmission: only the seven Tanoby chambers.
-        // Each chamber may use its own map section or TANOBY_CHAMBERS.
-        switch (gMapHeader.regionMapSectionId)
-        {
-        case MAPSEC_TANOBY_CHAMBERS:
-        case MAPSEC_MONEAN_CHAMBER:
-        case MAPSEC_LIPTOO_CHAMBER:
-        case MAPSEC_WEEPTH_CHAMBER:
-        case MAPSEC_DILFORD_CHAMBER:
-        case MAPSEC_SCUFIB_CHAMBER:
-        case MAPSEC_RIXY_CHAMBER:
-        case MAPSEC_VIAPOIS_CHAMBER:
-            return TRUE;
-        default:
-            return FALSE;
-        }
-    }
+        return IsUnownBroadcastMap(&gMapHeader);
     return station < NUM_RADIO_STATIONS;
 }
 

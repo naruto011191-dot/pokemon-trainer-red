@@ -6201,3 +6201,21 @@ void SetScriptedWildMonShiny(void)
     bool32 shiny = TRUE;
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
 }
+
+u16 GetElmHouseFriendshipScore(void)
+{
+    const struct ObjectEvent *follower = GetFollowerObject();
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    // VAR_0x8004 tells the script whether it can animate the Pokémon being rated.
+    gSpecialVar_0x8004 = follower != NULL && !follower->invisible && mon != NULL;
+    if (!gSpecialVar_0x8004)
+    {
+        mon = &gParties[B_TRAINER_PLAYER][GetLeadMonIndex()];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            return 0xFFFF;
+    }
+
+    return GetMonFriendshipScore(mon);
+}
