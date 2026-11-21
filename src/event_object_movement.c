@@ -34,6 +34,7 @@
 #include "pokeball.h"
 #include "random.h"
 #include "region_map.h"
+#include "regions.h"
 #include "rtc.h"
 #include "script.h"
 #include "sound.h"
@@ -10187,7 +10188,8 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
 static void UpdateObjectEventSpriteVisibility(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     sprite->invisible = FALSE;
-    if (objectEvent->invisible || objectEvent->offScreen)
+    if (objectEvent->invisible || objectEvent->offScreen
+     || (objectEvent->movementType == MOVEMENT_TYPE_BERRY_TREE_GROWTH && GetCurrentRegion() == REGION_JOHTO))
         sprite->invisible = TRUE;
 }
 
