@@ -58,7 +58,7 @@ static void SpriteCB_TextCursor(struct Sprite *sprite);
 
 static EWRAM_DATA struct TextPrinter *sFirstTextPrinter = NULL;
 
-static EWRAM_DATA u16 sFontHalfRowLookupTable[0x100];
+static EWRAM_DATA u8 sFontHalfRowLookupTable[16];
 static EWRAM_DATA union TextColor sLastTextColor;
 
 EWRAM_DATA const struct FontInfo *gFonts = NULL;
@@ -672,16 +672,8 @@ void GenerateFontHalfRowLookupTable(union TextColor color)
         color.accent << 4     | color.accent,
     };
 
-    u8 *current = (u8 *)sFontHalfRowLookupTable;
-
-    for (u32 i = 0; i < 16; i++)
-    {
-        for (u32 j = 0; j < 16; j++)
-        {
-            *(current++) = quarterRows[i];
-            *(current++) = quarterRows[j];
-        }
-    }
+    for (u32 i = 0; i < ARRAY_COUNT(quarterRows); i++)
+        sFontHalfRowLookupTable[i] = quarterRows[i];
 }
 
 union TextColor SaveTextColors(void)
@@ -694,35 +686,31 @@ void RestoreTextColors(union TextColor color)
     GenerateFontHalfRowLookupTable(color);
 }
 
+static inline u32 ExpandFontHalfRow(u8 packed)
+{
+    // The high nibble selects the first pair of pixels (the low output byte).
+    return sFontHalfRowLookupTable[packed >> 4]
+         | (sFontHalfRowLookupTable[packed & 0xF] << 8);
+}
+
+static inline u32 ExpandGlyphRow(u16 packed)
+{
+    return ExpandFontHalfRow(packed >> 8) | (ExpandFontHalfRow(packed & 0xFF) << 16);
+}
+
 void DecompressGlyphTile(const void *src_, void *dest_)
 {
-    u32 temp;
     const u16 *src = src_;
     u32 *dest = dest_;
 
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
-
-    temp = *(src++);
-    *(dest++) = (sFontHalfRowLookupTable[temp & 0xFF] << 16) | (sFontHalfRowLookupTable[temp >> 8]);
+    dest[0] = ExpandGlyphRow(src[0]);
+    dest[1] = ExpandGlyphRow(src[1]);
+    dest[2] = ExpandGlyphRow(src[2]);
+    dest[3] = ExpandGlyphRow(src[3]);
+    dest[4] = ExpandGlyphRow(src[4]);
+    dest[5] = ExpandGlyphRow(src[5]);
+    dest[6] = ExpandGlyphRow(src[6]);
+    dest[7] = ExpandGlyphRow(src[7]);
 }
 
 static u8 UNUSED GetLastTextColor(enum TextColorType colorType)
