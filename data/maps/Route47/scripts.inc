@@ -98,3 +98,23 @@ Route47_Text_Couple2After2::
 Route47_Text_NeedTwoPokemon:
 	.string "You need two POKéMON that can\n"
 	.string "battle to take us both on.$"
+
+Route47_EventScript_Item_Revive::
+    finditem ITEM_REVIVE
+    end
+
+Route47_EventScript_Item_RareCandyCliffs::
+    finditem ITEM_RARE_CANDY
+    end
+
+Route47_EventScript_Item_Pearl::
+    finditem ITEM_PEARL
+    end
+
+Route47_EventScript_Item_Stardust::
+    finditem ITEM_STARDUST
+    end
+
+Route47_EventScript_Item_RareCandyNorth::
+    finditem ITEM_RARE_CANDY
+    end

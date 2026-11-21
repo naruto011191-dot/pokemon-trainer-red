@@ -29,6 +29,20 @@
       "elevation": 0,
       "dest_map": "MAP_ECRUTEAK_CITY_SAGE_OFFICE1",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_BELLCHIME_TRAIL",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_BELLCHIME_TRAIL",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

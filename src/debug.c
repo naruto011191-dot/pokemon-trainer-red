@@ -966,7 +966,16 @@ static void ChampionEmblem_TryBattle(u8 taskId)
         break;
     }
 
+    bool32 isDouble = GetTrainerBattleType(trainerId) == TRAINER_BATTLE_TYPE_DOUBLES;
+    if (isDouble && GetMonsStateToDoubles() != PLAYER_HAS_TWO_USABLE_MONS)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    if (isDouble)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     TRAINER_BATTLE_PARAM.opponentA = trainerId;
     TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
@@ -2288,10 +2297,32 @@ static void Debug_Display_LocalTrainer(u32 localId, u32 digit, u8 windowId)
 
 static void GetTrainerIdFromLocalId(u32 localId)
 {
+    const u8 *script = gMapHeader.events->objectEvents[localId - 1].script;
+
     Debug_Trainers_ResetTrainersData();
-    ParseObjectEventScript(gMapHeader.events->objectEvents[localId - 1].script);
-    if (GetTrainerBattleType(sDebugMenuListData->data[0]) == TRAINER_BATTLE_TYPE_DOUBLES)
+    if (script == NULL)
+        return;
+
+    ParseObjectEventScript(script);
+    u32 trainerId = sDebugMenuListData->data[0];
+    if (trainerId >= TRAINERS_COUNT)
+        sDebugMenuListData->data[0] = TRAINER_NONE;
+    else if (trainerId != TRAINER_NONE && GetTrainerBattleType(trainerId) == TRAINER_BATTLE_TYPE_DOUBLES)
         sDebugMenuListData->data[5] = TRUE;
+}
+
+static u32 FindFirstMapTrainerLocalId(void)
+{
+    if (gMapHeader.events != NULL && gMapHeader.events->objectEvents != NULL)
+    {
+        for (u32 localId = 1; localId <= gMapHeader.events->objectEventCount; localId++)
+        {
+            GetTrainerIdFromLocalId(localId);
+            if (sDebugMenuListData->data[0] != TRAINER_NONE)
+                return localId;
+        }
+    }
+    return 0;
 }
 
 #define TRAINER_TAG 0xFDF3
@@ -2336,7 +2367,7 @@ static void DebugAction_ChooseFromMap_Select(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        sDebugMenuListData->data[1] = FirstBattleTrainerIdToRematchTableId(gRematchTable, sDebugMenuListData->data[0]);
+        sDebugMenuListData->data[1] = FirstBattleTrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, sDebugMenuListData->data[0]);
         sDebugMenuListData->data[3] = TRUE;
         FreeSpritePaletteByTag(TRAINER_TAG);
         DestroySprite(&gSprites[gTasks[taskId].tSpriteId]);
@@ -2356,6 +2387,13 @@ static void DebugAction_ChooseFromMap_Select(u8 taskId)
 
 static void DebugAction_Trainers_ChooseFromMap(u8 taskId)
 {
+    u32 localId = FindFirstMapTrainerLocalId();
+    if (localId == 0)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+
     ClearStdWindowAndFrame(gTasks[taskId].tWindowId, TRUE);
     RemoveWindow(gTasks[taskId].tWindowId);
 
@@ -2367,8 +2405,6 @@ static void DebugAction_Trainers_ChooseFromMap(u8 taskId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 
     // Display initial object event
-    u32 localId = LOCAL_ID_MIN;
-    GetTrainerIdFromLocalId(localId);
     Debug_Display_LocalTrainer(localId, 0, windowId);
 
     //Set task data
@@ -2422,7 +2458,7 @@ static void ChampionEmblem_ChooseFromMapInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        sDebugMenuListData->data[1] = FirstBattleTrainerIdToRematchTableId(gRematchTable, sDebugMenuListData->data[0]);
+        sDebugMenuListData->data[1] = FirstBattleTrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, sDebugMenuListData->data[0]);
         sDebugMenuListData->data[3] = TRUE;
         FreeSpritePaletteByTag(TRAINER_TAG);
         DestroySprite(&gSprites[gTasks[taskId].tSpriteId]);
@@ -2439,27 +2475,8 @@ static void ChampionEmblem_ChooseFromMapInput(u8 taskId)
 
 static void ChampionEmblem_ChooseFromMap(u8 taskId)
 {
-    u32 localId;
-    bool32 found = FALSE;
-
-    if (gMapHeader.events != NULL
-        && gMapHeader.events->objectEvents != NULL)
-    {
-        for (localId = 1;
-             localId <= gMapHeader.events->objectEventCount;
-             localId++)
-        {
-            GetTrainerIdFromLocalId(localId);
-            if (sDebugMenuListData->data[0] != TRAINER_NONE
-                && sDebugMenuListData->data[0] < TRAINERS_COUNT)
-            {
-                found = TRUE;
-                break;
-            }
-        }
-    }
-
-    if (!found)
+    u32 localId = FindFirstMapTrainerLocalId();
+    if (localId == 0)
     {
         sDebugMenuListData->data[0] = TRAINER_NONE;
         PlaySE(SE_FAILURE);
@@ -2477,7 +2494,6 @@ static void ChampionEmblem_ChooseFromMap(u8 taskId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 
     // Display initial object event
-    // localId contiene il primo trainer valido.
     Debug_Display_LocalTrainer(localId, 0, windowId);
 
     //Set task data
@@ -2632,22 +2648,22 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
 
     for (u32 i = 0; i < REMATCHES_COUNT; i++)
     {
-        if (gRematchTable[rematchId].trainerIds[i] == 0)
+        if (ACTIVE_REMATCH_TABLE[rematchId].trainerIds[i] == 0)
             break;
 
-        if (!HasTrainerBeenFought(gRematchTable[rematchId].trainerIds[i]))
+        if (!HasTrainerBeenFought(ACTIVE_REMATCH_TABLE[rematchId].trainerIds[i]))
         {
-            FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+            FlagToggle(TRAINER_FLAGS_START + ACTIVE_REMATCH_TABLE[rematchId].trainerIds[i]);
             return;
         }
     }
 
     for (u32 i = 0; i < REMATCHES_COUNT; i++)
     {
-        if (gRematchTable[rematchId].trainerIds[i] == 0)
+        if (ACTIVE_REMATCH_TABLE[rematchId].trainerIds[i] == 0)
             break;
 
-        FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+        FlagToggle(TRAINER_FLAGS_START + ACTIVE_REMATCH_TABLE[rematchId].trainerIds[i]);
     }
 }
 
@@ -2670,9 +2686,9 @@ static void DebugAction_Trainers_TryBattle(u8 taskId)
     if (sDebugMenuListData->data[1] != -1)
     {
         s32 lastMatch = CountBattledRematchTeams(rematchId);
-        if (lastMatch == REMATCHES_COUNT || gRematchTable[rematchId].trainerIds[lastMatch] == 0)
+        if (lastMatch == REMATCHES_COUNT || ACTIVE_REMATCH_TABLE[rematchId].trainerIds[lastMatch] == 0)
             lastMatch -= 1;
-        trainer1Id = gRematchTable[rematchId].trainerIds[lastMatch];
+        trainer1Id = ACTIVE_REMATCH_TABLE[rematchId].trainerIds[lastMatch];
     }
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     TRAINER_BATTLE_PARAM.opponentA = trainer1Id;

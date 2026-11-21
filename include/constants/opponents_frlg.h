@@ -73,7 +73,7 @@
 #define TRAINER_PICNICKER_SOFIA                    67
 #define TRAINER_PICNICKER_MARTHA                   68
 #define TRAINER_PICNICKER_TINA                     69
-#define TRAINER_PICNICKER_HANNAH                   70
+#define TRAINER_ROUTE27_BRIAN                       70
 #define TRAINER_POKEMANIAC_MARK                    71
 #define TRAINER_POKEMANIAC_HERMAN                  72
 #define TRAINER_POKEMANIAC_COOPER                  73
@@ -161,7 +161,7 @@
 #define TRAINER_CUE_BALL_ZEEK                      155
 #define TRAINER_CUE_BALL_JAMAL                     156
 #define TRAINER_CUE_BALL_COREY                     157
-#define TRAINER_CUE_BALL_CHASE                     158
+#define TRAINER_ROUTE30_DON                         158
 #define TRAINER_GAMER_HUGO                         159
 #define TRAINER_GAMER_JASPER                       160
 #define TRAINER_GAMER_DIRK                         161
@@ -178,7 +178,7 @@
 #define TRAINER_SWIMMER_FEMALE_MELISSA             172
 #define TRAINER_BEAUTY_GRACE                       173
 #define TRAINER_BEAUTY_OLIVIA                      174
-#define TRAINER_BEAUTY_LAUREN                      175
+#define TRAINER_ROUTE32_JUSTIN                      175
 #define TRAINER_SWIMMER_FEMALE_ANYA                176
 #define TRAINER_SWIMMER_FEMALE_ALICE               177
 #define TRAINER_SWIMMER_FEMALE_CONNIE              178
@@ -187,7 +187,7 @@
 #define TRAINER_PSYCHIC_TYRON                      181
 #define TRAINER_PSYCHIC_CAMERON                    182
 #define TRAINER_PSYCHIC_PRESTON                    183
-#define TRAINER_ROCKER_RANDALL                     184
+#define TRAINER_ROUTE32_ALBERT                      184
 #define TRAINER_ROCKER_LUCA                        185
 #define TRAINER_JUGGLER_DALTON                     186
 #define TRAINER_JUGGLER_NELSON                     187
@@ -202,7 +202,7 @@
 #define TRAINER_TAMER_JASON                        196
 #define TRAINER_TAMER_COLE                         197
 #define TRAINER_TAMER_VINCENT                      198
-#define TRAINER_TAMER_JOHN                         199
+#define TRAINER_ROUTE32_HENRY                       199
 #define TRAINER_BIRD_KEEPER_SEBASTIAN              200
 #define TRAINER_BIRD_KEEPER_PERRY                  201
 #define TRAINER_BIRD_KEEPER_ROBERT                 202
@@ -214,8 +214,8 @@
 #define TRAINER_BIRD_KEEPER_RAMIRO                 208
 #define TRAINER_BIRD_KEEPER_JACOB                  209
 #define TRAINER_BIRD_KEEPER_ROGER                  210
-#define TRAINER_BIRD_KEEPER_REED                   211
-#define TRAINER_BIRD_KEEPER_KEITH                  212
+#define TRAINER_ROUTE32_PETER                       211
+#define TRAINER_ROUTE35_IRWIN                       212
 #define TRAINER_BIRD_KEEPER_CARTER                 213
 #define TRAINER_BIRD_KEEPER_MITCH                  214
 #define TRAINER_BIRD_KEEPER_BECK                   215
@@ -275,7 +275,7 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_19               269
 #define TRAINER_TEAM_ROCKET_GRUNT_20               270
 #define TRAINER_TEAM_ROCKET_GRUNT_21               271
-#define TRAINER_TEAM_ROCKET_GRUNT_22               272
+#define TRAINER_ROUTE35_BRYAN                       272
 #define TRAINER_TEAM_ROCKET_GRUNT_23               273
 #define TRAINER_TEAM_ROCKET_GRUNT_24               274
 #define TRAINER_TEAM_ROCKET_GRUNT_25               275
@@ -298,21 +298,21 @@
 #define TRAINER_COOLTRAINER_SAMUEL                 292
 #define TRAINER_COOLTRAINER_GEORGE                 293
 #define TRAINER_COOLTRAINER_COLBY                  294
-#define TRAINER_COOLTRAINER_PAUL                   295
+#define TRAINER_ROUTE35_ELLIOT                      295
 #define TRAINER_COOLTRAINER_ROLANDO                296
-#define TRAINER_COOLTRAINER_GILBERT                297
-#define TRAINER_COOLTRAINER_OWEN                   298
-#define TRAINER_COOLTRAINER_BERKE                  299
+#define TRAINER_ROUTE38_TOBY                        297
+#define TRAINER_ROUTE38_VALERIE                     298
+#define TRAINER_ROUTE39_EUGENE                      299
 #define TRAINER_COOLTRAINER_YUJI                   300
 #define TRAINER_COOLTRAINER_WARREN                 301
 #define TRAINER_COOLTRAINER_MARY                   302
 #define TRAINER_COOLTRAINER_CAROLINE               303
 #define TRAINER_COOLTRAINER_ALEXA                  304
-#define TRAINER_COOLTRAINER_SHANNON                305
+#define TRAINER_ROUTE40_PAULA                       305
 #define TRAINER_COOLTRAINER_NAOMI                  306
-#define TRAINER_COOLTRAINER_BROOKE                 307
-#define TRAINER_COOLTRAINER_AUSTINA                308
-#define TRAINER_COOLTRAINER_JULIE                  309
+#define TRAINER_ROUTE41_GEORGE                      307
+#define TRAINER_ROUTE41_CHARLIE                     308
+#define TRAINER_ROUTE41_KARA                        309
 #define TRAINER_ELITE_FOUR_LORELEI                 310
 #define TRAINER_ELITE_FOUR_BRUNO                   311
 #define TRAINER_ELITE_FOUR_AGATHA                  312
@@ -327,8 +327,8 @@
 #define TRAINER_GENTLEMAN_THOMAS                   321
 #define TRAINER_GENTLEMAN_ARTHUR                   322
 #define TRAINER_GENTLEMAN_TUCKER                   323
-#define TRAINER_GENTLEMAN_NORTON                   324
-#define TRAINER_GENTLEMAN_WALTER                   325
+#define TRAINER_ROUTE41_KIRK                        324
+#define TRAINER_ROUTE43_MARVIN                      325
 #define TRAINER_RIVAL_SS_ANNE_SQUIRTLE             326
 #define TRAINER_RIVAL_SS_ANNE_BULBASAUR            327
 #define TRAINER_RIVAL_SS_ANNE_CHARMANDER           328
@@ -400,7 +400,7 @@
 #define TRAINER_LASS_JANICE_3                      394
 #define TRAINER_YOUNGSTER_CHAD_4                   395
 #define TRAINER_HIKER_FRANKLIN_2                   396
-#define TRAINER_PKMN_PROF_PROF_OAK                 397
+#define TRAINER_ROUTE43_RON                         397
 #define TRAINER_TEAM_ROCKET_GRUNT_42               398
 #define TRAINER_PSYCHIC_JACLYN                     399
 #define TRAINER_CRUSH_GIRL_SHARON                  400
@@ -417,7 +417,7 @@
 #define TRAINER_BIKER_GOON_3                       411
 #define TRAINER_BUG_CATCHER_ANTHONY                412
 #define TRAINER_BUG_CATCHER_CHARLIE                413
-#define TRAINER_TWINS_ELI_ANNE_2                   414
+#define TRAINER_ROUTE44_WILTON                      414
 #define TRAINER_YOUNGSTER_JOHNSON                  415
 #define TRAINER_BIKER_RICARDO                      416
 #define TRAINER_BIKER_JAREN                        417
@@ -556,9 +556,9 @@
 #define TRAINER_PICNICKER_BECKY_2                  550
 #define TRAINER_PICNICKER_BECKY_3                  551
 #define TRAINER_PICNICKER_BECKY_4                  552
-#define TRAINER_CRUSH_KIN_RON_MYA_2                553
-#define TRAINER_CRUSH_KIN_RON_MYA_3                554
-#define TRAINER_CRUSH_KIN_RON_MYA_4                555
+#define TRAINER_ROUTE44_ZACH                        553
+#define TRAINER_ROUTE45_KENJI                       554
+#define TRAINER_ROUTE45_TIMOTHY                     555
 #define TRAINER_BIKER_RUBEN_2                      556
 #define TRAINER_CUE_BALL_CAMRON_2                  557
 #define TRAINER_BIKER_JAXON_2                      558
@@ -572,7 +572,7 @@
 #define TRAINER_PICNICKER_MISSY_3                  566
 #define TRAINER_FISHERMAN_WADE_2                   567
 #define TRAINER_SWIMMER_MALE_JACK_2                568
-#define TRAINER_SIS_AND_BRO_LIL_IAN_2              569
+#define TRAINER_ROUTE45_QUENTIN                     569
 #define TRAINER_SIS_AND_BRO_LIL_IAN_3              570
 #define TRAINER_SWIMMER_MALE_FINN_2                571
 #define TRAINER_CRUSH_GIRL_SHARON_2                572
@@ -698,7 +698,7 @@
 #define TRAINER_ECRUTEAK_KIMONO_MIKI                 686
 #define TRAINER_ECRUTEAK_KIMONO_SAYO                 687
 #define TRAINER_ECRUTEAK_KIMONO_KUNI                 688
-// 689 belonged to the removed radio tower grunt. Keep Jessie and James at their saved IDs.
+#define TRAINER_ROUTE27_MEGAN                       689
 #define TRAINER_GOLDENROD_RADIO_JESSIE              690
 #define TRAINER_GOLDENROD_RADIO_JAMES               691
 #define TRAINER_OLIVINE_LIGHTHOUSE_HUEY             692
@@ -763,7 +763,21 @@
 #define TRAINER_BLACKTHORN_GYM_LOLA                 751
 #define TRAINER_JOHTO_BATTLE_NET                   752
 #define TRAINER_TOHJO_GIOVANNI                      753
-#define TRAINERS_COUNT_FRLG                         754
+#define TRAINER_ROUTE35_IVAN                        754
+#define TRAINER_ROUTE36_MARK                        755
+#define TRAINER_ROUTE37_ANN_AND_ANNE                756
+#define TRAINER_ROUTE38_DANA                        757
+#define TRAINER_ROUTE39_NORMAN                      758
+#define TRAINER_ROUTE40_SIMON                       759
+#define TRAINER_ROUTE41_KAYLEE                      760
+#define TRAINER_ROUTE42_SHANE                       761
+#define TRAINER_ROUTE43_SPENCER                     762
+#define TRAINER_ROUTE44_VANCE                       763
+#define TRAINER_ROUTE45_KELLY                       764
+#define TRAINER_ROUTE46_BAILEY                      765
+#define TRAINER_ROUTE26_GAVEN                       766
+#define TRAINER_ROUTE27_REENA                       767
+#define TRAINERS_COUNT_FRLG                         768
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

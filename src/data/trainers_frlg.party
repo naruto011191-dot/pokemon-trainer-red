@@ -1514,33 +1514,29 @@ Steenee
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_PICNICKER_HANNAH ===
-Name: HANNAH
-Class: Picnicker Frlg
-Pic: Picnicker Frlg
+=== TRAINER_ROUTE27_BRIAN ===
+Name: BRIAN
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: TRAINER_PIC_COOLTRAINER_M
 Gender: Male
-Music: Girl
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Pidgey
-Level: 24
+SPECIES_SANDSLASH
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Meowth
-Level: 24
+SPECIES_SCIZOR
+Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Rattata
-Level: 24
+SPECIES_SNEASEL
+Level: 53
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pikachu
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Roselia
-Level: 24
+SPECIES_URSARING
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_POKEMANIAC_MARK ===
@@ -3666,25 +3662,21 @@ Machoke
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_CUE_BALL_CHASE ===
-Name: CHASE
-Class: Cue Ball Frlg
-Pic: Cue Ball Frlg
+=== TRAINER_ROUTE30_DON ===
+Name: DON
+Class: TRAINER_CLASS_BUG_CATCHER
+Pic: TRAINER_PIC_BUG_CATCHER
 Gender: Male
-Music: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Tentacool
-Level: 31
+SPECIES_LEDYBA
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lucario
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Tentacruel
-Level: 31
+SPECIES_SPINARAK
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GAMER_HUGO ===
@@ -4039,25 +4031,29 @@ Dolliv
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BEAUTY_LAUREN ===
-Name: LAUREN
-Class: Beauty Frlg
-Pic: Swimmer F Frlg
+=== TRAINER_ROUTE32_JUSTIN ===
+Name: JUSTIN
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN
 Gender: Male
-Music: Female
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Weepinbell
-Level: 33
+SPECIES_MAGIKARP
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
-Level: 33
+SPECIES_MAGIKARP
+Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Eldegoss
-Level: 33
+SPECIES_MAGIKARP
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAGIKARP
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SWIMMER_FEMALE_ANYA ===
@@ -4248,29 +4244,21 @@ Grumpig
 Level: 38
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_ROCKER_RANDALL ===
-Name: RANDALL
-Class: Rocker Frlg
-Pic: Rocker Frlg
+=== TRAINER_ROUTE32_ALBERT ===
+Name: ALBERT
+Class: TRAINER_CLASS_YOUNGSTER
+Pic: TRAINER_PIC_YOUNGSTER
 Gender: Male
-Music: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Voltorb
-Level: 20
+SPECIES_RATTATA
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Magnemite
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Toxel
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Electrike
-Level: 20
+SPECIES_ZUBAT
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ROCKER_LUCA ===
@@ -4595,34 +4583,22 @@ Drapion
 Level: 44
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_TAMER_JOHN ===
-Name: JOHN
-Class: Tamer Frlg
-Pic: Tamer Frlg
+=== TRAINER_ROUTE32_HENRY ===
+Name: HENRY
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN
 Gender: Male
-Music: Hiker
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Rhyhorn
-Level: 42
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+SPECIES_POLIWAG
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Primeape
-Level: 42
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Arbok
-Level: 42
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Tauros
-Level: 42
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Scrafty
-Level: 42
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+SPECIES_POLIWAG
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BIRD_KEEPER_SEBASTIAN ===
 Name: SEBASTIAN
@@ -4875,54 +4851,42 @@ Swellow
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BIRD_KEEPER_REED ===
-Name: REED
-Class: Bird Keeper Frlg
-Pic: Bird Keeper Frlg
+=== TRAINER_ROUTE32_PETER ===
+Name: PETER
+Class: TRAINER_CLASS_BIRD_KEEPER
+Pic: TRAINER_PIC_BIRD_KEEPER
 Gender: Male
-Music: Cool
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Pidgeotto
-Level: 39
+SPECIES_SPEAROW
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Unfezant
-Level: 39
+SPECIES_NATU
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pidgey
-Level: 39
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Pidgeotto
-Level: 39
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Talonflame
-Level: 39
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_BIRD_KEEPER_KEITH ===
-Name: KEITH
-Class: Bird Keeper Frlg
-Pic: Bird Keeper Frlg
+=== TRAINER_ROUTE35_IRWIN ===
+Name: IRWIN
+Class: TRAINER_CLASS_JUGGLER_FRLG
+Pic: TRAINER_PIC_JUGGLER_FRLG
 Gender: Male
-Music: Cool
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Farfetchd
-Level: 39
+SPECIES_VOLTORB
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Fearow
-Level: 39
+SPECIES_PINECO
+Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Unfezant
-Level: 39
+SPECIES_VOLTORB
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BIRD_KEEPER_CARTER ===
@@ -6439,25 +6403,21 @@ Mightyena
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_TEAM_ROCKET_GRUNT_22 ===
-Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
+=== TRAINER_ROUTE35_BRYAN ===
+Name: BRYAN
+Class: TRAINER_CLASS_BIRD_KEEPER
+Pic: TRAINER_PIC_BIRD_KEEPER
 Gender: Male
-Music: Aqua
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Drowzee
-Level: 26
+SPECIES_PIDGEY
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Koffing
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Liepard
-Level: 26
+SPECIES_PIDGEOTTO
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_23 ===
@@ -7117,59 +7077,22 @@ Corviknight
 Level: 43
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_COOLTRAINER_PAUL ===
-Name: PAUL
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+=== TRAINER_ROUTE35_ELLIOT ===
+Name: ELLIOT
+Class: TRAINER_CLASS_CAMPER
+Pic: TRAINER_PIC_CAMPER
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Slowpoke
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Headbutt
-- Confusion
-- Water Gun
-- Disable
+SPECIES_SANDSHREW
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Shellder
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Aurora Beam
-- Clamp
-- Supersonic
-- Leer
-
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
-
-Starmie
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bubble Beam
-- Swift
-- Recover
-- Rapid Spin
-
-Golduck
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Confusion
-- Scratch
-- Screech
-- Disable
-
-Corviknight
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+SPECIES_MARILL
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_COOLTRAINER_ROLANDO ===
 Name: ROLANDO
@@ -7225,167 +7148,56 @@ Krookodile
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_COOLTRAINER_GILBERT ===
-Name: GILBERT
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+=== TRAINER_ROUTE38_TOBY ===
+Name: TOBY
+Class: TRAINER_CLASS_BIRD_KEEPER
+Pic: TRAINER_PIC_BIRD_KEEPER
 Gender: Male
-Music: Cool
-Items: Hyper Potion
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Pidgeotto
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Wing Attack
-- Feather Dance
-- Whirlwind
-- Quick Attack
+SPECIES_DODUO
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Fearow
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Drill Peck
-- Mirror Move
-- Pursuit
-- Leer
+SPECIES_DODUO
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Persian
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pay Day
-- Faint Attack
-- Screech
-- Bite
+=== TRAINER_ROUTE38_VALERIE ===
+Name: VALERIE
+Class: TRAINER_CLASS_BEAUTY
+Pic: TRAINER_PIC_BEAUTY
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Lickitung
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Disable
-- Wrap
-- Supersonic
+SPECIES_SKIPLOOM
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Tauros
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Scary Face
-- Swagger
-- Tail Whip
+SPECIES_MILTANK
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Krookodile
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_COOLTRAINER_OWEN ===
-Name: OWEN
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+=== TRAINER_ROUTE39_EUGENE ===
+Name: EUGENE
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR
 Gender: Male
-Music: Cool
-Items: Hyper Potion
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Nidorino
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Scratch
-- Poison Sting
-- Double Kick
-- Bite
+SPECIES_POLIWHIRL
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidorina
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Poison Sting
-- Double Kick
-- Leer
-
-Raticate
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Super Fang
-- Pursuit
-- Scary Face
-- Quick Attack
-
-Sandslash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Swift
-- Slash
-- Poison Sting
-
-Rhyhorn
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Scary Face
-- Stomp
-- Tail Whip
-
-Corviknight
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_COOLTRAINER_BERKE ===
-Name: BERKE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
-Gender: Male
-Music: Cool
-Items: Full Restore
-Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Seel
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Aurora Beam
-- Icy Wind
-- Growl
-
-Graveler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Rock Throw
-- Mud Sport
-
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
-
-Onix
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Sandstorm
-- Dragon Breath
-- Rock Throw
-
-Cloyster
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spike Cannon
-- Aurora Beam
-- Supersonic
-- Protect
-
-Krookodile
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+SPECIES_TAUROS
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_COOLTRAINER_YUJI ===
 Name: YUJI
@@ -7661,59 +7473,22 @@ Corviknight
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_COOLTRAINER_SHANNON ===
-Name: SHANNON
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
-Gender: Male
-Music: Cool
-Items: Full Restore
+=== TRAINER_ROUTE40_PAULA ===
+Name: PAULA
+Class: TRAINER_CLASS_SWIMMER_F
+Pic: TRAINER_PIC_SWIMMER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Beedrill
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pin Missile
-- Twineedle
-- Agility
-- Pursuit
+SPECIES_STARYU
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Butterfree
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Safeguard
-- Psybeam
-- Gust
-- Supersonic
-
-Parasect
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spore
-- Leech Life
-- Slash
-- Growth
-
-Venonat
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Stun Spore
-- Leech Life
-- Disable
-
-Venomoth
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Gust
-- Supersonic
-- Leech Life
-
-Krookodile
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+SPECIES_SHELLDER
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_COOLTRAINER_NAOMI ===
 Name: NAOMI
@@ -7769,167 +7544,60 @@ Corviknight
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_COOLTRAINER_BROOKE ===
-Name: BROOKE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
+=== TRAINER_ROUTE41_GEORGE ===
+Name: GEORGE
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Tangela
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Bind
-- Mega Drain
-- Ingrain
+SPECIES_TENTACOOL
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Gloom
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Acid
-- Moonlight
-- Sleep Powder
-- Stun Spore
+SPECIES_REMORAID
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Vileplume
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Mega Drain
-- Acid
-- Stun Spore
-- Aromatherapy
+SPECIES_STARYU
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Ivysaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Sweet Scent
-- Growl
-- Leech Seed
-
-Venusaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Growth
-- Sleep Powder
-- Poison Powder
-
-Krookodile
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_COOLTRAINER_AUSTINA ===
-Name: AUSTINA
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
+=== TRAINER_ROUTE41_CHARLIE ===
+Name: CHARLIE
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Rhyhorn
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Drill
-- Rock Blast
-- Scary Face
-- Stomp
+SPECIES_CLOYSTER
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidorina
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Double Kick
-- Fury Swipes
-- Bite
-- Flatter
+SPECIES_TENTACRUEL
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoqueen
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Body Slam
-- Double Kick
-- Bite
-- Growl
-
-Nidorino
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Poison Sting
-- Focus Energy
-- Leer
-
-Nidoking
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thrash
-- Double Kick
-- Poison Sting
-- Peck
-
-Corviknight
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_COOLTRAINER_JULIE ===
-Name: JULIE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
-Gender: Male
-Music: Cool
-Items: Hyper Potion
+=== TRAINER_ROUTE41_KARA ===
+Name: KARA
+Class: TRAINER_CLASS_SWIMMER_F
+Pic: TRAINER_PIC_SWIMMER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Persian
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Bite
-- Screech
-- Faint Attack
+SPECIES_HORSEA
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Ninetales
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Will O Wisp
-- Confuse Ray
-- Grudge
-
-Rapidash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Attack
-- Fire Spin
-- Take Down
-- Agility
-
-Pikachu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunderbolt
-- Thunder Wave
-- Double Team
-- Quick Attack
-
-Raichu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunder
-- Thunder Wave
-- Slam
-- Double Team
-
-Krookodile
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+SPECIES_STARMIE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -8499,42 +8167,38 @@ Blitzle
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GENTLEMAN_NORTON ===
-Name: NORTON
-Class: Gentleman Frlg
-Pic: Gentleman Frlg
+=== TRAINER_ROUTE41_KIRK ===
+Name: KIRK
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M
 Gender: Male
-Music: Rich
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Persian
-Level: 48
+SPECIES_GYARADOS
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Stoutland
-Level: 48
+SPECIES_GYARADOS
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GENTLEMAN_WALTER ===
-Name: WALTER
-Class: Gentleman Frlg
-Pic: Gentleman Frlg
+=== TRAINER_ROUTE43_MARVIN ===
+Name: MARVIN
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN
 Gender: Male
-Music: Rich
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Growlithe
-Level: 17
+SPECIES_GYARADOS
+Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Ponyta
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Fidough
-Level: 17
+SPECIES_GYARADOS
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
@@ -10285,17 +9949,21 @@ Graveler
 Level: 25
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_PKMN_PROF_PROF_OAK ===
-Name: PROF. OAK
-Class: Pkmn Prof Frlg
-Pic: Professor Oak Frlg
+=== TRAINER_ROUTE43_RON ===
+Name: RON
+Class: TRAINER_CLASS_POKEMANIAC
+Pic: TRAINER_PIC_POKEMANIAC
 Gender: Male
-Music: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
-AI: Check Bad Move
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Ditto
-Level: 5
+SPECIES_NIDOKING
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CHARMELEON
+Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_42 ===
@@ -10674,24 +10342,26 @@ Tarountula
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_TWINS_ELI_ANNE_2 ===
-Name: ELI & ANNE
-Class: Twins Frlg
-Pic: Twins Frlg
+=== TRAINER_ROUTE44_WILTON ===
+Name: WILTON
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Clefairy
-Level: 38
-IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
-Tera Type: Stellar
+SPECIES_QWILFISH
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Jigglypuff
-Level: 38
-IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
-Tera Type: Stellar
+SPECIES_OCTILLERY
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SEAKING
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_YOUNGSTER_JOHNSON ===
 Name: JOHNSON
@@ -13772,56 +13442,76 @@ Raichu
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-=== TRAINER_CRUSH_KIN_RON_MYA_2 ===
-Name: RON & MYA
-Class: Crush Kin Frlg
-Pic: Crush Kin Frlg
+=== TRAINER_ROUTE44_ZACH ===
+Name: ZACH
+Class: TRAINER_CLASS_POKEMANIAC
+Pic: TRAINER_PIC_POKEMANIAC
 Gender: Male
-Music: Intense
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Hitmonchan @ Black Belt
-Level: 33
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_RHYDON
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Hitmonlee @ Black Belt
-Level: 33
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_PUPITAR
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_CRUSH_KIN_RON_MYA_3 ===
-Name: RON & MYA
-Class: Crush Kin Frlg
-Pic: Crush Kin Frlg
+SPECIES_HERACROSS
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE45_KENJI ===
+Name: KENJI
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT
 Gender: Male
-Music: Intense
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Hitmonchan @ Black Belt
-Level: 51
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_ONIX
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Hitmonlee @ Black Belt
-Level: 51
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_MACHAMP
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_CRUSH_KIN_RON_MYA_4 ===
-Name: RON & MYA
-Class: Crush Kin Frlg
-Pic: Crush Kin Frlg
+SPECIES_STEELIX
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_HITMONLEE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE45_TIMOTHY ===
+Name: TIMOTHY
+Class: TRAINER_CLASS_HIKER
+Pic: TRAINER_PIC_HIKER
 Gender: Male
-Music: Intense
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Hitmonchan @ Black Belt
-Level: 56
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+SPECIES_DUGTRIO
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Hitmonlee @ Black Belt
-Level: 56
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+SPECIES_GLIGAR
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GRAVELER
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DUGTRIO
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BIKER_RUBEN_2 ===
 Name: RUBEN
@@ -14117,22 +13807,30 @@ Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Dynamax Level: 10
 
-=== TRAINER_SIS_AND_BRO_LIL_IAN_2 ===
-Name: LIL & IAN
-Class: Sis And Bro Frlg
-Pic: Sis And Bro Frlg
+=== TRAINER_ROUTE45_QUENTIN ===
+Name: QUENTIN
+Class: TRAINER_CLASS_CAMPER
+Pic: TRAINER_PIC_CAMPER
 Gender: Male
-Music: Swimmer
-Double Battle: Yes
-AI: Check Bad Move
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
 
-Seadra
+SPECIES_FEAROW
 Level: 50
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Starmie
-Level: 50
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+SPECIES_PRIMEAPE
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TAUROS
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RAICHU
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_3 ===
 Name: LIL & IAN
@@ -20719,3 +20417,335 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_SLIDE
 - MOVE_THRASH
+
+
+=== TRAINER_ROUTE35_IVAN ===
+Name: IVAN
+Class: TRAINER_CLASS_CAMPER
+Pic: TRAINER_PIC_CAMPER
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_DIGLETT
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZUBAT
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DIGLETT
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE36_MARK ===
+Name: MARK
+Class: TRAINER_CLASS_PSYCHIC
+Pic: TRAINER_PIC_PSYCHIC_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_INTENSE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_ABRA
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ABRA
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KADABRA
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE37_ANN_AND_ANNE ===
+Name: ANN&ANNE
+Class: TRAINER_CLASS_TWINS
+Pic: TRAINER_PIC_TWINS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: Yes
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_CLEFAIRY
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_FURRET
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE38_DANA ===
+Name: DANA
+Class: TRAINER_CLASS_LASS
+Pic: TRAINER_PIC_LASS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_FLAAFFY
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PSYDUCK
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE39_NORMAN ===
+Name: NORMAN
+Class: TRAINER_CLASS_PSYCHIC
+Pic: TRAINER_PIC_PSYCHIC_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_SLOWPOKE
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SLOWPOKE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE40_SIMON ===
+Name: SIMON
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_TENTACOOL
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TENTACOOL
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE41_KAYLEE ===
+Name: KAYLEE
+Class: TRAINER_CLASS_SWIMMER_F
+Pic: TRAINER_PIC_SWIMMER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_SEAKING
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LANTURN
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_QUAGSIRE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE42_SHANE ===
+Name: SHANE
+Class: TRAINER_CLASS_POKEMANIAC
+Pic: TRAINER_PIC_POKEMANIAC
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_NIDORINA
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NIDORINO
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE43_SPENCER ===
+Name: SPENCER
+Class: TRAINER_CLASS_CAMPER
+Pic: TRAINER_PIC_CAMPER
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_SANDSHREW
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SANDSLASH
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZUBAT
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE44_VANCE ===
+Name: VANCE
+Class: TRAINER_CLASS_BIRD_KEEPER
+Pic: TRAINER_PIC_BIRD_KEEPER
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_PIDGEOT
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MURKROW
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_XATU
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SKARMORY
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE45_KELLY ===
+Name: KELLY
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: TRAINER_PIC_COOLTRAINER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_TOGETIC
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_AMPHAROS
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TANGELA
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BLASTOISE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE46_BAILEY ===
+Name: BAILEY
+Class: TRAINER_CLASS_HIKER
+Pic: TRAINER_PIC_HIKER
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_GOLEM
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Level: 51
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Level: 54
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GOLEM
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE26_GAVEN ===
+Name: GAVEN
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: TRAINER_PIC_COOLTRAINER_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_VICTREEBEL
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KINGLER
+Level: 51
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_FLAREON
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DONPHAN
+Level: 54
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DRAGONAIR
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE27_REENA ===
+Name: REENA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: TRAINER_PIC_COOLTRAINER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_STARMIE
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NIDOQUEEN
+Level: 51
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VILEPLUME
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ELECTRODE
+Level: 54
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_STARMIE
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE27_MEGAN ===
+Name: MEGAN
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: TRAINER_PIC_COOLTRAINER_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_GIRL
+Double Battle: No
+AI: AI_FLAG_CHECK_BAD_MOVE
+
+SPECIES_TANGELA
+Level: 50
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VENUSAUR
+Level: 52
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VICTREEBEL
+Level: 53
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BELLOSSOM
+Level: 55
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
