@@ -39,6 +39,9 @@
 #include "constants/region_map_sections.h"
 #include "constants/metatile_labels.h"
 
+// FireRed has no accessible metatile decoration menus outside debug.
+#define ENABLE_DECORATION_METATILE_GRAPHICS (!IS_FRLG || DEBUG_OVERWORLD_MENU)
+
 #define PLACE_DECORATION_SELECTOR_TAG 0xbe5
 #define PLACE_DECORATION_PLAYER_TAG   0x008
 #define NUM_DECORATION_FLAGS (FLAG_DECORATION_14 - FLAG_DECORATION_1 + 1)
@@ -74,9 +77,11 @@ struct DecorationItemsMenu
 struct PlaceDecorationGraphicsDataBuffer
 {
     const struct Decoration *decoration;
+#if ENABLE_DECORATION_METATILE_GRAPHICS
     u16 tiles[0x40];
     u8 image[0x800];
     u16 palette[16];
+#endif
 };
 
 struct DecorRearrangementDataBuffer
@@ -122,7 +127,10 @@ EWRAM_DATA static u16 sCurDecorMapY = 0;
 EWRAM_DATA static u8 sDecor_CameraSpriteObjectIdx1 = 0;
 EWRAM_DATA static u8 sDecor_CameraSpriteObjectIdx2 = 0;
 EWRAM_DATA static u8 sDecorationLastDirectionMoved = 0;
+#if ENABLE_DECORATION_METATILE_GRAPHICS
 EWRAM_DATA static struct OamData sDecorSelectorOam = {};
+#endif
+
 EWRAM_DATA static struct DecorRearrangementDataBuffer sDecorRearrangementDataBuffer[DECOR_MAX_SECRET_BASE] = {};
 EWRAM_DATA static u8 sCurDecorSelectedInRearrangement = 0;
 
@@ -326,7 +334,9 @@ static const struct ListMenuTemplate sDecorationItemsListMenuTemplate =
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
+#if ENABLE_DECORATION_METATILE_GRAPHICS
 #include "data/decoration/tilemaps.h"
+#endif
 
 struct DecorShape {
     u16 size;
@@ -440,6 +450,7 @@ static const struct DecorShape sDecorShapes[] = {
     },
 };
 
+#if ENABLE_DECORATION_METATILE_GRAPHICS
 static const union AnimCmd sDecorSelectorAnimCmd0[] =
 {
     ANIMCMD_FRAME(0, 0, FALSE, FALSE),
@@ -481,6 +492,7 @@ static const struct SpritePalette sSpritePal_PlaceDecoration =
     .data = (const u16 *)&sPlaceDecorationGraphicsDataBuffer.palette,
     .tag = PLACE_DECORATION_SELECTOR_TAG,
 };
+#endif
 
 static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions =
 {
@@ -1446,7 +1458,8 @@ static bool8 HasDecorationSpace(void)
 
 static void DecorationItemsMenuAction_AttemptPlace(u8 taskId)
 {
-    if (sDecorationContext.isPlayerRoom == TRUE && sCurDecorationCategory != DECORCAT_DOLL && sCurDecorationCategory != DECORCAT_CUSHION)
+    if ((!ENABLE_DECORATION_METATILE_GRAPHICS && gDecorations[gCurDecorationItems[gCurDecorationIndex]].permission != DECORPERM_SPRITE)
+     || (sDecorationContext.isPlayerRoom == TRUE && sCurDecorationCategory != DECORCAT_DOLL && sCurDecorationCategory != DECORCAT_CUSHION))
     {
         StringExpandPlaceholders(gStringVar4, gText_CantPlaceInRoom);
         DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection);
@@ -2020,6 +2033,7 @@ static void CantPlaceDecorationPrompt(u8 taskId)
         ContinueDecorating(taskId);
 }
 
+#if ENABLE_DECORATION_METATILE_GRAPHICS
 static void ClearPlaceDecorationGraphicsDataBuffer(struct PlaceDecorationGraphicsDataBuffer *data)
 {
     CpuFill16(0, data, sizeof(*data));
@@ -2112,6 +2126,7 @@ static void SetDecorSelectionBoxOamAttributes(u8 decorShape)
     sDecorSelectorOam.priority = 0;
     sDecorSelectorOam.paletteNum = 0;
 }
+#endif
 
 static void InitializePuttingAwayCursorSprite(struct Sprite *sprite)
 {
@@ -2144,18 +2159,23 @@ static void InitializePuttingAwayCursorSprite2(struct Sprite *sprite)
 
 static u8 gpu_pal_decompress_alloc_tag_and_upload(struct PlaceDecorationGraphicsDataBuffer *data, u8 decor)
 {
+#if ENABLE_DECORATION_METATILE_GRAPHICS
     ClearPlaceDecorationGraphicsDataBuffer(data);
+#endif
     data->decoration = &gDecorations[decor];
-    if (data->decoration->permission == DECORPERM_SPRITE)
-        return CreateObjectGraphicsSprite(data->decoration->tiles[0], SpriteCallbackDummy, 0, 0, 1);
-
-    FreeSpritePaletteByTag(PLACE_DECORATION_SELECTOR_TAG);
-    SetDecorSelectionMetatiles(data);
-    SetDecorSelectionBoxOamAttributes(data->decoration->shape);
-    SetDecorSelectionBoxTiles(data);
-    CopyPalette(data->palette, gTilesetPointer_SecretBaseRedCave->metatiles[(data->decoration->tiles[0] * NUM_TILES_PER_METATILE) + 7] >> 12);
-    LoadSpritePalette(&sSpritePal_PlaceDecoration);
-    return CreateSprite(&sDecorationSelectorSpriteTemplate, 0, 0, 0);
+#if ENABLE_DECORATION_METATILE_GRAPHICS
+    if (data->decoration->permission != DECORPERM_SPRITE)
+    {
+        FreeSpritePaletteByTag(PLACE_DECORATION_SELECTOR_TAG);
+        SetDecorSelectionMetatiles(data);
+        SetDecorSelectionBoxOamAttributes(data->decoration->shape);
+        SetDecorSelectionBoxTiles(data);
+        CopyPalette(data->palette, gTilesetPointer_SecretBaseRedCave->metatiles[(data->decoration->tiles[0] * NUM_TILES_PER_METATILE) + 7] >> 12);
+        LoadSpritePalette(&sSpritePal_PlaceDecoration);
+        return CreateSprite(&sDecorationSelectorSpriteTemplate, 0, 0, 0);
+    }
+#endif
+    return CreateObjectGraphicsSprite(data->decoration->tiles[0], SpriteCallbackDummy, 0, 0, 1);
 }
 
 static u8 AddDecorationIconObjectFromIconTable(u16 tilesTag, u16 paletteTag, u8 decor)
@@ -2205,6 +2225,7 @@ static const u16 *GetDecorationIconPalette(u16 decor)
 
 static u8 AddDecorationIconObjectFromObjectEvent(u16 tilesTag, u16 paletteTag, u8 decor)
 {
+#if ENABLE_DECORATION_METATILE_GRAPHICS
     u8 spriteId;
     struct SpriteSheet sheet;
     struct SpritePalette palette;
@@ -2231,12 +2252,13 @@ static u8 AddDecorationIconObjectFromObjectEvent(u16 tilesTag, u16 paletteTag, u
         template->paletteTag = paletteTag;
         spriteId = CreateSprite(template, 0, 0, 0);
         Free(template);
+        return spriteId;
     }
-    else
-    {
-        spriteId = CreateObjectGraphicsSpriteWithTag(sPlaceDecorationGraphicsDataBuffer.decoration->tiles[0], SpriteCallbackDummy, 0, 0, 1, paletteTag);
-    }
-    return spriteId;
+#else
+    if (gDecorations[decor].permission != DECORPERM_SPRITE)
+        return AddDecorationIconObjectFromIconTable(tilesTag, paletteTag, DECOR_NONE);
+#endif
+    return CreateObjectGraphicsSpriteWithTag(gDecorations[decor].tiles[0], SpriteCallbackDummy, 0, 0, 1, paletteTag);
 }
 
 u8 AddDecorationIconObject(u8 decor, s16 x, s16 y, u8 priority, u16 tilesTag, u16 paletteTag)
