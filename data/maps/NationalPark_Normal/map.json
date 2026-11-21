@@ -284,8 +284,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(NIDORAN_M)",
-      "x": 39,
-      "y": 17,
+      "x": 38,
+      "y": 34,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -340,8 +340,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CATERPIE)",
-      "x": 33,
-      "y": 34,
+      "x": 35,
+      "y": 31,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 0,
@@ -745,8 +745,8 @@
     },
     {
       "type": "sign",
-      "x": 35,
-      "y": 31,
+      "x": 31,
+      "y": 33,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "JohtoSign_NationalPark_BugContest_EventScript_BattleSign"
