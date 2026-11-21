@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "card_extra_records.h"
 #include "title_defense.h"
 #include "battle.h"
@@ -443,11 +444,11 @@ static void DoStandardWildBattle(bool32 isDouble)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = 0;
-    if (IsNPCFollowerWildBattle())
+    if (!IsBugContestActive() && IsNPCFollowerWildBattle())
     {
         gBattleTypeFlags |= BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
     }
-    else if (isDouble)
+    else if (isDouble && !IsBugContestActive())
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
     {
@@ -753,6 +754,14 @@ static void CB2_EndWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
+
+    if (IsBugContestActive())
+    {
+        BugContestRecordBattle();
+        SetMainCallback2(CB2_ReturnToField);
+        gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
+        return;
+    }
 
     if (IsNPCFollowerWildBattle())
     {

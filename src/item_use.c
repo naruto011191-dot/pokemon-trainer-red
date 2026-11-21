@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "item_use.h"
 #include "debug.h"
 #include "battle.h"
@@ -1324,6 +1325,12 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
         battlerTarget = B_POSITION_PLAYER_RIGHT;
     else
         battlerTarget = MAX_POSITION_COUNT;
+
+    if (IsBugContestActive() && itemId != ITEM_SPORT_BALL)
+    {
+        StringCopy(gStringVar4, COMPOUND_STRING("Only SPORT BALLS are allowed here."));
+        return TRUE;
+    }
 
     // Embargo Check
     if (battlerTarget < MAX_POSITION_COUNT && GetItemType(itemId) != ITEM_USE_BAG_MENU)

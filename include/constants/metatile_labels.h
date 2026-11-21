@@ -1079,4 +1079,35 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// Johto door animations
+#define METATILE_Johto_General_Door          0x03D // gTileset_Johto_General
+#define METATILE_Johto_General_Door_Sliding  0x062 // gTileset_Johto_General
+#define METATILE_Johto_General_Door_Gym      0x15B // gTileset_Johto_General
+#define METATILE_NewBarkTown_Door_Red        0x2BD // gTileset_NewBarkTown
+#define METATILE_NewBarkTown_Door_Blue       0x2CB // gTileset_NewBarkTown
+#define METATILE_NewBarkTown_Door_Yellow     0x309 // gTileset_NewBarkTown
+#define METATILE_Cherrygrove_Door_Red        0x2EB // gTileset_CherrygroveCity
+#define METATILE_VioletCity_Dojo_Door        0x32B // gTileset_VioletCity
+#define METATILE_Goldenrod_Goldenrod         0x284 // gTileset_Goldenrod
+#define METATILE_CianwoodSafariGate_Cianwood 0x29A // gTileset_CianwoodCity
+#define METATILE_Olivine_6_Door              0x312 // gTileset_OlivineCity
+#define METATILE_Ecruteak_City_Door          0x333 // gTileset_Ecruteak_City
+#define METATILE_CaveDragonsDen_Door         0x2FF // gTileset_Cave_DragonsDen
+#define METATILE_Blackthorn_Door             0x291 // gTileset_Blackthorn
+#define METATILE_SafariZoneJohto_Safari      0x2D2 // gTileset_SafariZoneJohto
+#define METATILE_SafariZoneJohto_Door        0x2BF // gTileset_SafariZoneJohto
+#define METATILE_MahoganyTown_Door           0x2A2 // gTileset_MahoganyTown
+#define METATILE_JohtoShop_Door              0x28D // gTileset_GoldenrodDepartmentStore
+#define METATILE_GoldenrodUndergroundTunnel_ElevatorDoor 0x2D3
+#define METATILE_GoldenrodElevator_WindowTop0     0x2E8
+#define METATILE_GoldenrodElevator_WindowTop1     0x2E9
+#define METATILE_GoldenrodElevator_WindowTop2     0x2EA
+#define METATILE_GoldenrodElevator_WindowMid0     0x2F0
+#define METATILE_GoldenrodElevator_WindowMid1     0x2F1
+#define METATILE_GoldenrodElevator_WindowMid2     0x2F2
+#define METATILE_GoldenrodElevator_WindowBottom0  0x2F8
+#define METATILE_GoldenrodElevator_WindowBottom1  0x2F9
+#define METATILE_GoldenrodElevator_WindowBottom2  0x2FA
+#define METATILE_JohtoViridianCity_Door      0x31B // gTileset_JohtoViridianCity
+
 #endif // GUARD_METATILE_LABELS_H

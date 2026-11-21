@@ -38,4 +38,22 @@ bool8 SpeciesCanLearnEggMove(enum Species species, enum Move move);
 void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon);
 u8 GetEggMoves(struct Pokemon *pokemon, u16 *eggMoves);
 
+struct DayCare *GetCurrentDaycare(void);
+
+#if IS_FRLG
+struct JohtoDaycareSave
+{
+    u16 signature;
+    u16 checksum;
+    u8 mons[DAYCARE_MON_COUNT][PACKED_BOX_MON_SIZE];
+    u32 steps[DAYCARE_MON_COUNT];
+    u32 offspringPersonality;
+};
+
+void ClearJohtoDaycare(void);
+void PackJohtoDaycare(struct JohtoDaycareSave *save);
+void UnpackJohtoDaycare(const struct JohtoDaycareSave *save);
+bool32 IsJohtoDaycareSaveCorrupt(const struct JohtoDaycareSave *save);
+#endif
+
 #endif // GUARD_DAYCARE_H

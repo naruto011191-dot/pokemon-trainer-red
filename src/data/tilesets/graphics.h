@@ -3822,22 +3822,22 @@ const u32 gTilesetTiles_MtSilverSnow[] = INCGFX_U32("data/tilesets/secondary/mt_
 // @ Trainer Red Johto World LAB V4 batch 4: UnionCave_B2F, SlowpokeWell_B2F, RuinsOfAlph_B1F, CliffEdgeCave
 const u16 gTilesetPalettes_RuinsOfAlph_B1F[][16] =
 {
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/00.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/01.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/02.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/03.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/04.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/05.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/06.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/07.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/08.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/09.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/10.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/11.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1f/palettes/12.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_RuinsOfAlph_B1F[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_b1_f/tiles.png", ".4bpp.fastSmol");
+const u32 gTilesetTiles_RuinsOfAlph_B1F[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_b1f/tiles.png", ".4bpp.fastSmol");
 
 // @ Trainer Red Johto World LAB V4 batch 7: WhirlIslands_1F, WhirlIslands_B1F, WhirlIslands_B1F_Inner, WhirlIslands_B2F, WhirlIslands_B3F, WhirlIslands_Descent, WhirlIslands_LugiaChamber
 const u16 gTilesetPalettes_WhirlIslands[][16] =
@@ -3878,3 +3878,358 @@ const u16 gTilesetPalettes_PokemonCenter_White[][16] =
 };
 
 const u32 gTilesetTiles_PokemonCenter_White[] = INCGFX_U32("data/tilesets/secondary/pokemon_center_white/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 10: EcruteakCity_Gym, EcruteakCity_House1, EcruteakCity_House2, EcruteakCity_Mart, EcruteakCity_PokemonCenter, EcruteakCity_SageOffice1, EcruteakCity_SageOffice2, EcruteakCity_Theater, CianwoodPokecenter, CianwoodShop
+const u16 gTilesetPalettes_JohtoBikeShop[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_bike_shop/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoBikeShop[] = INCGFX_U32("data/tilesets/secondary/johto_bike_shop/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_EcruteakTheater[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_theater/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_EcruteakTheater[] = INCGFX_U32("data/tilesets/secondary/ecruteak_theater/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_EcruteakCity_Gym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ecruteak_city_gym/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_EcruteakCity_Gym[] = INCGFX_U32("data/tilesets/secondary/ecruteak_city_gym/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 15: NewBarkTown_House1, NewBarkTown_House2, NewBarkTown_Lab, NewBarkTown_PlayersHouse_1F, NewBarkTown_PlayersHouse_2F, VioletCity_Gym, VioletCity_House1, VioletCity_House2, VioletCity_Mart, VioletCity_PokemonCenter, VioletCity_TrainerSchool, Route30_House, Route30_MrPokemonsHouse, Route32_PokemonCenter, Route34_DayCare
+const u16 gTilesetPalettes_TrainerSchool[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/trainer_school/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_TrainerSchool[] = INCGFX_U32("data/tilesets/secondary/trainer_school/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_PlayersHouse[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/players_house/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_PlayersHouse[] = INCGFX_U32("data/tilesets/secondary/players_house/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_JohtoDayCare[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/johto_day_care/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoDayCare[] = INCGFX_U32("data/tilesets/secondary/johto_day_care/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 27: GoldenrodCity_BikeShop, GoldenrodCity_BillsHouse, GoldenrodCity_DepartmentStoreBasement, GoldenrodCity_DepartmentStoreElevator, GoldenrodCity_DepartmentStore_1F, GoldenrodCity_DepartmentStore_2F, GoldenrodCity_DepartmentStore_3F, GoldenrodCity_DepartmentStore_4F, GoldenrodCity_DepartmentStore_5F, GoldenrodCity_DepartmentStore_6F, GoldenrodCity_DepartmentStore_7F, GoldenrodCity_FlowerShop, GoldenrodCity_GameCorner, GoldenrodCity_Gym, GoldenrodCity_House1, GoldenrodCity_House2, GoldenrodCity_House3, GoldenrodCity_PokemonCenter, GoldenrodCity_RadioTower_1F, GoldenrodCity_RadioTower_2F, GoldenrodCity_RadioTower_3F, GoldenrodCity_RadioTower_4F, GoldenrodCity_RadioTower_5F, GoldenrodCity_UndergroundEntrance, GoldenrodCity_UndergroundStorage, GoldenrodCity_UndergroundSwitches, GoldenrodCity_UndergroundTunnel
+const u16 gTilesetPalettes_ShopRooftop[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_rooftop/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ShopRooftop[] = INCGFX_U32("data/tilesets/secondary/shop_rooftop/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Goldenrod_Underground_Storage[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_storage/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Goldenrod_Underground_Storage[] = INCGFX_U32("data/tilesets/secondary/goldenrod_underground_storage/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_GoldenrodUndergroundTunnel[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_tunnel/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_GoldenrodUndergroundTunnel[] = INCGFX_U32("data/tilesets/secondary/goldenrod_underground_tunnel/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_GoldenrodUndergroundRocket[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_underground_rocket/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_GoldenrodUndergroundRocket[] = INCGFX_U32("data/tilesets/secondary/goldenrod_underground_rocket/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_GoldenrodGameCorner[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_game_corner/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_GoldenrodGameCorner[] = INCGFX_U32("data/tilesets/secondary/goldenrod_game_corner/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_GoldenrodDepartmentStore[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/goldenrod_department_store/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_GoldenrodDepartmentStore[] = INCGFX_U32("data/tilesets/secondary/goldenrod_department_store/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Cafe[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cafe/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Cafe[] = INCGFX_U32("data/tilesets/secondary/cafe/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 16: OlivineCity_Cafe, OlivineCity_Gym, OlivineCity_House1, OlivineCity_House2, OlivineCity_House3, OlivineCity_Mart, OlivineCity_PokemonCenter, MahoganyTown_Gym, MahoganyTown_House1, MahoganyTown_PokemonCenter, MahoganyTown_Shop, LakeOfRage_House1, LakeOfRage_House2, Route39_Barn, Route39_FarmHouse
+const u16 gTilesetPalettes_MahoganyTownGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mahogany_town_gym/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MahoganyTownGym[] = INCGFX_U32("data/tilesets/secondary/mahogany_town_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_House_2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_2/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_House_2[] = INCGFX_U32("data/tilesets/secondary/house_2/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 15: BurnedTower_1F, BurnedTower_B1F, SproutTower_1F, SproutTower_2F, SproutTower_3F, TinTower_1F, TinTower_2F, TinTower_3F, TinTower_4F, TinTower_5F, TinTower_6F, TinTower_7F, TinTower_8F, TinTower_9F, TinTower_RoofDay
+const u16 gTilesetPalettes_PowerPlant_GeneratorRoom[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_PowerPlant_GeneratorRoom[] = INCGFX_U32("data/tilesets/secondary/power_plant_generator_room/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BurnedTower[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/burned_tower/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_BurnedTower[] = INCGFX_U32("data/tilesets/secondary/burned_tower/tiles.png", ".4bpp.fastSmol");
+
+// @ Trainer Red Johto World LAB V4 batch 14: OlivineCity_Lighthouse, RuinsOfAlph_Lab
+
+const u16 gTilesetPalettes_Lighthouse[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lighthouse/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Lighthouse[] = INCGFX_U32("data/tilesets/secondary/lighthouse/tiles.png", ".4bpp.fastSmol");

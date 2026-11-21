@@ -1432,3 +1432,364 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// Johto uses a 640-tile primary bank with its own animated tile ranges.
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/0.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/1.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/2.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/3.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/4.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/5.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/6.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_SandWatersEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_Johto_SandWatersEdge[] = {
+    sTilesetAnims_Johto_SandWatersEdge_Frame0,
+    sTilesetAnims_Johto_SandWatersEdge_Frame1,
+    sTilesetAnims_Johto_SandWatersEdge_Frame2,
+    sTilesetAnims_Johto_SandWatersEdge_Frame3,
+    sTilesetAnims_Johto_SandWatersEdge_Frame4,
+    sTilesetAnims_Johto_SandWatersEdge_Frame5,
+    sTilesetAnims_Johto_SandWatersEdge_Frame6,
+    sTilesetAnims_Johto_SandWatersEdge_Frame7
+};
+
+// 48 tiles per frame. Tiles 0..45 mirror primary tiles 416..461; the waterfall slice starts at
+// tile 34 of each frame (see QueueAnimTiles_Johto_Waterfall). Tiles 46..47 never change.
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/0.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/1.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/2.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/3.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/4.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame5[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/5.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame6[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/6.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_WaterCurrent_Frame7[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_Johto_WaterCurrent[] = {
+    sTilesetAnims_Johto_WaterCurrent_Frame0,
+    sTilesetAnims_Johto_WaterCurrent_Frame1,
+    sTilesetAnims_Johto_WaterCurrent_Frame2,
+    sTilesetAnims_Johto_WaterCurrent_Frame3,
+    sTilesetAnims_Johto_WaterCurrent_Frame4,
+    sTilesetAnims_Johto_WaterCurrent_Frame5,
+    sTilesetAnims_Johto_WaterCurrent_Frame6,
+    sTilesetAnims_Johto_WaterCurrent_Frame7
+};
+
+static const u16 sTilesetAnims_Johto_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/flower/2.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_Flower_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/flower/3.png", ".4bpp");
+static const u16 sTilesetAnims_Johto_Flower_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general/anim/flower/4.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_Johto_Flower[] = {
+    sTilesetAnims_Johto_Flower_Frame0,
+    sTilesetAnims_Johto_Flower_Frame1,
+    sTilesetAnims_Johto_Flower_Frame2,
+    sTilesetAnims_Johto_Flower_Frame3,
+    sTilesetAnims_Johto_Flower_Frame4
+};
+
+static const u16 sTilesetAnims_NationalPark_LargeFountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/large_fountain/0.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_LargeFountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/large_fountain/1.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_LargeFountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/large_fountain/2.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_LargeFountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/large_fountain/3.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_NationalPark_LargeFountain[] = {
+    sTilesetAnims_NationalPark_LargeFountain_Frame0,
+    sTilesetAnims_NationalPark_LargeFountain_Frame1,
+    sTilesetAnims_NationalPark_LargeFountain_Frame2,
+    sTilesetAnims_NationalPark_LargeFountain_Frame3
+};
+
+static const u16 sTilesetAnims_NationalPark_SmallFountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/small_fountain/0.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_SmallFountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/small_fountain/1.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_SmallFountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/small_fountain/2.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_SmallFountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/small_fountain/3.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_SmallFountain_Frame4[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/small_fountain/4.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_NationalPark_SmallFountain[] = {
+    sTilesetAnims_NationalPark_SmallFountain_Frame0,
+    sTilesetAnims_NationalPark_SmallFountain_Frame1,
+    sTilesetAnims_NationalPark_SmallFountain_Frame2,
+    sTilesetAnims_NationalPark_SmallFountain_Frame3,
+    sTilesetAnims_NationalPark_SmallFountain_Frame4
+};
+
+static const u16 sTilesetAnims_NationalPark_RedFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/red_flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_RedFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/red_flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_RedFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/red_flower/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_NationalPark_RedFlower[] = {
+    sTilesetAnims_NationalPark_RedFlower_Frame0,
+    sTilesetAnims_NationalPark_RedFlower_Frame1,
+    sTilesetAnims_NationalPark_RedFlower_Frame2,
+    sTilesetAnims_NationalPark_RedFlower_Frame1
+};
+
+static const u16 sTilesetAnims_NationalPark_YellowFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/yellow_flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_YellowFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/yellow_flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_NationalPark_YellowFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park/anim/yellow_flower/2.png", ".4bpp");
+
+// Upstream deliberately runs this one backwards so the two flower beds are out of phase.
+static const u16 *const sTilesetAnims_NationalPark_YellowFlower[] = {
+    sTilesetAnims_NationalPark_YellowFlower_Frame2,
+    sTilesetAnims_NationalPark_YellowFlower_Frame1,
+    sTilesetAnims_NationalPark_YellowFlower_Frame0,
+    sTilesetAnims_NationalPark_YellowFlower_Frame1
+};
+
+static const u16 sTilesetAnims_EcruteakTheater_Flower_Frame0[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater/anim/flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_EcruteakTheater_Flower_Frame1[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater/anim/flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_EcruteakTheater_Flower_Frame2[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater/anim/flower/2.png", ".4bpp");
+static const u16 sTilesetAnims_EcruteakTheater_Flower_Frame3[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater/anim/flower/3.png", ".4bpp");
+static const u16 sTilesetAnims_EcruteakTheater_Flower_Frame4[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater/anim/flower/4.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_EcruteakTheater_Flower[] = {
+    sTilesetAnims_EcruteakTheater_Flower_Frame0,
+    sTilesetAnims_EcruteakTheater_Flower_Frame1,
+    sTilesetAnims_EcruteakTheater_Flower_Frame2,
+    sTilesetAnims_EcruteakTheater_Flower_Frame3,
+    sTilesetAnims_EcruteakTheater_Flower_Frame4
+};
+
+// The Goldenrod fountain sheet is a two-frame animation for the rooftop satellite-dish
+// centre (named "fountain" upstream). Metatile 0x46 mirrors local tile 107 for
+// its top row and local tile 123 for its bottom row, so only the left-hand tile
+// from each row needs to be copied; the metatile supplies the horizontal flips.
+// goldenrod/anim/windy_water is an inherited Rustboro sheet with no Goldenrod
+// metatile target; the city's water comes from the animated Johto primary.
+//
+// #165 read this callback as mis-targeted -- "writes local 107/123, a dish metatile" while the
+// plaza water at ~(26,18) stays static. The targeting is right and deliberate: metatile 0x46's
+// upper layer is exactly {S107, S107h, S123, S123h}, so two tiles plus the metatile's own
+// horizontal flips cover the whole 2x2 feature. What the issue actually found is that the plaza
+// WATER has no animation, which is true and stays true -- both goldenrod anim sheets are
+// byte-identical Rustboro copies, and neither has a home here: the closest 4-tile run in the
+// 384-tile sheet differs from anim/fountain by 208 of 256 pixels and from anim/windy_water by
+// 217. There is nothing to point at the plaza without drawing new art.
+//
+// A caution for anyone re-checking this by eye: tileset PNGs store palette INDICES, and the
+// metatile entry picks the palette (these use p3). Rendering a tile with the PNG's own embedded
+// palette shows colours the game never displays. And a resting tile legitimately differs from
+// its own anim frames -- azalea_town_gym's working flower differs from frame 0 by 106 of 256
+// pixels -- so "the art does not match" is not evidence of a bug on its own.
+static const u16 sTilesetAnims_Goldenrod_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/goldenrod/anim/fountain/0.png", ".4bpp");
+static const u16 sTilesetAnims_Goldenrod_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/goldenrod/anim/fountain/1.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_Goldenrod_Fountain[] = {
+    sTilesetAnims_Goldenrod_Fountain_Frame0,
+    sTilesetAnims_Goldenrod_Fountain_Frame1
+};
+
+// Only the yellow_flower sheet is registered: azalea_town_gym/anim/red_flower has no home in the
+// tileset (its frames match no tile run, and dropping them on the yellow flower's slot repalettes
+// the bed to grey), so it is left unused exactly as upstream leaves it.
+static const u16 sTilesetAnims_AzaleaTownGym_Flower_Frame0[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym/anim/yellow_flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_AzaleaTownGym_Flower_Frame1[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym/anim/yellow_flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_AzaleaTownGym_Flower_Frame2[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym/anim/yellow_flower/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_AzaleaTownGym_Flower[] = {
+    sTilesetAnims_AzaleaTownGym_Flower_Frame0,
+    sTilesetAnims_AzaleaTownGym_Flower_Frame1,
+    sTilesetAnims_AzaleaTownGym_Flower_Frame2,
+    sTilesetAnims_AzaleaTownGym_Flower_Frame1
+};
+
+// johto_day_care ships red_flower and yellow_flower sheets that nothing referenced, so the
+// flowerbeds at the Route 34 Day Care and the Goldenrod Flower Shop sat frozen while Azalea
+// Gym's animated. Unlike azalea_town_gym/anim/red_flower above, both of these DO have a home:
+// the tileset holds each sheet's frame 0 as its resting art, and the metatiles reference them.
+//
+// Local tile ids derived from the data, not copied from a comparable tileset -- guessing an
+// offset is how the Goldenrod plaza fountain ended up writing a dish metatile (issue #165):
+//   - frame 0 of red_flower    matches tiles.png local 88..91 to within 4 of 256 pixels
+//     (frames 1 and 2 differ by 82 and 104, i.e. the motion), and yellow_flower frame 0 matches
+//     local 92..95 to within 2 of 256.
+//   - metatiles.bin confirms it independently: 15 metatiles reference these tiles, and metatile
+//     188 uses exactly {88,89,90,91} while 189 uses exactly {92,93,94,95} -- one flower each.
+static const u16 sTilesetAnims_JohtoDayCare_RedFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/red_flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_JohtoDayCare_RedFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/red_flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_JohtoDayCare_RedFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/red_flower/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_JohtoDayCare_RedFlower[] = {
+    sTilesetAnims_JohtoDayCare_RedFlower_Frame0,
+    sTilesetAnims_JohtoDayCare_RedFlower_Frame1,
+    sTilesetAnims_JohtoDayCare_RedFlower_Frame2,
+    sTilesetAnims_JohtoDayCare_RedFlower_Frame1
+};
+
+static const u16 sTilesetAnims_JohtoDayCare_YellowFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/yellow_flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_JohtoDayCare_YellowFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/yellow_flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_JohtoDayCare_YellowFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/johto_day_care/anim/yellow_flower/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_JohtoDayCare_YellowFlower[] = {
+    sTilesetAnims_JohtoDayCare_YellowFlower_Frame0,
+    sTilesetAnims_JohtoDayCare_YellowFlower_Frame1,
+    sTilesetAnims_JohtoDayCare_YellowFlower_Frame2,
+    sTilesetAnims_JohtoDayCare_YellowFlower_Frame1
+};
+
+// Primary tiles 416..433: the shoreline and the open water that meets it.
+static void QueueAnimTiles_Johto_SandWatersEdge(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_Johto_SandWatersEdge);
+    AppendTilesetAnimToBuffer(sTilesetAnims_Johto_SandWatersEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 18 * TILE_SIZE_4BPP);
+}
+
+// Primary tiles 450..461, sourced from tiles 34..45 of the water_current_landwatersedge sheet.
+static void QueueAnimTiles_Johto_Waterfall(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_Johto_WaterCurrent);
+    const u16 *src = sTilesetAnims_Johto_WaterCurrent[i] + 34 * (TILE_SIZE_4BPP / 2);
+    AppendTilesetAnimToBuffer(src, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(450)), 12 * TILE_SIZE_4BPP);
+}
+
+// Primary tiles 508..511.
+static void QueueAnimTiles_Johto_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_Johto_Flower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_Johto_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_JohtoGeneral(u16 timer)
+{
+    if (timer % 8 == 0)
+        QueueAnimTiles_Johto_SandWatersEdge(timer / 8);
+    if (timer % 16 == 2)
+        QueueAnimTiles_Johto_Flower(timer / 16);
+    if (timer % 16 == 3)
+        QueueAnimTiles_Johto_Waterfall(timer / 16);
+}
+
+// Shared by gTileset_Johto_General, _Johto_NorthEast, _Johto_NorthWest and _Johto_South, which
+// carry identical animated tile runs and byte-identical frame sheets.
+void InitTilesetAnim_JohtoGeneral(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_JohtoGeneral;
+}
+
+static void QueueAnimTiles_NationalPark_LargeFountain(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_NationalPark_LargeFountain);
+    AppendTilesetAnimToBuffer(sTilesetAnims_NationalPark_LargeFountain[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 88)), 8 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_NationalPark_SmallFountain(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_NationalPark_SmallFountain);
+    AppendTilesetAnimToBuffer(sTilesetAnims_NationalPark_SmallFountain[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 104)), 8 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_NationalPark_RedFlower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_NationalPark_RedFlower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_NationalPark_RedFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 96)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_NationalPark_YellowFlower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_NationalPark_YellowFlower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_NationalPark_YellowFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 100)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_NationalPark(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_NationalPark_LargeFountain(timer / 10);
+    if (timer % 12 == 1)
+        QueueAnimTiles_NationalPark_SmallFountain(timer / 12);
+    if (timer % 16 == 2)
+        QueueAnimTiles_NationalPark_RedFlower(timer / 16);
+    if (timer % 16 == 12)
+        QueueAnimTiles_NationalPark_YellowFlower(timer / 16);
+}
+
+void InitTilesetAnim_NationalPark(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_NationalPark;
+}
+
+static void QueueAnimTiles_EcruteakTheater_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_EcruteakTheater_Flower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_EcruteakTheater_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 104)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_EcruteakTheater(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_EcruteakTheater_Flower(timer / 10);
+}
+
+void InitTilesetAnim_EcruteakTheater(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_EcruteakTheater;
+}
+
+static void QueueAnimTiles_Goldenrod_Fountain(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_Goldenrod_Fountain);
+    const u16 *frame = sTilesetAnims_Goldenrod_Fountain[i];
+
+    AppendTilesetAnimToBuffer(frame, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 107)), TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(frame + 2 * (TILE_SIZE_4BPP / sizeof(u16)), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 123)), TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_Goldenrod(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_Goldenrod_Fountain(timer / 16);
+}
+
+void InitTilesetAnim_Goldenrod(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Goldenrod;
+}
+
+static void QueueAnimTiles_AzaleaTownGym_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_AzaleaTownGym_Flower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_AzaleaTownGym_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 99)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_AzaleaTownGym(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_AzaleaTownGym_Flower(timer / 10);
+}
+
+void InitTilesetAnim_AzaleaTownGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_AzaleaTownGym;
+}
+
+static void QueueAnimTiles_JohtoDayCare_Flowers(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_JohtoDayCare_RedFlower);
+
+    AppendTilesetAnimToBuffer(sTilesetAnims_JohtoDayCare_RedFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 88)), 4 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(sTilesetAnims_JohtoDayCare_YellowFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 92)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_JohtoDayCare(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_JohtoDayCare_Flowers(timer / 10);
+}
+
+void InitTilesetAnim_JohtoDayCare(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_JohtoDayCare;
+}

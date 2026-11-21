@@ -686,3 +686,22 @@ def_special FrontCityGym_PrepareBattle
 
 	def_special DynamaxDen_CheckAccess
 	def_special DynamaxDen_ConsumeAccess
+
+	def_special GoldenrodUnderground_UpdateSalon
+	def_special GoldenrodUnderground_ApplyHaircut
+	def_special GoldenrodLottery_PrepareTicket
+
+	def_special IsSelectedJohtoDaycareMonHoldingMail
+	def_special StartFriendshipPokemonJump, waitstate=1
+	def_special PrepareSurfboardPikachuEncounter
+	def_special HasBalloonPikachu
+	def_special GiveCianwoodShuckie
+	def_special StartBugContest
+	def_special ShowBugContestCatches
+	def_special JudgeBugContestCatch
+	def_special EndBugContest
+
+	def_special HasJohtoBattleNetAccess
+	def_special StartJohtoBattleNet
+	def_special ColosseumRewards_RollItem
+	def_special PrepareOlivinePirateTotodileEncounter

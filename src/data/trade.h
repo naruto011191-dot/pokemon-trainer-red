@@ -1211,6 +1211,54 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
+    },
+    [INGAME_TRADE_MACHOP] =
+    {
+        .nickname = _("MUSCLE"),
+        .species = SPECIES_MACHOP,
+        .ivs = {20, 24, 18, 15, 17, 22},
+        .abilityNum = 0,
+        .otId = 37460,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x9e368ba2,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("JOSE"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_DROWZEE
+    },
+    [INGAME_TRADE_ONIX] =
+    {
+        .nickname = _("ROCKY"),
+        .species = SPECIES_ONIX,
+        .ivs = {22, 17, 30, 13, 9, 21},
+        .abilityNum = 1,
+        .otId = 21847,
+        .conditions = {5, 5, 30, 5, 5},
+        .personality = 0x8ab73e9c,
+        .heldItem = ITEM_PERSIM_BERRY,
+        .mailNum = 255,
+        .otName = _("RUDY"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_BELLSPROUT
+    },
+    [INGAME_TRADE_VOLTORB] =
+    {
+        .nickname = _("VOLTY"),
+        .species = SPECIES_VOLTORB,
+        .ivs = {19, 16, 18, 22, 20, 24},
+        .abilityNum = 0,
+        .otId = 48926,
+        .conditions = {5, 30, 5, 5, 5},
+        .personality = 0x4c68d5a1,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("KYLE"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_KRABBY
     }
 };
 

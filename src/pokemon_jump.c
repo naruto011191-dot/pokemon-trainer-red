@@ -13,6 +13,7 @@
 #include "main.h"
 #include "menu.h"
 #include "minigame_countdown.h"
+#include "overworld.h"
 #include "palette.h"
 #include "random.h"
 #include "digit_obj_util.h"
@@ -191,7 +192,7 @@ struct PokemonJumpGfx
     u8 itemName[64];
     u8 itemQuantityStr[64];
     u8 prizeMsg[256];
-    u16 tilemapBuffer[0x4000];
+    u16 tilemapBuffer[32 * 32];
     struct Sprite *monSprites[MAX_RFU_PLAYERS];
     struct Sprite *starSprites[MAX_RFU_PLAYERS];
     struct Sprite *vineSprites[VINE_SPRITES_PER_SIDE * 2];
@@ -211,6 +212,9 @@ struct PokemonJump_CommData
 struct PokemonJump
 {
     MainCallback exitCallback;
+    bool8 isFriendshipJump;
+    bool8 gfxLoadFailed;
+    u8 friendshipSlot;
     u8 taskId;
     u8 numPlayers;
     u8 multiplayerId;
@@ -276,6 +280,8 @@ static s16 GetSpeciesPokemonJumpType(enum Species species);
 static void InitJumpMonInfo(struct PokemonJump_MonInfo *, struct Pokemon *);
 static void CB2_PokemonJump(void);
 static void Task_StartPokemonJump(u8);
+static void Task_FriendshipPokemonJump(u8 taskId);
+static void VBlankCB_PokemonJump(void);
 static void Task_PokemonJump_Leader(u8);
 static void SendLinkData_Leader(void);
 static void Task_PokemonJump_Member(u8);
@@ -316,6 +322,7 @@ static void ResetPlayersJumpStates(void);
 static void ResetPlayersMonState(void);
 static bool32 IsPlayersMonState(u16);
 static void SetMonStateJump(void);
+static void SetMonStateHit(void);
 static void UpdateGame(void);
 static void TryUpdateVineSwing(void);
 static void DisallowVineUpdates(void);
@@ -414,7 +421,7 @@ void StartPokemonJump(u16 partyId, MainCallback exitCallback)
 
     if (gReceivedRemoteLinkPlayers)
     {
-        sPokemonJump = Alloc(sizeof(*sPokemonJump));
+        sPokemonJump = AllocZeroed(sizeof(*sPokemonJump));
         if (sPokemonJump)
         {
             ResetTasks();
@@ -439,6 +446,180 @@ static void FreePokemonJump(void)
 {
     FreeWindowsAndDigitObj();
     Free(sPokemonJump);
+}
+
+#define FRIENDSHIP_JUMP_HEAP_BUDGET (18 * 1024)
+#define FRIENDSHIP_JUMP_UNAVAILABLE 0xFFFF
+#define FRIENDSHIP_JUMP_POINTS_PER_CLEAR 60
+
+enum
+{
+    FRIENDSHIP_JUMP_LOAD,
+    FRIENDSHIP_JUMP_FADE_IN,
+    FRIENDSHIP_JUMP_COUNTDOWN,
+    FRIENDSHIP_JUMP_PLAY,
+    FRIENDSHIP_JUMP_HIT,
+    FRIENDSHIP_JUMP_WAIT_EXIT,
+    FRIENDSHIP_JUMP_FADE_OUT,
+};
+
+void StartFriendshipPokemonJump(void)
+{
+    u16 slot = gSpecialVar_0x8004;
+
+    gSpecialVar_0x8008 = FRIENDSHIP_JUMP_UNAVAILABLE;
+    CleanupOverworldWindowsAndTilemaps();
+    void *available = AllocUnchecked(FRIENDSHIP_JUMP_HEAP_BUDGET);
+    if (available == NULL)
+    {
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        return;
+    }
+    Free(available);
+
+    sPokemonJump = AllocZeroedUnchecked(sizeof(*sPokemonJump));
+    if (sPokemonJump == NULL)
+    {
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        return;
+    }
+    sPokemonJump->isFriendshipJump = TRUE;
+    sPokemonJump->friendshipSlot = slot;
+    sPokemonJump->numPlayers = 2;
+    sPokemonJump->monInfo[0].species = SPECIES_PIKACHU;
+    sPokemonJump->monInfo[1].species = SPECIES_EEVEE;
+    sPokemonJump->player = &sPokemonJump->players[0];
+    sPokemonJump->players[0].monJumpType = PKMN_JUMP_TYPE_NORMAL;
+    sPokemonJump->players[1].monJumpType = PKMN_JUMP_TYPE_NORMAL;
+    sPokemonJump->rngSeed = Random32();
+    ResetForNewGame(sPokemonJump);
+    InitVineState();
+
+    SetVBlankCallback(NULL);
+    SetHBlankCallback(NULL);
+    ResetTasks();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    StartPokeJumpGfx(&sPokemonJump->jumpGfx);
+    CreateTask(Task_FriendshipPokemonJump, 1);
+    FadeOutAndPlayNewMapMusic(MUS_RG_POKE_JUMP, 8);
+    SetMainCallback2(CB2_PokemonJump);
+}
+
+static u8 GrantFriendshipJumpReward(u32 score, u16 slot)
+{
+    static const u16 thresholds[] = {240, 450, 720, 920, 1200};
+    u8 gain = 0;
+
+    if (slot >= gPartiesCount[B_TRAINER_PLAYER])
+        return 0;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return 0;
+
+    while (gain < ARRAY_COUNT(thresholds) && score >= thresholds[gain])
+        gain++;
+
+    u8 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    gain = min(gain, MAX_FRIENDSHIP - friendship);
+    friendship += gain;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    return gain;
+}
+
+static void Task_FriendshipPokemonJump(u8 taskId)
+{
+    struct PokemonJump *jump = sPokemonJump;
+
+    switch (jump->mainState)
+    {
+    case FRIENDSHIP_JUMP_LOAD:
+        if (jump->gfxLoadFailed)
+        {
+            jump->mainState = FRIENDSHIP_JUMP_FADE_OUT;
+            break;
+        }
+        if (IsPokeJumpGfxFuncFinished())
+            break;
+        BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(VBlankCB_PokemonJump);
+        jump->mainState = FRIENDSHIP_JUMP_FADE_IN;
+        break;
+    case FRIENDSHIP_JUMP_FADE_IN:
+        if (gPaletteFade.active)
+            break;
+        SetUpPokeJumpGfxFuncById(GFXFUNC_COUNTDOWN);
+        jump->mainState = FRIENDSHIP_JUMP_COUNTDOWN;
+        break;
+    case FRIENDSHIP_JUMP_COUNTDOWN:
+        if (IsPokeJumpGfxFuncFinished())
+            break;
+        ResetVineState();
+        jump->vineStateTimer = VINE_STATE_TIMER(VINE_UPSWING_LOW);
+        AllowVineUpdates();
+        jump->mainState = FRIENDSHIP_JUMP_PLAY;
+        break;
+    case FRIENDSHIP_JUMP_PLAY:
+        if (JOY_NEW(B_BUTTON))
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+            jump->mainState = FRIENDSHIP_JUMP_FADE_OUT;
+            break;
+        }
+        UpdateVineState();
+        if (JOY_NEW(A_BUTTON) && jump->players[0].monState == MONSTATE_NORMAL)
+        {
+            SetMonStateJump();
+            jump->players[1].prevMonState = jump->players[1].monState;
+            jump->players[1].monState = MONSTATE_JUMP;
+            jump->players[1].jumpTimeStart = jump->players[0].jumpTimeStart;
+        }
+        HandleMonState();
+        UpdateVineSwing(jump->vineState);
+        if (jump->vineState == VINE_UPSWING_LOWER && jump->players[0].jumpOffset == 0)
+        {
+            SetMonStateHit();
+            jump->players[1].prevMonState = jump->players[1].monState;
+            jump->players[1].monState = MONSTATE_HIT;
+            jump->mainState = FRIENDSHIP_JUMP_HIT;
+        }
+        else if (jump->vineState == VINE_UPSWING_LOW && jump->prevVineState == VINE_UPSWING_LOWER)
+        {
+            AddJumpScore(FRIENDSHIP_JUMP_POINTS_PER_CLEAR);
+            PrintScore(jump->comm.jumpScore);
+            if (jump->comm.jumpsInRow < MAX_JUMPS)
+                jump->comm.jumpsInRow++;
+            PrintJumpsInRow(jump->comm.jumpsInRow);
+            PlaySE(SE_SHOP);
+        }
+        break;
+    case FRIENDSHIP_JUMP_HIT:
+        HandleMonState();
+        jump->timer = 24;
+        jump->mainState = FRIENDSHIP_JUMP_WAIT_EXIT;
+        break;
+    case FRIENDSHIP_JUMP_WAIT_EXIT:
+        if (--jump->timer != 0)
+            break;
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+        jump->mainState = FRIENDSHIP_JUMP_FADE_OUT;
+        break;
+    case FRIENDSHIP_JUMP_FADE_OUT:
+        if (gPaletteFade.active)
+            break;
+        if (!jump->gfxLoadFailed)
+            gSpecialVar_0x8008 = GrantFriendshipJumpReward(jump->comm.jumpScore, jump->friendshipSlot);
+        SetVBlankCallback(NULL);
+        DestroyTask(sPokemonJumpGfx->taskId);
+        DestroyTask(taskId);
+        FreePokemonJump();
+        sPokemonJump = NULL;
+        sPokemonJumpGfx = NULL;
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        break;
+    }
 }
 
 static void InitGame(struct PokemonJump *jump)
@@ -1600,7 +1781,8 @@ static void UpdateVineState(void)
         // If beginning upswing
         if (sPokemonJump->vineState > VINE_UPSWING_LOWER && sPokemonJump->prevVineState < VINE_UPSWING_LOW)
         {
-            sPokemonJump->ignoreJumpInput++;
+            if (!sPokemonJump->isFriendshipJump)
+                sPokemonJump->ignoreJumpInput++;
             UpdateVineSpeed();
         }
     }
@@ -1802,7 +1984,7 @@ static void HandleMonState(void)
             if (sPokemonJump->players[i].prevMonState != MONSTATE_JUMP || sPokemonJump->players[i].jumpTimeStart != sPokemonJump->jumpTimeStarts[i])
             {
                 // This is a new jump, play SE and init fields for jump handling
-                if (i == sPokemonJump->multiplayerId)
+                if (i == sPokemonJump->multiplayerId || sPokemonJump->isFriendshipJump)
                     sPokemonJump->players[i].prevMonState = MONSTATE_JUMP;
 
                 soundFlags |= F_SE_JUMP;
@@ -1815,7 +1997,7 @@ static void HandleMonState(void)
         case MONSTATE_HIT:
             if (sPokemonJump->players[i].prevMonState != MONSTATE_HIT)
             {
-                if (i == sPokemonJump->multiplayerId)
+                if (i == sPokemonJump->multiplayerId || sPokemonJump->isFriendshipJump)
                     sPokemonJump->players[i].prevMonState = MONSTATE_HIT;
 
                 soundFlags |= F_SE_FAIL;
@@ -1890,8 +2072,13 @@ static void UpdateJump(int multiplayerId)
         jumpOffset = 0;
 
     SetMonSpriteY(multiplayerId, jumpOffset);
-    if (jumpOffset == 0 && multiplayerId == sPokemonJump->multiplayerId)
-        SetMonStateNormal();
+    if (jumpOffset == 0)
+    {
+        if (multiplayerId == sPokemonJump->multiplayerId)
+            SetMonStateNormal();
+        else if (sPokemonJump->isFriendshipJump)
+            player->monState = MONSTATE_NORMAL;
+    }
 
     player->jumpOffset = jumpOffset;
 }
@@ -2196,6 +2383,9 @@ static u16 GetQuantityLimitedByBag(enum Item item, u16 quantity)
 
 static u16 GetNumPokeJumpPlayers(void)
 {
+    if (sPokemonJump->isFriendshipJump)
+        return sPokemonJump->numPlayers;
+
     return GetLinkPlayerCount();
 }
 
@@ -2563,19 +2753,17 @@ static void CreateJumpMonSprite(struct PokemonJumpGfx *jumpGfx, struct PokemonJu
     struct SpriteSheet spriteSheet;
     struct SpritePalette spritePalette;
     u8 *buffer;
-    u8 *unusedBuffer;
     u8 subpriority;
     u8 spriteId;
 
     spriteTemplate = sSpriteTemplate_JumpMon;
-    buffer = Alloc(MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
-    unusedBuffer = Alloc(MON_PIC_SIZE);
+    buffer = AllocUnchecked(MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
     if (multiplayerId == GetPokeJumpMultiplayerId())
         subpriority = 3;
     else
         subpriority = multiplayerId + 4;
 
-    if (buffer && unusedBuffer)
+    if (buffer != NULL)
     {
         HandleLoadSpecialPokePic(TRUE,
                                 buffer,
@@ -2592,7 +2780,6 @@ static void CreateJumpMonSprite(struct PokemonJumpGfx *jumpGfx, struct PokemonJu
         LoadSpritePalette(&spritePalette);
 
         Free(buffer);
-        Free(unusedBuffer);
 
         spriteTemplate.tileTag += multiplayerId;
         spriteTemplate.paletteTag += multiplayerId;
@@ -3032,7 +3219,13 @@ static void LoadPokeJumpGfx(void)
     case 0:
         ResetBgsAndClearDma3BusyFlags(0);
         InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-        InitWindows(sWindowTemplates);
+        SetBgTilemapBuffer(BG_INTERFACE, sPokemonJumpGfx->tilemapBuffer);
+        if (!InitWindows(sWindowTemplates) && sPokemonJump->isFriendshipJump)
+        {
+            sPokemonJump->gfxLoadFailed = TRUE;
+            sPokemonJumpGfx->funcFinished = TRUE;
+            break;
+        }
         ResetTempTileDataBuffers();
         LoadSpriteSheetsAndPalettes(sPokemonJumpGfx);
         InitDigitPrinters();
@@ -3042,18 +3235,21 @@ static void LoadPokeJumpGfx(void)
         LoadPalette(sVenusaur_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         DecompressAndCopyTileDataToVram(BG_VENUSAUR, sVenusaur_Gfx, 0, 0, 0);
         DecompressAndCopyTileDataToVram(BG_VENUSAUR, sVenusaur_Tilemap, 0, 0, 1);
-        LoadPalette(sBonuses_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-        DecompressAndCopyTileDataToVram(BG_BONUSES, sBonuses_Gfx, 0, 0, 0);
-        DecompressAndCopyTileDataToVram(BG_BONUSES, sBonuses_Tilemap, 0, 0, 1);
+        if (!sPokemonJump->isFriendshipJump)
+        {
+            LoadPalette(sBonuses_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+            DecompressAndCopyTileDataToVram(BG_BONUSES, sBonuses_Gfx, 0, 0, 0);
+            DecompressAndCopyTileDataToVram(BG_BONUSES, sBonuses_Tilemap, 0, 0, 1);
+        }
         LoadPalette(sInterface_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
-        SetBgTilemapBuffer(BG_INTERFACE, sPokemonJumpGfx->tilemapBuffer);
         FillBgTilemapBufferRect_Palette0(BG_INTERFACE, 0, 0, 0, 0x20, 0x20);
         PrintScoreSuffixes();
         PrintScore(0);
         LoadUserWindowBorderGfxOnBg(0, 1, BG_PLTT_ID(14));
         CopyBgTilemapBufferToVram(BG_INTERFACE);
         CopyBgTilemapBufferToVram(BG_VENUSAUR);
-        CopyBgTilemapBufferToVram(BG_BONUSES);
+        if (!sPokemonJump->isFriendshipJump)
+            CopyBgTilemapBufferToVram(BG_BONUSES);
         ResetBgPositions();
         sPokemonJumpGfx->mainState++;
         break;
@@ -3061,6 +3257,13 @@ static void LoadPokeJumpGfx(void)
         if (!FreeTempTileDataBuffersIfPossible())
         {
             CreateJumpMonSprites();
+            if (sPokemonJump->isFriendshipJump
+                && (!sPokemonJumpGfx->monSprites[0] || !sPokemonJumpGfx->monSprites[1]))
+            {
+                sPokemonJump->gfxLoadFailed = TRUE;
+                sPokemonJumpGfx->funcFinished = TRUE;
+                break;
+            }
             CreateVineSprites(sPokemonJumpGfx);
             UpdateVineAnim(sPokemonJumpGfx, VINE_UPSWING_LOWER);
             ShowBg(BG_SCENERY);
@@ -3571,7 +3774,8 @@ static void CreateJumpMonSprites(void)
 
         y = gSpeciesInfo[monInfo->species].frontPicYOffset;
         CreateJumpMonSprite(sPokemonJumpGfx, monInfo, *xCoords, y + 112, i);
-        CreateStarSprite(sPokemonJumpGfx, *xCoords, 112, i);
+        if (!sPokemonJump->isFriendshipJump)
+            CreateStarSprite(sPokemonJumpGfx, *xCoords, 112, i);
         xCoords++;
     }
 }

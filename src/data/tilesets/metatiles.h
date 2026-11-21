@@ -574,9 +574,9 @@ const u16 gMetatileAttributes_MtSilverSnow[] = INCBIN_U16("data/tilesets/seconda
 const u16 gMetatiles_MtSilverSnow[] = INCBIN_U16("data/tilesets/secondary/mt_silver_snow/metatiles.bin");
 
 // @ Trainer Red Johto World LAB V4 batch 4: UnionCave_B2F, SlowpokeWell_B2F, RuinsOfAlph_B1F, CliffEdgeCave
-const u16 gMetatileAttributes_RuinsOfAlph_B1F[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1_f/metatile_attributes.bin");
+const u16 gMetatileAttributes_RuinsOfAlph_B1F[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1f/metatile_attributes.bin");
 
-const u16 gMetatiles_RuinsOfAlph_B1F[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1_f/metatiles.bin");
+const u16 gMetatiles_RuinsOfAlph_B1F[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1f/metatiles.bin");
 
 // @ Trainer Red Johto World LAB V4 batch 7: WhirlIslands_1F, WhirlIslands_B1F, WhirlIslands_B1F_Inner, WhirlIslands_B2F, WhirlIslands_B3F, WhirlIslands_Descent, WhirlIslands_LugiaChamber
 const u16 gMetatileAttributes_WhirlIslands[] = INCBIN_U16("data/tilesets/secondary/whirl_islands/metatile_attributes.bin");
@@ -587,3 +587,81 @@ const u16 gMetatiles_WhirlIslands[] = INCBIN_U16("data/tilesets/secondary/whirl_
 const u16 gMetatileAttributes_PokemonCenter_White[] = INCBIN_U16("data/tilesets/secondary/pokemon_center_white/metatile_attributes.bin");
 
 const u16 gMetatiles_PokemonCenter_White[] = INCBIN_U16("data/tilesets/secondary/pokemon_center_white/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 10: EcruteakCity_Gym, EcruteakCity_House1, EcruteakCity_House2, EcruteakCity_Mart, EcruteakCity_PokemonCenter, EcruteakCity_SageOffice1, EcruteakCity_SageOffice2, EcruteakCity_Theater, CianwoodPokecenter, CianwoodShop
+const u16 gMetatileAttributes_JohtoBikeShop[] = INCBIN_U16("data/tilesets/secondary/johto_bike_shop/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoBikeShop[] = INCBIN_U16("data/tilesets/secondary/johto_bike_shop/metatiles.bin");
+
+const u16 gMetatileAttributes_EcruteakTheater[] = INCBIN_U16("data/tilesets/secondary/ecruteak_theater/metatile_attributes.bin");
+
+const u16 gMetatiles_EcruteakTheater[] = INCBIN_U16("data/tilesets/secondary/ecruteak_theater/metatiles.bin");
+
+const u16 gMetatileAttributes_EcruteakCity_Gym[] = INCBIN_U16("data/tilesets/secondary/ecruteak_city_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_EcruteakCity_Gym[] = INCBIN_U16("data/tilesets/secondary/ecruteak_city_gym/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 15: NewBarkTown_House1, NewBarkTown_House2, NewBarkTown_Lab, NewBarkTown_PlayersHouse_1F, NewBarkTown_PlayersHouse_2F, VioletCity_Gym, VioletCity_House1, VioletCity_House2, VioletCity_Mart, VioletCity_PokemonCenter, VioletCity_TrainerSchool, Route30_House, Route30_MrPokemonsHouse, Route32_PokemonCenter, Route34_DayCare
+const u16 gMetatileAttributes_TrainerSchool[] = INCBIN_U16("data/tilesets/secondary/trainer_school/metatile_attributes.bin");
+
+const u16 gMetatiles_TrainerSchool[] = INCBIN_U16("data/tilesets/secondary/trainer_school/metatiles.bin");
+
+const u16 gMetatileAttributes_PlayersHouse[] = INCBIN_U16("data/tilesets/secondary/players_house/metatile_attributes.bin");
+
+const u16 gMetatiles_PlayersHouse[] = INCBIN_U16("data/tilesets/secondary/players_house/metatiles.bin");
+
+const u16 gMetatileAttributes_JohtoDayCare[] = INCBIN_U16("data/tilesets/secondary/johto_day_care/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoDayCare[] = INCBIN_U16("data/tilesets/secondary/johto_day_care/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 27: GoldenrodCity_BikeShop, GoldenrodCity_BillsHouse, GoldenrodCity_DepartmentStoreBasement, GoldenrodCity_DepartmentStoreElevator, GoldenrodCity_DepartmentStore_1F, GoldenrodCity_DepartmentStore_2F, GoldenrodCity_DepartmentStore_3F, GoldenrodCity_DepartmentStore_4F, GoldenrodCity_DepartmentStore_5F, GoldenrodCity_DepartmentStore_6F, GoldenrodCity_DepartmentStore_7F, GoldenrodCity_FlowerShop, GoldenrodCity_GameCorner, GoldenrodCity_Gym, GoldenrodCity_House1, GoldenrodCity_House2, GoldenrodCity_House3, GoldenrodCity_PokemonCenter, GoldenrodCity_RadioTower_1F, GoldenrodCity_RadioTower_2F, GoldenrodCity_RadioTower_3F, GoldenrodCity_RadioTower_4F, GoldenrodCity_RadioTower_5F, GoldenrodCity_UndergroundEntrance, GoldenrodCity_UndergroundStorage, GoldenrodCity_UndergroundSwitches, GoldenrodCity_UndergroundTunnel
+const u16 gMetatileAttributes_ShopRooftop[] = INCBIN_U16("data/tilesets/secondary/shop_rooftop/metatile_attributes.bin");
+
+const u16 gMetatiles_ShopRooftop[] = INCBIN_U16("data/tilesets/secondary/shop_rooftop/metatiles.bin");
+
+const u16 gMetatileAttributes_Goldenrod_Underground_Storage[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_storage/metatile_attributes.bin");
+
+const u16 gMetatiles_Goldenrod_Underground_Storage[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_storage/metatiles.bin");
+
+const u16 gMetatileAttributes_GoldenrodUndergroundTunnel[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_tunnel/metatile_attributes.bin");
+
+const u16 gMetatiles_GoldenrodUndergroundTunnel[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_tunnel/metatiles.bin");
+
+const u16 gMetatileAttributes_GoldenrodUndergroundRocket[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_rocket/metatile_attributes.bin");
+
+const u16 gMetatiles_GoldenrodUndergroundRocket[] = INCBIN_U16("data/tilesets/secondary/goldenrod_underground_rocket/metatiles.bin");
+
+const u16 gMetatileAttributes_GoldenrodGameCorner[] = INCBIN_U16("data/tilesets/secondary/goldenrod_game_corner/metatile_attributes.bin");
+
+const u16 gMetatiles_GoldenrodGameCorner[] = INCBIN_U16("data/tilesets/secondary/goldenrod_game_corner/metatiles.bin");
+
+const u16 gMetatileAttributes_GoldenrodDepartmentStore[] = INCBIN_U16("data/tilesets/secondary/goldenrod_department_store/metatile_attributes.bin");
+
+const u16 gMetatiles_GoldenrodDepartmentStore[] = INCBIN_U16("data/tilesets/secondary/goldenrod_department_store/metatiles.bin");
+
+const u16 gMetatileAttributes_Cafe[] = INCBIN_U16("data/tilesets/secondary/cafe/metatile_attributes.bin");
+
+const u16 gMetatiles_Cafe[] = INCBIN_U16("data/tilesets/secondary/cafe/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 16: OlivineCity_Cafe, OlivineCity_Gym, OlivineCity_House1, OlivineCity_House2, OlivineCity_House3, OlivineCity_Mart, OlivineCity_PokemonCenter, MahoganyTown_Gym, MahoganyTown_House1, MahoganyTown_PokemonCenter, MahoganyTown_Shop, LakeOfRage_House1, LakeOfRage_House2, Route39_Barn, Route39_FarmHouse
+const u16 gMetatileAttributes_MahoganyTownGym[] = INCBIN_U16("data/tilesets/secondary/mahogany_town_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_MahoganyTownGym[] = INCBIN_U16("data/tilesets/secondary/mahogany_town_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_House_2[] = INCBIN_U16("data/tilesets/secondary/house_2/metatile_attributes.bin");
+
+const u16 gMetatiles_House_2[] = INCBIN_U16("data/tilesets/secondary/house_2/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 15: BurnedTower_1F, BurnedTower_B1F, SproutTower_1F, SproutTower_2F, SproutTower_3F, TinTower_1F, TinTower_2F, TinTower_3F, TinTower_4F, TinTower_5F, TinTower_6F, TinTower_7F, TinTower_8F, TinTower_9F, TinTower_RoofDay
+const u16 gMetatileAttributes_PowerPlant_GeneratorRoom[] = INCBIN_U16("data/tilesets/secondary/power_plant_generator_room/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlant_GeneratorRoom[] = INCBIN_U16("data/tilesets/secondary/power_plant_generator_room/metatiles.bin");
+
+const u16 gMetatileAttributes_BurnedTower[] = INCBIN_U16("data/tilesets/secondary/burned_tower/metatile_attributes.bin");
+
+const u16 gMetatiles_BurnedTower[] = INCBIN_U16("data/tilesets/secondary/burned_tower/metatiles.bin");
+
+// @ Trainer Red Johto World LAB V4 batch 14: OlivineCity_Lighthouse, RuinsOfAlph_Lab
+const u16 gMetatileAttributes_Lighthouse[] = INCBIN_U16("data/tilesets/secondary/lighthouse/metatile_attributes.bin");
+
+const u16 gMetatiles_Lighthouse[] = INCBIN_U16("data/tilesets/secondary/lighthouse/metatiles.bin");

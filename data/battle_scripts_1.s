@@ -3009,6 +3009,9 @@ BattleScript_TowerLinkBattleWonEnd::
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
+BattleScript_JohtoBattleNetFinished::
+	end2
+
 BattleScript_FrontierTrainerBattleWon::
 	jumpifnotbattletype BATTLE_TYPE_TRAINER, BattleScript_PayDayMoneyAndPickUpItems
 	jumpifbattletype BATTLE_TYPE_TWO_OPPONENTS, BattleScript_FrontierTrainerBattleWon_TwoDefeated

@@ -25,7 +25,22 @@
       "direction": "down"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_JOHTO_ASPEAR_1",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 13,
@@ -40,9 +55,40 @@
       "elevation": 0,
       "dest_map": "MAP_GATE_NATIONAL_PARK",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_GATE_GOLDENROD_CITY_ROUTE35",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JohtoSign_Route35_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JohtoSign_Route35_EventScript_Sign1"
+    }
+  ],
   "region": "REGION_JOHTO"
 }

@@ -7,9 +7,9 @@
 #define FLAG_COLOSSEUM_REWARDS_INITIALIZED  0x022
 #define FLAG_LOCAL_BATTLE_RECORDS_INITIALIZED  0x023
 #define FLAG_CARD_EXTRA_RECORDS_INITIALIZED  0x024
-#define FLAG_0x025               0x025
-#define FLAG_0x026               0x026
-#define FLAG_0x027               0x027
+#define FLAG_GOT_NATIONAL_PARK_QUICK_CLAW                 0x025
+#define FLAG_ITEM_NATIONAL_PARK_RARE_CANDY                0x026
+#define FLAG_ITEM_NATIONAL_PARK_SOOTHE_BELL               0x027
 
 // Hide/show flags
 #define FLAG_HIDE_BULBASAUR_BALL                           0x028
@@ -871,35 +871,34 @@
 #define FLAG_0x371               0x371
 #define FLAG_0x372               0x372
 #define FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED 0x373
-#define FLAG_0x374               0x374
-#define FLAG_0x375               0x375
-#define FLAG_0x376               0x376
-#define FLAG_0x377               0x377
-#define FLAG_0x378               0x378
-#define FLAG_0x379               0x379
-#define FLAG_0x37A               0x37A
-#define FLAG_0x37B               0x37B
-#define FLAG_0x37C               0x37C
-#define FLAG_0x37D               0x37D
-#define FLAG_0x37E               0x37E
-#define FLAG_0x37F               0x37F
-#define FLAG_0x380               0x380
-#define FLAG_0x381               0x381
-#define FLAG_0x382               0x382
-#define FLAG_0x383               0x383
-#define FLAG_0x384               0x384
-#define FLAG_0x385               0x385
-#define FLAG_0x386               0x386
-#define FLAG_0x387               0x387
-#define FLAG_0x388               0x388
-#define FLAG_0x389               0x389
-#define FLAG_0x38A               0x38A
-#define FLAG_0x38B               0x38B
-#define FLAG_0x38C               0x38C
-#define FLAG_0x38D               0x38D
-#define FLAG_0x38E               0x38E
-#define FLAG_0x38F               0x38F
-#define DAILY_FLAGS_START                           (FLAG_0x38F + (8 - FLAG_0x38F % 8))
+#define FLAG_GOLDENROD_BALLOON_PIKACHU_RECEIVED             0x374
+#define FLAG_SPROUT_TOWER_FLASH_CLAIMED                   0x375
+#define FLAG_ITEM_SPROUT_TOWER_PARALYZE_HEAL              0x376
+#define FLAG_ITEM_SPROUT_TOWER_X_DEFEND                   0x377
+#define FLAG_ITEM_SPROUT_TOWER_ESCAPE_ROPE                0x378
+#define FLAG_ITEM_SPROUT_TOWER_POTION                     0x379
+#define FLAG_GOLDENROD_SURFBOARD_PIKACHU_UNLOCKED   0x37A
+#define FLAG_GOLDENROD_SURFBOARD_PIKACHU_CAUGHT     0x37B
+#define FLAG_CIANWOOD_SHUCKIE_RECEIVED                     0x37C
+#define FLAG_ITEM_ROUTE34_SOFTSAND          0x37D
+#define FLAG_ITEM_ROUTE34_RARECANDY         0x37E
+#define FLAG_ITEM_ROUTE34_SUPERPOTION       0x37F
+#define FLAG_ITEM_GOLDENROD_UNDERGROUND_PARALYZE_HEAL        0x380
+#define FLAG_ITEM_GOLDENROD_UNDERGROUND_ANTIDOTE             0x381
+#define FLAG_ITEM_GOLDENROD_UNDERGROUND_SUPER_POTION         0x382
+#define FLAG_RECEIVED_ECRUTEAK_KIMONO_BLACK_BELT 0x384
+#define FLAG_HIDE_GOLDENROD_OLDER_BROTHER                    0x385
+#define FLAG_HIDE_GOLDENROD_YOUNGER_BROTHER                  0x386
+#define FLAG_GOLDENROD_RADIO_QUIZ_WON                    0x387
+// 0x388 was used by a removed radio tower grunt.
+#define FLAG_HIDE_GOLDENROD_RADIO_DUO                    0x389
+#define FLAG_GOT_GOLDENROD_MARY_GIFT                     0x38A
+#define FLAG_GOT_GOLDENROD_DIRECTOR_GIFT                 0x38B
+// 0x38C was used by a removed radio tower grunt.
+#define FLAG_GOLDENROD_NPC_TRADE_COMPLETED   0x38D
+#define FLAG_OLIVINE_LIGHTHOUSE_AMPHAROS_FLASH              0x38E
+#define FLAG_AZALEA_LEPPA_TREE_INITIALIZED                  0x38F
+#define DAILY_FLAGS_START                           (FLAG_AZALEA_LEPPA_TREE_INITIALIZED + (8 - FLAG_AZALEA_LEPPA_TREE_INITIALIZED % 8))
 
 #define FLAG_0x390               0x390
 #define FLAG_0x391               0x391
@@ -949,9 +948,9 @@
 #define FLAG_0x3BD               0x3BD
 #define FLAG_0x3BE               0x3BE
 #define FLAG_0x3BF               0x3BF
-#define FLAG_0x3C0               0x3C0
-#define FLAG_0x3C1               0x3C1
-#define FLAG_0x3C2               0x3C2
+#define FLAG_DAILY_HAIRCUT1_RECEIVED                         0x3C0
+#define FLAG_DAILY_HAIRCUT2_RECEIVED                         0x3C1
+#define FLAG_DAILY_BUG_CONTEST_COMPLETED                  0x3C2
 #define FLAG_0x3C3               0x3C3
 #define FLAG_0x3C4               0x3C4
 #define FLAG_0x3C5               0x3C5
@@ -1349,17 +1348,17 @@
 #define FLAG_SYS_DEXNAV_DETECTOR_MODE                              (SYS_FLAGS + 0x2E)
 #define FLAG_SYS_B_DASH                                             (SYS_FLAGS + 0x2F)
 #define FLAG_SYS_ON_CYCLING_ROAD                                    (SYS_FLAGS + 0x30)
-#define FLAG_0x831                                                  (SYS_FLAGS + 0x31)
-#define FLAG_0x832                                                  (SYS_FLAGS + 0x32)
-#define FLAG_0x833                                                  (SYS_FLAGS + 0x33)
+#define FLAG_AZALEA_FIREFIGHTER_STARTED                             (SYS_FLAGS + 0x31)
+#define FLAG_AZALEA_FIREFIGHTER_WATER                               (SYS_FLAGS + 0x32)
+#define FLAG_AZALEA_FIREFIGHTER_RECEIVED                            (SYS_FLAGS + 0x33)
 #define FLAG_SYS_PC_LANETTE                                         (SYS_FLAGS + 0x34)
-#define FLAG_0x835                                                  (SYS_FLAGS + 0x35)
-#define FLAG_0x836                                                  (SYS_FLAGS + 0x36)
+#define FLAG_AZALEA_FIREFIGHTER_CHARCOAL                            (SYS_FLAGS + 0x35)
+#define FLAG_VIOLET_NPC_TRADE_COMPLETED                             (SYS_FLAGS + 0x36)
 #define FLAG_SYS_RESET_RTC_ENABLE                                   (SYS_FLAGS + 0x37)
 #define FLAG_0x838                                                  (SYS_FLAGS + 0x38) // Set, never read
 #define FLAG_SYS_MYSTERY_GIFT_ENABLE                                (SYS_FLAGS + 0x39)
 #define FLAG_SYS_MYSTERY_EVENT_ENABLE                               FLAG_SYS_MYSTERY_GIFT_ENABLE
-#define FLAG_0x83A                                                  (SYS_FLAGS + 0x3A)
+#define FLAG_JOHTO_BERRY_TREES_INITIALIZED                         (SYS_FLAGS + 0x3A)
 #define FLAG_SYS_RIBBON_GET                                         (SYS_FLAGS + 0x3B)
 #define FLAG_SYS_SAW_HELP_SYSTEM_INTRO                              (SYS_FLAGS + 0x3C)
 #define FLAG_0x83D                                                  (SYS_FLAGS + 0x3D)
@@ -1431,33 +1430,34 @@
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       (SYS_FLAGS + 0xC1)
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        (SYS_FLAGS + 0xC2)
 
-#define FLAG_0x8C3                                                  (SYS_FLAGS + 0xC3)
-#define FLAG_0x8C4                                                  (SYS_FLAGS + 0xC4)
-#define FLAG_0x8C5                                                  (SYS_FLAGS + 0xC5)
-#define FLAG_0x8C6                                                  (SYS_FLAGS + 0xC6)
-#define FLAG_0x8C7                                                  (SYS_FLAGS + 0xC7)
-#define FLAG_0x8C8                                                  (SYS_FLAGS + 0xC8)
-#define FLAG_0x8C9                                                  (SYS_FLAGS + 0xC9)
-#define FLAG_0x8CA                                                  (SYS_FLAGS + 0xCA)
-#define FLAG_0x8CB                                                  (SYS_FLAGS + 0xCB)
-#define FLAG_0x8CC                                                  (SYS_FLAGS + 0xCC)
-#define FLAG_0x8CD                                                  (SYS_FLAGS + 0xCD)
+#define FLAG_ITEM_TIN_TOWER_3F_FULL_HEAL                            (SYS_FLAGS + 0xC3)
+#define FLAG_ITEM_TIN_TOWER_4F_MAX_POTION                           (SYS_FLAGS + 0xC4)
+#define FLAG_ITEM_TIN_TOWER_4F_ESCAPE_ROPE                          (SYS_FLAGS + 0xC5)
+#define FLAG_ITEM_TIN_TOWER_4F_ULTRA_BALL                           (SYS_FLAGS + 0xC6)
+#define FLAG_ITEM_TIN_TOWER_5F_RARE_CANDY                           (SYS_FLAGS + 0xC7)
+#define FLAG_ITEM_TIN_TOWER_5F_CARBOS                               (SYS_FLAGS + 0xC8)
+#define FLAG_ITEM_TIN_TOWER_6F_MAX_POTION                           (SYS_FLAGS + 0xC9)
+#define FLAG_ITEM_TIN_TOWER_7F_MAX_REVIVE                           (SYS_FLAGS + 0xCA)
+#define FLAG_ITEM_TIN_TOWER_8F_FULL_RESTORE                         (SYS_FLAGS + 0xCB)
+#define FLAG_ITEM_TIN_TOWER_9F_MAX_ELIXIR                           (SYS_FLAGS + 0xCC)
+#define FLAG_ITEM_TIN_TOWER_9F_BIG_NUGGET                           (SYS_FLAGS + 0xCD)
+// 0x8CE was used to hide Morty on Bellchime Trail.
 #define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
 #define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
-#define FLAG_0x8D0                                                  (SYS_FLAGS + 0xD0)
-#define FLAG_0x8D1                                                  (SYS_FLAGS + 0xD1)
-#define FLAG_0x8D2                                                  (SYS_FLAGS + 0xD2)
-#define FLAG_0x8D3                                                  (SYS_FLAGS + 0xD3)
-#define FLAG_0x8D4                                                  (SYS_FLAGS + 0xD4)
-#define FLAG_0x8D5                                                  (SYS_FLAGS + 0xD5)
-#define FLAG_0x8D6                                                  (SYS_FLAGS + 0xD6)
-#define FLAG_0x8D7                                                  (SYS_FLAGS + 0xD7)
-#define FLAG_0x8D8                                                  (SYS_FLAGS + 0xD8)
-#define FLAG_0x8D9                                                  (SYS_FLAGS + 0xD9)
-#define FLAG_0x8DA                                                  (SYS_FLAGS + 0xDA)
-#define FLAG_0x8DB                                                  (SYS_FLAGS + 0xDB)
-#define FLAG_0x8DC                                                  (SYS_FLAGS + 0xDC)
-#define FLAG_0x8DD                                                  (SYS_FLAGS + 0xDD)
+#define FLAG_ITEM_BURNED_TOWER_1F_HP_UP                             (SYS_FLAGS + 0xD0)
+#define FLAG_ITEM_BURNED_TOWER_1F_ETHER                             (SYS_FLAGS + 0xD1)
+#define FLAG_ITEM_BURNED_TOWER_B1F_ULTRA_BALL                       (SYS_FLAGS + 0xD2)
+#define FLAG_ITEM_BURNED_TOWER_B1F_RARE_CANDY                       (SYS_FLAGS + 0xD3)
+#define FLAG_WHIRL_ISLANDS_LAPRAS_CAUGHT                             (SYS_FLAGS + 0xD4)
+#define FLAG_ITEM_DRAGONS_DEN_PP_MAX                                                  (SYS_FLAGS + 0xD5)
+#define FLAG_ITEM_DRAGONS_DEN_MAX_POTION                                                  (SYS_FLAGS + 0xD6)
+#define FLAG_ITEM_DRAGONS_DEN_DRAGON_FANG                                                  (SYS_FLAGS + 0xD7)
+#define FLAG_DRAGONS_DEN_QUIZ_PASSED                                                  (SYS_FLAGS + 0xD8)
+#define FLAG_DRAGONS_DEN_QUIZ_PERFECT                                                  (SYS_FLAGS + 0xD9)
+#define FLAG_DRAGONS_DEN_DRATINI_RECEIVED                                                  (SYS_FLAGS + 0xDA)
+#define FLAG_OLIVINE_PIRATE_TOTODILE_UNLOCKED                       (SYS_FLAGS + 0xDB)
+#define FLAG_OLIVINE_PIRATE_TOTODILE_CAUGHT                         (SYS_FLAGS + 0xDC)
+#define FLAG_OLIVINE_VOLTORB_TRADE_COMPLETED                        (SYS_FLAGS + 0xDD)
 #define FLAG_0x8DE                                                  (SYS_FLAGS + 0xDE)
 #define FLAG_0x8DF                                                  (SYS_FLAGS + 0xDF)
 #define FLAG_0x8E0                                                  (SYS_FLAGS + 0xE0)
@@ -1473,24 +1473,24 @@
 #define FLAG_0x8EA                                                  (SYS_FLAGS + 0xEA)
 #define FLAG_0x8EB                                                  (SYS_FLAGS + 0xEB)
 #define FLAG_0x8EC                                                  (SYS_FLAGS + 0xEC)
-#define FLAG_0x8ED                                                  (SYS_FLAGS + 0xED)
-#define FLAG_0x8EE                                                  (SYS_FLAGS + 0xEE)
-#define FLAG_0x8EF                                                  (SYS_FLAGS + 0xEF)
-#define FLAG_0x8F0                                                  (SYS_FLAGS + 0xF0)
-#define FLAG_0x8F1                                                  (SYS_FLAGS + 0xF1)
-#define FLAG_0x8F2                                                  (SYS_FLAGS + 0xF2)
-#define FLAG_0x8F3                                                  (SYS_FLAGS + 0xF3)
-#define FLAG_0x8F4                                                  (SYS_FLAGS + 0xF4)
-#define FLAG_0x8F5                                                  (SYS_FLAGS + 0xF5)
-#define FLAG_0x8F6                                                  (SYS_FLAGS + 0xF6)
-#define FLAG_0x8F7                                                  (SYS_FLAGS + 0xF7)
-#define FLAG_0x8F8                                                  (SYS_FLAGS + 0xF8)
-#define FLAG_0x8F9                                                  (SYS_FLAGS + 0xF9)
-#define FLAG_0x8FA                                                  (SYS_FLAGS + 0xFA)
-#define FLAG_0x8FB                                                  (SYS_FLAGS + 0xFB)
-#define FLAG_0x8FC                                                  (SYS_FLAGS + 0xFC)
-#define FLAG_0x8FD                                                  (SYS_FLAGS + 0xFD)
-#define FLAG_0x8FE                                                  (SYS_FLAGS + 0xFE)
+#define FLAG_VISITED_JOHTO_LAKE_OF_RAGE                       (SYS_FLAGS + 0xED)
+#define FLAG_VISITED_JOHTO_NEW_BARK_TOWN                      (SYS_FLAGS + 0xEE)
+#define FLAG_VISITED_JOHTO_ROUTE_26_NORTH                     (SYS_FLAGS + 0xEF)
+#define FLAG_VISITED_JOHTO_AZALEA_TOWN_CENTER                 (SYS_FLAGS + 0xF0)
+#define FLAG_VISITED_JOHTO_BLACKTHORN_CITY_CENTER             (SYS_FLAGS + 0xF1)
+#define FLAG_VISITED_JOHTO_CHERRYGROVE_CITY_CENTER            (SYS_FLAGS + 0xF2)
+#define FLAG_VISITED_JOHTO_MT_SILVER_CENTER                   (SYS_FLAGS + 0xF3)
+#define FLAG_VISITED_JOHTO_ECRUTEAK_CITY_CENTER               (SYS_FLAGS + 0xF4)
+#define FLAG_VISITED_JOHTO_CIANWOOD_CITY_CENTER               (SYS_FLAGS + 0xF5)
+#define FLAG_VISITED_JOHTO_VIOLET_CITY_CENTER                 (SYS_FLAGS + 0xF6)
+#define FLAG_VISITED_JOHTO_ROUTE_32_CENTER                    (SYS_FLAGS + 0xF7)
+#define FLAG_VISITED_JOHTO_GOLDENROD_CITY_CENTER              (SYS_FLAGS + 0xF8)
+#define FLAG_VISITED_JOHTO_OLIVINE_CITY_CENTER                (SYS_FLAGS + 0xF9)
+#define FLAG_VISITED_JOHTO_MAHOGANY_TOWN_CENTER               (SYS_FLAGS + 0xFA)
+#define FLAG_ELM_OFFERED_STARTERS (SYS_FLAGS + 0xFB)
+#define FLAG_ELM_ROWLET_TAKEN (SYS_FLAGS + 0xFC)
+#define FLAG_ELM_CYNDAQUIL_TAKEN (SYS_FLAGS + 0xFD)
+#define FLAG_ELM_OSHAWOTT_TAKEN (SYS_FLAGS + 0xFE)
 #define FLAG_0x8FF                                                  (SYS_FLAGS + 0xFF)
 
 #define FLAGS_COUNT (FLAG_0x8FF + 1)

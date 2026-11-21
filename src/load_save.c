@@ -1,4 +1,5 @@
 #include "global.h"
+#include "daycare.h"
 #include "malloc.h"
 #include "berry_powder.h"
 #include "fake_rtc.h"
@@ -63,6 +64,9 @@ void CheckForFlashMemory(void)
 void ClearSav3(void)
 {
     CpuFill16(0, &gSaveblock3, sizeof(struct SaveBlock3));
+#if IS_FRLG
+    ClearJohtoDaycare();
+#endif
     FakeRtc_Reset();
 }
 

@@ -415,6 +415,23 @@ enum
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_JANINE,
+    OBJ_EVENT_GFX_FALKNER,
+    OBJ_EVENT_GFX_BUGSY,
+    OBJ_EVENT_GFX_WHITNEY,
+    OBJ_EVENT_GFX_MORTY,
+    OBJ_EVENT_GFX_CHUCK,
+    OBJ_EVENT_GFX_JASMINE,
+    OBJ_EVENT_GFX_PRYCE,
+    OBJ_EVENT_GFX_CLAIR,
+    OBJ_EVENT_GFX_PROF_ELM,
+    OBJ_EVENT_GFX_SILVER,
+    OBJ_EVENT_GFX_KIMONO_GIRL = OBJ_EVENT_GFX_SILVER + 17,
+    OBJ_EVENT_GFX_SAGE,
+    OBJ_EVENT_GFX_KURT,
+    OBJ_EVENT_GFX_WILL,
+    OBJ_EVENT_GFX_FIREBREATHER,
+    OBJ_EVENT_GFX_KAREN,
+    OBJ_EVENT_GFX_WHIRLPOOL,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -430,7 +447,8 @@ enum
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
 // More info about them in include/constants/vars.h
-#define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
+// Keep dynamic IDs stable in saved object templates. New static IDs follow VAR_F.
+#define OBJ_EVENT_GFX_VARS   (OBJ_EVENT_GFX_SILVER + 1)
 #define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
 #define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
 #define OBJ_EVENT_GFX_VAR_2  (OBJ_EVENT_GFX_VARS + 0x2)
@@ -572,6 +590,22 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_ETHAN                   0x1134
 #define OBJ_EVENT_PAL_TAG_JANINE                  0x1135
+#define OBJ_EVENT_PAL_TAG_FALKNER                   0x1136
+#define OBJ_EVENT_PAL_TAG_BUGSY                     0x1137
+#define OBJ_EVENT_PAL_TAG_WHITNEY                   0x1138
+#define OBJ_EVENT_PAL_TAG_MORTY                     0x1139
+#define OBJ_EVENT_PAL_TAG_CHUCK                     0x113A
+#define OBJ_EVENT_PAL_TAG_JASMINE                   0x113B
+#define OBJ_EVENT_PAL_TAG_PRYCE                     0x113C
+#define OBJ_EVENT_PAL_TAG_CLAIR                     0x113D
+#define OBJ_EVENT_PAL_TAG_ELM                       0x1140
+
+#define OBJ_EVENT_PAL_TAG_SILVER                    0x1141
+#define OBJ_EVENT_PAL_TAG_KAREN                     0x1145
+#define OBJ_EVENT_PAL_TAG_WHIRLPOOL                 0x1146
+#define OBJ_EVENT_PAL_TAG_WILL                      0x1144
+#define OBJ_EVENT_PAL_TAG_SAGE                      0x1143
+#define OBJ_EVENT_PAL_TAG_KIMONO                    0x1142
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

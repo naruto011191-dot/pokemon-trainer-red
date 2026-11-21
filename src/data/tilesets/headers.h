@@ -1692,7 +1692,7 @@ const struct Tileset gTileset_Johto_General =
     .metatiles = gMetatiles_Johto_General,
     .metatileAttributes = gMetatileAttributes_Johto_General,
     .hasFrlgAttributes = FALSE,
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoGeneral,
 };
 
 const struct Tileset gTileset_OlivineCity =
@@ -1756,7 +1756,7 @@ const struct Tileset gTileset_Johto_NorthEast =
     .metatiles = gMetatiles_Johto_NorthEast,
     .metatileAttributes = gMetatileAttributes_Johto_NorthEast,
     .hasFrlgAttributes = FALSE,
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoGeneral,
 };
 
 const struct Tileset gTileset_Johto_NorthWest =
@@ -1769,7 +1769,7 @@ const struct Tileset gTileset_Johto_NorthWest =
     .metatiles = gMetatiles_Johto_NorthWest,
     .metatileAttributes = gMetatileAttributes_Johto_NorthWest,
     .hasFrlgAttributes = FALSE,
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoGeneral,
 };
 
 // JOHTO WORLD LAB 3G1
@@ -1843,7 +1843,7 @@ const struct Tileset gTileset_Goldenrod =
     .tiles = gTilesetTiles_Goldenrod,
     .palettes = gTilesetPalettes_Goldenrod,
     TILESET_METATILES(gMetatiles_Goldenrod, gMetatileAttributes_Goldenrod),
-    .callback = NULL,
+    .callback = InitTilesetAnim_Goldenrod,
 };
 
 const struct Tileset gTileset_NewBarkTown =
@@ -1886,7 +1886,7 @@ const struct Tileset gTileset_AzaleaTown_Gym =
     .tiles = gTilesetTiles_AzaleaTown_Gym,
     .palettes = gTilesetPalettes_AzaleaTown_Gym,
     TILESET_METATILES(gMetatiles_AzaleaTown_Gym, gMetatileAttributes_AzaleaTown_Gym),
-    .callback = NULL,
+    .callback = InitTilesetAnim_AzaleaTownGym,
 };
 
 const struct Tileset gTileset_Barn =
@@ -1997,7 +1997,7 @@ const struct Tileset gTileset_Johto_South =
     .tiles = gTilesetTiles_Johto_South,
     .palettes = gTilesetPalettes_Johto_South,
     TILESET_METATILES(gMetatiles_Johto_South, gMetatileAttributes_Johto_South),
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoGeneral,
 };
 
 const struct Tileset gTileset_Kanto_PokemonCenter =
@@ -2069,7 +2069,7 @@ const struct Tileset gTileset_NationalPark =
     .tiles = gTilesetTiles_NationalPark,
     .palettes = gTilesetPalettes_NationalPark,
     TILESET_METATILES(gMetatiles_NationalPark, gMetatileAttributes_NationalPark),
-    .callback = NULL,
+    .callback = InitTilesetAnim_NationalPark,
 };
 
 const struct Tileset gTileset_PortIndoor =
@@ -2143,5 +2143,191 @@ const struct Tileset gTileset_PokemonCenter_White =
     .tiles = gTilesetTiles_PokemonCenter_White,
     .palettes = gTilesetPalettes_PokemonCenter_White,
     TILESET_METATILES(gMetatiles_PokemonCenter_White, gMetatileAttributes_PokemonCenter_White),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 10: EcruteakCity_Gym, EcruteakCity_House1, EcruteakCity_House2, EcruteakCity_Mart, EcruteakCity_PokemonCenter, EcruteakCity_SageOffice1, EcruteakCity_SageOffice2, EcruteakCity_Theater, CianwoodPokecenter, CianwoodShop
+const struct Tileset gTileset_EcruteakCity_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EcruteakCity_Gym,
+    .palettes = gTilesetPalettes_EcruteakCity_Gym,
+    TILESET_METATILES(gMetatiles_EcruteakCity_Gym, gMetatileAttributes_EcruteakCity_Gym),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EcruteakTheater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EcruteakTheater,
+    .palettes = gTilesetPalettes_EcruteakTheater,
+    TILESET_METATILES(gMetatiles_EcruteakTheater, gMetatileAttributes_EcruteakTheater),
+    .callback = InitTilesetAnim_EcruteakTheater,
+};
+
+const struct Tileset gTileset_JohtoBikeShop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoBikeShop,
+    .palettes = gTilesetPalettes_JohtoBikeShop,
+    TILESET_METATILES(gMetatiles_JohtoBikeShop, gMetatileAttributes_JohtoBikeShop),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 15: NewBarkTown_House1, NewBarkTown_House2, NewBarkTown_Lab, NewBarkTown_PlayersHouse_1F, NewBarkTown_PlayersHouse_2F, VioletCity_Gym, VioletCity_House1, VioletCity_House2, VioletCity_Mart, VioletCity_PokemonCenter, VioletCity_TrainerSchool, Route30_House, Route30_MrPokemonsHouse, Route32_PokemonCenter, Route34_DayCare
+const struct Tileset gTileset_JohtoDayCare =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoDayCare,
+    .palettes = gTilesetPalettes_JohtoDayCare,
+    TILESET_METATILES(gMetatiles_JohtoDayCare, gMetatileAttributes_JohtoDayCare),
+    .callback = InitTilesetAnim_JohtoDayCare,
+};
+
+const struct Tileset gTileset_PlayersHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PlayersHouse,
+    .palettes = gTilesetPalettes_PlayersHouse,
+    TILESET_METATILES(gMetatiles_PlayersHouse, gMetatileAttributes_PlayersHouse),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TrainerSchool =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TrainerSchool,
+    .palettes = gTilesetPalettes_TrainerSchool,
+    TILESET_METATILES(gMetatiles_TrainerSchool, gMetatileAttributes_TrainerSchool),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 27: GoldenrodCity_BikeShop, GoldenrodCity_BillsHouse, GoldenrodCity_DepartmentStoreBasement, GoldenrodCity_DepartmentStoreElevator, GoldenrodCity_DepartmentStore_1F, GoldenrodCity_DepartmentStore_2F, GoldenrodCity_DepartmentStore_3F, GoldenrodCity_DepartmentStore_4F, GoldenrodCity_DepartmentStore_5F, GoldenrodCity_DepartmentStore_6F, GoldenrodCity_DepartmentStore_7F, GoldenrodCity_FlowerShop, GoldenrodCity_GameCorner, GoldenrodCity_Gym, GoldenrodCity_House1, GoldenrodCity_House2, GoldenrodCity_House3, GoldenrodCity_PokemonCenter, GoldenrodCity_RadioTower_1F, GoldenrodCity_RadioTower_2F, GoldenrodCity_RadioTower_3F, GoldenrodCity_RadioTower_4F, GoldenrodCity_RadioTower_5F, GoldenrodCity_UndergroundEntrance, GoldenrodCity_UndergroundStorage, GoldenrodCity_UndergroundSwitches, GoldenrodCity_UndergroundTunnel
+const struct Tileset gTileset_Cafe =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cafe,
+    .palettes = gTilesetPalettes_Cafe,
+    TILESET_METATILES(gMetatiles_Cafe, gMetatileAttributes_Cafe),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GoldenrodDepartmentStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GoldenrodDepartmentStore,
+    .palettes = gTilesetPalettes_GoldenrodDepartmentStore,
+    TILESET_METATILES(gMetatiles_GoldenrodDepartmentStore, gMetatileAttributes_GoldenrodDepartmentStore),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GoldenrodGameCorner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GoldenrodGameCorner,
+    .palettes = gTilesetPalettes_GoldenrodGameCorner,
+    TILESET_METATILES(gMetatiles_GoldenrodGameCorner, gMetatileAttributes_GoldenrodGameCorner),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GoldenrodUndergroundRocket =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GoldenrodUndergroundRocket,
+    .palettes = gTilesetPalettes_GoldenrodUndergroundRocket,
+    TILESET_METATILES(gMetatiles_GoldenrodUndergroundRocket, gMetatileAttributes_GoldenrodUndergroundRocket),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GoldenrodUndergroundTunnel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GoldenrodUndergroundTunnel,
+    .palettes = gTilesetPalettes_GoldenrodUndergroundTunnel,
+    TILESET_METATILES(gMetatiles_GoldenrodUndergroundTunnel, gMetatileAttributes_GoldenrodUndergroundTunnel),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Goldenrod_Underground_Storage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Goldenrod_Underground_Storage,
+    .palettes = gTilesetPalettes_Goldenrod_Underground_Storage,
+    TILESET_METATILES(gMetatiles_Goldenrod_Underground_Storage, gMetatileAttributes_Goldenrod_Underground_Storage),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ShopRooftop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ShopRooftop,
+    .palettes = gTilesetPalettes_ShopRooftop,
+    TILESET_METATILES(gMetatiles_ShopRooftop, gMetatileAttributes_ShopRooftop),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 16: OlivineCity_Cafe, OlivineCity_Gym, OlivineCity_House1, OlivineCity_House2, OlivineCity_House3, OlivineCity_Mart, OlivineCity_PokemonCenter, MahoganyTown_Gym, MahoganyTown_House1, MahoganyTown_PokemonCenter, MahoganyTown_Shop, LakeOfRage_House1, LakeOfRage_House2, Route39_Barn, Route39_FarmHouse
+const struct Tileset gTileset_House_2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_House_2,
+    .palettes = gTilesetPalettes_House_2,
+    TILESET_METATILES(gMetatiles_House_2, gMetatileAttributes_House_2),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MahoganyTownGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MahoganyTownGym,
+    .palettes = gTilesetPalettes_MahoganyTownGym,
+    TILESET_METATILES(gMetatiles_MahoganyTownGym, gMetatileAttributes_MahoganyTownGym),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 15: BurnedTower_1F, BurnedTower_B1F, SproutTower_1F, SproutTower_2F, SproutTower_3F, TinTower_1F, TinTower_2F, TinTower_3F, TinTower_4F, TinTower_5F, TinTower_6F, TinTower_7F, TinTower_8F, TinTower_9F, TinTower_RoofDay
+const struct Tileset gTileset_BurnedTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BurnedTower,
+    .palettes = gTilesetPalettes_BurnedTower,
+    TILESET_METATILES(gMetatiles_BurnedTower, gMetatileAttributes_BurnedTower),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PowerPlant_GeneratorRoom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlant_GeneratorRoom,
+    .palettes = gTilesetPalettes_PowerPlant_GeneratorRoom,
+    TILESET_METATILES(gMetatiles_PowerPlant_GeneratorRoom, gMetatileAttributes_PowerPlant_GeneratorRoom),
+    .callback = NULL,
+};
+
+// @ Trainer Red Johto World LAB V4 batch 14: OlivineCity_Lighthouse, RuinsOfAlph_Lab
+const struct Tileset gTileset_Lighthouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lighthouse,
+    .palettes = gTilesetPalettes_Lighthouse,
+    TILESET_METATILES(gMetatiles_Lighthouse, gMetatileAttributes_Lighthouse),
     .callback = NULL,
 };

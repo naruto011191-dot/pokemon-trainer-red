@@ -35,9 +35,25 @@
       "elevation": 0,
       "dest_map": "MAP_GATE_ILEX_FOREST_ROUTE34",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_GATE_ILEX_FOREST_ROUTE34",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JohtoSign_IlexForest_EventScript_Sign"
+    }
+  ],
   "region": "REGION_JOHTO"
 }

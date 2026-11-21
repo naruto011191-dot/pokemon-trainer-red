@@ -637,3 +637,56 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+const u16 gObjectEventPic_Falkner[] = INCGFX_U16("graphics/object_events/pics/people/falkner.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Bugsy[] = INCGFX_U16("graphics/object_events/pics/people/bugsy.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Whitney[] = INCGFX_U16("graphics/object_events/pics/people/whitney.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Morty[] = INCGFX_U16("graphics/object_events/pics/people/morty.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Chuck[] = INCGFX_U16("graphics/object_events/pics/people/chuck.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Jasmine[] = INCGFX_U16("graphics/object_events/pics/people/jasmine.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Pryce[] = INCGFX_U16("graphics/object_events/pics/people/pryce.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPic_Clair[] = INCGFX_U16("graphics/object_events/pics/people/clair.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u16 gObjectEventPal_Falkner[] = INCGFX_U16("graphics/object_events/palettes/falkner.pal", ".gbapal");
+
+const u16 gObjectEventPal_Bugsy[] = INCGFX_U16("graphics/object_events/palettes/bugsy.pal", ".gbapal");
+
+const u16 gObjectEventPal_Whitney[] = INCGFX_U16("graphics/object_events/palettes/whitney.pal", ".gbapal");
+
+const u16 gObjectEventPal_Morty[] = INCGFX_U16("graphics/object_events/palettes/morty.pal", ".gbapal");
+
+const u16 gObjectEventPal_Chuck[] = INCGFX_U16("graphics/object_events/palettes/chuck.pal", ".gbapal");
+
+const u16 gObjectEventPal_Jasmine[] = INCGFX_U16("graphics/object_events/palettes/jasmine.pal", ".gbapal");
+
+const u16 gObjectEventPal_Pryce[] = INCGFX_U16("graphics/object_events/palettes/pryce.pal", ".gbapal");
+
+const u16 gObjectEventPal_Clair[] = INCGFX_U16("graphics/object_events/palettes/clair.pal", ".gbapal");
+
+const u16 gObjectEventPic_ProfElm[] = INCGFX_U16("graphics/object_events/pics/people/prof_elm.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Elm[] = INCGFX_U16("graphics/object_events/palettes/elm.pal", ".gbapal");
+
+const u16 gObjectEventPic_Silver[] = INCGFX_U16("graphics/object_events/pics/people/silver.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Silver[] = INCGFX_U16("graphics/object_events/palettes/silver.pal", ".gbapal");
+
+const u16 gObjectEventPic_Karen[] = INCGFX_U16("graphics/object_events/pics/people/karen.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Will[] = INCGFX_U16("graphics/object_events/pics/people/will.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Firebreather[] = INCGFX_U16("graphics/object_events/pics/people/firebreather.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Kurt[] = INCGFX_U16("graphics/object_events/pics/people/kurt.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Sage[] = INCGFX_U16("graphics/object_events/pics/people/sage.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_KimonoGirl[] = INCGFX_U16("graphics/object_events/pics/people/kimono_girl.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Karen[] = INCGFX_U16("graphics/object_events/palettes/karen.pal", ".gbapal");
+const u16 gObjectEventPal_Will[] = INCGFX_U16("graphics/object_events/palettes/will.pal", ".gbapal");
+const u16 gObjectEventPal_Sage[] = INCGFX_U16("graphics/object_events/palettes/sage.pal", ".gbapal");
+const u16 gObjectEventPal_Kimono[] = INCGFX_U16("graphics/object_events/palettes/kimono.pal", ".gbapal");
+
+const u32 gObjectEventPic_Whirlpool[] = INCGFX_U32("graphics/object_events/pics/misc/whirlpool.png", ".4bpp", "-mwidth 8 -mheight 8");
+
+const u16 gObjectEventPal_Whirlpool[] = INCGFX_U16("graphics/object_events/palettes/whirlpool.pal", ".gbapal");

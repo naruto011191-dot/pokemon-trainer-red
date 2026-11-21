@@ -143,6 +143,28 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_ROUTE_123_SITRUS   88
 #define BERRY_TREE_ROUTE_123_RAWST    89
 
+#define BERRY_TREE_AZALEA_LEPPA      90
+
+#define BERRY_TREE_JOHTO_CHERI_1       91
+#define BERRY_TREE_JOHTO_CHERI_2       92
+#define BERRY_TREE_JOHTO_RAWST_1       93
+#define BERRY_TREE_JOHTO_RAWST_2       94
+#define BERRY_TREE_JOHTO_SITRUS_1      95
+#define BERRY_TREE_JOHTO_ASPEAR_1      96
+#define BERRY_TREE_JOHTO_ASPEAR_2      97
+#define BERRY_TREE_JOHTO_CHESTO_2      98
+#define BERRY_TREE_JOHTO_LEPPA_2       99
+#define BERRY_TREE_JOHTO_LUM_1         100
+#define BERRY_TREE_JOHTO_RAWST_3       101
+#define BERRY_TREE_JOHTO_RAWST_4       102
+#define BERRY_TREE_JOHTO_SITRUS_2      103
+#define BERRY_TREE_JOHTO_ASPEAR_3      104
+#define BERRY_TREE_JOHTO_ASPEAR_4      105
+#define BERRY_TREE_JOHTO_CHESTO_3      106
+#define BERRY_TREE_JOHTO_LEPPA_3       107
+#define BERRY_TREE_JOHTO_LEPPA_4       108
+#define BERRY_TREE_JOHTO_LUM_2         109
+
 // Remainder are unused
 
 #define BERRY_TREES_COUNT 128

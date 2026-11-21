@@ -293,6 +293,17 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_SquirtleFirefighter[] = INCGFX_U32("graphics/pokemon/squirtle/firefighter/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_SquirtleFirefighter[] = INCGFX_U32("graphics/pokemon/squirtle/firefighter/back.png", ".4bpp.smol");
+    const u8 gMonIcon_SquirtleFirefighter[] = INCGFX_U8("graphics/pokemon/squirtle/firefighter/icon.png", ".4bpp");
+    const u16 gMonPalette_SquirtleFirefighter[] = INCGFX_U16("graphics/pokemon/squirtle/firefighter/normal.pal", ".gbapal");
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_SquirtleFirefighter[] = INCGFX_COMP("graphics/pokemon/squirtle/firefighter/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_SquirtleFirefighter[] = INCGFX_U16("graphics/pokemon/squirtle/firefighter/overworld_normal.pal", ".gbapal");
+#endif
+#endif
+
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Wartortle[] = INCGFX_U32("graphics/pokemon/wartortle/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Wartortle[] = INCGFX_U16("graphics/pokemon/wartortle/normal.pal", ".gbapal");
@@ -957,6 +968,28 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Pikachu[] = INCGFX_U16("graphics/pokemon/pikachu/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_PikachuBalloons[] = INCGFX_U32("graphics/pokemon/pikachu/balloons/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_PikachuBalloons[] = INCGFX_U32("graphics/pokemon/pikachu/balloons/back.png", ".4bpp.smol");
+    const u8 gMonIcon_PikachuBalloons[] = INCGFX_U8("graphics/pokemon/pikachu/balloons/icon.png", ".4bpp");
+    const u16 gMonPalette_PikachuBalloons[] = INCGFX_U16("graphics/pokemon/pikachu/balloons/normal.pal", ".gbapal");
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_PikachuBalloons[] = INCGFX_COMP("graphics/pokemon/pikachu/balloons/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_PikachuBalloons[] = INCGFX_U16("graphics/pokemon/pikachu/balloons/overworld_normal.pal", ".gbapal");
+#endif
+#endif
+
+    const u32 gMonFrontPic_PikachuSurfboard[] = INCGFX_U32("graphics/pokemon/pikachu/surfboard/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_PikachuSurfboard[] = INCGFX_U32("graphics/pokemon/pikachu/surfboard/back.png", ".4bpp.smol");
+    const u8 gMonIcon_PikachuSurfboard[] = INCGFX_U8("graphics/pokemon/pikachu/surfboard/icon.png", ".4bpp");
+    const u16 gMonPalette_PikachuSurfboard[] = INCGFX_U16("graphics/pokemon/pikachu/surfboard/normal.pal", ".gbapal");
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_PikachuSurfboard[] = INCGFX_COMP("graphics/pokemon/pikachu/surfboard/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_PikachuSurfboard[] = INCGFX_U16("graphics/pokemon/pikachu/surfboard/overworld_normal.pal", ".gbapal");
+#endif
+#endif
 
 #if P_GENDER_DIFFERENCES
     const u32 gMonFrontPic_PikachuF[] = INCGFX_U32("graphics/pokemon/pikachu/anim_frontf.png", ".4bpp.smol");
@@ -6712,6 +6745,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_CYNDAQUIL
 
 #if P_FAMILY_TOTODILE
+const u32 gMonFrontPic_SpecialPirate[] = INCGFX_U32("graphics/pokemon/special_collection/pirate/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_SpecialPirate[] = INCGFX_U32("graphics/pokemon/special_collection/pirate/back.png", ".4bpp.smol");
+const u8 gMonIcon_SpecialPirate[] = INCGFX_U8("graphics/pokemon/special_collection/pirate/icon.png", ".4bpp");
+const u32 gObjectEventPic_SpecialPirate[] = INCGFX_COMP("graphics/pokemon/special_collection/pirate/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gMonPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/special_collection/pirate/normal.pal", ".gbapal");
+const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/special_collection/pirate/overworld_normal.pal", ".gbapal");
+
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Totodile[] = INCGFX_U32("graphics/pokemon/totodile/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Totodile[] = INCGFX_U16("graphics/pokemon/totodile/normal.pal", ".gbapal");

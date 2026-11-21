@@ -1,4 +1,6 @@
 #include "global.h"
+#include "bug_contest.h"
+#include "daycare.h"
 #include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
@@ -586,6 +588,46 @@ STATIC_ASSERT(
     MagicBoxV2_MarkerDoesNotFit
 );
 
+#if IS_FRLG
+// Use the bytes after the Magic Box marker and the unused end of SaveBlock3.
+// Neither range moves existing save fields or reduces PC capacity.
+#define JOHTO_DAYCARE_SB1_OFFSET (MBV2_MARKER_SECTOR_OFFSET + sizeof(sMagicBoxV2Marker))
+#define JOHTO_DAYCARE_SB3_OFFSET (sizeof(struct SaveBlock3) - (NUM_SECTORS_PER_SLOT - 1) * SAVE_BLOCK_3_CHUNK_SIZE)
+#define JOHTO_DAYCARE_SB3_SIZE (SAVE_BLOCK_3_CHUNK_SIZE - JOHTO_DAYCARE_SB3_OFFSET)
+#define JOHTO_DAYCARE_SB1_SIZE (sizeof(struct JohtoDaycareSave) - JOHTO_DAYCARE_SB3_SIZE)
+STATIC_ASSERT(sizeof(struct SaveBlock3) >= (NUM_SECTORS_PER_SLOT - 1) * SAVE_BLOCK_3_CHUNK_SIZE, JohtoDaycareSaveBlock3LastChunk);
+STATIC_ASSERT(sizeof(struct JohtoDaycareSave) > JOHTO_DAYCARE_SB3_SIZE, JohtoDaycareNeedsTwoChunks);
+STATIC_ASSERT(JOHTO_DAYCARE_SB1_OFFSET + JOHTO_DAYCARE_SB1_SIZE <= SECTOR_DATA_SIZE, JohtoDaycareSaveFits);
+
+static void TransferJohtoDaycareSector(u16 sectorId, struct SaveSector *sector, struct JohtoDaycareSave *save, bool32 write)
+{
+    u8 *part = (u8 *)save;
+    u8 *sectorPart;
+    u32 size;
+
+    if (sectorId == SECTOR_ID_SAVEBLOCK1_END)
+    {
+        sectorPart = sector->data + JOHTO_DAYCARE_SB1_OFFSET;
+        size = JOHTO_DAYCARE_SB1_SIZE;
+    }
+    else if (sectorId == NUM_SECTORS_PER_SLOT - 1)
+    {
+        part += JOHTO_DAYCARE_SB1_SIZE;
+        sectorPart = sector->saveBlock3Chunk + JOHTO_DAYCARE_SB3_OFFSET;
+        size = JOHTO_DAYCARE_SB3_SIZE;
+    }
+    else
+    {
+        return;
+    }
+
+    if (write)
+        memcpy(sectorPart, part, size);
+    else
+        memcpy(part, sectorPart, size);
+}
+#endif
+
 // Marker is stored after the 83-byte SB1 tail satellite.
 static bool8 __attribute__((unused))
 MagicBoxV2SectorHasMarker(const u8 *sectorData)
@@ -1152,6 +1194,9 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
     u16 slotOffset = NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
     u16 id;
 
+#if IS_FRLG
+    struct JohtoDaycareSave johtoDaycare = {0};
+#endif
     sMagicBoxV2Loaded = MagicBoxV2IsSlot(slotOffset);
 
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
@@ -1218,9 +1263,15 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
             }
 
             CopyToSaveBlock3(id, gReadWriteSector);
+#if IS_FRLG
+            TransferJohtoDaycareSector(id, gReadWriteSector, &johtoDaycare, FALSE);
+#endif
         }
     }
 
+#if IS_FRLG
+    UnpackJohtoDaycare(&johtoDaycare);
+#endif
     return SAVE_STATUS_OK;
 }
 
@@ -1237,6 +1288,9 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
 
     bool8 slot1V2 = MagicBoxV2IsSlot(0);
     bool8 slot2V2 = MagicBoxV2IsSlot(NUM_SECTORS_PER_SLOT);
+#if IS_FRLG
+    struct JohtoDaycareSave johtoDaycare = {0};
+#endif
 
     // Check save slot 1
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
@@ -1258,10 +1312,19 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
             {
                 saveSlot1Counter = gReadWriteSector->counter;
                 validSectorFlags |= 1 << gReadWriteSector->id;
+#if IS_FRLG
+                if (slot1V2)
+                    TransferJohtoDaycareSector(gReadWriteSector->id, gReadWriteSector, &johtoDaycare, FALSE);
+#endif
             }
         }
     }
 
+#if IS_FRLG
+    if (IsJohtoDaycareSaveCorrupt(&johtoDaycare))
+        validSectorFlags &= ~(1 << (NUM_SECTORS_PER_SLOT - 1));
+    memset(&johtoDaycare, 0, sizeof(johtoDaycare));
+#endif
     if (signatureValid)
     {
         if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
@@ -1298,10 +1361,18 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
             {
                 saveSlot2Counter = gReadWriteSector->counter;
                 validSectorFlags |= 1 << gReadWriteSector->id;
+#if IS_FRLG
+                if (slot2V2)
+                    TransferJohtoDaycareSector(gReadWriteSector->id, gReadWriteSector, &johtoDaycare, FALSE);
+#endif
             }
         }
     }
 
+#if IS_FRLG
+    if (IsJohtoDaycareSaveCorrupt(&johtoDaycare))
+        validSectorFlags &= ~(1 << (NUM_SECTORS_PER_SLOT - 1));
+#endif
     if (signatureValid)
     {
         if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
@@ -1602,7 +1673,7 @@ u8 HandleSavingData(u8 saveType)
 
 u8 TrySavingData(u8 saveType)
 {
-    if (gFlashMemoryPresent != TRUE)
+    if (IsBugContestActive() || gFlashMemoryPresent != TRUE)
     {
         gSaveAttemptStatus = SAVE_STATUS_ERROR;
         return SAVE_STATUS_ERROR;
@@ -1927,4 +1998,12 @@ static void CopyFromSaveBlock3(u32 sectorId, struct SaveSector *sector)
 {
     u32 size = SaveBlock3Size(sectorId);
     memcpy(sector->saveBlock3Chunk, (u8 *)&gSaveblock3 + (sectorId * SAVE_BLOCK_3_CHUNK_SIZE), size);
+#if IS_FRLG
+    if (sectorId == SECTOR_ID_SAVEBLOCK1_END || sectorId == NUM_SECTORS_PER_SLOT - 1)
+    {
+        struct JohtoDaycareSave johtoDaycare;
+        PackJohtoDaycare(&johtoDaycare);
+        TransferJohtoDaycareSector(sectorId, sector, &johtoDaycare, TRUE);
+    }
+#endif
 }

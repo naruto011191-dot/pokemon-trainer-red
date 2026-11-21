@@ -645,7 +645,66 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sTotodileLevelUpLearnset,
         .teachableLearnset = sTotodileTeachableLearnset,
         .eggMoveLearnset = sTotodileEggMoveLearnset,
+        .formSpeciesIdTable = sTotodileFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_CROCONAW}),
+    },
+
+    [SPECIES_TOTODILE_PIRATE] =
+    {
+        .baseHP        = 58,
+        .baseAttack    = 75,
+        .baseDefense   = 74,
+        .baseSpeed     = 49,
+        .baseSpAttack  = 51,
+        .baseSpDefense = 55,
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 63 : 66,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Totodile"),
+        .cryId = CRY_TOTODILE,
+        .natDexNum = NATIONAL_DEX_TOTODILE,
+        .categoryName = _("Big Jaw"),
+        .height = 6,
+        .weight = 95,
+        .description = COMPOUND_STRING(
+        "Despite its small body, Totodile's jaws\n"
+        "are very powerful. While it may think it is\n"
+        "just playfully nipping, its bite has enough\n"
+        "strength to cause serious injury."),
+        .pokemonScale = 487,
+        .pokemonOffset = 20,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .levelUpLearnset = sTotodileLevelUpLearnset,
+        .teachableLearnset = sTotodileTeachableLearnset,
+        .eggMoveLearnset = sTotodileEggMoveLearnset,
+        .formSpeciesIdTable = sTotodileFormSpeciesIdTable,
+        .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
+        .abilities = {ABILITY_CURSED_BODY, ABILITY_NONE, ABILITY_CURSED_BODY},
+        .frontPic = gMonFrontPic_SpecialPirate,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 14,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 30), ANIMCMD_FRAME(0, 1),),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_SpecialPirate,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_SpecialPirate,
+        .shinyPalette = gMonPalette_SpecialPirate,
+        .iconSprite = gMonIcon_SpecialPirate,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(2, 0, SHADOW_SIZE_S)
+        OVERWORLD(sPicTable_SpecialPirate, SIZE_32x32, SHADOW_SIZE_M, TRACKS_FOOT, sAnimTable_Following_Asym,
+            gOverworldPalette_SpecialPirate, gOverworldPalette_SpecialPirate)
+        FOOTPRINT(Totodile)
     },
 
     [SPECIES_CROCONAW] =

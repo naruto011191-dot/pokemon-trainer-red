@@ -23,13 +23,6 @@
 #define GFXTAG_CITY_ZOOM 6
 #define PALTAG_CITY_ZOOM 11
 
-// TRAINER_RED_KANTO_CITY_MAP_TEST
-#if IS_FRLG
-#define NUM_CITY_MAPS 18
-#else
-#define NUM_CITY_MAPS 22
-#endif
-
 struct Pokenav_RegionMapMenu
 {
     u8 unused[12];
@@ -44,7 +37,7 @@ struct Pokenav_RegionMapGfx
     u16 infoWindowId;
     struct Sprite *cityZoomTextSprites[3];
     u8 ALIGNED(2) tilemapBuffer[BG_SCREEN_SIZE];
-    u8 cityZoomPics[NUM_CITY_MAPS][200];
+    u16 cityZoomPic[10 * 10];
 };
 
 struct CityMapEntry
@@ -58,12 +51,9 @@ static u32 HandleRegionMapInput(struct Pokenav_RegionMapMenu *);
 static u32 HandleRegionMapInputZoomDisabled(struct Pokenav_RegionMapMenu *);
 static u32 GetExitRegionMapMenuId(struct Pokenav_RegionMapMenu *);
 static u32 LoopedTask_OpenRegionMap(s32);
-static u32 LoopedTask_DecompressCityMaps(s32);
 static bool32 GetCurrentLoopedTaskActive(void);
 static void FreeCityZoomViewGfx(void);
 static void LoadCityZoomViewGfx(void);
-static void DecompressCityMaps(void);
-static bool32 IsDecompressCityMapsActive(void);
 static void LoadPokenavRegionMapGfx(struct Pokenav_RegionMapGfx *);
 static bool32 TryFreeTempTileDataBuffers(void);
 static void UpdateMapSecInfoWindow(struct Pokenav_RegionMapGfx *);
@@ -71,7 +61,8 @@ static bool32 IsDma3ManagerBusyWithBgCopy_(struct Pokenav_RegionMapGfx *);
 static void ChangeBgYForZoom(bool32);
 static bool32 IsChangeBgYForZoomActive(void);
 static void CreateCityZoomTextSprites(void);
-static void DrawCityMap(struct Pokenav_RegionMapGfx *, mapsec_s32_t, int);
+static const u32 *FindCityMap(mapsec_s32_t mapSecId, int pos, bool32 johto, bool32 allowFallback);
+static void DrawCityMap(struct Pokenav_RegionMapGfx *state, const u32 *tilemap);
 static void PrintLandmarkNames(struct Pokenav_RegionMapGfx *, mapsec_s32_t, int);
 static void SetCityZoomTextInvisibility(bool32);
 static void Task_ChangeBgYForZoom(u8 taskId);
@@ -349,22 +340,16 @@ static u32 LoopedTask_OpenRegionMap(s32 taskState)
         }
         return LT_INC_AND_PAUSE;
     case 2:
-        DecompressCityMaps();
-        return LT_INC_AND_CONTINUE;
-    case 3:
-        if (IsDecompressCityMapsActive())
-            return LT_PAUSE;
-
         LoadPokenavRegionMapGfx(state);
         return LT_INC_AND_CONTINUE;
-    case 4:
+    case 3:
         if (TryFreeTempTileDataBuffers())
             return LT_PAUSE;
 
         UpdateMapSecInfoWindow(state);
         FadeToBlackExceptPrimary();
         return LT_INC_AND_PAUSE;
-    case 5:
+    case 4:
         if (IsDma3ManagerBusyWithBgCopy_(state))
             return LT_PAUSE;
 
@@ -372,7 +357,7 @@ static u32 LoopedTask_OpenRegionMap(s32 taskState)
         ShowBg(2);
         SetVBlankCallback_(VBlankCB_RegionMap);
         return LT_INC_AND_PAUSE;
-    case 6:
+    case 5:
         if (!ShouldOpenRegionMapZoomed())
             menuGfxId = POKENAV_GFX_MAP_MENU_ZOOMED_OUT;
         else
@@ -383,7 +368,7 @@ static u32 LoopedTask_OpenRegionMap(s32 taskState)
         ShowLeftHeaderGfx(menuGfxId, TRUE, TRUE);
         PokenavFadeScreen(POKENAV_FADE_FROM_BLACK);
         return LT_INC_AND_PAUSE;
-    case 7:
+    case 6:
         if (IsPaletteFadeActive() || AreLeftHeaderSpritesMoving())
             return LT_PAUSE;
         return LT_INC_AND_CONTINUE;
@@ -565,16 +550,35 @@ static bool32 TryFreeTempTileDataBuffers(void)
 static void UpdateMapSecInfoWindow(struct Pokenav_RegionMapGfx *state)
 {
     struct RegionMap *regionMap = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
-    switch (regionMap->mapSecType)
+    bool32 johto = GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_JOHTO;
+    mapsec_s32_t mapSecId = regionMap->mapSecId;
+    bool32 kantoRoutePreview = FALSE;
+    if (!johto)
     {
-    case MAPSECTYPE_CITY_CANFLY:
+        if (mapSecId == MAPSEC_ROUTE_4_POKECENTER)
+            mapSecId = MAPSEC_ROUTE_4;
+        if (mapSecId == MAPSEC_ROUTE_10_POKECENTER)
+            mapSecId = MAPSEC_ROUTE_10;
+        kantoRoutePreview = mapSecId == MAPSEC_ROUTE_4 || mapSecId == MAPSEC_ROUTE_10;
+    }
+    bool32 showUnvisitedPreview = johto || kantoRoutePreview;
+    bool32 allowFallback = showUnvisitedPreview && mapSecId != MAPSEC_ROUTE_26;
+    const u32 *tilemap = FindCityMap(mapSecId, regionMap->posWithinMapSec, johto, allowFallback);
+
+    if (regionMap->mapSecType == MAPSECTYPE_CITY_CANFLY || (showUnvisitedPreview && tilemap != NULL))
+    {
         FillWindowPixelBuffer(state->infoWindowId, PIXEL_FILL(1));
         PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
         AddTextPrinterParameterized(state->infoWindowId, FONT_NARROW, regionMap->mapSecName, 0, 1, TEXT_SKIP_DRAW, NULL);
-        DrawCityMap(state, regionMap->mapSecId, regionMap->posWithinMapSec);
+        if (tilemap != NULL)
+            DrawCityMap(state, tilemap);
         CopyWindowToVram(state->infoWindowId, COPYWIN_FULL);
         SetCityZoomTextInvisibility(FALSE);
-        break;
+        return;
+    }
+
+    switch (regionMap->mapSecType)
+    {
     case MAPSECTYPE_CITY_CANTFLY:
         FillWindowPixelBuffer(state->infoWindowId, PIXEL_FILL(1));
         PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
@@ -644,39 +648,30 @@ static void Task_ChangeBgYForZoom(u8 taskId)
 
 #undef tZoomIn
 
-static void DecompressCityMaps(void)
+static const u32 *FindCityMap(mapsec_s32_t mapSecId, int pos, bool32 johto, bool32 allowFallback)
 {
-    CreateLoopedTask(LoopedTask_DecompressCityMaps, 1);
-}
+    const struct CityMapEntry *entries = johto ? sPokenavJohtoCityMaps : sPokenavCityMaps;
+    u32 count = johto ? ARRAY_COUNT(sPokenavJohtoCityMaps) : ARRAY_COUNT(sPokenavCityMaps);
+    const u32 *fallback = NULL;
 
-static bool32 IsDecompressCityMapsActive(void)
-{
-    return FuncIsActiveLoopedTask(LoopedTask_DecompressCityMaps);
-}
-
-static u32 LoopedTask_DecompressCityMaps(s32 taskState)
-{
-    struct Pokenav_RegionMapGfx *state = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_ZOOM);
-    if (taskState < NUM_CITY_MAPS)
+    for (u32 i = 0; i < count; i++)
     {
-        DecompressDataWithHeaderWram(sPokenavCityMaps[taskState].tilemap, state->cityZoomPics[taskState]);
-        return LT_INC_AND_CONTINUE;
+        if (entries[i].mapSecId != mapSecId)
+            continue;
+        if (entries[i].index == pos)
+            return entries[i].tilemap;
+        if (allowFallback && entries[i].index == 0)
+            fallback = entries[i].tilemap;
     }
 
-    return LT_FINISH;
+    return fallback;
 }
 
-static void DrawCityMap(struct Pokenav_RegionMapGfx *state, mapsec_s32_t mapSecId, int pos)
+static void DrawCityMap(struct Pokenav_RegionMapGfx *state, const u32 *tilemap)
 {
-    int i;
-    for (i = 0; i < NUM_CITY_MAPS && (sPokenavCityMaps[i].mapSecId != mapSecId || sPokenavCityMaps[i].index != pos); i++)
-        ;
-
-    if (i == NUM_CITY_MAPS)
-        return;
-
+    DecompressDataWithHeaderWram(tilemap, state->cityZoomPic);
     FillBgTilemapBufferRect_Palette0(1, 0x1041, 17, 6, 12, 11);
-    CopyToBgTilemapBufferRect(1, state->cityZoomPics[i], 18, 6, 10, 10);
+    CopyToBgTilemapBufferRect(1, state->cityZoomPic, 18, 6, 10, 10);
 }
 
 static void PrintLandmarkNames(struct Pokenav_RegionMapGfx *state, mapsec_s32_t mapSecId, int pos)

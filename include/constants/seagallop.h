@@ -13,6 +13,7 @@
 #define SEAGALLOP_NAVEL_ROCK       9
 #define SEAGALLOP_BIRTH_ISLAND    10
 #define SEAGALLOP_FRONT_CITY      11
+#define SEAGALLOP_OLIVINE_CITY   12
 
 #define SEAGALLOP_MORE           254
 

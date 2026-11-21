@@ -22,6 +22,8 @@
 #include "overworld.h"
 #include "item.h"
 #include "regions.h"
+#include "util.h"
+#include "constants/maps.h"
 #include "malloc.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -35,6 +37,111 @@ static void ClearDaycareMonMail(struct DaycareMail *mail);
 static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct DayCare *daycare);
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
 static u8 ModifyBreedingScoreForOvalCharm(u8 score);
+
+#if IS_FRLG
+#define JOHTO_DAYCARE_SIGNATURE 0x4A44
+static EWRAM_DATA struct DayCare sJohtoDaycare = {0};
+
+static u16 JohtoDaycareChecksum(const struct JohtoDaycareSave *save)
+{
+    u32 offset = offsetof(struct JohtoDaycareSave, mons);
+    return CalcCRC16WithTable((const u8 *)save + offset, sizeof(*save) - offset);
+}
+
+bool32 IsJohtoDaycareSaveCorrupt(const struct JohtoDaycareSave *save)
+{
+    return save->signature == JOHTO_DAYCARE_SIGNATURE && save->checksum != JohtoDaycareChecksum(save);
+}
+
+void ClearJohtoDaycare(void)
+{
+    memset(&sJohtoDaycare, 0, sizeof(sJohtoDaycare));
+}
+
+void PackJohtoDaycare(struct JohtoDaycareSave *save)
+{
+    memset(save, 0, sizeof(*save));
+    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        if (GetBoxMonData(&sJohtoDaycare.mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
+        {
+            PackBoxMon(&sJohtoDaycare.mons[i].mon, save->mons[i]);
+            save->steps[i] = sJohtoDaycare.mons[i].steps;
+        }
+    }
+    save->offspringPersonality = sJohtoDaycare.offspringPersonality;
+    save->signature = JOHTO_DAYCARE_SIGNATURE;
+    save->checksum = JohtoDaycareChecksum(save);
+}
+
+void UnpackJohtoDaycare(const struct JohtoDaycareSave *save)
+{
+    ClearJohtoDaycare();
+    if (save->signature != JOHTO_DAYCARE_SIGNATURE || IsJohtoDaycareSaveCorrupt(save))
+        return;
+
+    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        UnpackBoxMon(save->mons[i], &sJohtoDaycare.mons[i].mon);
+        sJohtoDaycare.mons[i].steps = save->steps[i];
+    }
+    sJohtoDaycare.offspringPersonality = save->offspringPersonality;
+}
+
+bool8 IsSelectedJohtoDaycareMonHoldingMail(void)
+{
+    u16 slot = gSpecialVar_0x8004;
+    return slot < gPartiesCount[B_TRAINER_PLAYER]
+        && ItemIsMail(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_HELD_ITEM));
+}
+#else
+bool8 IsSelectedJohtoDaycareMonHoldingMail(void)
+{
+    return FALSE;
+}
+#endif
+
+struct DayCare *GetCurrentDaycare(void)
+{
+#if IS_FRLG
+    u16 map = (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
+    if (map == MAP_ROUTE34 || map == MAP_ROUTE34_DAY_CARE)
+        return &sJohtoDaycare;
+#endif
+    return &gSaveBlock1Ptr->daycare;
+}
+
+// Older saves have no gift flag. Look for a Pikachu they already received.
+bool8 HasBalloonPikachu(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_PIKACHU_BALLOONS)
+            return TRUE;
+    }
+
+    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+        {
+            if (GetBoxMonDataAt(box, slot, MON_DATA_SPECIES) == SPECIES_PIKACHU_BALLOONS)
+                return TRUE;
+        }
+    }
+
+    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SPECIES) == SPECIES_PIKACHU_BALLOONS)
+            return TRUE;
+#if IS_FRLG
+        if (GetBoxMonData(&sJohtoDaycare.mons[i].mon, MON_DATA_SPECIES) == SPECIES_PIKACHU_BALLOONS)
+            return TRUE;
+#endif
+    }
+
+    return FALSE;
+}
+
 static enum Species GetEggSpecies(enum Species species);
 
 // RAM buffers used to assist with BuildEggMoveset()
@@ -188,17 +295,17 @@ static void ClearHatchedEggMoves(void)
         sHatchedEggEggMoves[i] = MOVE_NONE;
 }
 
-static void TransferEggMoves(void)
+static void TransferEggMoves(struct DayCare *daycare)
 {
     u32 i, j, k, l;
     u16 numEggMoves;
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
-        enum Species moveLearnerSpecies = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SPECIES);
+        enum Species moveLearnerSpecies = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES);
         enum Species eggSpecies = GetEggSpecies(moveLearnerSpecies);
 
-        if (!GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
+        if (!GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
             continue;
 
         // Prevent non-baby species from learning incense baby egg moves
@@ -221,23 +328,23 @@ static void TransferEggMoves(void)
             // Go through other Daycare mons
             for (k = 0; k < DAYCARE_MON_COUNT; k++)
             {
-                enum Species moveTeacherSpecies = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_SPECIES);
+                enum Species moveTeacherSpecies = GetBoxMonData(&daycare->mons[k].mon, MON_DATA_SPECIES);
 
-                if (k == i || !GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_SANITY_HAS_SPECIES))
+                if (k == i || !GetBoxMonData(&daycare->mons[k].mon, MON_DATA_SANITY_HAS_SPECIES))
                     continue;
 
                 // Check if you can inherit from them
                 if (GET_BASE_SPECIES_ID(moveTeacherSpecies) != GET_BASE_SPECIES_ID(moveLearnerSpecies)
-                    && (P_EGG_MOVE_TRANSFER < GEN_9 || GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_HELD_ITEM) != ITEM_MIRROR_HERB)
+                    && (P_EGG_MOVE_TRANSFER < GEN_9 || GetBoxMonData(&daycare->mons[i].mon, MON_DATA_HELD_ITEM) != ITEM_MIRROR_HERB)
                 )
                     continue;
 
                 for (l = 0; l < MAX_MON_MOVES; l++)
                 {
-                    if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_MOVE1 + l) != sHatchedEggEggMoves[j])
+                    if (GetBoxMonData(&daycare->mons[k].mon, MON_DATA_MOVE1 + l) != sHatchedEggEggMoves[j])
                         continue;
 
-                    if (GiveMoveToBoxMon(&gSaveBlock1Ptr->daycare.mons[i].mon, sHatchedEggEggMoves[j]) == MON_HAS_MAX_MOVES)
+                    if (GiveMoveToBoxMon(&daycare->mons[i].mon, sHatchedEggEggMoves[j]) == MON_HAS_MAX_MOVES)
                         break;
                 }
             }
@@ -270,7 +377,7 @@ void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon)
     CalculatePlayerPartyCount();
 
     if (P_EGG_MOVE_TRANSFER >= GEN_8)
-        TransferEggMoves();
+        TransferEggMoves(GetCurrentDaycare());
 }
 
 static void StorePokemonInEmptyDaycareSlot(struct Pokemon *mon, struct DayCare *daycare)
@@ -291,7 +398,7 @@ void StoreSelectedPokemonInDaycare(void)
     {
         mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     }
-    StorePokemonInEmptyDaycareSlot(mon, &gSaveBlock1Ptr->daycare);
+    StorePokemonInEmptyDaycareSlot(mon, GetCurrentDaycare());
     if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
         Free(mon);
 }
@@ -391,7 +498,7 @@ static u16 TakeSelectedPokemonMonFromDaycareShiftSlots(struct DayCare *daycare, 
 
 u16 TakePokemonFromDaycare(void)
 {
-    return TakeSelectedPokemonMonFromDaycareShiftSlots(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
+    return TakeSelectedPokemonMonFromDaycareShiftSlots(GetCurrentDaycare(), gSpecialVar_0x8004);
 }
 
 static u8 GetLevelAfterDaycareSteps(struct BoxPokemon *mon, u32 steps)
@@ -441,7 +548,7 @@ static u16 PrepareDaycareCostStringForMon(struct DayCare *daycare, u8 slotId)
 
 void GetDaycareCostAndPrepareString(void)
 {
-    gSpecialVar_0x8005 = PrepareDaycareCostStringForMon(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
+    gSpecialVar_0x8005 = PrepareDaycareCostStringForMon(GetCurrentDaycare(), gSpecialVar_0x8004);
 }
 
 static void UNUSED Debug_AddDaycareSteps(u16 numSteps)
@@ -452,8 +559,9 @@ static void UNUSED Debug_AddDaycareSteps(u16 numSteps)
 
 u8 GetNumLevelsGainedFromDaycare(void)
 {
-    if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004].mon, MON_DATA_SPECIES) != 0)
-        return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004]);
+    struct DaycareMon *mon = &GetCurrentDaycare()->mons[gSpecialVar_0x8004];
+    if (GetBoxMonData(&mon->mon, MON_DATA_SPECIES) != SPECIES_NONE)
+        return GetNumLevelsGainedForDaycareMon(mon);
 
     return 0;
 }
@@ -586,7 +694,8 @@ static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
         daycare->offspringPersonality = personality;
     }
 
-    FlagSet(FLAG_PENDING_DAYCARE_EGG);
+    if (daycare == &gSaveBlock1Ptr->daycare)
+        FlagSet(FLAG_PENDING_DAYCARE_EGG);
 }
 
 // Functionally unused
@@ -943,7 +1052,7 @@ static void RemoveEggFromDayCare(struct DayCare *daycare)
 
 void RejectEggFromDayCare(void)
 {
-    RemoveEggFromDayCare(&gSaveBlock1Ptr->daycare);
+    RemoveEggFromDayCare(GetCurrentDaycare());
 }
 
 static void AlterEggSpeciesWithIncenseItem(enum Species *species, struct DayCare *daycare)
@@ -1152,10 +1261,10 @@ static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct 
 
 void GiveEggFromDaycare(void)
 {
-    _GiveEggFromDaycare(&gSaveBlock1Ptr->daycare);
+    _GiveEggFromDaycare(GetCurrentDaycare());
 }
 
-static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
+static void AdvanceDaycare(struct DayCare *daycare)
 {
     u32 i, validEggs = 0;
 
@@ -1170,10 +1279,12 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
     {
         u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
         if (compatibility > (Random() * 100u) / USHRT_MAX)
-            TriggerPendingDaycareEgg();
+            _TriggerPendingDaycareEgg(daycare);
     }
+}
 
-    // Try to hatch Egg
+static bool8 TryHatchPartyEgg(struct DayCare *daycare)
+{
     daycare->stepCounter++;
     if (((P_EGG_CYCLE_LENGTH <= GEN_3 || P_EGG_CYCLE_LENGTH == GEN_7) && daycare->stepCounter >= 256)
      || (P_EGG_CYCLE_LENGTH == GEN_4 && daycare->stepCounter >= 255)
@@ -1185,7 +1296,7 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
         daycare->stepCounter = 0;
 
-        for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+        for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
         {
             if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
                 continue;
@@ -1219,7 +1330,11 @@ bool8 ShouldEggHatch(void)
     if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SANITY_HAS_SPECIES))
         gSaveBlock1Ptr->route5DayCareMon.steps++;
 #endif
-    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
+    AdvanceDaycare(&gSaveBlock1Ptr->daycare);
+#if IS_FRLG
+    AdvanceDaycare(&sJohtoDaycare);
+#endif
+    return TryHatchPartyEgg(&gSaveBlock1Ptr->daycare);
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)
@@ -1255,18 +1370,19 @@ enum Species GetSelectedMonNicknameAndSpecies(void)
 
 void GetDaycareMonNicknames(void)
 {
-    _GetDaycareMonNicknames(&gSaveBlock1Ptr->daycare);
+    _GetDaycareMonNicknames(GetCurrentDaycare());
 }
 
 u8 GetDaycareState(void)
 {
     u8 numMons;
-    if (IsEggPending(&gSaveBlock1Ptr->daycare))
+    struct DayCare *daycare = GetCurrentDaycare();
+    if (IsEggPending(daycare))
     {
         return DAYCARE_EGG_WAITING;
     }
 
-    numMons = CountPokemonInDaycare(&gSaveBlock1Ptr->daycare);
+    numMons = CountPokemonInDaycare(daycare);
     if (numMons != 0)
     {
         return numMons + 1; // DAYCARE_ONE_MON or DAYCARE_TWO_MONS
@@ -1367,7 +1483,7 @@ u8 GetDaycareCompatibilityScore(struct DayCare *daycare)
 static u8 GetDaycareCompatibilityScoreFromSave(void)
 {
     // Changed to also store result for scripts
-    gSpecialVar_Result = GetDaycareCompatibilityScore(&gSaveBlock1Ptr->daycare);
+    gSpecialVar_Result = GetDaycareCompatibilityScore(GetCurrentDaycare());
     return gSpecialVar_Result;
 }
 
@@ -1519,8 +1635,9 @@ static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y)
 {
     if (daycareSlotId < (unsigned) DAYCARE_MON_COUNT)
     {
-        DaycarePrintMonNickname(&gSaveBlock1Ptr->daycare, windowId, daycareSlotId, y);
-        DaycarePrintMonLvl(&gSaveBlock1Ptr->daycare, windowId, daycareSlotId, y);
+        struct DayCare *daycare = GetCurrentDaycare();
+        DaycarePrintMonNickname(daycare, windowId, daycareSlotId, y);
+        DaycarePrintMonLvl(daycare, windowId, daycareSlotId, y);
     }
 }
 

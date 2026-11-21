@@ -432,7 +432,17 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
 
 u16 GetCurrentMapWildMonHeaderId(void)
 {
+    u8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    u8 mapNum = gSaveBlock1Ptr->location.mapNum;
     u16 i;
+
+    if (mapGroup == MAP_GROUP(MAP_LAKE_OF_RAGE)
+     && mapNum == MAP_NUM(MAP_LAKE_OF_RAGE)
+     && gSaveBlock1Ptr->mapLayoutId == LAYOUT_LAKE_OF_RAGE_LOW_TIDE)
+    {
+        mapGroup = MAP_GROUP(MAP_LAKE_OF_RAGE_LOW_TIDE);
+        mapNum = MAP_NUM(MAP_LAKE_OF_RAGE_LOW_TIDE);
+    }
 
     for (i = 0; ; i++)
     {
@@ -440,14 +450,13 @@ u16 GetCurrentMapWildMonHeaderId(void)
         if (wildHeader->mapGroup == MAP_GROUP(MAP_UNDEFINED))
             break;
 
-        if (gWildMonHeaders[i].mapGroup == gSaveBlock1Ptr->location.mapGroup &&
-            gWildMonHeaders[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+        if (wildHeader->mapGroup == mapGroup && wildHeader->mapNum == mapNum)
         {
-            if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ALTERING_CAVE) &&
-                 gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ALTERING_CAVE))
+            if ((mapGroup == MAP_GROUP(MAP_ALTERING_CAVE) &&
+                 mapNum == MAP_NUM(MAP_ALTERING_CAVE))
 #if defined(FIRERED) || defined(LEAFGREEN)
-                || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SIX_ISLAND_ALTERING_CAVE) &&
-                    gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SIX_ISLAND_ALTERING_CAVE))
+                || (mapGroup == MAP_GROUP(MAP_SIX_ISLAND_ALTERING_CAVE) &&
+                    mapNum == MAP_NUM(MAP_SIX_ISLAND_ALTERING_CAVE))
 #endif
                )
             {
@@ -1086,12 +1095,12 @@ bool8 SweetScentWildEncounter(void)
 bool8 DoesCurrentMapHaveFishingMons(void)
 {
     u32 headerId = GetCurrentMapWildMonHeaderId();
+    if (headerId == HEADER_NONE)
+        return FALSE;
+
     enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
 
-    if (headerId != HEADER_NONE && gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo != NULL)
-        return TRUE;
-    else
-        return FALSE;
+    return gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo != NULL;
 }
 
 void FishingWildEncounter(u8 rod)

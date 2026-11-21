@@ -37,6 +37,7 @@ extern const u8 BattleScript_CheckDomeDrew[];
 extern const u8 BattleScript_FlushMessageBox[];
 extern const u8 BattleScript_LinkBattleWonOrLost[];
 extern const u8 BattleScript_FrontierTrainerBattleWon[];
+extern const u8 BattleScript_JohtoBattleNetFinished[];
 extern const u8 BattleScript_SmokeBallEscape[];
 extern const u8 BattleScript_RanAwayUsingMonAbility[];
 extern const u8 BattleScript_GotAwaySafely[];

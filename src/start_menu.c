@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "constants/items.h"
 #include "item.h"
 #include "config/save.h"
@@ -321,6 +322,11 @@ static void BuildStartMenuActions(void)
     else if (InUnionRoom() == TRUE)
     {
         BuildUnionRoomStartMenu();
+    }
+    else if (IsBugContestActive())
+    {
+        AddStartMenuAction(MENU_ACTION_RETIRE_SAFARI);
+        AddStartMenuAction(MENU_ACTION_EXIT);
     }
     else if (GetSafariZoneFlag() == TRUE)
     {
@@ -897,7 +903,10 @@ static bool8 StartMenuSafariZoneRetireCallback(void)
 {
     RemoveExtraStartMenuWindows();
     HideStartMenu();
-    SafariZoneRetirePrompt();
+    if (IsBugContestActive())
+        BugContestRetire();
+    else
+        SafariZoneRetirePrompt();
 
     return TRUE;
 }

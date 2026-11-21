@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -3825,6 +3826,9 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (IsBugContestActive())
+        return FALSE;
+
     if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
@@ -10123,7 +10127,7 @@ static void Cmd_givecaughtmon(void)
     CMD_ARGS(const u8 *passInstr);
     enum GiveCaughtMonStates state = gBattleCommunication[MULTIUSE_STATE];
     // Restore players party in order to handle properly the case when a wild mon is caught.
-    if (IsNPCFollowerWildBattle())
+    if (!IsBugContestActive() && IsNPCFollowerWildBattle())
         LoadPlayerParty();
 
     switch (state)
@@ -10279,7 +10283,7 @@ static void Cmd_givecaughtmon(void)
     }
     }
     // Save the player's party again to not interferes with RestorePartyAfterFollowerNPCBattle() called after battle.
-    if (IsNPCFollowerWildBattle())
+    if (!IsBugContestActive() && IsNPCFollowerWildBattle())
         SavePlayerParty();
 }
 

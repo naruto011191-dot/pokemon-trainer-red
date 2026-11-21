@@ -24,6 +24,7 @@
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "pokedex.h"
+#include "regions.h"
 #include "pokemon_icon.h"
 #include "graphics.h"
 #include "pokemon_icon.h"
@@ -192,6 +193,13 @@ static const u16 sTrainerCardSticker3_Pal[]      = INCGFX_U16("graphics/trainer_
 static const u16 sTrainerCardSticker4_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers4.pal", ".gbapal");
 static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/badges.png", ".4bpp.smol");
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
+// The Johto and Kanto badge sheets use the same palette.
+static const u32 sJohtoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/johto/badges.png", ".4bpp.smol");
+
+static bool8 ShowsJohtoBadges(void)
+{
+    return IS_FRLG && !sData->isLink && GetCurrentRegion() == REGION_JOHTO;
+}
 
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
 {
@@ -565,7 +573,9 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->cardType != CARD_TYPE_FRLG)
+        if (ShowsJohtoBadges())
+            DecompressDataWithHeaderWram(sJohtoTrainerCardBadges_Gfx, sData->badgeTiles);
+        else if (sData->cardType != CARD_TYPE_FRLG)
             DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
         else
             DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
@@ -830,7 +840,7 @@ void CopyTrainerCardData(struct TrainerCard *dst, struct TrainerCard *src, u8 ga
 static void SetDataFromTrainerCard(void)
 {
     u8 i;
-    u32 badgeFlag;
+    bool8 showsJohtoBadges = ShowsJohtoBadges();
 
     sData->hasPokedex = FALSE;
     sData->hasHofResult = FALSE;
@@ -839,7 +849,6 @@ static void SetDataFromTrainerCard(void)
     sData->unused_E = FALSE;
     sData->unused_F = FALSE;
     sData->hasTrades = FALSE;
-    memset(sData->badgeCount, 0, sizeof(sData->badgeCount));
     if (sData->trainerCard.hasPokedex)
         sData->hasPokedex++;
 
@@ -855,10 +864,12 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
-    for (i = 0, badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
+    for (i = 0; i < NUM_BADGES; i++)
     {
-        if (FlagGet(badgeFlag))
-            sData->badgeCount[i]++;
+        if (showsJohtoBadges)
+            sData->badgeCount[i] = HasJohtoBadge(i);
+        else
+            sData->badgeCount[i] = FlagGet(FLAG_BADGE01_GET + i);
     }
 }
 
@@ -1584,20 +1595,25 @@ static void DrawCardFrontOrBack(u16 *ptr)
 static void DrawStarsAndBadgesOnCard(void)
 {
     static const u8 yOffsets[] = {7, 7};
+    // The World sheet places Mineral before Storm. The card shows Storm fifth and Mineral sixth.
+    static const u8 johtoBadgeTileOrder[NUM_BADGES] = {0, 1, 2, 3, 5, 4, 6, 7};
 
     s16 i, x, y;
-    u16 tileNum = 192;
     u8 palNum = 3;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
     {
+        bool8 showsJohtoBadges = ShowsJohtoBadges();
+
         x = 4;
         y = IS_FRLG ? 16 : 15;
-        for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+        for (i = 0; i < NUM_BADGES; i++, x += 3)
         {
             if (sData->badgeCount[i])
             {
+                u16 tileNum = 192 + 2 * (showsJohtoBadges ? johtoBadgeTileOrder[i] : i);
+
                 FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 1, x + 1, y, 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 16, x, y + 1, 1, 1, palNum);

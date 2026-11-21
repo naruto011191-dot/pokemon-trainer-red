@@ -34,6 +34,7 @@ static const struct ColosseumChallenger sColosseumChallengers[] =
     { TRAINER_COLOSSEUM_WALLY,    OBJ_EVENT_GFX_WALLY },
     { TRAINER_COLOSSEUM_JANINE,   OBJ_EVENT_GFX_JANINE },
     { TRAINER_COLOSSEUM_ETHAN,    OBJ_EVENT_GFX_ETHAN },
+    { TRAINER_COLOSSEUM_SILVER,   OBJ_EVENT_GFX_SILVER },
 };
 
 static const struct ColosseumChallenger *GetCurrentChallenger(void)
@@ -112,29 +113,42 @@ u16 ColosseumRewards_HasPending(void)
     return (LoadColosseumRewards() >> 3) != 0;
 }
 
+static const u16 sColosseumRewardItems[] = {
+    ITEM_RARE_CANDY, ITEM_LUXURY_BALL, ITEM_MAX_REVIVE,
+    ITEM_PP_UP, ITEM_PP_MAX
+};
+
+static u16 RollColosseumRewardIndex(void)
+{
+    u16 roll;
+
+    do {
+        roll = Random();
+    } while (roll >= 65500);
+    roll %= 100;
+
+    return roll < 22 ? 1 : roll < 44 ? 2
+         : roll < 66 ? 3 : roll < 88 ? 4 : 5;
+}
+
+u16 ColosseumRewards_RollItem(void)
+{
+    return sColosseumRewardItems[RollColosseumRewardIndex() - 1];
+}
+
 u16 ColosseumRewards_PrepareItem(void)
 {
-    static const u16 items[] = {
-        ITEM_RARE_CANDY, ITEM_LUXURY_BALL, ITEM_MAX_REVIVE,
-        ITEM_PP_UP, ITEM_PP_MAX
-    };
     u32 data = LoadColosseumRewards();
     u16 selected = data & 7;
-    u16 roll;
 
     if (!(data >> 3))
         return ITEM_NONE;
-    if (selected < 1 || selected > ARRAY_COUNT(items))
+    if (selected < 1 || selected > ARRAY_COUNT(sColosseumRewardItems))
     {
-        do {
-            roll = Random();
-        } while (roll >= 65500);
-        roll %= 100;
-        selected = roll < 22 ? 1 : roll < 44 ? 2
-                 : roll < 66 ? 3 : roll < 88 ? 4 : 5;
+        selected = RollColosseumRewardIndex();
         SetGameStat(GAME_STAT_COLOSSEUM_REWARDS, (data & ~7) | selected);
     }
-    return items[selected - 1];
+    return sColosseumRewardItems[selected - 1];
 }
 
 void ColosseumRewards_Consume(void)

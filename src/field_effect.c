@@ -49,6 +49,7 @@ EWRAM_DATA bool8 gSkipShowMonAnim = FALSE;
 // Static type declarations
 
 static void Task_PokecenterHeal(u8 taskId);
+static void Task_PokecenterHealFanfare(u8 taskId);
 static void PokecenterHealEffect_Init(struct Task *);
 static void PokecenterHealEffect_WaitForBallPlacement(struct Task *);
 static void PokecenterHealEffect_WaitForBallFlashing(struct Task *);
@@ -872,16 +873,23 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
     struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
     u32 paletteSlot = LoadSpritePalette(palette);
     (*script) += 4;
-    SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
+    u8 colorMap = T1_READ_8(*script);
     (*script)++;
-    UpdateSpritePaletteWithWeather(paletteSlot, ShouldFieldEffectBeFogBlended(*script));
+    if (paletteSlot != 0xFF)
+    {
+        SetPaletteColorMapType(paletteSlot + 16, colorMap);
+        UpdateSpritePaletteWithWeather(paletteSlot, ShouldFieldEffectBeFogBlended(*script));
+    }
 }
 
 void FieldEffect_LoadFadedPalette(struct SpritePalette *palette, enum ColorMapType colorMap)
 {
     u32 paletteSlot = LoadSpritePalette(palette);
-    SetPaletteColorMapType(paletteSlot + 16, colorMap);
-    UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
+    if (paletteSlot != 0xFF)
+    {
+        SetPaletteColorMapType(paletteSlot + 16, colorMap);
+        UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
+    }
 }
 
 void FieldEffectScript_LoadPalette(u8 **script)
@@ -1131,6 +1139,13 @@ bool8 FldEff_PokecenterHeal(void)
     struct Task *task;
 
     nPokemon = (OW_IGNORE_EGGS_ON_HEAL <= GEN_3) ? CalculatePlayerPartyCount() : CountPartyNonEggMons();
+    if (nPokemon == 0 || IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW) == 0xFF)
+    {
+        PlayFanfare(MUS_HEAL);
+        CreateTask(Task_PokecenterHealFanfare, 0xff);
+        return FALSE;
+    }
+
     task = &gTasks[CreateTask(Task_PokecenterHeal, 0xff)];
     task->tNumMons = nPokemon;
     task->tFirstBallX = 93;
@@ -1138,6 +1153,15 @@ bool8 FldEff_PokecenterHeal(void)
     task->tMonitorX = 124;
     task->tMonitorY = 24;
     return FALSE;
+}
+
+static void Task_PokecenterHealFanfare(u8 taskId)
+{
+    if (IsFanfareTaskInactive())
+    {
+        FieldEffectActiveListRemove(FLDEFF_POKECENTER_HEAL);
+        DestroyTask(taskId);
+    }
 }
 
 static void Task_PokecenterHeal(u8 taskId)
@@ -1151,14 +1175,17 @@ static void PokecenterHealEffect_Init(struct Task *task)
 {
     task->tState++;
     task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, TRUE);
-    task->tMonitorSpriteId = CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
+    task->tMonitorSpriteId = MAX_SPRITES;
+    if (IS_FRLG || IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_GENERAL_0) != 0xFF)
+        task->tMonitorSpriteId = CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
 }
 
 static void PokecenterHealEffect_WaitForBallPlacement(struct Task *task)
 {
     if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        gSprites[task->tMonitorSpriteId].data[0]++;
+        if (task->tMonitorSpriteId < MAX_SPRITES)
+            gSprites[task->tMonitorSpriteId].data[0]++;
         task->tState++;
     }
 }
@@ -1306,6 +1333,7 @@ static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
 static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
 {
     u8 phase;
+    u32 paletteSlot = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW);
     if ((--sprite->sTimer) == 0)
     {
         sprite->sTimer = 8;
@@ -1315,15 +1343,18 @@ static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
         if (sprite->sCounter == 0)
             sprite->data[3]++;
     }
-    phase = (sprite->sCounter + 3) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = (sprite->sCounter + 2) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = (sprite->sCounter + 1) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = sprite->sCounter;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    if (paletteSlot != 0xFF)
+    {
+        phase = (sprite->sCounter + 3) & 3;
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        phase = (sprite->sCounter + 2) & 3;
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        phase = (sprite->sCounter + 1) & 3;
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        phase = sprite->sCounter;
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    }
     if (sprite->data[3] > 2)
     {
         sprite->sState++;
@@ -1335,6 +1366,7 @@ static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
 static void PokeballGlowEffect_Flash2(struct Sprite *sprite)
 {
     u8 phase;
+    u32 paletteSlot = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW);
     if ((--sprite->sTimer) == 0)
     {
         sprite->sTimer = 8;
@@ -1346,12 +1378,15 @@ static void PokeballGlowEffect_Flash2(struct Sprite *sprite)
             sprite->sTimer = 30;
         }
     }
-    phase = sprite->sCounter;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    if (paletteSlot != 0xFF)
+    {
+        phase = sprite->sCounter;
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+        MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteSlot) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    }
 }
 
 static void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -2836,7 +2837,7 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 
 bool32 CanThrowLastUsedBall(void)
 {
-    if (B_LAST_USED_BALL == FALSE)
+    if (IsBugContestActive() || B_LAST_USED_BALL == FALSE)
         return FALSE;
     if (!CanThrowBall())
         return FALSE;

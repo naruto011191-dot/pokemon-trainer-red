@@ -5,7 +5,7 @@
   "music": "MUS_RG_VERMILLION",
   "region_map_section": "MAPSEC_LAKE_OF_RAGE",
   "requires_flash": false,
-  "weather": "WEATHER_RAIN_THUNDERSTORM",
+  "weather": "WEATHER_RAIN",
   "map_type": "MAP_TYPE_CITY",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -21,8 +21,40 @@
     }
   ],
   "object_events": [],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 39,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_OF_RAGE_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_OF_RAGE_HOUSE1",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JohtoSign_LakeOfRage_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JohtoSign_LakeOfRage_EventScript_Sign2"
+    }
+  ],
   "region": "REGION_KANTO"
 }

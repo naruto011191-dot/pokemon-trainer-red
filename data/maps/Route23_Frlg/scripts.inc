@@ -9,6 +9,13 @@ Route23_OnTransition::
 	setvar VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1, 0
 	setvar VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2, 0
 	setvar VAR_MAP_SCENE_VICTORY_ROAD_3F, 0
+	call VermilionCity_CheckExpandedDestinations
+	goto_if_eq VAR_RESULT, TRUE, Route23_HideJohtoGuard
+	clearflag FLAG_TEMP_1F
+	end
+
+Route23_HideJohtoGuard::
+	setflag FLAG_TEMP_1F
 	end
 
 Route23_EventScript_CascadeBadgeGuard::
@@ -131,3 +138,12 @@ Route23_Text_VictoryRoadGateSign::
 	.string "VICTORY ROAD GATE -\n"
 	.string "POKéMON LEAGUE$"
 
+
+
+Route23_EventScript_JohtoGuard::
+	msgbox Route23_Text_JohtoGuard, MSGBOX_NPC
+	end
+
+Route23_Text_JohtoGuard:
+	.string "It's too early for you to go to\n"
+	.string "JOHTO. Come back later.$"

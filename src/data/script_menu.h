@@ -322,6 +322,18 @@ static const struct MenuAction MultichoiceList_SSTidalSlateportNoBF[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sMultichoiceList_GoldenrodDeptElevator[] =
+{
+    {gText_6F},
+    {gText_5F},
+    {gText_4F},
+    {gText_3F},
+    {gText_2F},
+    {gText_1F},
+    {gText_B1F},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_Floors[] =
 {
     {gText_5F},
@@ -910,7 +922,7 @@ static const struct MenuAction sMultichoiceList_FrontCity[] = {
     {gText_NavelRock},
     {gText_BirthIsland},
     {COMPOUND_STRING("FRONT CITY")},
-    { COMPOUND_STRING("Johto") },
+    { COMPOUND_STRING("JOHTO") },
     {gText_Exit}
 };
 
@@ -1326,6 +1338,97 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction MultichoiceList_BnetSimMenu[] =
+{
+    {COMPOUND_STRING("Type Trainer")}, {COMPOUND_STRING("Leader Sim")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_BnetType1[] =
+{
+    {COMPOUND_STRING("NORMAL")}, {COMPOUND_STRING("FIGHTING")},
+    {COMPOUND_STRING("FLYING")}, {COMPOUND_STRING("POISON")},
+    {COMPOUND_STRING("GROUND")}, {COMPOUND_STRING("ROCK")},
+    {COMPOUND_STRING("More")},   {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_BnetType2[] =
+{
+    {COMPOUND_STRING("BUG")},   {COMPOUND_STRING("GHOST")},
+    {COMPOUND_STRING("STEEL")}, {COMPOUND_STRING("FIRE")},
+    {COMPOUND_STRING("WATER")}, {COMPOUND_STRING("GRASS")},
+    {COMPOUND_STRING("More")},  {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_BnetType3[] =
+{
+    {COMPOUND_STRING("ELECTRIC")}, {COMPOUND_STRING("PSYCHIC")},
+    {COMPOUND_STRING("ICE")},      {COMPOUND_STRING("DRAGON")},
+    {COMPOUND_STRING("DARK")},     {COMPOUND_STRING("FAIRY")},
+    {COMPOUND_STRING("Back")},     {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_BnetLeaderJ1[] =
+{
+    {COMPOUND_STRING("FALKNER")}, {COMPOUND_STRING("BUGSY")},
+    {COMPOUND_STRING("WHITNEY")}, {COMPOUND_STRING("MORTY")},
+    {COMPOUND_STRING("More")},    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_BnetLeaderJ2[] =
+{
+    {COMPOUND_STRING("CHUCK")}, {COMPOUND_STRING("JASMINE")},
+    {COMPOUND_STRING("PRYCE")}, {COMPOUND_STRING("CLAIR")},
+    {COMPOUND_STRING("Back")},  {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz1[] =
+{
+    {COMPOUND_STRING("Pal")},
+    {COMPOUND_STRING("Underling")},
+    {COMPOUND_STRING("Friend")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz2[] =
+{
+    {COMPOUND_STRING("Strategy")},
+    {COMPOUND_STRING("Training")},
+    {COMPOUND_STRING("Cheating")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz3[] =
+{
+    {COMPOUND_STRING("Weak person")},
+    {COMPOUND_STRING("Tough person")},
+    {COMPOUND_STRING("Anybody")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz4[] =
+{
+    {COMPOUND_STRING("Love")},
+    {COMPOUND_STRING("Violence")},
+    {COMPOUND_STRING("Knowledge")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz5[] =
+{
+    {COMPOUND_STRING("Tough")},
+    {COMPOUND_STRING("Weak")},
+    {COMPOUND_STRING("Both")},
+};
+
+static const struct MenuAction sMultichoiceList_KurtBalls[] =
+{
+    {COMPOUND_STRING("Love Ball")},
+    {COMPOUND_STRING("Lure Ball")},
+    {COMPOUND_STRING("Friend Ball")},
+    {COMPOUND_STRING("Heavy Ball")},
+    {COMPOUND_STRING("Moon Ball")},
+    {COMPOUND_STRING("Fast Ball")},
+    {COMPOUND_STRING("Level Ball")},
+    {COMPOUND_STRING("Exit")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1510,6 +1613,19 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FRONT_CITY_GYM_TYPE_1]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType1),
     [MULTI_FRONT_CITY_GYM_TYPE_2]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType2),
     [MULTI_FRONT_CITY_GYM_TYPE_3]                     = MULTICHOICE(sMultichoiceList_FrontCityGymType3),
+    [MULTI_KURT_BALLS] = MULTICHOICE(sMultichoiceList_KurtBalls),
+    [MULTI_DRAGONS_DEN_QUIZ_1] = MULTICHOICE(MultichoiceList_ElderQuiz1),
+    [MULTI_DRAGONS_DEN_QUIZ_2] = MULTICHOICE(MultichoiceList_ElderQuiz2),
+    [MULTI_DRAGONS_DEN_QUIZ_3] = MULTICHOICE(MultichoiceList_ElderQuiz3),
+    [MULTI_DRAGONS_DEN_QUIZ_4] = MULTICHOICE(MultichoiceList_ElderQuiz4),
+    [MULTI_DRAGONS_DEN_QUIZ_5] = MULTICHOICE(MultichoiceList_ElderQuiz5),
+    [MULTI_BNET_SIM_MENU] = MULTICHOICE(MultichoiceList_BnetSimMenu),
+    [MULTI_BNET_TYPE_1] = MULTICHOICE(MultichoiceList_BnetType1),
+    [MULTI_BNET_TYPE_2] = MULTICHOICE(MultichoiceList_BnetType2),
+    [MULTI_BNET_TYPE_3] = MULTICHOICE(MultichoiceList_BnetType3),
+    [MULTI_BNET_LEADER_J1] = MULTICHOICE(MultichoiceList_BnetLeaderJ1),
+    [MULTI_BNET_LEADER_J2] = MULTICHOICE(MultichoiceList_BnetLeaderJ2),
+    [MULTI_GOLDENROD_DEPT_ELEVATOR]                 = MULTICHOICE(sMultichoiceList_GoldenrodDeptElevator),
     [MULTI_CELADON_HYPER_TRAIN]                      = MULTICHOICE(sMultichoiceList_CeladonHyperTrain),
 };
 

@@ -65,6 +65,7 @@
 #include "constants/field_effects.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/heal_locations.h"
 #include "constants/mystery_gift.h"
 #include "constants/slot_machine.h"
@@ -4912,6 +4913,39 @@ void SetAbility(void)
     SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_ABILITY_NUM, &ability);
 }
 
+void GoldenrodUnderground_UpdateSalon(void)
+{
+#if IS_FRLG
+    RtcCalcLocalTime();
+    u16 day = gLocalTime.days + 1;
+    if (VarGet(VAR_GOLDENROD_SALON_DAY) != day)
+    {
+        FlagClear(FLAG_DAILY_HAIRCUT1_RECEIVED);
+        FlagClear(FLAG_DAILY_HAIRCUT2_RECEIVED);
+        VarSet(VAR_GOLDENROD_SALON_DAY, day);
+    }
+
+    if (GetTimeOfDay() == TIME_NIGHT)
+    {
+        FlagSet(FLAG_HIDE_GOLDENROD_OLDER_BROTHER);
+        FlagClear(FLAG_HIDE_GOLDENROD_YOUNGER_BROTHER);
+    }
+    else
+    {
+        FlagClear(FLAG_HIDE_GOLDENROD_OLDER_BROTHER);
+        FlagSet(FLAG_HIDE_GOLDENROD_YOUNGER_BROTHER);
+    }
+#endif
+}
+
+void GoldenrodUnderground_ApplyHaircut(void)
+{
+    u16 slot = gSpecialVar_0x8004;
+    if (slot < gPartiesCount[B_TRAINER_PLAYER]
+        && !GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_IS_EGG))
+        AdjustFriendship(&gParties[B_TRAINER_PLAYER][slot], FRIENDSHIP_EVENT_MASSAGE);
+}
+
 void DaisyMassageServices(void)
 {
     AdjustFriendship(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], FRIENDSHIP_EVENT_MASSAGE);
@@ -5322,7 +5356,7 @@ static const u8 *const sFloorNamePointers[] = {
     gText_Rooftop
 };
 
-static const u16 sElevatorWindowMetatilesGoingUp[][3] = {
+static const u16 sElevatorWindowMetatiles[][3] = {
     {
         METATILE_SilphCo_ElevatorWindow_Top0,
         METATILE_SilphCo_ElevatorWindow_Top1,
@@ -5340,22 +5374,22 @@ static const u16 sElevatorWindowMetatilesGoingUp[][3] = {
     }
 };
 
-static const u16 sElevatorWindowMetatilesGoingDown[][3] = {
+static const u16 sGoldenrodElevatorWindowMetatiles[][3] = {
     {
-        METATILE_SilphCo_ElevatorWindow_Top0,
-        METATILE_SilphCo_ElevatorWindow_Top2,
-        METATILE_SilphCo_ElevatorWindow_Top1
+        METATILE_GoldenrodElevator_WindowTop0,
+        METATILE_GoldenrodElevator_WindowTop1,
+        METATILE_GoldenrodElevator_WindowTop2,
     },
     {
-        METATILE_SilphCo_ElevatorWindow_Mid0,
-        METATILE_SilphCo_ElevatorWindow_Mid2,
-        METATILE_SilphCo_ElevatorWindow_Mid1
+        METATILE_GoldenrodElevator_WindowMid0,
+        METATILE_GoldenrodElevator_WindowMid1,
+        METATILE_GoldenrodElevator_WindowMid2,
     },
     {
-        METATILE_SilphCo_ElevatorWindow_Bottom0,
-        METATILE_SilphCo_ElevatorWindow_Bottom2,
-        METATILE_SilphCo_ElevatorWindow_Bottom1
-    }
+        METATILE_GoldenrodElevator_WindowBottom0,
+        METATILE_GoldenrodElevator_WindowBottom1,
+        METATILE_GoldenrodElevator_WindowBottom2,
+    },
 };
 
 static const u8 sElevatorAnimationDuration[] = {
@@ -5385,6 +5419,21 @@ static const u8 sElevatorWindowAnimDuration[] = {
 void GetElevatorFloor(void)
 {
     u16 floor = 4;
+    if (gMapHeader.mapLayoutId == LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR)
+    {
+        const struct WarpData *warp = &gSaveBlock1Ptr->dynamicWarp;
+        u8 mapNum = warp->mapNum;
+
+        floor = 0;
+        if (warp->mapGroup == MAP_GROUP(MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F)
+         && mapNum >= MAP_NUM(MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F)
+         && mapNum <= MAP_NUM(MAP_GOLDENROD_CITY_DEPARTMENT_STORE_6F))
+            floor = mapNum - MAP_NUM(MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F) + 1;
+
+        VarSet(VAR_ELEVATOR_FLOOR, floor);
+        return;
+    }
+
     if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
@@ -5684,22 +5733,18 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
     s16 *data = gTasks[taskId].data;
     if (data[1] == 6)
     {
-        data[0]++;
-        if (data[2] == 0)
+        const u16 (*frames)[3] = sElevatorWindowMetatiles;
+        u8 frame = ++data[0] % 3;
+
+        if (gMapHeader.mapLayoutId == LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR)
+            frames = sGoldenrodElevatorWindowMetatiles;
+        if (data[2] != 0 && frame != 0)
+            frame = 3 - frame;
+
+        for (i = 0; i < 3; i++)
         {
-            for (i = 0; i < 3; i++)
-            {
-                for (j = 0; j < 3; j++)
-                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, sElevatorWindowMetatilesGoingUp[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
-            }
-        }
-        else
-        {
-            for (i = 0; i < 3; i++)
-            {
-                for (j = 0; j < 3; j++)
-                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, sElevatorWindowMetatilesGoingDown[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
-            }
+            for (j = 0; j < 3; j++)
+                MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, frames[i][frame] | MAPGRID_COLLISION_MASK);
         }
         DrawWholeMapView();
         data[1] = 0;
@@ -6100,4 +6145,41 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+void PrepareSurfboardPikachuEncounter(void)
+{
+    struct Pokemon *pikachu = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 notShiny = FALSE;
+
+    SetMonData(pikachu, MON_DATA_IS_SHINY, &notShiny);
+    if (GiveMoveToMon(pikachu, MOVE_SURF) == MON_HAS_MAX_MOVES)
+        DeleteFirstMoveAndGiveMoveToMon(pikachu, MOVE_SURF);
+}
+
+void PrepareOlivinePirateTotodileEncounter(void)
+{
+    struct Pokemon *totodile = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 notShiny = FALSE;
+
+    SetMonData(totodile, MON_DATA_IS_SHINY, &notShiny);
+    if (!MonKnowsMove(totodile, MOVE_THIEF) && GiveMoveToMon(totodile, MOVE_THIEF) == MON_HAS_MAX_MOVES)
+        DeleteFirstMoveAndGiveMoveToMon(totodile, MOVE_THIEF);
+}
+
+u16 GiveCianwoodShuckie(void)
+{
+    static const u8 nickname[] = _("SHUCKIE");
+    static const u8 otName[] = _("KIRK");
+    struct Pokemon mon;
+    u16 heldItem = ITEM_BERRY_JUICE;
+
+    if (CalculatePlayerPartyCount() >= PARTY_SIZE)
+        return MON_CANT_GIVE;
+
+    CreateMon(&mon, SPECIES_SHUCKLE, 20, Random32(), OTID_STRUCT_PRESET(4336));
+    SetMonData(&mon, MON_DATA_NICKNAME, nickname);
+    SetMonData(&mon, MON_DATA_OT_NAME, otName);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &heldItem);
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }

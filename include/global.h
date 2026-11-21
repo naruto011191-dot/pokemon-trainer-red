@@ -270,7 +270,8 @@ struct SaveBlock3
 #endif
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
     // Append new save fields here to preserve existing field offsets.
-    u8 dexNavSearchLevels[NUM_SPECIES];
+    // Keep the on-cartridge layout fixed as custom species are added.
+    u8 dexNavSearchLevels[SPECIES_PIKACHU_SURFBOARD + 1];
     u32 dexNavSearchLevelsMagic;
 #endif
 }; /* max size 1624 bytes */

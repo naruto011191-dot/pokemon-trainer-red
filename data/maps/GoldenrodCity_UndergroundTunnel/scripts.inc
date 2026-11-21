@@ -1,0 +1,280 @@
+GoldenrodCity_UndergroundTunnel_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodCity_UndergroundTunnel_OnTransition
+	.byte 0
+
+GoldenrodCity_UndergroundTunnel_OnTransition::
+	special GoldenrodUnderground_UpdateSalon
+	end
+
+GoldenrodUnderground_EventScript_Eric::
+	trainerbattle_single TRAINER_GOLDENROD_ERIC GoldenrodUnderground_Text_SupernerdEricSeen, GoldenrodUnderground_Text_SupernerdEricBeaten
+	msgbox GoldenrodUnderground_Text_SupernerdEricAfterBattle, MSGBOX_AUTOCLOSE
+	end
+
+GoldenrodUnderground_EventScript_Teru::
+	trainerbattle_single TRAINER_GOLDENROD_TERU GoldenrodUnderground_Text_SupernerdTeruSeen, GoldenrodUnderground_Text_SupernerdTeruBeaten
+	msgbox GoldenrodUnderground_Text_SupernerdTeruAfterBattle, MSGBOX_AUTOCLOSE
+	end
+
+GoldenrodUnderground_EventScript_Issac::
+	trainerbattle_single TRAINER_GOLDENROD_ISSAC GoldenrodUnderground_Text_PokemaniacIssacSeen, GoldenrodUnderground_Text_PokemaniacIssacBeaten
+	msgbox GoldenrodUnderground_Text_PokemaniacIssacAfterBattle, MSGBOX_AUTOCLOSE
+	end
+
+GoldenrodUnderground_EventScript_Donald::
+	trainerbattle_single TRAINER_GOLDENROD_DONALD GoldenrodUnderground_Text_PokemaniacDonaldSeen, GoldenrodUnderground_Text_PokemaniacDonaldBeaten
+	msgbox GoldenrodUnderground_Text_PokemaniacDonaldAfterBattle, MSGBOX_AUTOCLOSE
+	end
+
+GoldenrodUnderground_EventScript_Brother_Haircut1::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_HAIRCUT1_RECEIVED, GoldenrodUnderground_EventScript_Already_Got_Haircut1
+	showmoneybox 0, 0
+	msgbox GoldenrodUnderground_Text_OlderBrotherOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodUnderground_EventScript_Haircut1
+	msgbox GoldenrodUnderground_Text_OlderBrotherThatsAShame, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_Haircut1::
+	msgbox GoldenrodUnderground_Text_OlderBrotherAskWhich, MSGBOX_DEFAULT
+	hidemoneybox
+	special ChoosePartyMon
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	goto_if_ge VAR_0x8004, PARTY_SIZE, GoldenrodUnderground_EventScript_Declined_Haircut1
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, GoldenrodUnderground_EventScript_Declined_Haircut1
+	checkmoney 500, 0
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodUnderground_EventScript_NotEnough_Haircut1
+	removemoney 500
+	updatemoneybox 0
+	playse SE_SHOP
+	msgbox GoldenrodUnderground_Text_OlderBrotherWatchItBeautiful, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special GoldenrodUnderground_ApplyHaircut
+	fadescreen FADE_FROM_BLACK
+	msgbox GoldenrodUnderground_Text_OlderBrotherAllDone, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	setflag FLAG_DAILY_HAIRCUT1_RECEIVED
+	release
+	end
+
+GoldenrodUnderground_EventScript_Declined_Haircut1::
+	msgbox GoldenrodUnderground_Text_OlderBrotherThatsAShame, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_Already_Got_Haircut1::
+	msgbox GoldenrodUnderground_Text_OlderBrotherOnePerDay, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_NotEnough_Haircut1::
+	msgbox GoldenrodUnderground_Text_OlderBrotherNeedMoreMoney, MSGBOX_DEFAULT
+	closemessage
+	hidemoneybox
+	release
+	end
+
+
+GoldenrodUnderground_EventScript_Brother_Haircut2::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_HAIRCUT2_RECEIVED, GoldenrodUnderground_EventScript_Already_Got_Haircut2
+	showmoneybox 0, 0
+	msgbox GoldenrodUnderground_Text_YoungerBrotherOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodUnderground_EventScript_Haircut2
+	msgbox GoldenrodUnderground_Text_YoungerBrotherDisappointed, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_Haircut2::
+	msgbox GoldenrodUnderground_Text_YoungerBrotherAskWhich, MSGBOX_DEFAULT
+	hidemoneybox
+	special ChoosePartyMon
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	goto_if_ge VAR_0x8004, PARTY_SIZE, GoldenrodUnderground_EventScript_Declined_Haircut2
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, GoldenrodUnderground_EventScript_Declined_Haircut2
+	checkmoney 300, 0
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodUnderground_EventScript_NotEnough_Haircut2
+	removemoney 300
+	updatemoneybox 0
+	playse SE_SHOP
+	msgbox GoldenrodUnderground_Text_YoungerBrotherLookCool, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special GoldenrodUnderground_ApplyHaircut
+	fadescreen FADE_FROM_BLACK
+	msgbox GoldenrodUnderground_Text_YoungerBrotherAllDone, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	setflag FLAG_DAILY_HAIRCUT2_RECEIVED
+	release
+	end
+
+GoldenrodUnderground_EventScript_Declined_Haircut2::
+	msgbox GoldenrodUnderground_Text_YoungerBrotherDisappointed, MSGBOX_DEFAULT
+	hidemoneybox
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_Already_Got_Haircut2::
+	msgbox GoldenrodUnderground_Text_YoungerBrotherOnePerDay, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+GoldenrodUnderground_EventScript_NotEnough_Haircut2::
+	msgbox GoldenrodUnderground_Text_YoungerBrotherShortOnFunds, MSGBOX_DEFAULT
+	closemessage
+	hidemoneybox
+	release
+	end
+
+
+GoldenrodCity_UndergroundTunnel_EventScript_Door::
+	msgbox GoldenrodUnderground_Text_DepartmentStoreLift, MSGBOX_SIGN
+	closemessage
+	end
+
+GoldenrodCity_UndergroundTunnel_EventScript_Item_SuperPotion::
+	finditem ITEM_SUPER_POTION
+	end
+
+GoldenrodCity_UndergroundTunnel_EventScript_Item_ParalyzeHeal::
+	finditem ITEM_PARALYZE_HEAL
+	end
+
+GoldenrodCity_UndergroundTunnel_EventScript_Item_Antidote::
+	finditem ITEM_ANTIDOTE
+	end
+
+
+GoldenrodUnderground_Text_YoungerBrotherOffer:
+    .string "Welcome to the POKéMON SALON!\p"
+    .string "I'm the younger and less expensive\n"
+    .string "of the two HAIRCUT BROTHERS.\p"
+    .string "I'll spiff up your POKéMON for just\n"
+    .string "¥300.\p"
+    .string "So? How about it?$"
+
+GoldenrodUnderground_Text_YoungerBrotherAskWhich:
+    .string "OK, which POKéMON should I do?$"
+
+GoldenrodUnderground_Text_YoungerBrotherLookCool:
+    .string "OK! I'll make it look cool!$"
+
+GoldenrodUnderground_Text_YoungerBrotherAllDone:
+    .string "There we go! All done!$"
+
+GoldenrodUnderground_Text_YoungerBrotherDisappointed:
+    .string "No? How disappointing!$"
+
+GoldenrodUnderground_Text_YoungerBrotherShortOnFunds:
+    .string "You're a little short on funds.$"
+
+GoldenrodUnderground_Text_YoungerBrotherOnePerDay:
+    .string "I can do only one haircut a day.\p"
+    .string "Sorry, but I'm all done for today.$"
+
+
+
+GoldenrodUnderground_Text_OlderBrotherOffer:
+    .string "Welcome!\p"
+    .string "I run the POKéMON SALON!\p"
+    .string "I'm the older and better of the two\n"
+    .string "HAIRCUT BROTHERS.\p"
+    .string "I can make your POKéMON beautiful\n"
+    .string "for just ¥500.\p"
+    .string "Would you like me to do that?$"
+
+GoldenrodUnderground_Text_OlderBrotherAskWhich:
+    .string "Which POKéMON should I work on?$"
+
+GoldenrodUnderground_Text_OlderBrotherWatchItBeautiful:
+    .string "OK! Watch it become beautiful!$"
+
+GoldenrodUnderground_Text_OlderBrotherAllDone:
+    .string "There! All done!$"
+
+GoldenrodUnderground_Text_OlderBrotherThatsAShame:
+    .string "Is that right? That's a shame!$"
+
+GoldenrodUnderground_Text_OlderBrotherNeedMoreMoney:
+    .string "You'll need more money than that.$"
+
+GoldenrodUnderground_Text_OlderBrotherOnePerDay:
+    .string "I do only one haircut a day.\n"
+    .string "I'm done for today.$"
+
+GoldenrodUnderground_Text_SupernerdEricSeen:
+    .string "I got booted out of the GAME CORNER.\p"
+    .string "I was trying to cheat using my\n"
+    .string "POKéMON…$"
+
+GoldenrodUnderground_Text_SupernerdEricBeaten:
+    .string "…Grumble…$"
+
+GoldenrodUnderground_Text_SupernerdEricAfterBattle:
+    .string "I guess I have to do things fair and\n"
+    .string "square…$"
+
+GoldenrodUnderground_Text_SupernerdTeruSeen:
+    .string "Do you consider type alignments in\n"
+    .string "battle?\p"
+    .string "If you know your type advantages,\n"
+    .string "you'll do better in battle.$"
+
+GoldenrodUnderground_Text_SupernerdTeruBeaten:
+    .string "Ow, ow, ow!$"
+
+GoldenrodUnderground_Text_SupernerdTeruAfterBattle:
+    .string "I know my POKéMON type alignments.\p"
+    .string "But I only use one type of POKéMON.$"
+
+GoldenrodUnderground_Text_PokemaniacIssacSeen:
+    .string "My POKéMON just got a haircut!\p"
+    .string "I'll show you how strong it is!$"
+
+GoldenrodUnderground_Text_PokemaniacIssacBeaten:
+    .string "Aiyeeee!$"
+
+GoldenrodUnderground_Text_PokemaniacIssacAfterBattle:
+    .string "Your POKéMON will like you more if\n"
+    .string "you give them haircuts.$"
+
+GoldenrodUnderground_Text_PokemaniacDonaldSeen:
+    .string "I think you have some rare POKéMON\n"
+    .string "with you.\p"
+    .string "Let me see them!$"
+
+GoldenrodUnderground_Text_PokemaniacDonaldBeaten:
+    .string "Gaah! I lost! That makes me mad!$"
+
+GoldenrodUnderground_Text_PokemaniacDonaldAfterBattle:
+	.string "When I was walking near the BIKE\n"
+	.string "SHOP last night, I felt like I was\l"
+	.string "being watched from the rooftops…$"
+
+GoldenrodUnderground_Text_DepartmentStoreLift:
+	.string "DEPARTMENT STORE ELEVATOR$"

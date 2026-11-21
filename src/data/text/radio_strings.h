@@ -235,8 +235,9 @@ static const u8 sRadioText_Buena2[] = _("Today's password!");
 static const u8 sRadioText_Buena3[] = _("Let me think… It's");
 // "{password}!" built dynamically with STR_VAR_1
 static const u8 sRadioText_Buena4[] = _("{STR_VAR_1}!");
-static const u8 sRadioText_Buena5[] = _("Visit CELADON DEPT. STORE!");
-static const u8 sRadioText_Buena6[] = _("One prize each day!");
+static const u8 sRadioText_Buena5[] = _("Visit CELADON DEPT. STORE");
+static const u8 sRadioText_Buena6[] = _("or GOLDENROD RADIO TOWER!");
+static const u8 sRadioText_Buena7[] = _("One prize each day!");
 
 
 // ==========================================================

@@ -1,5 +1,5 @@
 #if IS_FRLG
-static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
+static const struct CityMapEntry sPokenavCityMaps[] =
 {
     { .mapSecId = MAPSEC_PALLET_TOWN, .index = 0, .tilemap = gPokenavCityMap_PalletTown_0 },
     { .mapSecId = MAPSEC_VIRIDIAN_CITY, .index = 0, .tilemap = gPokenavCityMap_Viridian_0 },
@@ -19,10 +19,12 @@ static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
     { .mapSecId = MAPSEC_FIVE_ISLAND, .index = 0, .tilemap = gPokenavCityMap_FiveIsland_0 },
     { .mapSecId = MAPSEC_SIX_ISLAND, .index = 0, .tilemap = gPokenavCityMap_SixIsland_0 },
     { .mapSecId = MAPSEC_SEVEN_ISLAND, .index = 0, .tilemap = gPokenavCityMap_SevenIsland_0 },
+    { .mapSecId = MAPSEC_ROUTE_4, .index = 0, .tilemap = gPokenavCityMap_Route4_0 },
+    { .mapSecId = MAPSEC_ROUTE_10, .index = 0, .tilemap = gPokenavCityMap_Route10_0 },
 };
 #else
 
-static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
+static const struct CityMapEntry sPokenavCityMaps[] =
 {
     {
         .mapSecId = MAPSEC_LITTLEROOT_TOWN,
@@ -137,3 +139,22 @@ static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
 };
 
 #endif
+
+static const struct CityMapEntry sPokenavJohtoCityMaps[] =
+{
+    { .mapSecId = MAPSEC_LAKE_OF_RAGE, .index = 0, .tilemap = gPokenavCityMap_LakeOfRage_0 },
+    { .mapSecId = MAPSEC_ECRUTEAK_CITY, .index = 0, .tilemap = gPokenavCityMap_EcruteakCity_0 },
+    { .mapSecId = MAPSEC_MAHOGANY_TOWN, .index = 0, .tilemap = gPokenavCityMap_MahoganyTown_0 },
+    { .mapSecId = MAPSEC_BLACKTHORN_CITY, .index = 0, .tilemap = gPokenavCityMap_BlackthornCity_0 },
+    { .mapSecId = MAPSEC_OLIVINE_CITY, .index = 0, .tilemap = gPokenavCityMap_OlivineCity_0 },
+    { .mapSecId = MAPSEC_VIOLET_CITY, .index = 0, .tilemap = gPokenavCityMap_VioletCity_0 },
+    { .mapSecId = MAPSEC_MT_SILVER, .index = 0, .tilemap = gPokenavCityMap_MtSilver_0 },
+    { .mapSecId = MAPSEC_GOLDENROD_CITY, .index = 0, .tilemap = gPokenavCityMap_GoldenrodCity_0 },
+    { .mapSecId = MAPSEC_GOLDENROD_CITY, .index = 1, .tilemap = gPokenavCityMap_GoldenrodCity_1 },
+    { .mapSecId = MAPSEC_CHERRYGROVE_CITY, .index = 0, .tilemap = gPokenavCityMap_CherrygroveCity_0 },
+    { .mapSecId = MAPSEC_NEW_BARK_TOWN, .index = 0, .tilemap = gPokenavCityMap_NewBarkTown_0 },
+    { .mapSecId = MAPSEC_CIANWOOD_CITY, .index = 0, .tilemap = gPokenavCityMap_CianwoodCity_0 },
+    { .mapSecId = MAPSEC_AZALEA_TOWN, .index = 0, .tilemap = gPokenavCityMap_AzaleaTown_0 },
+    { .mapSecId = MAPSEC_SAFARI_ZONE_GATE, .index = 0, .tilemap = gPokenavCityMap_HiddenForest_0 },
+    { .mapSecId = MAPSEC_ROUTE_26, .index = 0, .tilemap = gPokenavCityMap_Route26North_0 },
+};

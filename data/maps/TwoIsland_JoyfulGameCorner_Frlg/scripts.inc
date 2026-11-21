@@ -122,7 +122,82 @@ TwoIsland_JoyfulGameCorner_Movement_BikerLookAround::
 	step_end
 
 TwoIsland_JoyfulGameCorner_EventScript_FriendshipCare::
-        goto Route5_PokemonDayCare_EventScript_DaycareMan
+	lock
+	faceplayer
+	msgbox TwoIsland_JoyfulGameCorner_Text_FriendshipServices, MSGBOX_DEFAULT
+	dynmultichoice 1, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, TwoIsland_JoyfulGameCorner_Text_CareOption, TwoIsland_JoyfulGameCorner_Text_JumpOption, gText_Cancel
+	goto_if_eq VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_DaycareMan
+	goto_if_eq VAR_RESULT, 1, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJump
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipJump::
+	msgbox TwoIsland_JoyfulGameCorner_Text_ChooseFriendshipMon, MSGBOX_DEFAULT
+	closemessage
+	special ChoosePartyMon
+	lock
+	faceplayer
+	goto_if_ge VAR_0x8004, PARTY_SIZE, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEgg
+	msgbox TwoIsland_JoyfulGameCorner_Text_JumpInstructions, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special StartFriendshipPokemonJump
+	goto_if_eq VAR_0x8008, 0xFFFF, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpUnavailable
+	goto_if_eq VAR_0x8008, 0, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpNoPoints
+	buffernumberstring STR_VAR_1, VAR_0x8008
+	msgbox TwoIsland_JoyfulGameCorner_Text_JumpReward, MSGBOX_DEFAULT
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpUnavailable::
+	msgbox TwoIsland_JoyfulGameCorner_Text_JumpUnavailable, MSGBOX_DEFAULT
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEgg::
+	msgbox TwoIsland_JoyfulGameCorner_Text_JumpEgg, MSGBOX_DEFAULT
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpNoPoints::
+	msgbox TwoIsland_JoyfulGameCorner_Text_JumpNoPoints, MSGBOX_DEFAULT
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd::
+	closemessage
+	release
+	end
+
+TwoIsland_JoyfulGameCorner_Text_FriendshipServices:
+	.string "How can I help you today?$"
+
+TwoIsland_JoyfulGameCorner_Text_CareOption:
+	.string "Friendship Care$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpOption:
+	.string "POKéMON JUMP$"
+
+TwoIsland_JoyfulGameCorner_Text_ChooseFriendshipMon:
+	.string "Which POKéMON should earn\n"
+	.string "friendship from the game?$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpInstructions:
+	.string "Press A to make PIKACHU and\n"
+	.string "EEVEE jump together.\p"
+	.string "Press B to finish early.$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpReward:
+	.string "Your POKéMON gained {STR_VAR_1}\n"
+	.string "friendship from the game!$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpNoPoints:
+	.string "Your POKéMON didn't gain any\n"
+	.string "friendship this time.$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpUnavailable:
+	.string "The game couldn't start.\n"
+	.string "Please try again.$"
+
+TwoIsland_JoyfulGameCorner_Text_JumpEgg:
+	.string "Choose a POKéMON that has\n"
+	.string "already hatched.$"
 
 TwoIsland_JoyfulGameCorner_EventScript_InfoMan::
         lock

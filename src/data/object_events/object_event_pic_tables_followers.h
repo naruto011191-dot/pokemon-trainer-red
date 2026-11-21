@@ -60,6 +60,15 @@ static const struct SpriteFrameImage sPicTable_CharizardMegaY[] = {
 #endif //P_FAMILY_CHARMANDER
 
 #if P_FAMILY_SQUIRTLE
+#if P_FAMILY_TOTODILE
+static const struct SpriteFrameImage sPicTable_SpecialPirate[] = {
+    overworld_ascending_frames(gObjectEventPic_SpecialPirate, 4, 4),
+};
+#endif
+
+static const struct SpriteFrameImage sPicTable_SquirtleFirefighter[] = {
+    overworld_ascending_frames(gObjectEventPic_SquirtleFirefighter, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Squirtle[] = {
     overworld_ascending_frames(gObjectEventPic_Squirtle, 4, 4),
 };
@@ -197,6 +206,12 @@ static const struct SpriteFrameImage sPicTable_PichuSpikyEared[] = {
     overworld_ascending_frames(gObjectEventPic_PichuSpikyEared, 4, 4),
 };
 #endif //P_GEN_2_CROSS_EVOS
+static const struct SpriteFrameImage sPicTable_PikachuBalloons[] = {
+    overworld_ascending_frames(gObjectEventPic_PikachuBalloons, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PikachuSurfboard[] = {
+    overworld_ascending_frames(gObjectEventPic_PikachuSurfboard, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Pikachu[] = {
     overworld_ascending_frames(gObjectEventPic_Pikachu, 4, 4),
 };

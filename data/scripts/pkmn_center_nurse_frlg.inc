@@ -1,3 +1,24 @@
+JohtoPokemonCenter_EventScript_Nurse::
+    lock
+    faceplayer
+    msgbox Text_WelcomeWantToHealPkmn_Frlg, MSGBOX_YESNO
+    call_if_eq VAR_RESULT, YES, JohtoPokemonCenter_EventScript_Heal
+    msgbox Text_WeHopeToSeeYouAgain_Frlg
+    closemessage
+    release
+    end
+
+JohtoPokemonCenter_EventScript_Heal:
+    incrementgamestat GAME_STAT_USED_POKECENTER
+    message Text_TakeYourPkmnForFewSeconds_Frlg
+    waitmessage
+    closemessage
+    call EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg
+    msgbox Text_RestoredPkmnToFullHealth_Frlg
+    applymovement VAR_LAST_TALKED, Movement_Bow
+    waitmovement 0
+    return
+
 EventScript_AfterWhiteOutHeal_Frlg::
 	lockall
 	textcolor NPC_TEXT_COLOR_FEMALE

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "daycare.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle_anim.h"
@@ -517,6 +518,21 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
     {gObjectEventPal_Ethan,                 OBJ_EVENT_PAL_TAG_ETHAN},
     {gObjectEventPal_Janine,                OBJ_EVENT_PAL_TAG_JANINE},
+    {gObjectEventPal_Falkner, OBJ_EVENT_PAL_TAG_FALKNER},
+    {gObjectEventPal_Bugsy, OBJ_EVENT_PAL_TAG_BUGSY},
+    {gObjectEventPal_Whitney, OBJ_EVENT_PAL_TAG_WHITNEY},
+    {gObjectEventPal_Morty, OBJ_EVENT_PAL_TAG_MORTY},
+    {gObjectEventPal_Chuck, OBJ_EVENT_PAL_TAG_CHUCK},
+    {gObjectEventPal_Jasmine, OBJ_EVENT_PAL_TAG_JASMINE},
+    {gObjectEventPal_Pryce, OBJ_EVENT_PAL_TAG_PRYCE},
+    {gObjectEventPal_Clair, OBJ_EVENT_PAL_TAG_CLAIR},
+    {gObjectEventPal_Elm, OBJ_EVENT_PAL_TAG_ELM},
+    {gObjectEventPal_Silver, OBJ_EVENT_PAL_TAG_SILVER},
+    {gObjectEventPal_Whirlpool, OBJ_EVENT_PAL_TAG_WHIRLPOOL},
+    {gObjectEventPal_Karen, OBJ_EVENT_PAL_TAG_KAREN},
+    {gObjectEventPal_Will, OBJ_EVENT_PAL_TAG_WILL},
+    {gObjectEventPal_Sage, OBJ_EVENT_PAL_TAG_SAGE},
+    {gObjectEventPal_Kimono, OBJ_EVENT_PAL_TAG_KIMONO},
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
@@ -11994,9 +12010,15 @@ void GetDaycareGraphics(struct ScriptContext *ctx)
     Script_RequestWriteVar(varForm[0]);
     Script_RequestWriteVar(varForm[1]);
 
-    for (i = 0; i < 2; i++)
+    struct DayCare *daycare = GetCurrentDaycare();
+    for (i = 0; i < ARRAY_COUNT(varGfx); i++)
     {
-        GetMonInfo((struct Pokemon *) &gSaveBlock1Ptr->daycare.mons[i].mon, &specGfx, &shiny, &female);
+        struct BoxPokemon *box = &daycare->mons[i].mon;
+        if (!GetBoxMonData(box, MON_DATA_SANITY_HAS_SPECIES))
+            break;
+        struct Pokemon mon;
+        BoxMonToMon(box, &mon);
+        GetMonInfo(&mon, &specGfx, &shiny, &female);
         if (specGfx == SPECIES_NONE)
             break;
         // Assemble gfx ID like FollowerSetGraphics

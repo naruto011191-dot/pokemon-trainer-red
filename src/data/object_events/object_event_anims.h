@@ -1651,3 +1651,15 @@ static const union AnimCmd *const sAnimTable_RedGreenVSSeeker[] = {
 static const union AnimCmd *const sAnimTable_RedGreenVSSeekerBike[] = {
     sAnim_VSSeekerBike,
 };
+
+static const union AnimCmd sAnim_DragonsDenWhirlpool[] = {
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(3, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_DragonsDenWhirlpool[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_DragonsDenWhirlpool,
+};

@@ -1,6 +1,8 @@
 #include "global.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "pokedex.h"
+#include "constants/opponents.h"
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
 #define TEMP_FLAGS_SIZE     (NUM_TEMP_FLAGS / 8)
@@ -47,6 +49,34 @@ const u16 gBadgeFlags[NUM_BADGES] =
     FLAG_BADGE07_GET,
     FLAG_BADGE08_GET,
 };
+
+static const u16 sJohtoBadgeTrainers[NUM_BADGES] =
+{
+    TRAINER_JOHTO_LEADER_FALKNER,
+    TRAINER_JOHTO_LEADER_BUGSY,
+    TRAINER_JOHTO_LEADER_WHITNEY,
+    TRAINER_JOHTO_LEADER_MORTY,
+    TRAINER_JOHTO_LEADER_CHUCK,
+    TRAINER_JOHTO_LEADER_JASMINE,
+    TRAINER_JOHTO_LEADER_PRYCE,
+    TRAINER_JOHTO_LEADER_CLAIR,
+};
+
+bool8 HasJohtoBadge(u8 badge)
+{
+    return IS_FRLG && badge < ARRAY_COUNT(sJohtoBadgeTrainers)
+        && HasTrainerBeenFought(sJohtoBadgeTrainers[badge]);
+}
+
+u8 GetTotalBadgeCount(void)
+{
+    u8 count = 0;
+
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        count += FlagGet(gBadgeFlags[i]) + HasJohtoBadge(i);
+
+    return count;
+}
 
 void InitEventData(void)
 {

@@ -92,6 +92,7 @@ static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
 static u8 GetMapsecType(mapsec_u16_t mapSecId);
+static u16 GetJohtoFlyFlag(mapsec_u16_t mapSecId);
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void);
 static void GetMarineCaveCoords(u16 *x, u16 *y);
@@ -553,6 +554,22 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_RIXY_CHAMBER] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_VIAPOIS_CHAMBER] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_EMBER_SPA] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
+#if IS_FRLG
+    [MAPSEC_AZALEA_TOWN] = {MAP_GROUP(MAP_AZALEA_TOWN), MAP_NUM(MAP_AZALEA_TOWN), HEAL_LOCATION_JOHTO_AZALEA_TOWN},
+    [MAPSEC_BLACKTHORN_CITY] = {MAP_GROUP(MAP_BLACKTHORN_CITY), MAP_NUM(MAP_BLACKTHORN_CITY), HEAL_LOCATION_JOHTO_BLACKTHORN_CITY},
+    [MAPSEC_CHERRYGROVE_CITY] = {MAP_GROUP(MAP_CHERRYGROVE_CITY), MAP_NUM(MAP_CHERRYGROVE_CITY), HEAL_LOCATION_JOHTO_CHERRYGROVE_CITY},
+    [MAPSEC_MT_SILVER] = {MAP_GROUP(MAP_MT_SILVER_OUTSIDE), MAP_NUM(MAP_MT_SILVER_OUTSIDE), HEAL_LOCATION_JOHTO_MT_SILVER},
+    [MAPSEC_ECRUTEAK_CITY] = {MAP_GROUP(MAP_ECRUTEAK_CITY), MAP_NUM(MAP_ECRUTEAK_CITY), HEAL_LOCATION_JOHTO_ECRUTEAK_CITY},
+    [MAPSEC_CIANWOOD_CITY] = {MAP_GROUP(MAP_CIANWOOD_CITY), MAP_NUM(MAP_CIANWOOD_CITY), HEAL_LOCATION_JOHTO_CIANWOOD_CITY},
+    [MAPSEC_VIOLET_CITY] = {MAP_GROUP(MAP_VIOLET_CITY), MAP_NUM(MAP_VIOLET_CITY), HEAL_LOCATION_JOHTO_VIOLET_CITY},
+    [MAPSEC_ROUTE_32] = {MAP_GROUP(MAP_ROUTE32), MAP_NUM(MAP_ROUTE32), HEAL_LOCATION_JOHTO_ROUTE_32},
+    [MAPSEC_GOLDENROD_CITY] = {MAP_GROUP(MAP_GOLDENROD_CITY), MAP_NUM(MAP_GOLDENROD_CITY), HEAL_LOCATION_JOHTO_GOLDENROD_CITY},
+    [MAPSEC_OLIVINE_CITY] = {MAP_GROUP(MAP_OLIVINE_CITY), MAP_NUM(MAP_OLIVINE_CITY), HEAL_LOCATION_JOHTO_OLIVINE_CITY},
+    [MAPSEC_MAHOGANY_TOWN] = {MAP_GROUP(MAP_MAHOGANYTOWN), MAP_NUM(MAP_MAHOGANYTOWN), HEAL_LOCATION_JOHTO_MAHOGANY_TOWN},
+    [MAPSEC_ROUTE_26] = {MAP_GROUP(MAP_ROUTE26NORTH), MAP_NUM(MAP_ROUTE26NORTH), HEAL_LOCATION_ROUTE26NORTH},
+    [MAPSEC_NEW_BARK_TOWN] = {MAP_GROUP(MAP_NEW_BARK_TOWN), MAP_NUM(MAP_NEW_BARK_TOWN), HEAL_LOCATION_NEW_BARK_TOWN},
+    [MAPSEC_LAKE_OF_RAGE] = {MAP_GROUP(MAP_LAKE_OF_RAGE), MAP_NUM(MAP_LAKE_OF_RAGE), HEAL_LOCATION_LAKE_OF_RAGE},
+#endif
 };
 
 static const u8 *const sEverGrandeCityNames[] =
@@ -1352,15 +1369,27 @@ static void InitMapBasedOnPlayerLocation(void)
         x = gRegionMapEntries[sRegionMap->mapSecId].width - 1;
     }
 
-    dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->mapSecId].height;
-    if (dimensionScale == 0)
+    if (sRegionMap->mapSecId == MAPSEC_ROUTE_26)
     {
-        dimensionScale = 1;
+        // The northern tile represents its own map, above the four Route 26 tiles.
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE26NORTH)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE26NORTH))
+            y = 0;
+        else
+            y = 1 + min(y * 4 / max(mapHeight, 1), 3);
     }
-    y /= dimensionScale;
-    if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
+    else
     {
-        y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
+        dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->mapSecId].height;
+        if (dimensionScale == 0)
+        {
+            dimensionScale = 1;
+        }
+        y /= dimensionScale;
+        if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
+        {
+            y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
+        }
     }
 
     switch (sRegionMap->mapSecId)
@@ -1535,7 +1564,12 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     default:
+    {
+        u16 flag = GetJohtoFlyFlag(mapSecId);
+        if (flag != 0)
+            return FlagGet(flag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
         return MAPSECTYPE_ROUTE;
+    }
     }
 }
 
@@ -1657,6 +1691,19 @@ static void GetPositionOfCursorWithinMapSec(void)
         }
     }
     sRegionMap->posWithinMapSec = posWithinMapSec;
+
+    if (sRegionMap->mapSecId == MAPSEC_ROUTE_26)
+    {
+        if (posWithinMapSec == 0)
+        {
+            StringCopy(sRegionMap->mapSecName, COMPOUND_STRING("ROUTE 26 NORTH"));
+        }
+        else
+        {
+            GetMapName(sRegionMap->mapSecName, MAPSEC_ROUTE_26, MAP_NAME_LENGTH);
+            sRegionMap->mapSecType = MAPSECTYPE_ROUTE;
+        }
+    }
 }
 
 static bool8 RegionMap_IsMapSecIdInNextRow(u16 y)
@@ -2351,7 +2398,35 @@ static const struct FlyLocation sFlyLocations[] =
         .mapsec = MAPSEC_ROUTE_10_POKECENTER,
         .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
     },
+#if IS_FRLG
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_AZALEA_TOWN_CENTER, MAPSEC_AZALEA_TOWN},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_BLACKTHORN_CITY_CENTER, MAPSEC_BLACKTHORN_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_CHERRYGROVE_CITY_CENTER, MAPSEC_CHERRYGROVE_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_MT_SILVER_CENTER, MAPSEC_MT_SILVER},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_ECRUTEAK_CITY_CENTER, MAPSEC_ECRUTEAK_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_CIANWOOD_CITY_CENTER, MAPSEC_CIANWOOD_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_VIOLET_CITY_CENTER, MAPSEC_VIOLET_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_ROUTE_32_CENTER, MAPSEC_ROUTE_32},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_GOLDENROD_CITY_CENTER, MAPSEC_GOLDENROD_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_OLIVINE_CITY_CENTER, MAPSEC_OLIVINE_CITY},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_MAHOGANY_TOWN_CENTER, MAPSEC_MAHOGANY_TOWN},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_ROUTE_26_NORTH, MAPSEC_ROUTE_26},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_NEW_BARK_TOWN, MAPSEC_NEW_BARK_TOWN},
+    {REGION_MAP_JOHTO, FLAG_VISITED_JOHTO_LAKE_OF_RAGE, MAPSEC_LAKE_OF_RAGE},
+#endif
 };
+
+static u16 GetJohtoFlyFlag(mapsec_u16_t mapSecId)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].regionMapType == REGION_MAP_JOHTO && sFlyLocations[i].mapsec == mapSecId)
+            return sFlyLocations[i].flag;
+    }
+
+    return 0;
+}
+
 
 
 // Sprite data for SpriteCB_FlyDestIcon
@@ -2436,7 +2511,8 @@ static void TryCreateRedOutlineFlyDestIcons(void)
 // Flickers fly destination icon color (by hiding the fly icon sprite) if the cursor is currently on it
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite)
 {
-    if (sFlyMap->regionMap.mapSecId == sprite->sIconMapSec)
+    if (sFlyMap->regionMap.mapSecId == sprite->sIconMapSec
+     && (sprite->sIconMapSec != MAPSEC_ROUTE_26 || sFlyMap->regionMap.posWithinMapSec == 0))
     {
         if (++sprite->sFlickerTimer > 16)
         {
@@ -2533,6 +2609,9 @@ static void CB_ExitFlyMap(void)
 
 u32 FilterFlyDestination(struct RegionMap* regionMap)
 {
+    if (regionMap->mapSecId == MAPSEC_ROUTE_26 && regionMap->posWithinMapSec != 0)
+        return WARP_ID_NONE;
+
     switch (regionMap->mapSecId)
     {
     case MAPSEC_SOUTHERN_ISLAND:

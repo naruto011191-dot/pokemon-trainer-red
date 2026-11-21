@@ -26,6 +26,12 @@ static const u16 sCharizardFormSpeciesIdTable[] = {
 #endif //P_FAMILY_CHARMANDER
 
 #if P_FAMILY_SQUIRTLE
+static const u16 sSquirtleFormSpeciesIdTable[] = {
+    SPECIES_SQUIRTLE,
+    SPECIES_SQUIRTLE_FIREFIGHTER,
+    FORM_SPECIES_END,
+};
+
 static const u16 sBlastoiseFormSpeciesIdTable[] = {
     SPECIES_BLASTOISE,
 #if P_MEGA_EVOLUTIONS
@@ -120,6 +126,8 @@ static const u16 sPikachuFormSpeciesIdTable[] = {
     SPECIES_PIKACHU_GMAX,
 #endif
     SPECIES_PIKACHU_STARTER,
+    SPECIES_PIKACHU_BALLOONS,
+    SPECIES_PIKACHU_SURFBOARD,
     FORM_SPECIES_END,
 };
 
@@ -646,6 +654,12 @@ static const u16 sTyphlosionFormSpeciesIdTable[] = {
 #endif //P_FAMILY_CYNDAQUIL
 
 #if P_FAMILY_TOTODILE
+static const u16 sTotodileFormSpeciesIdTable[] = {
+    SPECIES_TOTODILE,
+    SPECIES_TOTODILE_PIRATE,
+    FORM_SPECIES_END,
+};
+
 static const u16 sFeraligatrFormSpeciesIdTable[] = {
     SPECIES_FERALIGATR,
 #if P_GEN_9_MEGA_EVOLUTIONS

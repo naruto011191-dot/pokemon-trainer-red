@@ -636,17 +636,17 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
                     if (currMapType == MAP_TYPE_UNDERGROUND)
                     {
                         // inside (cave)
-                        if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
+                        if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.objectEventId].currentElevation, topX, topY))
                             break; //occurs at same z coord
 
                         scale = 440 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2)  - (2 * (topX + topY));
-                        weight = ((Random() % scale) < 1) && !MapGridGetCollisionAt(topX, topY);
+                        weight = ((Random() % max(scale, 1)) < 1) && !MapGridGetCollisionAt(topX, topY);
                     }
                     else
                     {
                         // outdoors: grass
                         scale = 100 - (GetPlayerDistance(topX, topY) * 2);
-                        weight = (Random() % scale <= 5) && !MapGridGetCollisionAt(topX, topY);
+                        weight = (Random() % max(scale, 1) <= 5) && !MapGridGetCollisionAt(topX, topY);
                     }
                 }
                 break;
@@ -654,10 +654,10 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
                 if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehaviour))
                 {
                     u8 scale = 320 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2);
-                    if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
+                    if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.objectEventId].currentElevation, topX, topY))
                         break;
 
-                    weight = (Random() % scale <= 1) && !MapGridGetCollisionAt(topX, topY);
+                    weight = (Random() % max(scale, 1) <= 1) && !MapGridGetCollisionAt(topX, topY);
                 }
                 break;
             default:
@@ -777,11 +777,23 @@ static void LoadSearchIconData(void)
     LoadCompressedSpriteSheetUsingHeap(&sHiddenMonIconSpriteSheet);
 }
 
+#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+static enum Species GetSearchLevelIndex(enum Species species)
+{
+    if (species >= NUM_SPECIES)
+        return SPECIES_NONE;
+    if (species >= ARRAY_COUNT(gSaveBlock3Ptr->dexNavSearchLevels))
+        species = NationalPokedexNumToSpecies(SpeciesToNationalPokedexNum(species));
+    return species < ARRAY_COUNT(gSaveBlock3Ptr->dexNavSearchLevels) ? species : SPECIES_NONE;
+}
+#endif
+
 static u8 GetSearchLevel(enum Species species)
 {
     u8 searchLevel;
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+    species = GetSearchLevelIndex(species);
+    if (species == SPECIES_NONE)
         return 0;
 
     if (gSaveBlock3Ptr->dexNavSearchLevelsMagic != 0x444E5331)
@@ -2534,7 +2546,8 @@ bool32 TryFindHiddenPokemon(void)
     u16 *stepPtr = GetVarPointer(DN_VAR_STEP_COUNTER);
 
     if (DEXNAV_ENABLED == 0
-            || sDexNavSearchDataPtr == NULL
+            || stepPtr == NULL
+            || sDexNavSearchDataPtr != NULL
             || !FlagGet(DN_FLAG_DETECTOR_MODE)
             || FlagGet(DN_FLAG_SEARCHING)
             || GetFlashLevel() > 0)
@@ -2560,6 +2573,7 @@ bool32 TryFindHiddenPokemon(void)
         enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
         const struct WildPokemonInfo *hiddenMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo;
         bool8 isHiddenMon = FALSE;
+        const struct WildPokemonInfo *normalMonsInfo;
 
         // while you can still technically find hidden Pokémon if there are not hidden-only Pokémon on a map,
         // this prevents any potential lagging on maps you dont want hidden Pokémon to appear on
@@ -2583,7 +2597,11 @@ bool32 TryFindHiddenPokemon(void)
             }
             else
             {
-                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+                timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+                normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+                if (normalMonsInfo == NULL)
+                    return FALSE;
+                species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
                 environment = ENCOUNTER_TYPE_LAND;
             }
             break;
@@ -2601,7 +2619,11 @@ bool32 TryFindHiddenPokemon(void)
                 }
                 else
                 {
-                    species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+                    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
+                    normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
+                    if (normalMonsInfo == NULL)
+                        return FALSE;
+                    species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
                     environment = ENCOUNTER_TYPE_WATER;
 
                 }
@@ -2620,6 +2642,8 @@ bool32 TryFindHiddenPokemon(void)
             return FALSE;
 
         sDexNavSearchDataPtr = AllocZeroed(sizeof(struct DexNavSearch));
+        if (sDexNavSearchDataPtr == NULL)
+            return FALSE;
         FlagSet(DN_FLAG_SEARCHING);
         // init search data
         sDexNavSearchDataPtr->isHiddenMon = isHiddenMon;
@@ -2715,14 +2739,13 @@ u32 CalculateDexNavShinyRolls(void)
 void TryIncrementSpeciesSearchLevel()
 {
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    if (gDexNavSpecies == SPECIES_NONE || gDexNavSpecies >= NUM_SPECIES)
+    enum Species species = GetSearchLevelIndex(gDexNavSpecies);
+    if (species == SPECIES_NONE)
         return;
 
     // Initialize search levels before updating an older save.
-    (void)GetSearchLevel(gDexNavSpecies);
-
-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies] < 255)
-        gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies]++;
+    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && GetSearchLevel(species) < 255)
+        gSaveBlock3Ptr->dexNavSearchLevels[species]++;
 #endif
 }
 

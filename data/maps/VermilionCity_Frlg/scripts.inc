@@ -79,8 +79,8 @@ VermilionCity_EventScript_CheckHasAuroraTicket::
 
 VermilionCity_EventScript_CheckSeagallopPresent::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
-	goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, VermilionCity_EventScript_NormalSeagallop
-	goto_if_ge VAR_TIME_CAPSULE_STATE, 1, VermilionCity_EventScript_ChooseFrontCity
+	call VermilionCity_CheckExpandedDestinations
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_ChooseExpandedDestinations
 
 VermilionCity_EventScript_NormalSeagallop::
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
@@ -89,7 +89,13 @@ VermilionCity_EventScript_NormalSeagallop::
 	release
 	end
 
-VermilionCity_EventScript_ChooseFrontCity::
+VermilionCity_CheckExpandedDestinations::
+	goto_if_unset FLAG_DEFEATED_NECROZMA_DAWN, EventScript_SetResultFalse
+	goto_if_lt VAR_TIME_CAPSULE_STATE, 1, EventScript_SetResultFalse
+	checkitem ITEM_FAME_CHECKER, 1
+	return
+
+VermilionCity_EventScript_ChooseExpandedDestinations::
 	message VermilionCity_Text_BoardSeagallopFerry
 	waitmessage
 	multichoice 13, 4, MULTI_FRONT_CITY, FALSE
@@ -98,7 +104,7 @@ VermilionCity_EventScript_ChooseFrontCity::
 	case 1, EventScript_SailToNavelRock
 	case 2, EventScript_SailToBirthIsland
 	case 3, VermilionCity_EventScript_SailToFrontCity
-	case 4, VermilionCity_EventScript_SailToJohtoLab
+	case 4, VermilionCity_EventScript_SailToJohto
 	case 5, EventScript_CancelSail
 	case 127, EventScript_CancelSail
 	end
@@ -108,11 +114,9 @@ VermilionCity_EventScript_SailToFrontCity::
     goto EventScript_SailToDest
     end
 
-@ --- JOHTO WORLD LAB V2C2 FRONT CITY 24_33 ---
-VermilionCity_EventScript_SailToJohtoLab::
-    closemessage
-    warp MAP_OLIVINE_CITY, 33, 45
-    waitstate
+VermilionCity_EventScript_SailToJohto::
+    setvar VAR_0x8006, SEAGALLOP_OLIVINE_CITY
+    goto EventScript_SailToDest
     end
 
 VermilionCity_EventScript_ChooseSeagallopDestRainbowPass::
@@ -519,21 +523,28 @@ VermilionCity_Text_JennySquirtleTakeCare::
 VermilionCity_EventScript_FutureMan::
     lock
     faceplayer
-    goto_if_ne VAR_TIME_CAPSULE_STATE, 0, VermilionCity_FutureMan_EndgameWaiting
+    goto_if_ne VAR_TIME_CAPSULE_STATE, 0, VermilionCity_FutureMan_CheckEmblem
 
     msgbox VermilionCity_Text_FutureManReveal, MSGBOX_DEFAULT
 
     checkitem ITEM_FAME_CHECKER, 1
     goto_if_eq VAR_RESULT, TRUE, VermilionCity_FutureMan_UnlockTimeCapsule
 
+VermilionCity_FutureMan_GiveEmblem::
     giveitem ITEM_FAME_CHECKER, 1
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
     msgbox VermilionCity_Text_FutureManEmblem, MSGBOX_DEFAULT
 
 VermilionCity_FutureMan_UnlockTimeCapsule::
+    goto_if_ne VAR_TIME_CAPSULE_STATE, 0, VermilionCity_FutureMan_EndgameWaiting
     setvar VAR_TIME_CAPSULE_STATE, 1
     msgbox VermilionCity_Text_FutureManGoTo2F, MSGBOX_DEFAULT
     release
     end
+
+VermilionCity_FutureMan_CheckEmblem::
+    checkitem ITEM_FAME_CHECKER, 1
+    goto_if_eq VAR_RESULT, FALSE, VermilionCity_FutureMan_GiveEmblem
 
 VermilionCity_FutureMan_EndgameWaiting::
     msgbox VermilionCity_Text_FutureManEndgameWaiting, MSGBOX_DEFAULT
@@ -561,12 +572,13 @@ VermilionCity_Text_FutureManEmblem::
     .string "Past and present.$"
 
 VermilionCity_Text_FutureManGoTo2F::
-    .string "Go to the second floor of any\n"
-    .string "POKEMON CENTER.\p"
-    .string "There, you'll find the\n"
-    .string "TIME CAPSULE.$"
+    .string "Go upstairs at a POKéMON CENTER\n"
+    .string "in KANTO to use the TIME CAPSULE.\p"
+    .string "The sailor here in VERMILION can\n"
+    .string "now take you to FRONT CITY or\l"
+    .string "OLIVINE CITY in JOHTO.$"
 
 VermilionCity_Text_FutureManEndgameWaiting::
-    .string "The TIME CAPSULE is waiting\n"
-    .string "at in every POKEMON CENTER.\p"
-    .string "Your emblem will guide you.$"
+    .string "The TIME CAPSULE is ready.\p"
+    .string "The VERMILION ferry can take you\n"
+    .string "to FRONT CITY or JOHTO.$"

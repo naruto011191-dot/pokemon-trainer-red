@@ -4,6 +4,7 @@
 #include "pokemon.h"
 #include "constants/items.h"
 #include "random.h"
+#include "rtc.h"
 #include "string_util.h"
 #include "text.h"
 #include "pokemon_storage_system.h"
@@ -41,6 +42,14 @@ void RetrieveLotteryNumber(void)
 {
     u16 lottoNumber = GetLotteryNumber();
     gSpecialVar_Result = lottoNumber;
+}
+
+u16 GoldenrodLottery_PrepareTicket(void)
+{
+    RtcCalcLocalTime();
+    u32 day = RtcGetLocalDayCount();
+    gSpecialVar_0x8008 = ISO_RANDOMIZE2(ISO_RANDOMIZE2(day)) >> 16;
+    return day + 1; // Zero denotes a save that has never drawn a ticket.
 }
 
 void PickLotteryCornerTicket(void)

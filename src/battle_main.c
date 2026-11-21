@@ -18,6 +18,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "johto_battle_net.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
@@ -2044,7 +2045,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     u8 retVal;
     bool32 halfTeam = (BattleSideHasTwoTrainers(GetBattlerTrainerFromParty(party) & BIT_SIDE) && !AreMultiPartiesFullTeams());
 
-    if (trainerNum == TRAINER_SECRET_BASE)
+    if (trainerNum == TRAINER_SECRET_BASE
+     || (IsJohtoBattleNetBattle() && trainerNum == TRAINER_JOHTO_BATTLE_NET))
         return 0;
     if (GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
@@ -5394,6 +5396,16 @@ static void HandleEndTurn_BattleWon(void)
 {
     gCurrentActionFuncId = 0;
 
+
+    if (IsJohtoBattleNetBattle())
+    {
+        BattleStopLowHpSound();
+        PlayBGM(MUS_VICTORY_TRAINER);
+        gBattlescriptCurrInstr = BattleScript_JohtoBattleNetFinished;
+        gBattleMainFunc = HandleEndTurn_FinishBattle;
+        return;
+    }
+
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         gSpecialVar_Result = gBattleOutcome;
@@ -5452,6 +5464,14 @@ static void HandleEndTurn_BattleLost(void)
 {
     gCurrentActionFuncId = 0;
 
+
+    if (IsJohtoBattleNetBattle())
+    {
+        gBattlescriptCurrInstr = BattleScript_JohtoBattleNetFinished;
+        gBattleMainFunc = HandleEndTurn_FinishBattle;
+        return;
+    }
+
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
@@ -5499,6 +5519,14 @@ static void HandleEndTurn_BattleLost(void)
 static void HandleEndTurn_RanFromBattle(void)
 {
     gCurrentActionFuncId = 0;
+
+
+    if (IsJohtoBattleNetBattle())
+    {
+        gBattlescriptCurrInstr = BattleScript_JohtoBattleNetFinished;
+        gBattleMainFunc = HandleEndTurn_FinishBattle;
+        return;
+    }
 
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {

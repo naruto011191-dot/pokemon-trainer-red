@@ -1104,6 +1104,7 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
 
         radio->lines[n++] = sRadioText_Buena5;
         radio->lines[n++] = sRadioText_Buena6;
+        radio->lines[n++] = sRadioText_Buena7;
         break;
     }
 

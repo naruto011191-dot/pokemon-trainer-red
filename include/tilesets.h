@@ -136,4 +136,40 @@ extern const struct Tileset gTileset_WhirlIslands;
 // @ Trainer Red Johto World LAB V4 batch 8: MtSilver_PokemonCenter, Route26_House1, Route26_House2, Route27_House, Route28_House, TohjoFalls_Cavern, TohjoFalls_GiovanniRoom, ReceptionGate
 extern const struct Tileset gTileset_PokemonCenter_White;
 
+
+// @ Trainer Red Johto World LAB V4 batch 10: EcruteakCity_Gym, EcruteakCity_House1, EcruteakCity_House2, EcruteakCity_Mart, EcruteakCity_PokemonCenter, EcruteakCity_SageOffice1, EcruteakCity_SageOffice2, EcruteakCity_Theater, CianwoodPokecenter, CianwoodShop
+extern const struct Tileset gTileset_EcruteakCity_Gym;
+extern const struct Tileset gTileset_EcruteakTheater;
+extern const struct Tileset gTileset_JohtoBikeShop;
+
+
+// @ Trainer Red Johto World LAB V4 batch 15: NewBarkTown_House1, NewBarkTown_House2, NewBarkTown_Lab, NewBarkTown_PlayersHouse_1F, NewBarkTown_PlayersHouse_2F, VioletCity_Gym, VioletCity_House1, VioletCity_House2, VioletCity_Mart, VioletCity_PokemonCenter, VioletCity_TrainerSchool, Route30_House, Route30_MrPokemonsHouse, Route32_PokemonCenter, Route34_DayCare
+extern const struct Tileset gTileset_JohtoDayCare;
+extern const struct Tileset gTileset_PlayersHouse;
+extern const struct Tileset gTileset_TrainerSchool;
+
+
+// @ Trainer Red Johto World LAB V4 batch 27: GoldenrodCity_BikeShop, GoldenrodCity_BillsHouse, GoldenrodCity_DepartmentStoreBasement, GoldenrodCity_DepartmentStoreElevator, GoldenrodCity_DepartmentStore_1F, GoldenrodCity_DepartmentStore_2F, GoldenrodCity_DepartmentStore_3F, GoldenrodCity_DepartmentStore_4F, GoldenrodCity_DepartmentStore_5F, GoldenrodCity_DepartmentStore_6F, GoldenrodCity_DepartmentStore_7F, GoldenrodCity_FlowerShop, GoldenrodCity_GameCorner, GoldenrodCity_Gym, GoldenrodCity_House1, GoldenrodCity_House2, GoldenrodCity_House3, GoldenrodCity_PokemonCenter, GoldenrodCity_RadioTower_1F, GoldenrodCity_RadioTower_2F, GoldenrodCity_RadioTower_3F, GoldenrodCity_RadioTower_4F, GoldenrodCity_RadioTower_5F, GoldenrodCity_UndergroundEntrance, GoldenrodCity_UndergroundStorage, GoldenrodCity_UndergroundSwitches, GoldenrodCity_UndergroundTunnel
+extern const struct Tileset gTileset_Cafe;
+extern const struct Tileset gTileset_GoldenrodDepartmentStore;
+extern const struct Tileset gTileset_GoldenrodGameCorner;
+extern const struct Tileset gTileset_GoldenrodUndergroundRocket;
+extern const struct Tileset gTileset_GoldenrodUndergroundTunnel;
+extern const struct Tileset gTileset_Goldenrod_Underground_Storage;
+extern const struct Tileset gTileset_ShopRooftop;
+
+
+// @ Trainer Red Johto World LAB V4 batch 16: OlivineCity_Cafe, OlivineCity_Gym, OlivineCity_House1, OlivineCity_House2, OlivineCity_House3, OlivineCity_Mart, OlivineCity_PokemonCenter, MahoganyTown_Gym, MahoganyTown_House1, MahoganyTown_PokemonCenter, MahoganyTown_Shop, LakeOfRage_House1, LakeOfRage_House2, Route39_Barn, Route39_FarmHouse
+extern const struct Tileset gTileset_House_2;
+extern const struct Tileset gTileset_MahoganyTownGym;
+
+
+// @ Trainer Red Johto World LAB V4 batch 15: BurnedTower_1F, BurnedTower_B1F, SproutTower_1F, SproutTower_2F, SproutTower_3F, TinTower_1F, TinTower_2F, TinTower_3F, TinTower_4F, TinTower_5F, TinTower_6F, TinTower_7F, TinTower_8F, TinTower_9F, TinTower_RoofDay
+extern const struct Tileset gTileset_BurnedTower;
+extern const struct Tileset gTileset_PowerPlant_GeneratorRoom;
+
+
+// @ Trainer Red Johto World LAB V4 batch 14: OlivineCity_Lighthouse, RuinsOfAlph_Lab
+extern const struct Tileset gTileset_Lighthouse;
+
 #endif //GUARD_tilesets_H
