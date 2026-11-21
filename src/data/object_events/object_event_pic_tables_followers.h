@@ -61,6 +61,14 @@ static const struct SpriteFrameImage sPicTable_CharizardMegaY[] = {
 
 #if P_FAMILY_SQUIRTLE
 #if P_FAMILY_TOTODILE
+static const struct SpriteFrameImage sPicTable_SpecialSquad[] = {
+    overworld_ascending_frames(gObjectEventPic_SpecialSquad, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SpecialFlowerCrown[] = {
+    overworld_ascending_frames(gObjectEventPic_SpecialFlowerCrown, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SpecialPirate[] = {
     overworld_ascending_frames(gObjectEventPic_SpecialPirate, 4, 4),
 };

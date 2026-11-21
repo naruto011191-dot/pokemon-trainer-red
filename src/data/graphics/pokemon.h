@@ -6745,6 +6745,20 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_CYNDAQUIL
 
 #if P_FAMILY_TOTODILE
+const u32 gMonFrontPic_SpecialSquad[] = INCGFX_U32("graphics/pokemon/special_collection/squad/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_SpecialSquad[] = INCGFX_U32("graphics/pokemon/special_collection/squad/back.png", ".4bpp.smol");
+const u8 gMonIcon_SpecialSquad[] = INCGFX_U8("graphics/pokemon/special_collection/squad/icon.png", ".4bpp");
+const u32 gObjectEventPic_SpecialSquad[] = INCGFX_COMP("graphics/pokemon/special_collection/squad/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gMonPalette_SpecialSquad[] = INCGFX_U16("graphics/pokemon/special_collection/squad/normal.pal", ".gbapal");
+const u16 gOverworldPalette_SpecialSquad[] = INCGFX_U16("graphics/pokemon/special_collection/squad/overworld_normal.pal", ".gbapal");
+
+const u32 gMonFrontPic_SpecialFlowerCrown[] = INCGFX_U32("graphics/pokemon/special_collection/flower_crown/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_SpecialFlowerCrown[] = INCGFX_U32("graphics/pokemon/special_collection/flower_crown/back.png", ".4bpp.smol");
+const u8 gMonIcon_SpecialFlowerCrown[] = INCGFX_U8("graphics/pokemon/special_collection/flower_crown/icon.png", ".4bpp");
+const u32 gObjectEventPic_SpecialFlowerCrown[] = INCGFX_COMP("graphics/pokemon/special_collection/flower_crown/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gMonPalette_SpecialFlowerCrown[] = INCGFX_U16("graphics/pokemon/special_collection/flower_crown/normal.pal", ".gbapal");
+const u16 gOverworldPalette_SpecialFlowerCrown[] = INCGFX_U16("graphics/pokemon/special_collection/flower_crown/overworld_normal.pal", ".gbapal");
+
 const u32 gMonFrontPic_SpecialPirate[] = INCGFX_U32("graphics/pokemon/special_collection/pirate/anim_front.png", ".4bpp.smol");
 const u32 gMonBackPic_SpecialPirate[] = INCGFX_U32("graphics/pokemon/special_collection/pirate/back.png", ".4bpp.smol");
 const u8 gMonIcon_SpecialPirate[] = INCGFX_U8("graphics/pokemon/special_collection/pirate/icon.png", ".4bpp");

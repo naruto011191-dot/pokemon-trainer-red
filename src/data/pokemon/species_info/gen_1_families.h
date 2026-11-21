@@ -930,6 +930,64 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sSquirtleFormSpeciesIdTable,
     },
 
+    [SPECIES_SQUIRTLE_SQUAD] =
+    {
+        .baseHP        = 51,
+        .baseAttack    = 55,
+        .baseDefense   = 75,
+        .baseSpeed     = 49,
+        .baseSpAttack  = 58,
+        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 74 : 58,
+        .types = MON_TYPES(TYPE_WATER, TYPE_DARK),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 63 : 66,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_NONE, ABILITY_INTIMIDATE },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Squirtle"),
+        .cryId = CRY_SQUIRTLE,
+        .natDexNum = NATIONAL_DEX_SQUIRTLE,
+        .categoryName = _("Tiny Turtle"),
+        .height = 5,
+        .weight = 90,
+        .description = COMPOUND_STRING(
+            "Its shell is not just for protection.\n"
+            "Its rounded shape and the grooves on its\n"
+            "surface minimize resistance in water,\n"
+            "enabling Squirtle to swim at high speeds."),
+        .pokemonScale = 412,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_SpecialSquad,
+        .frontPicSize = MON_COORDS_SIZE(40, 48),
+        .frontPicYOffset = 11,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 30), ANIMCMD_FRAME(0, 1),),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_SpecialSquad,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_SpecialSquad,
+        .shinyPalette = gMonPalette_SpecialSquad,
+        .iconSprite = gMonIcon_SpecialSquad,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-3, 2, SHADOW_SIZE_S)
+        FOOTPRINT(Squirtle)
+        OVERWORLD(sPicTable_SpecialSquad, SIZE_32x32, SHADOW_SIZE_M, TRACKS_FOOT, sAnimTable_Following,
+            gOverworldPalette_SpecialSquad, gOverworldPalette_SpecialSquad)
+        .levelUpLearnset = sSquirtleLevelUpLearnset,
+        .teachableLearnset = sSquirtleTeachableLearnset,
+        .eggMoveLearnset = sSquirtleEggMoveLearnset,
+        .formSpeciesIdTable = sSquirtleFormSpeciesIdTable,
+    },
+
     [SPECIES_WARTORTLE] =
     {
         .baseHP        = 59,
@@ -18364,6 +18422,60 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #else
     #define EEVEE_ABILITIES { ABILITY_RUN_AWAY, ABILITY_NONE, ABILITY_ANTICIPATION }
 #endif
+
+    [SPECIES_EEVEE_FLOWER_CROWN] =
+    {
+        .baseHP        = 63,
+        .baseAttack    = 63,
+        .baseDefense   = 58,
+        .baseSpeed     = 63,
+        .baseSpAttack  = (P_UPDATED_STATS >= GEN_2 ? 52 : 75),
+        .baseSpDefense = 75,
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 65 : 92,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 35,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Eevee"),
+        .cryId = CRY_EEVEE,
+        .natDexNum = NATIONAL_DEX_EEVEE,
+        .categoryName = _("Evolution"),
+        .height = 3,
+        .weight = 65,
+        .description = gEeveePokedexText,
+        .pokemonScale = 476,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .teachableLearnset = sEeveeTeachableLearnset,
+        .eggMoveLearnset = sEeveeEggMoveLearnset,
+        .formSpeciesIdTable = sEeveeFormSpeciesIdTable,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .abilities = EEVEE_ABILITIES,
+        .frontPic = gMonFrontPic_SpecialFlowerCrown,
+        .frontPicSize = MON_COORDS_SIZE(40, 48),
+        .frontPicYOffset = 11,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 30), ANIMCMD_FRAME(0, 1),),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_SpecialFlowerCrown,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_SpecialFlowerCrown,
+        .shinyPalette = gMonPalette_SpecialFlowerCrown,
+        .iconSprite = gMonIcon_SpecialFlowerCrown,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-2, 2, SHADOW_SIZE_S)
+        OVERWORLD(sPicTable_SpecialFlowerCrown, SIZE_32x32, SHADOW_SIZE_M, TRACKS_FOOT, sAnimTable_Following,
+            gOverworldPalette_SpecialFlowerCrown, gOverworldPalette_SpecialFlowerCrown)
+        FOOTPRINT(Eevee)
+    },
 
     [SPECIES_EEVEE] =
     {

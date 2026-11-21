@@ -29,6 +29,7 @@ static const u16 sCharizardFormSpeciesIdTable[] = {
 static const u16 sSquirtleFormSpeciesIdTable[] = {
     SPECIES_SQUIRTLE,
     SPECIES_SQUIRTLE_FIREFIGHTER,
+    SPECIES_SQUIRTLE_SQUAD,
     FORM_SPECIES_END,
 };
 
@@ -558,6 +559,7 @@ static const u16 sEeveeFormSpeciesIdTable[] = {
     SPECIES_EEVEE_GMAX,
 #endif
     SPECIES_EEVEE_STARTER,
+    SPECIES_EEVEE_FLOWER_CROWN,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_EEVEE
