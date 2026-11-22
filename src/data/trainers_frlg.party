@@ -23,6 +23,15 @@ Ekans
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WHISMUR
+Level: 11
+
+SPECIES_SHINX
+Level: 11
+
+SPECIES_LILLIPUP
+Level: 11
+
 === TRAINER_YOUNGSTER_CALVIN ===
 Name: CALVIN
 Class: Youngster Frlg
@@ -43,6 +52,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Lechonk
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHROOMISH
+Level: 14
+
+SPECIES_SHINX
+Level: 10
+
+SPECIES_LILLIPUP
+Level: 10
 
 === TRAINER_YOUNGSTER_JOSH ===
 Name: JOSH
@@ -86,6 +104,15 @@ Ekans
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ZIGZAGOON
+Level: 14
+
+SPECIES_BURMY
+Level: 14
+
+SPECIES_PURRLOIN
+Level: 14
+
 === TRAINER_YOUNGSTER_JOEY ===
 Name: JOEY
 Class: Youngster Frlg
@@ -107,6 +134,15 @@ Furfrou
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WHISMUR
+Level: 15
+
+SPECIES_STARAVIA
+Level: 15
+
+SPECIES_PIDOVE
+Level: 15
+
 === TRAINER_YOUNGSTER_DAN ===
 Name: DAN
 Class: Youngster Frlg
@@ -120,9 +156,18 @@ Slowpoke
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lillipup
+SPECIES_HERDIER
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TAILLOW
+Level: 17
+
+SPECIES_STARLY
+Level: 17
+
+SPECIES_LILLIPUP
+Level: 17
 
 === TRAINER_YOUNGSTER_CHAD ===
 Name: CHAD
@@ -140,6 +185,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Sandshrew
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TAILLOW
+Level: 14
+
+SPECIES_BURMY
+Level: 14
+
+SPECIES_PATRAT
+Level: 14
 
 === TRAINER_YOUNGSTER_TYLER ===
 Name: TYLER
@@ -175,9 +229,18 @@ Seviper
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lillipup
+SPECIES_HERDIER
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WHISMUR
+Level: 21
+
+SPECIES_STARAVIA
+Level: 19
+
+SPECIES_PIDOVE
+Level: 19
 
 === TRAINER_YOUNGSTER_DILLON ===
 Name: DILLON
@@ -192,13 +255,22 @@ Sandshrew
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Zubat
+SPECIES_GOLBAT
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Furfrou
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WHISMUR
+Level: 19
+
+SPECIES_STARLY
+Level: 19
+
+SPECIES_PIDOVE
+Level: 19
 
 === TRAINER_YOUNGSTER_YASU ===
 Name: YASU
@@ -221,6 +293,15 @@ Raticate
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_TAILLOW
+Level: 17
+
+SPECIES_BURMY
+Level: 15
+
+SPECIES_PIDOVE
+Level: 17
+
 === TRAINER_YOUNGSTER_DAVE ===
 Name: DAVE
 Class: Youngster Frlg
@@ -230,7 +311,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -241,6 +322,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Minccino
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZIGZAGOON
+Level: 18
+
+SPECIES_LUXIO
+Level: 18
+
+SPECIES_LILLIPUP
+Level: 18
 
 === TRAINER_YOUNGSTER_BEN_2 ===
 Name: BEN
@@ -263,6 +353,15 @@ IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Zigzagoon
 Level: 15
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_WHISMUR
+Level: 17
+
+SPECIES_BURMY
+Level: 17
+
+SPECIES_PURRLOIN
+Level: 15
 
 === TRAINER_BUG_CATCHER_RICK ===
 Name: RICK
@@ -357,11 +456,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
+SPECIES_METAPOD
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Weedle
+SPECIES_KAKUNA
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -382,7 +481,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Weedle
+SPECIES_KAKUNA
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -390,7 +489,7 @@ Kakuna
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Caterpie
+SPECIES_METAPOD
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -411,7 +510,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
+SPECIES_METAPOD
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -482,11 +581,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
+SPECIES_METAPOD
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Weedle
+SPECIES_KAKUNA
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -498,7 +597,7 @@ Kakuna
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Sewaddle
+SPECIES_SWADLOON
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -511,11 +610,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Weedle
+SPECIES_KAKUNA
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Caterpie
+SPECIES_METAPOD
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -523,7 +622,7 @@ Metapod
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Venipede
+SPECIES_WHIRLIPEDE
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -544,9 +643,18 @@ Ariados
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Venipede
+SPECIES_WHIRLIPEDE
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BEAUTIFLY
+Level: 20
+
+SPECIES_KRICKETUNE
+Level: 19
+
+SPECIES_VENIPEDE
+Level: 19
 
 === TRAINER_BUG_CATCHER_BRENT ===
 Name: BRENT
@@ -561,7 +669,7 @@ Beedrill
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Grubbin
+SPECIES_CHARJABUG
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -582,11 +690,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
+SPECIES_METAPOD
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Weedle
+SPECIES_KAKUNA
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -607,17 +715,26 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Taillow
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SKITTY
+Level: 9
+
+SPECIES_BUNEARY
+Level: 9
+
+SPECIES_PETILIL
+Level: 8
 
 === TRAINER_LASS_SALLY ===
 Name: SALLY
@@ -632,13 +749,22 @@ Rattata
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Skitty
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RALTS
+Level: 10
+
+SPECIES_BUNEARY
+Level: 10
+
+SPECIES_MINCCINO
+Level: 10
 
 === TRAINER_LASS_ROBIN ===
 Name: ROBIN
@@ -656,6 +782,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Furfrou
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SWABLU
+Level: 14
+
+SPECIES_GLAMEOW
+Level: 14
+
+SPECIES_AUDINO
+Level: 14
 
 === TRAINER_LASS_CRISSY ===
 Name: CRISSY
@@ -737,13 +872,22 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SKITTY
+Level: 16
+
+SPECIES_GLAMEOW
+Level: 16
+
+SPECIES_AUDINO
+Level: 16
 
 === TRAINER_LASS_ALI ===
 Name: ALI
@@ -754,19 +898,19 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Oddish
+SPECIES_GLOOM
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lillipup
+SPECIES_HERDIER
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -779,11 +923,11 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
+SPECIES_GLOOM
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -846,7 +990,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -857,6 +1001,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Herdier
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_RALTS
+Level: 23
+
+SPECIES_GLAMEOW
+Level: 23
+
+SPECIES_PETILIL
+Level: 23
 
 === TRAINER_LASS_ANDREA ===
 Name: ANDREA
@@ -892,7 +1045,7 @@ Music: Female
 Double Battle: Yes
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -900,7 +1053,7 @@ Rattata
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -933,6 +1086,15 @@ Herdier
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SWABLU
+Level: 22
+
+SPECIES_BUDEW
+Level: 22
+
+SPECIES_MINCCINO
+Level: 22
+
 === TRAINER_LASS_KAY ===
 Name: KAY
 Class: Lass Frlg
@@ -942,7 +1104,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -963,7 +1125,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
+SPECIES_GLOOM
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1156,7 +1318,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+SPECIES_GRAVELER
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
@@ -1186,9 +1348,18 @@ Ekans
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lillipup
+SPECIES_HERDIER
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHROOMISH
+Level: 14
+
+SPECIES_BUIZEL
+Level: 14
+
+SPECIES_DWEBBLE
+Level: 14
 
 === TRAINER_CAMPER_ETHAN ===
 Name: ETHAN
@@ -1199,7 +1370,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1211,6 +1382,15 @@ Minccino
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ARON
+Level: 18
+
+SPECIES_BUIZEL
+Level: 19
+
+SPECIES_SANDILE
+Level: 19
+
 === TRAINER_CAMPER_RICKY ===
 Name: RICKY
 Class: Camper Frlg
@@ -1220,13 +1400,22 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Squirtle
+SPECIES_WARTORTLE
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Marill
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LOTAD
+Level: 20
+
+SPECIES_BUIZEL
+Level: 19
+
+SPECIES_LILLIPUP
+Level: 20
 
 === TRAINER_CAMPER_JEFF ===
 Name: JEFF
@@ -1245,6 +1434,15 @@ Raticate
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_NUMEL
+Level: 16
+
+SPECIES_BUIZEL
+Level: 16
+
+SPECIES_DWEBBLE
+Level: 16
+
 === TRAINER_CAMPER_CHRIS ===
 Name: CHRIS
 Class: Camper Frlg
@@ -1258,9 +1456,18 @@ Growlithe
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Charmander
+SPECIES_CHARMELEON
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LOTAD
+Level: 21
+
+SPECIES_HIPPOPOTAS
+Level: 21
+
+SPECIES_DRILBUR
+Level: 21
 
 === TRAINER_CAMPER_DREW ===
 Name: DREW
@@ -1325,6 +1532,15 @@ Fomantis
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ZIGZAGOON
+Level: 16
+
+SPECIES_CHERUBI
+Level: 16
+
+SPECIES_PANSAGE
+Level: 16
+
 === TRAINER_PICNICKER_ISABELLE ===
 Name: ISABELLE
 Class: Picnicker Frlg
@@ -1334,17 +1550,26 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Starly
+SPECIES_STARAVIA
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Chatot
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LOTAD
+Level: 16
+
+SPECIES_BUDEW
+Level: 16
+
+SPECIES_PETILIL
+Level: 16
 
 === TRAINER_PICNICKER_KELSEY ===
 Name: KELSEY
@@ -1355,13 +1580,22 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LOTAD
+Level: 15
+
+SPECIES_CHERUBI
+Level: 15
+
+SPECIES_PETILIL
+Level: 15
 
 === TRAINER_PICNICKER_ALICIA ===
 Name: ALICIA
@@ -1372,19 +1606,19 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Oddish
+SPECIES_GLOOM
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Oddish
+SPECIES_GLOOM
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1409,6 +1643,15 @@ Swadloon
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_NUZLEAF
+Level: 23
+
+SPECIES_BURMY
+Level: 21
+
+SPECIES_PANSAGE
+Level: 21
+
 === TRAINER_PICNICKER_HEIDI ===
 Name: HEIDI
 Class: Picnicker Frlg
@@ -1426,6 +1669,15 @@ Clefairy
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SKITTY
+Level: 20
+
+SPECIES_CHERUBI
+Level: 20
+
+SPECIES_PANSAGE
+Level: 20
+
 === TRAINER_PICNICKER_CAROL ===
 Name: CAROL
 Class: Picnicker Frlg
@@ -1435,7 +1687,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1446,6 +1698,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Swadloon
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LOTAD
+Level: 21
+
+SPECIES_BUDEW
+Level: 21
+
+SPECIES_SEWADDLE
+Level: 21
 
 === TRAINER_PICNICKER_SOFIA ===
 Name: SOFIA
@@ -1502,7 +1763,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Bulbasaur
+SPECIES_IVYSAUR
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1548,13 +1809,22 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn
+SPECIES_RHYDON
 Level: 29
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 Lickitung
 Level: 29
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_ARON
+Level: 29
+
+SPECIES_SKORUPI
+Level: 29
+
+SPECIES_SANDILE
+Level: 29
 
 === TRAINER_POKEMANIAC_HERMAN ===
 Name: HERMAN
@@ -1572,6 +1842,15 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 Slowpoke
 Level: 20
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_NUMEL
+Level: 20
+
+SPECIES_SKORUPI
+Level: 20
+
+SPECIES_SCRAGGY
+Level: 20
 
 === TRAINER_POKEMANIAC_COOPER ===
 Name: COOPER
@@ -1765,7 +2044,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Charge
 
-Magnemite
+SPECIES_MAGNETON
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sonic Boom
@@ -1798,6 +2077,15 @@ Grimer
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_PLUSLE
+Level: 22
+
+SPECIES_ROTOM
+Level: 22
+
+SPECIES_BLITZLE
+Level: 22
+
 === TRAINER_SUPER_NERD_LESLIE ===
 Name: LESLIE
 Class: Super Nerd Frlg
@@ -1818,6 +2106,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Varoom
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MINUN
+Level: 26
+
+SPECIES_LUXIO
+Level: 26
+
+SPECIES_TYNAMO
+Level: 26
 
 === TRAINER_SUPER_NERD_ERIK ===
 Name: ERIK
@@ -1857,7 +2154,7 @@ Ponyta
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Charmander
+SPECIES_CHARMELEON
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1941,13 +2238,22 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+SPECIES_MACHOKE
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Geodude
+SPECIES_GRAVELER
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NUMEL
+Level: 15
+
+SPECIES_SHIELDON
+Level: 15
+
+SPECIES_SANDILE
+Level: 15
 
 === TRAINER_HIKER_NOB ===
 Name: NOB
@@ -1962,11 +2268,11 @@ Meditite
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Geodude
+SPECIES_GRAVELER
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Machop
+SPECIES_MACHOKE
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -1987,9 +2293,18 @@ Onix
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Roggenrola
+SPECIES_BOLDORE
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NUMEL
+Level: 17
+
+SPECIES_HIPPOPOTAS
+Level: 17
+
+SPECIES_ROGGENROLA
+Level: 17
 
 === TRAINER_HIKER_ALAN ===
 Name: ALAN
@@ -2000,7 +2315,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+SPECIES_GRAVELER
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Magnitude
@@ -2020,6 +2335,15 @@ Carkol
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ARON
+Level: 21
+
+SPECIES_BONSLY
+Level: 21
+
+SPECIES_DRILBUR
+Level: 21
+
 === TRAINER_HIKER_BRICE ===
 Name: BRICE
 Class: Hiker Frlg
@@ -2029,11 +2353,11 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+SPECIES_GRAVELER
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Machop
+SPECIES_MACHOKE
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -2054,7 +2378,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+SPECIES_GRAVELER
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Magnitude
@@ -2074,6 +2398,15 @@ Carkol
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ARON
+Level: 21
+
+SPECIES_HIPPOPOTAS
+Level: 21
+
+SPECIES_DWEBBLE
+Level: 21
+
 === TRAINER_HIKER_TRENT ===
 Name: TRENT
 Class: Hiker Frlg
@@ -2090,6 +2423,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Graveler
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ARON
+Level: 19
+
+SPECIES_HIPPOPOTAS
+Level: 19
+
+SPECIES_DRILBUR
+Level: 19
 
 === TRAINER_HIKER_DUDLEY ===
 Name: DUDLEY
@@ -2319,6 +2661,15 @@ Krokorok
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_GULPIN
+Level: 29
+
+SPECIES_STUNKY
+Level: 29
+
+SPECIES_FOONGUS
+Level: 29
+
 === TRAINER_BIKER_ERNEST ===
 Name: ERNEST
 Class: Biker Frlg
@@ -2438,6 +2789,15 @@ Krokorok
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_GULPIN
+Level: 29
+
+SPECIES_SKORUPI
+Level: 29
+
+SPECIES_VENIPEDE
+Level: 29
+
 === TRAINER_BIKER_HIDEO ===
 Name: HIDEO
 Class: Biker Frlg
@@ -2454,6 +2814,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Pangoro
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SWALOT
+Level: 33
+
+SPECIES_STUNKY
+Level: 33
+
+SPECIES_FOONGUS
+Level: 33
 
 === TRAINER_BIKER_RUBEN ===
 Name: RUBEN
@@ -2488,6 +2857,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Smog
 - Tackle
 
+SPECIES_SWALOT
+Level: 28
+
+SPECIES_SKORUPI
+Level: 28
+
+SPECIES_WHIRLIPEDE
+Level: 28
+
 === TRAINER_BIKER_BILLY ===
 Name: BILLY
 Class: Biker Frlg
@@ -2504,6 +2882,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Pangoro
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GULPIN
+Level: 33
+
+SPECIES_CROAGUNK
+Level: 33
+
+SPECIES_WHIRLIPEDE
+Level: 33
 
 === TRAINER_BIKER_NIKOLAS ===
 Name: NIKOLAS
@@ -2534,6 +2921,15 @@ Krokorok
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_GULPIN
+Level: 29
+
+SPECIES_SKORUPI
+Level: 29
+
+SPECIES_FOONGUS
+Level: 29
+
 === TRAINER_BIKER_JAXON ===
 Name: JAXON
 Class: Biker Frlg
@@ -2558,6 +2954,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Minimize
 - Sludge
 - Disable
+
+SPECIES_SEVIPER
+Level: 29
+
+SPECIES_SKORUPI
+Level: 29
+
+SPECIES_VENIPEDE
+Level: 29
 
 === TRAINER_BIKER_WILLIAM ===
 Name: WILLIAM
@@ -2719,6 +3124,15 @@ Krokorok
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_GULPIN
+Level: 29
+
+SPECIES_SKORUPI
+Level: 29
+
+SPECIES_WHIRLIPEDE
+Level: 29
+
 === TRAINER_BURGLAR_QUINN ===
 Name: QUINN
 Class: Burglar Frlg
@@ -2850,7 +3264,7 @@ Voltorb
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Magnemite
+SPECIES_MAGNETON
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -2867,17 +3281,26 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
+SPECIES_MAGNETON
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Klink
+SPECIES_KLANG
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Blitzle
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ELECTRIKE
+Level: 21
+
+SPECIES_LUXIO
+Level: 19
+
+SPECIES_TYNAMO
+Level: 19
 
 === TRAINER_ENGINEER_BERNIE ===
 Name: BERNIE
@@ -2888,17 +3311,26 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Klink
+SPECIES_KLANG
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Magnemite
+SPECIES_MAGNETON
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Magneton
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PLUSLE
+Level: 18
+
+SPECIES_SHINX
+Level: 18
+
+SPECIES_TYNAMO
+Level: 18
 
 === TRAINER_FISHERMAN_DALE ===
 Name: DALE
@@ -2963,7 +3395,7 @@ Goldeen
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -2996,6 +3428,15 @@ Basculin
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BARBOACH
+Level: 24
+
+SPECIES_FINNEON
+Level: 24
+
+SPECIES_ALOMOMOLA
+Level: 24
+
 === TRAINER_FISHERMAN_HANK ===
 Name: HANK
 Class: Fisherman Frlg
@@ -3017,6 +3458,15 @@ Drednaw
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_RELICANTH
+Level: 27
+
+SPECIES_FINNEON
+Level: 25
+
+SPECIES_BASCULIN
+Level: 25
+
 === TRAINER_FISHERMAN_ELLIOT ===
 Name: ELLIOT
 Class: Fisherman Frlg
@@ -3026,7 +3476,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3038,7 +3488,7 @@ Goldeen
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3167,6 +3617,15 @@ Lombre
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_FEEBAS
+Level: 24
+
+SPECIES_MANTYKE
+Level: 24
+
+SPECIES_BASCULIN
+Level: 24
+
 === TRAINER_SWIMMER_MALE_LUIS ===
 Name: LUIS
 Class: Swimmer M Frlg
@@ -3176,7 +3635,7 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Horsea
+SPECIES_SEADRA
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3209,6 +3668,15 @@ Drednaw
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BARBOACH
+Level: 30
+
+SPECIES_BUIZEL
+Level: 30
+
+SPECIES_FRILLISH
+Level: 30
+
 === TRAINER_SWIMMER_MALE_REECE ===
 Name: REECE
 Class: Swimmer M Frlg
@@ -3222,7 +3690,7 @@ Goldeen
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3243,13 +3711,22 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Poliwhirl
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BARBOACH
+Level: 30
+
+SPECIES_FINNEON
+Level: 30
+
+SPECIES_FRILLISH
+Level: 30
 
 === TRAINER_SWIMMER_MALE_DOUGLAS ===
 Name: DOUGLAS
@@ -3260,7 +3737,7 @@ Music: Swimmer
 Double Battle: Yes
 AI: Check Bad Move
 
-Horsea
+SPECIES_SEADRA
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3310,13 +3787,22 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Horsea
+SPECIES_SEADRA
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WINGULL
+Level: 30
+
+SPECIES_FINNEON
+Level: 30
+
+SPECIES_TYMPOLE
+Level: 30
 
 === TRAINER_SWIMMER_MALE_AXLE ===
 Name: AXLE
@@ -3339,7 +3825,7 @@ Staryu
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3368,6 +3854,15 @@ Pelipper
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WAILMER
+Level: 31
+
+SPECIES_LUMINEON
+Level: 31
+
+SPECIES_DUCKLETT
+Level: 31
+
 === TRAINER_SWIMMER_MALE_DEAN ===
 Name: DEAN
 Class: Swimmer M Frlg
@@ -3389,6 +3884,15 @@ Whiscash
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BARBOACH
+Level: 35
+
+SPECIES_GASTRODON
+Level: 33
+
+SPECIES_TYMPOLE
+Level: 33
+
 === TRAINER_SWIMMER_MALE_DARRIN ===
 Name: DARRIN
 Class: Swimmer M Frlg
@@ -3398,11 +3902,11 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Horsea
+SPECIES_SEADRA
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3410,7 +3914,7 @@ Seadra
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3507,11 +4011,11 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+SPECIES_MACHOKE
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3532,17 +4036,26 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Machop
+SPECIES_MACHOKE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Mienfoo
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAKUHITA
+Level: 29
+
+SPECIES_CROAGUNK
+Level: 29
+
+SPECIES_SAWK
+Level: 29
 
 === TRAINER_CUE_BALL_CAMRON ===
 Name: CAMRON
@@ -3553,13 +4066,22 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Machop
+SPECIES_MACHOKE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MEDITITE
+Level: 29
+
+SPECIES_LUCARIO
+Level: 29
+
+SPECIES_GURDURR
+Level: 29
 
 === TRAINER_CUE_BALL_RAUL ===
 Name: RAUL
@@ -3570,7 +4092,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3582,6 +4104,15 @@ Mienfoo
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MAKUHITA
+Level: 29
+
+SPECIES_LUCARIO
+Level: 29
+
+SPECIES_GURDURR
+Level: 29
+
 === TRAINER_CUE_BALL_ISAIAH ===
 Name: ISAIAH
 Class: Cue Ball Frlg
@@ -3591,13 +4122,22 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+SPECIES_MACHOKE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machamp
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BRELOOM
+Level: 29
+
+SPECIES_LUCARIO
+Level: 29
+
+SPECIES_SAWK
+Level: 29
 
 === TRAINER_CUE_BALL_ZEEK ===
 Name: ZEEK
@@ -3616,6 +4156,15 @@ Pangoro
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BRELOOM
+Level: 33
+
+SPECIES_CROAGUNK
+Level: 33
+
+SPECIES_SAWK
+Level: 33
+
 === TRAINER_CUE_BALL_JAMAL ===
 Name: JAMAL
 Class: Cue Ball Frlg
@@ -3625,7 +4174,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
+SPECIES_PRIMEAPE
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3637,7 +4186,7 @@ Machamp
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Machop
+SPECIES_MACHOKE
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3662,6 +4211,15 @@ Machoke
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MEDITITE
+Level: 29
+
+SPECIES_RIOLU
+Level: 29
+
+SPECIES_MIENFOO
+Level: 29
+
 === TRAINER_ROUTE30_DON ===
 Name: DON
 Class: TRAINER_CLASS_BUG_CATCHER
@@ -3679,6 +4237,15 @@ SPECIES_SPINARAK
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MASQUERAIN
+Level: 50
+
+SPECIES_KRICKETOT
+Level: 55
+
+SPECIES_CRUSTLE
+Level: 50
+
 === TRAINER_GAMER_HUGO ===
 Name: HUGO
 Class: Gamer Frlg
@@ -3688,17 +4255,26 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Furfrou
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SABLEYE
+Level: 18
+
+SPECIES_DRIFLOON
+Level: 18
+
+SPECIES_SCRAGGY
+Level: 18
 
 === TRAINER_GAMER_JASPER ===
 Name: JASPER
@@ -3709,17 +4285,26 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Oddish
+SPECIES_GLOOM
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Fidough
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_MAWILE
+Level: 18
+
+SPECIES_BRONZOR
+Level: 18
+
+SPECIES_PURRLOIN
+Level: 18
 
 === TRAINER_GAMER_DIRK ===
 Name: DIRK
@@ -3734,13 +4319,22 @@ Voltorb
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Magnemite
+SPECIES_MAGNETON
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Lillipup
+SPECIES_HERDIER
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SPINDA
+Level: 18
+
+SPECIES_DRIFLOON
+Level: 18
+
+SPECIES_PURRLOIN
+Level: 18
 
 === TRAINER_GAMER_DARIAN ===
 Name: DARIAN
@@ -3763,6 +4357,15 @@ Torkoal
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SPINDA
+Level: 18
+
+SPECIES_BRONZOR
+Level: 18
+
+SPECIES_PURRLOIN
+Level: 19
+
 === TRAINER_GAMER_STAN ===
 Name: STAN
 Class: Gamer Frlg
@@ -3772,7 +4375,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3809,6 +4412,15 @@ Numel
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SABLEYE
+Level: 24
+
+SPECIES_BRONZOR
+Level: 24
+
+SPECIES_PURRLOIN
+Level: 22
+
 === TRAINER_BEAUTY_BRIDGET ===
 Name: BRIDGET
 Class: Beauty Frlg
@@ -3818,11 +4430,11 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
+SPECIES_GLOOM
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3830,7 +4442,7 @@ Roselia
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3847,7 +4459,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3876,7 +4488,7 @@ Exeggcute
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Seedot
+SPECIES_NUZLEAF
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -3901,7 +4513,7 @@ Raticate
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pawmi
+SPECIES_PAWMO
 Level: 26
 IVs: 6 HP / 6 Atk / 0 Def / 0 SpA / 0 SpD / 3 Spe
 
@@ -3951,6 +4563,15 @@ Whiscash
 Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SPHEAL
+Level: 35
+
+SPECIES_SHELLOS
+Level: 35
+
+SPECIES_PALPITOAD
+Level: 35
+
 === TRAINER_SWIMMER_FEMALE_NORA ===
 Name: NORA
 Class: Swimmer F Frlg
@@ -3985,13 +4606,22 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Seaking
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CRAWDAUNT
+Level: 31
+
+SPECIES_FINNEON
+Level: 31
+
+SPECIES_BASCULIN
+Level: 31
 
 === TRAINER_BEAUTY_GRACE ===
 Name: GRACE
@@ -4010,6 +4640,15 @@ Wigglytuff
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_KIRLIA
+Level: 29
+
+SPECIES_FINNEON
+Level: 29
+
+SPECIES_CINCCINO
+Level: 29
+
 === TRAINER_BEAUTY_OLIVIA ===
 Name: OLIVIA
 Class: Beauty Frlg
@@ -4019,7 +4658,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Bulbasaur
+SPECIES_IVYSAUR
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4030,6 +4669,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Dolliv
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DELCATTY
+Level: 29
+
+SPECIES_LOPUNNY
+Level: 29
+
+SPECIES_LILLIGANT
+Level: 29
 
 === TRAINER_ROUTE32_JUSTIN ===
 Name: JUSTIN
@@ -4065,7 +4713,7 @@ Music: Female
 Double Battle: Yes
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4081,7 +4729,7 @@ Floatzel
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4101,6 +4749,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Seaking
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WHISCASH
+Level: 30
+
+SPECIES_BUIZEL
+Level: 30
+
+SPECIES_FRILLISH
+Level: 30
 
 === TRAINER_SWIMMER_FEMALE_CONNIE ===
 Name: CONNIE
@@ -4140,7 +4797,7 @@ Seadra
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4257,9 +4914,18 @@ SPECIES_RATTATA
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_ZUBAT
+SPECIES_GOLBAT
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WHISMUR
+Level: 50
+
+SPECIES_BIDOOF
+Level: 55
+
+SPECIES_STOUTLAND
+Level: 50
 
 === TRAINER_ROCKER_LUCA ===
 Name: LUCA
@@ -4277,6 +4943,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Electrode
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PLUSLE
+Level: 29
+
+SPECIES_ROTOM
+Level: 29
+
+SPECIES_BLITZLE
+Level: 29
 
 === TRAINER_JUGGLER_DALTON ===
 Name: DALTON
@@ -4533,7 +5208,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn
+SPECIES_RHYDON
 Level: 43
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
@@ -4592,13 +5267,22 @@ Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_POLIWAG
+SPECIES_POLIWHIRL
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_POLIWAG
+SPECIES_POLIWHIRL
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_FEEBAS
+Level: 50
+
+SPECIES_FINNEON
+Level: 55
+
+SPECIES_JELLICENT
+Level: 50
 
 === TRAINER_BIRD_KEEPER_SEBASTIAN ===
 Name: SEBASTIAN
@@ -4609,7 +5293,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4620,6 +5304,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Tranquill
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WINGULL
+Level: 29
+
+SPECIES_STARAVIA
+Level: 29
+
+SPECIES_RUFFLET
+Level: 29
 
 === TRAINER_BIRD_KEEPER_PERRY ===
 Name: PERRY
@@ -4634,7 +5327,7 @@ Spearow
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4663,7 +5356,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4696,6 +5389,15 @@ Kilowattrel
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_PELIPPER
+Level: 33
+
+SPECIES_CHATOT
+Level: 33
+
+SPECIES_VULLABY
+Level: 33
+
 === TRAINER_BIRD_KEEPER_BENNY ===
 Name: BENNY
 Class: Bird Keeper Frlg
@@ -4712,6 +5414,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Fearow
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TAILLOW
+Level: 29
+
+SPECIES_CHATOT
+Level: 29
+
+SPECIES_RUFFLET
+Level: 29
 
 === TRAINER_BIRD_KEEPER_EDWIN ===
 Name: EDWIN
@@ -4734,7 +5445,7 @@ Doduo
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4763,6 +5474,15 @@ Doduo
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_TAILLOW
+Level: 28
+
+SPECIES_STARAVIA
+Level: 28
+
+SPECIES_RUFFLET
+Level: 28
+
 === TRAINER_BIRD_KEEPER_WILTON ===
 Name: WILTON
 Class: Bird Keeper Frlg
@@ -4784,6 +5504,15 @@ Fletchinder
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_PELIPPER
+Level: 29
+
+SPECIES_STARLY
+Level: 29
+
+SPECIES_RUFFLET
+Level: 29
+
 === TRAINER_BIRD_KEEPER_RAMIRO ===
 Name: RAMIRO
 Class: Bird Keeper Frlg
@@ -4800,6 +5529,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Kilowattrel
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_TAILLOW
+Level: 34
+
+SPECIES_STARAVIA
+Level: 34
+
+SPECIES_RUFFLET
+Level: 34
 
 === TRAINER_BIRD_KEEPER_JACOB ===
 Name: JACOB
@@ -4868,6 +5606,15 @@ SPECIES_NATU
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_TAILLOW
+Level: 50
+
+SPECIES_CHATOT
+Level: 55
+
+SPECIES_VULLABY
+Level: 50
+
 === TRAINER_ROUTE35_IRWIN ===
 Name: IRWIN
 Class: TRAINER_CLASS_JUGGLER_FRLG
@@ -4889,6 +5636,15 @@ SPECIES_VOLTORB
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SPOINK
+Level: 50
+
+SPECIES_CHINGLING
+Level: 52
+
+SPECIES_SOLOSIS
+Level: 55
+
 === TRAINER_BIRD_KEEPER_CARTER ===
 Name: CARTER
 Class: Bird Keeper Frlg
@@ -4898,7 +5654,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4923,7 +5679,7 @@ Music: Cool
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -4964,6 +5720,15 @@ Tranquill
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_PELIPPER
+Level: 29
+
+SPECIES_STARAVIA
+Level: 29
+
+SPECIES_VULLABY
+Level: 29
+
 === TRAINER_BIRD_KEEPER_MARLON ===
 Name: MARLON
 Class: Bird Keeper Frlg
@@ -4984,6 +5749,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Fearow
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WINGULL
+Level: 28
+
+SPECIES_STARLY
+Level: 28
+
+SPECIES_PIDOVE
+Level: 28
 
 === TRAINER_BLACK_BELT_KOICHI ===
 Name: KOICHI
@@ -5095,7 +5869,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Machop @ Black Belt
+SPECIES_MACHOKE @ Black Belt
 Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -5129,7 +5903,7 @@ Machoke @ Black Belt
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Machop @ Black Belt
+SPECIES_MACHOKE @ Black Belt
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -6412,13 +7186,22 @@ Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_PIDGEY
+SPECIES_PIDGEOTTO
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 SPECIES_PIDGEOTTO
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ALTARIA
+Level: 50
+
+SPECIES_STARAVIA
+Level: 55
+
+SPECIES_VULLABY
+Level: 50
 
 === TRAINER_TEAM_ROCKET_GRUNT_23 ===
 Name: GRUNT
@@ -6941,7 +7724,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Sand Attack
 - Poison Sting
 
-Rhyhorn
+SPECIES_RHYDON
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Take Down
@@ -7094,6 +7877,15 @@ SPECIES_MARILL
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MAKUHITA
+Level: 50
+
+SPECIES_FLOATZEL
+Level: 55
+
+SPECIES_PANSAGE
+Level: 50
+
 === TRAINER_COOLTRAINER_ROLANDO ===
 Name: ROLANDO
 Class: Cooltrainer Frlg
@@ -7165,6 +7957,15 @@ SPECIES_DODUO
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_ALTARIA
+Level: 50
+
+SPECIES_STARAPTOR
+Level: 55
+
+SPECIES_VULLABY
+Level: 50
+
 === TRAINER_ROUTE38_VALERIE ===
 Name: VALERIE
 Class: TRAINER_CLASS_BEAUTY
@@ -7182,6 +7983,15 @@ SPECIES_MILTANK
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_DELCATTY
+Level: 50
+
+SPECIES_BUDEW
+Level: 55
+
+SPECIES_WHIMSICOTT
+Level: 50
+
 === TRAINER_ROUTE39_EUGENE ===
 Name: EUGENE
 Class: TRAINER_CLASS_SAILOR
@@ -7198,6 +8008,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_TAUROS
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BARBOACH
+Level: 50
+
+SPECIES_MANTYKE
+Level: 55
+
+SPECIES_PALPITOAD
+Level: 50
 
 === TRAINER_COOLTRAINER_YUJI ===
 Name: YUJI
@@ -7279,7 +8098,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leer
 - Growl
 
-Rhyhorn
+SPECIES_RHYDON
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Take Down
@@ -7317,7 +8136,7 @@ Items: Super Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Wrap
@@ -7325,7 +8144,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Poison Powder
 - Growth
 
-Oddish
+SPECIES_GLOOM
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Poison Powder
@@ -7490,6 +8309,15 @@ SPECIES_SHELLDER
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_CRAWDAUNT
+Level: 50
+
+SPECIES_GASTRODON
+Level: 55
+
+SPECIES_BASCULIN
+Level: 50
+
 === TRAINER_COOLTRAINER_NAOMI ===
 Name: NAOMI
 Class: Cooltrainer Frlg
@@ -7565,6 +8393,15 @@ SPECIES_STARYU
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_PELIPPER
+Level: 50
+
+SPECIES_GASTRODON
+Level: 52
+
+SPECIES_FRILLISH
+Level: 55
+
 === TRAINER_ROUTE41_CHARLIE ===
 Name: CHARLIE
 Class: TRAINER_CLASS_SWIMMER_M
@@ -7582,6 +8419,15 @@ SPECIES_TENTACRUEL
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BARBOACH
+Level: 50
+
+SPECIES_FINNEON
+Level: 55
+
+SPECIES_FRILLISH
+Level: 50
+
 === TRAINER_ROUTE41_KARA ===
 Name: KARA
 Class: TRAINER_CLASS_SWIMMER_F
@@ -7591,13 +8437,22 @@ Music: TRAINER_ENCOUNTER_MUSIC_GIRL
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_HORSEA
+SPECIES_SEADRA
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 SPECIES_STARMIE
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_CRAWDAUNT
+Level: 50
+
+SPECIES_BUIZEL
+Level: 55
+
+SPECIES_BASCULIN
+Level: 50
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -8184,6 +9039,15 @@ SPECIES_GYARADOS
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WAILMER
+Level: 50
+
+SPECIES_GASTRODON
+Level: 55
+
+SPECIES_FRILLISH
+Level: 50
+
 === TRAINER_ROUTE43_MARVIN ===
 Name: MARVIN
 Class: TRAINER_CLASS_FISHERMAN
@@ -8200,6 +9064,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_GYARADOS
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BARBOACH
+Level: 50
+
+SPECIES_FINNEON
+Level: 55
+
+SPECIES_FRILLISH
+Level: 50
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
 Name: TERRY
@@ -9044,7 +9917,7 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Gastly
+SPECIES_HAUNTER
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9086,11 +9959,11 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Gastly
+SPECIES_HAUNTER
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Gastly
+SPECIES_HAUNTER
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9111,13 +9984,22 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Machop
+SPECIES_MACHOKE
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Onix
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_NOSEPASS
+Level: 20
+
+SPECIES_SHIELDON
+Level: 20
+
+SPECIES_DRILBUR
+Level: 20
 
 === TRAINER_PICNICKER_ALMA ===
 Name: ALMA
@@ -9132,11 +10014,11 @@ Goldeen
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9153,7 +10035,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9182,7 +10064,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Poliwag
+SPECIES_POLIWHIRL
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9194,6 +10076,15 @@ Dolliv
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LOTAD
+Level: 30
+
+SPECIES_CHERRIM
+Level: 30
+
+SPECIES_MINCCINO
+Level: 30
+
 === TRAINER_PICNICKER_GWEN ===
 Name: GWEN
 Class: Picnicker Frlg
@@ -9203,7 +10094,7 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9277,6 +10168,15 @@ Ekans
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LOTAD
+Level: 14
+
+SPECIES_HIPPOPOTAS
+Level: 14
+
+SPECIES_DRILBUR
+Level: 14
+
 === TRAINER_PICNICKER_MISSY ===
 Name: MISSY
 Class: Picnicker Frlg
@@ -9294,6 +10194,15 @@ Seaking
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LINOONE
+Level: 31
+
+SPECIES_CHERRIM
+Level: 31
+
+SPECIES_PETILIL
+Level: 31
+
 === TRAINER_PICNICKER_IRENE ===
 Name: IRENE
 Class: Picnicker Frlg
@@ -9307,7 +10216,7 @@ Tentacool
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Horsea
+SPECIES_SEADRA
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9399,7 +10308,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9411,6 +10320,15 @@ Greedent
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MAKUHITA
+Level: 29
+
+SPECIES_BUIZEL
+Level: 29
+
+SPECIES_DWEBBLE
+Level: 29
+
 === TRAINER_PICNICKER_YAZMIN ===
 Name: YAZMIN
 Class: Picnicker Frlg
@@ -9420,11 +10338,11 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
+SPECIES_WEEPINBELL
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Oddish
+SPECIES_GLOOM
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9449,7 +10367,7 @@ Gloom
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Oddish
+SPECIES_GLOOM
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9478,6 +10396,15 @@ Raichu
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LOMBRE
+Level: 29
+
+SPECIES_BUDEW
+Level: 29
+
+SPECIES_MINCCINO
+Level: 29
+
 === TRAINER_PICNICKER_CELIA ===
 Name: CELIA
 Class: Picnicker Frlg
@@ -9494,6 +10421,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Eldegoss
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SKITTY
+Level: 33
+
+SPECIES_BUDEW
+Level: 33
+
+SPECIES_COTTONEE
+Level: 33
 
 === TRAINER_GENTLEMAN_BROOKS ===
 Name: BROOKS
@@ -9550,6 +10486,15 @@ Jigglypuff
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SHROOMISH
+Level: 22
+
+SPECIES_BUDEW
+Level: 22
+
+SPECIES_MINCCINO
+Level: 22
+
 === TRAINER_COOL_COUPLE_RAY_TYRA ===
 Name: RAY & TYRA
 Class: Cool Couple Frlg
@@ -9584,13 +10529,22 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BRELOOM
+Level: 24
+
+SPECIES_BUIZEL
+Level: 24
+
+SPECIES_ZORUA
+Level: 24
 
 === TRAINER_TWINS_KIRI_JAN ===
 Name: KIRI & JAN
@@ -9601,13 +10555,22 @@ Music: Twins
 Double Battle: Yes
 AI: Check Bad Move
 
-Charmander
+SPECIES_CHARMELEON
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Squirtle
+SPECIES_WARTORTLE
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ZIGZAGOON
+Level: 29
+
+SPECIES_BUDEW
+Level: 29
+
+SPECIES_PETILIL
+Level: 29
 
 === TRAINER_CRUSH_KIN_RON_MYA ===
 Name: RON & MYA
@@ -9626,6 +10589,15 @@ Hitmonlee @ Black Belt
 Level: 29
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
+SPECIES_HARIYAMA
+Level: 29
+
+SPECIES_LUCARIO
+Level: 29
+
+SPECIES_MIENFOO
+Level: 29
+
 === TRAINER_YOUNG_COUPLE_LEA_JED ===
 Name: LEA & JED
 Class: Young Couple Frlg
@@ -9643,6 +10615,15 @@ Ninetales
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_SWABLU
+Level: 29
+
+SPECIES_BUNEARY
+Level: 29
+
+SPECIES_LILLIPUP
+Level: 29
+
 === TRAINER_SIS_AND_BRO_LIA_LUC ===
 Name: LIA & LUC
 Class: Sis And Bro Frlg
@@ -9659,6 +10640,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Seaking
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WAILMER
+Level: 30
+
+SPECIES_MANTYKE
+Level: 30
+
+SPECIES_FRILLISH
+Level: 30
 
 === TRAINER_SIS_AND_BRO_LIL_IAN ===
 Name: LIL & IAN
@@ -9698,6 +10688,15 @@ Linoone
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
+SPECIES_POOCHYENA
+Level: 28
+
+SPECIES_STARLY
+Level: 28
+
+SPECIES_PURRLOIN
+Level: 27
+
 === TRAINER_YOUNGSTER_BEN_4 ===
 Name: BEN
 Class: Youngster Frlg
@@ -9720,6 +10719,15 @@ Obstagoon
 Level: 47
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
+SPECIES_SWELLOW
+Level: 48
+
+SPECIES_LUXIO
+Level: 48
+
+SPECIES_STOUTLAND
+Level: 47
+
 === TRAINER_YOUNGSTER_CHAD_2 ===
 Name: CHAD
 Class: Youngster Frlg
@@ -9741,6 +10749,15 @@ Poochyena
 Level: 17
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
+SPECIES_WHISMUR
+Level: 20
+
+SPECIES_STARAVIA
+Level: 20
+
+SPECIES_PIDOVE
+Level: 17
+
 === TRAINER_LASS_RELI_2 ===
 Name: RELI
 Class: Lass Frlg
@@ -9750,13 +10767,22 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 20
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 20
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_SWABLU
+Level: 20
+
+SPECIES_GLAMEOW
+Level: 20
+
+SPECIES_COTTONEE
+Level: 20
 
 === TRAINER_LASS_RELI_3 ===
 Name: RELI
@@ -9781,6 +10807,15 @@ Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Dynamax Level: 10
 
+SPECIES_DELCATTY
+Level: 28
+
+SPECIES_LOPUNNY
+Level: 29
+
+SPECIES_CINCCINO
+Level: 27
+
 === TRAINER_YOUNGSTER_TIMMY_2 ===
 Name: TIMMY
 Class: Youngster Frlg
@@ -9798,9 +10833,18 @@ Ekans
 Level: 19
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-Zubat
+SPECIES_GOLBAT
 Level: 19
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_TAILLOW
+Level: 19
+
+SPECIES_SHINX
+Level: 19
+
+SPECIES_PIDOVE
+Level: 19
 
 === TRAINER_YOUNGSTER_TIMMY_3 ===
 Name: TIMMY
@@ -9822,6 +10866,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Golbat
 Level: 27
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_LOUDRED
+Level: 27
+
+SPECIES_BURMY
+Level: 27
+
+SPECIES_TRANQUILL
+Level: 27
 
 === TRAINER_YOUNGSTER_TIMMY_4 ===
 Name: TIMMY
@@ -9871,6 +10924,15 @@ Mightyena
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
+SPECIES_SWELLOW
+Level: 28
+
+SPECIES_BIBAREL
+Level: 28
+
+SPECIES_PATRAT
+Level: 27
+
 === TRAINER_LASS_JANICE_2 ===
 Name: JANICE
 Class: Lass Frlg
@@ -9887,6 +10949,15 @@ IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Pidgeotto
 Level: 20
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_ROSELIA
+Level: 20
+
+SPECIES_BUDEW
+Level: 20
+
+SPECIES_COTTONEE
+Level: 20
 
 === TRAINER_LASS_JANICE_3 ===
 Name: JANICE
@@ -9908,6 +10979,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Skarmory @ Skarmorite
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_SKITTY
+Level: 28
+
+SPECIES_BUDEW
+Level: 28
+
+SPECIES_MINCCINO
+Level: 27
 
 === TRAINER_YOUNGSTER_CHAD_4 ===
 Name: CHAD
@@ -9932,6 +11012,15 @@ Level: 47
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Dynamax Level: 10
 
+SPECIES_POOCHYENA
+Level: 48
+
+SPECIES_BIBAREL
+Level: 48
+
+SPECIES_PURRLOIN
+Level: 47
+
 === TRAINER_HIKER_FRANKLIN_2 ===
 Name: FRANKLIN
 Class: Hiker Frlg
@@ -9949,6 +11038,15 @@ Graveler
 Level: 25
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
+SPECIES_NOSEPASS
+Level: 25
+
+SPECIES_CRANIDOS
+Level: 25
+
+SPECIES_ROGGENROLA
+Level: 25
+
 === TRAINER_ROUTE43_RON ===
 Name: RON
 Class: TRAINER_CLASS_POKEMANIAC
@@ -9965,6 +11063,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_CHARMELEON
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_VIBRAVA
+Level: 50
+
+SPECIES_RHYPERIOR
+Level: 55
+
+SPECIES_KROKOROK
+Level: 50
 
 === TRAINER_TEAM_ROCKET_GRUNT_42 ===
 Name: GRUNT
@@ -10363,6 +11470,15 @@ SPECIES_SEAKING
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WHISCASH
+Level: 50
+
+SPECIES_FLOATZEL
+Level: 52
+
+SPECIES_BASCULIN
+Level: 55
+
 === TRAINER_YOUNGSTER_JOHNSON ===
 Name: JOHNSON
 Class: Youngster Frlg
@@ -10441,6 +11557,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Grimer
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_GULPIN
+Level: 24
+
+SPECIES_STUNKY
+Level: 24
+
+SPECIES_VENIPEDE
+Level: 24
 
 === TRAINER_TEAM_ROCKET_GRUNT_43 ===
 Name: GRUNT
@@ -11735,13 +12860,22 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn
+SPECIES_RHYDON
 Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Lickitung
 Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+SPECIES_NUMEL
+Level: 33
+
+SPECIES_GIBLE
+Level: 33
+
+SPECIES_SANDILE
+Level: 33
 
 === TRAINER_PKMN_RANGER_LOGAN ===
 Name: LOGAN
@@ -12418,13 +13552,22 @@ Music: Girl
 Double Battle: Yes
 AI: Check Bad Move
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 21
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-Nidoran F
+SPECIES_NIDORINA
 Level: 21
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_SKITTY
+Level: 21
+
+SPECIES_BURMY
+Level: 21
+
+SPECIES_PANSAGE
+Level: 21
 
 === TRAINER_PICNICKER_KELSEY_3 ===
 Name: KELSEY
@@ -12443,9 +13586,18 @@ Nidorina
 Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
-Gible
+SPECIES_GABITE
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_SEEDOT
+Level: 29
+
+SPECIES_BUNEARY
+Level: 29
+
+SPECIES_SEWADDLE
+Level: 27
 
 === TRAINER_PICNICKER_KELSEY_4 ===
 Name: KELSEY
@@ -12482,13 +13634,22 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Squirtle
+SPECIES_WARTORTLE
 Level: 22
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 Mareanie
 Level: 20
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_CORPHISH
+Level: 22
+
+SPECIES_BONSLY
+Level: 20
+
+SPECIES_DWEBBLE
+Level: 22
 
 === TRAINER_CAMPER_RICKY_3 ===
 Name: RICKY
@@ -12506,6 +13667,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Toxapex
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_LOTAD
+Level: 30
+
+SPECIES_SHINX
+Level: 27
+
+SPECIES_DWEBBLE
+Level: 30
 
 === TRAINER_CAMPER_RICKY_4 ===
 Name: RICKY
@@ -12525,6 +13695,15 @@ Level: 50
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Dynamax Level: 10
 
+SPECIES_LOTAD
+Level: 55
+
+SPECIES_HIPPOPOTAS
+Level: 50
+
+SPECIES_DWEBBLE
+Level: 55
+
 === TRAINER_CAMPER_JEFF_2 ===
 Name: JEFF
 Class: Camper Frlg
@@ -12542,6 +13721,15 @@ Raticate
 Level: 21
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
+SPECIES_CORPHISH
+Level: 21
+
+SPECIES_SHINX
+Level: 21
+
+SPECIES_LILLIPUP
+Level: 21
+
 === TRAINER_CAMPER_JEFF_3 ===
 Name: JEFF
 Class: Camper Frlg
@@ -12558,6 +13746,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Raticate
 Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_NUMEL
+Level: 29
+
+SPECIES_BONSLY
+Level: 29
+
+SPECIES_LILLIPUP
+Level: 29
 
 === TRAINER_CAMPER_JEFF_4 ===
 Name: JEFF
@@ -12581,6 +13778,15 @@ Level: 51
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 Dynamax Level: 10
 
+SPECIES_NUMEL
+Level: 54
+
+SPECIES_FLOATZEL
+Level: 54
+
+SPECIES_DRILBUR
+Level: 51
+
 === TRAINER_PICNICKER_ISABELLE_2 ===
 Name: ISABELLE
 Class: Picnicker Frlg
@@ -12598,9 +13804,18 @@ Pidgeotto
 Level: 21
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-Pidgey
+SPECIES_PIDGEOTTO
 Level: 18
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_NUZLEAF
+Level: 23
+
+SPECIES_BURMY
+Level: 21
+
+SPECIES_MINCCINO
+Level: 18
 
 === TRAINER_PICNICKER_ISABELLE_3 ===
 Name: ISABELLE
@@ -12622,6 +13837,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Pidgeotto
 Level: 26
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_SEEDOT
+Level: 33
+
+SPECIES_BURMY
+Level: 29
+
+SPECIES_MINCCINO
+Level: 26
 
 === TRAINER_PICNICKER_ISABELLE_4 ===
 Name: ISABELLE
@@ -12665,7 +13889,7 @@ Raticate
 Level: 22
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Fletchling
+SPECIES_FLETCHINDER
 Level: 20
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
@@ -12719,6 +13943,15 @@ Magnezone
 Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_MANECTRIC
+Level: 27
+
+SPECIES_LUXIO
+Level: 28
+
+SPECIES_JOLTIK
+Level: 29
+
 === TRAINER_GAMER_DARIAN_2 ===
 Name: DARIAN
 Class: Gamer Frlg
@@ -12736,6 +13969,15 @@ Vulpix
 Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_MAWILE
+Level: 29
+
+SPECIES_SPIRITOMB
+Level: 29
+
+SPECIES_SCRAGGY
+Level: 29
+
 === TRAINER_CAMPER_CHRIS_2 ===
 Name: CHRIS
 Class: Camper Frlg
@@ -12749,9 +13991,18 @@ Growlithe
 Level: 24
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Charmander
+SPECIES_CHARMELEON
 Level: 24
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+
+SPECIES_CORPHISH
+Level: 24
+
+SPECIES_HIPPOPOTAS
+Level: 24
+
+SPECIES_SANDILE
+Level: 24
 
 === TRAINER_CAMPER_CHRIS_3 ===
 Name: CHRIS
@@ -12770,6 +14021,15 @@ Charmeleon
 Level: 29
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_ARON
+Level: 29
+
+SPECIES_BONSLY
+Level: 29
+
+SPECIES_PANSAGE
+Level: 29
+
 === TRAINER_CAMPER_CHRIS_4 ===
 Name: CHRIS
 Class: Camper Frlg
@@ -12787,6 +14047,15 @@ Charmeleon
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Dynamax Level: 10
+
+SPECIES_SHROOMISH
+Level: 54
+
+SPECIES_BIBAREL
+Level: 54
+
+SPECIES_LILLIPUP
+Level: 54
 
 === TRAINER_PICNICKER_ALICIA_2 ===
 Name: ALICIA
@@ -12845,6 +14114,15 @@ Onix
 Level: 28
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_ARON
+Level: 30
+
+SPECIES_HIPPOPOTAS
+Level: 28
+
+SPECIES_SANDILE
+Level: 30
+
 === TRAINER_POKEMANIAC_MARK_3 ===
 Name: MARK
 Class: Pokemaniac Frlg
@@ -12861,6 +14139,15 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 Lickitung
 Level: 54
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SPECIES_LAIRON
+Level: 54
+
+SPECIES_SHIELDON
+Level: 54
+
+SPECIES_KROKOROK
+Level: 54
 
 === TRAINER_POKEMANIAC_HERMAN_2 ===
 Name: HERMAN
@@ -12879,6 +14166,15 @@ Slowbro
 Level: 29
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
+SPECIES_KECLEON
+Level: 29
+
+SPECIES_SHIELDON
+Level: 29
+
+SPECIES_SANDILE
+Level: 29
+
 === TRAINER_POKEMANIAC_HERMAN_3 ===
 Name: HERMAN
 Class: Pokemaniac Frlg
@@ -12895,6 +14191,15 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 Slowbro
 Level: 54
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SPECIES_LAIRON
+Level: 54
+
+SPECIES_CRANIDOS
+Level: 54
+
+SPECIES_KROKOROK
+Level: 54
 
 === TRAINER_HIKER_TRENT_2 ===
 Name: TRENT
@@ -12913,6 +14218,15 @@ Graveler
 Level: 31
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_NOSEPASS
+Level: 31
+
+SPECIES_HIPPOPOTAS
+Level: 31
+
+SPECIES_EXCADRILL
+Level: 31
+
 === TRAINER_LASS_MEGAN_2 ===
 Name: MEGAN
 Class: Lass Frlg
@@ -12930,7 +14244,7 @@ Raticate
 Level: 22
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Nidoran M
+SPECIES_NIDORINO
 Level: 23
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
@@ -12992,6 +14306,15 @@ Muk
 Level: 28
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_MINUN
+Level: 28
+
+SPECIES_PACHIRISU
+Level: 28
+
+SPECIES_TYNAMO
+Level: 28
+
 === TRAINER_GAMER_RICH_2 ===
 Name: RICH
 Class: Gamer Frlg
@@ -13009,6 +14332,15 @@ Vulpix
 Level: 30
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_SABLEYE
+Level: 30
+
+SPECIES_DRIFLOON
+Level: 30
+
+SPECIES_LIEPARD
+Level: 30
+
 === TRAINER_BIKER_JAREN_2 ===
 Name: JAREN
 Class: Biker Frlg
@@ -13025,6 +14357,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Muk
 Level: 30
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_SWALOT
+Level: 28
+
+SPECIES_SKORUPI
+Level: 30
+
+SPECIES_VENIPEDE
+Level: 28
 
 === TRAINER_FISHERMAN_ELLIOT_2 ===
 Name: ELLIOT
@@ -13067,6 +14408,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Electrode
 Level: 33
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_ELECTRIKE
+Level: 33
+
+SPECIES_LUXIO
+Level: 33
+
+SPECIES_BLITZLE
+Level: 33
 
 === TRAINER_BEAUTY_SHEILA_2 ===
 Name: SHEILA
@@ -13273,6 +14623,15 @@ Fearow
 Level: 32
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_TAILLOW
+Level: 32
+
+SPECIES_STARAVIA
+Level: 32
+
+SPECIES_TRANQUILL
+Level: 32
+
 === TRAINER_BIRD_KEEPER_BENNY_3 ===
 Name: BENNY
 Class: Bird Keeper Frlg
@@ -13289,6 +14648,15 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Fearow
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+
+SPECIES_SWABLU
+Level: 49
+
+SPECIES_CHATOT
+Level: 49
+
+SPECIES_RUFFLET
+Level: 49
 
 === TRAINER_BIRD_KEEPER_MARLON_2 ===
 Name: MARLON
@@ -13311,6 +14679,15 @@ Fearow
 Level: 30
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_SWABLU
+Level: 30
+
+SPECIES_CHATOT
+Level: 30
+
+SPECIES_VULLABY
+Level: 30
+
 === TRAINER_BIRD_KEEPER_MARLON_3 ===
 Name: MARLON
 Class: Bird Keeper Frlg
@@ -13332,6 +14709,15 @@ Fearow
 Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
+SPECIES_WINGULL
+Level: 48
+
+SPECIES_STARAVIA
+Level: 48
+
+SPECIES_VULLABY
+Level: 48
+
 === TRAINER_BEAUTY_GRACE_2 ===
 Name: GRACE
 Class: Beauty Frlg
@@ -13348,6 +14734,15 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Wigglytuff
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+
+SPECIES_RALTS
+Level: 49
+
+SPECIES_PURUGLY
+Level: 49
+
+SPECIES_CINCCINO
+Level: 49
 
 === TRAINER_BIRD_KEEPER_CHESTER_2 ===
 Name: CHESTER
@@ -13370,6 +14765,15 @@ Doduo
 Level: 30
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 
+SPECIES_WINGULL
+Level: 30
+
+SPECIES_STARAVIA
+Level: 30
+
+SPECIES_TRANQUILL
+Level: 30
+
 === TRAINER_BIRD_KEEPER_CHESTER_3 ===
 Name: CHESTER
 Class: Bird Keeper Frlg
@@ -13391,6 +14795,15 @@ Dodrio
 Level: 48
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
+SPECIES_PELIPPER
+Level: 48
+
+SPECIES_STARAPTOR
+Level: 48
+
+SPECIES_RUFFLET
+Level: 48
+
 === TRAINER_PICNICKER_BECKY_2 ===
 Name: BECKY
 Class: Picnicker Frlg
@@ -13407,6 +14820,15 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Raichu
 Level: 32
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+
+SPECIES_LINOONE
+Level: 32
+
+SPECIES_BIBAREL
+Level: 32
+
+SPECIES_MINCCINO
+Level: 32
 
 === TRAINER_PICNICKER_BECKY_3 ===
 Name: BECKY
@@ -13425,6 +14847,15 @@ Raichu
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
+SPECIES_LINOONE
+Level: 49
+
+SPECIES_BUNEARY
+Level: 49
+
+SPECIES_PETILIL
+Level: 49
+
 === TRAINER_PICNICKER_BECKY_4 ===
 Name: BECKY
 Class: Picnicker Frlg
@@ -13441,6 +14872,15 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Raichu
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+
+SPECIES_SEEDOT
+Level: 54
+
+SPECIES_BIBAREL
+Level: 54
+
+SPECIES_LEAVANNY
+Level: 54
 
 === TRAINER_ROUTE44_ZACH ===
 Name: ZACH
@@ -13462,6 +14902,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_HERACROSS
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_KECLEON
+Level: 50
+
+SPECIES_RHYPERIOR
+Level: 52
+
+SPECIES_AXEW
+Level: 55
 
 === TRAINER_ROUTE45_KENJI ===
 Name: KENJI
@@ -13584,6 +15033,15 @@ Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
 
+SPECIES_SWALOT
+Level: 52
+
+SPECIES_SKORUPI
+Level: 49
+
+SPECIES_AMOONGUSS
+Level: 52
+
 === TRAINER_CUE_BALL_ISAIAH_2 ===
 Name: ISAIAH
 Class: Cue Ball Frlg
@@ -13601,6 +15059,15 @@ Machamp
 Level: 53
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
+
+SPECIES_HARIYAMA
+Level: 50
+
+SPECIES_RIOLU
+Level: 53
+
+SPECIES_SAWK
+Level: 50
 
 === TRAINER_CUE_BALL_COREY_2 ===
 Name: COREY
@@ -13621,6 +15088,15 @@ Level: 51
 Gigantamax: Yes
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
+
+SPECIES_MAKUHITA
+Level: 48
+
+SPECIES_TOXICROAK
+Level: 51
+
+SPECIES_CONKELDURR
+Level: 48
 
 === TRAINER_BIRD_KEEPER_JACOB_2 ===
 Name: JACOB
@@ -13692,6 +15168,15 @@ Seaking @ Waterium Z
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
+SPECIES_LOTAD
+Level: 51
+
+SPECIES_BUIZEL
+Level: 49
+
+SPECIES_DUCKLETT
+Level: 51
+
 === TRAINER_SWIMMER_MALE_DARRIN_2 ===
 Name: DARRIN
 Class: Swimmer M Frlg
@@ -13737,6 +15222,15 @@ Seaking @ Waterium Z
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
+SPECIES_NUZLEAF
+Level: 49
+
+SPECIES_BUDEW
+Level: 49
+
+SPECIES_COTTONEE
+Level: 49
+
 === TRAINER_PICNICKER_MISSY_3 ===
 Name: MISSY
 Class: Picnicker Frlg
@@ -13754,6 +15248,15 @@ Dynamax Level: 10
 Seaking @ Waterium Z
 Level: 54
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+
+SPECIES_LINOONE
+Level: 54
+
+SPECIES_BIBAREL
+Level: 54
+
+SPECIES_COTTONEE
+Level: 54
 
 === TRAINER_FISHERMAN_WADE_2 ===
 Name: WADE
@@ -14709,13 +16212,22 @@ Silcoon
 Level: 19
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-Weedle
+SPECIES_KAKUNA
 Level: 19
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 Metapod
 Level: 19
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+
+SPECIES_ILLUMISE
+Level: 19
+
+SPECIES_KRICKETUNE
+Level: 19
+
+SPECIES_SEWADDLE
+Level: 19
 
 === TRAINER_BUG_CATCHER_COLTON_3 ===
 Name: COLTON
@@ -14739,6 +16251,15 @@ Level: 27
 Gigantamax: Yes
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 Dynamax Level: 6
+
+SPECIES_SURSKIT
+Level: 27
+
+SPECIES_BURMY
+Level: 27
+
+SPECIES_VENIPEDE
+Level: 27
 
 === TRAINER_BUG_CATCHER_COLTON_4 ===
 Name: COLTON
@@ -14768,6 +16289,15 @@ Gigantamax: Yes
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 Dynamax Level: 10
 
+SPECIES_DUSTOX
+Level: 51
+
+SPECIES_YANMEGA
+Level: 54
+
+SPECIES_SWADLOON
+Level: 51
+
 === TRAINER_SWIMMER_MALE_MATTHEW_2 ===
 Name: MATTHEW
 Class: Swimmer M Frlg
@@ -14785,6 +16315,15 @@ Poliwrath
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
+
+SPECIES_WHISCASH
+Level: 49
+
+SPECIES_SHELLOS
+Level: 49
+
+SPECIES_DUCKLETT
+Level: 49
 
 === TRAINER_SWIMMER_MALE_TONY_2 ===
 Name: TONY
@@ -14805,6 +16344,15 @@ Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
 
+SPECIES_SPHEAL
+Level: 49
+
+SPECIES_MANTYKE
+Level: 49
+
+SPECIES_SWANNA
+Level: 49
+
 === TRAINER_SWIMMER_FEMALE_MELISSA_2 ===
 Name: MELISSA
 Class: Swimmer F Frlg
@@ -14823,6 +16371,15 @@ Seaking
 Level: 49
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 Dynamax Level: 10
+
+SPECIES_WINGULL
+Level: 49
+
+SPECIES_GASTRODON
+Level: 49
+
+SPECIES_FRILLISH
+Level: 49
 
 === TRAINER_ELITE_FOUR_LORELEI_2 ===
 Name: LORELEI
@@ -19341,13 +20898,22 @@ Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_MANKEY
+SPECIES_PRIMEAPE
 Level: 51
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 SPECIES_DIGLETT
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_WHISMUR
+Level: 51
+
+SPECIES_BURMY
+Level: 52
+
+SPECIES_LILLIPUP
+Level: 51
 
 === TRAINER_ROUTE34_JENN ===
 Name: JENN
@@ -19366,6 +20932,15 @@ SPECIES_STARMIE
 Level: 54
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_MAKUHITA
+Level: 53
+
+SPECIES_SHINX
+Level: 54
+
+SPECIES_LILLIPUP
+Level: 53
+
 === TRAINER_ROUTE34_IRENE ===
 Name: IRENE
 Class: TRAINER_CLASS_COOLTRAINER
@@ -19383,6 +20958,15 @@ SPECIES_SEAKING
 Level: 53
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_BRELOOM
+Level: 52
+
+SPECIES_LUCARIO
+Level: 53
+
+SPECIES_ZORUA
+Level: 52
+
 === TRAINER_ROUTE34_KATE ===
 Name: KATE
 Class: TRAINER_CLASS_COOLTRAINER
@@ -19399,6 +20983,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_CLOYSTER
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ELECTRIKE
+Level: 54
+
+SPECIES_ROSERADE
+Level: 55
+
+SPECIES_ZOROARK
+Level: 54
 
 === TRAINER_ROUTE34_KEITH ===
 Name: KEITH
@@ -19426,9 +21019,18 @@ SPECIES_SKIPLOOM
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_BULBASAUR
+SPECIES_IVYSAUR
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHROOMISH
+Level: 52
+
+SPECIES_CHERRIM
+Level: 52
+
+SPECIES_PETILIL
+Level: 52
 
 === TRAINER_SPROUT_TOWER_CHOW ===
 Name: CHOW
@@ -19690,7 +21292,7 @@ Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_WEEDLE
+SPECIES_KAKUNA
 Level: 51
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -19995,7 +21597,7 @@ Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_GASTLY
+SPECIES_HAUNTER
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -20078,7 +21680,7 @@ Music: TRAINER_ENCOUNTER_MUSIC_MALE
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_PIDGEY
+SPECIES_PIDGEOTTO
 Level: 47
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -20107,6 +21709,15 @@ SPECIES_DUNSPARCE
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LAIRON
+Level: 50
+
+SPECIES_HIPPOPOTAS
+Level: 51
+
+SPECIES_ROGGENROLA
+Level: 52
+
 === TRAINER_ROUTE47_GRANT ===
 Name: GRANT
 Class: TRAINER_CLASS_CAMPER
@@ -20123,6 +21734,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_MARILL
 Level: 53
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHROOMISH
+Level: 51
+
+SPECIES_SHINX
+Level: 53
+
+SPECIES_LILLIPUP
+Level: 51
 
 === TRAINER_ROUTE47_THOM_AND_KAE ===
 Name: THOM & KAE
@@ -20141,6 +21761,15 @@ SPECIES_MAGMAR
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_RALTS
+Level: 54
+
+SPECIES_LUXRAY
+Level: 55
+
+SPECIES_BLITZLE
+Level: 54
+
 === TRAINER_ROUTE47_DUFF_AND_EDA ===
 Name: DUFF & EDA
 Class: TRAINER_CLASS_YOUNG_COUPLE
@@ -20157,6 +21786,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_CLOYSTER
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_ABSOL
+Level: 53
+
+SPECIES_RIOLU
+Level: 55
+
+SPECIES_BLITZLE
+Level: 53
 
 === TRAINER_DRAGONS_DEN_DARIN ===
 Name: DARIN
@@ -20238,7 +21876,7 @@ Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_DRATINI
+SPECIES_DRAGONAIR
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -20432,13 +22070,22 @@ SPECIES_DIGLETT
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_ZUBAT
+SPECIES_GOLBAT
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 SPECIES_DIGLETT
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SHROOMISH
+Level: 50
+
+SPECIES_FLOATZEL
+Level: 52
+
+SPECIES_DRILBUR
+Level: 55
 
 === TRAINER_ROUTE36_MARK ===
 Name: MARK
@@ -20449,17 +22096,26 @@ Music: TRAINER_ENCOUNTER_MUSIC_INTENSE
 Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE
 
-SPECIES_ABRA
+SPECIES_KADABRA
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_ABRA
+SPECIES_KADABRA
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 SPECIES_KADABRA
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_SPOINK
+Level: 50
+
+SPECIES_GALLADE
+Level: 52
+
+SPECIES_SIGILYPH
+Level: 55
 
 === TRAINER_ROUTE37_ANN_AND_ANNE ===
 Name: ANN&ANNE
@@ -20478,6 +22134,15 @@ SPECIES_FURRET
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_LOTAD
+Level: 50
+
+SPECIES_CHERUBI
+Level: 55
+
+SPECIES_PETILIL
+Level: 50
+
 === TRAINER_ROUTE38_DANA ===
 Name: DANA
 Class: TRAINER_CLASS_LASS
@@ -20494,6 +22159,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_PSYDUCK
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_DELCATTY
+Level: 50
+
+SPECIES_FINNEON
+Level: 55
+
+SPECIES_MINCCINO
+Level: 50
 
 === TRAINER_ROUTE39_NORMAN ===
 Name: NORMAN
@@ -20512,6 +22186,15 @@ SPECIES_SLOWPOKE
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_RALTS
+Level: 50
+
+SPECIES_GALLADE
+Level: 55
+
+SPECIES_SOLOSIS
+Level: 50
+
 === TRAINER_ROUTE40_SIMON ===
 Name: SIMON
 Class: TRAINER_CLASS_SWIMMER_M
@@ -20528,6 +22211,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_TENTACOOL
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BARBOACH
+Level: 50
+
+SPECIES_FLOATZEL
+Level: 55
+
+SPECIES_TYMPOLE
+Level: 50
 
 === TRAINER_ROUTE41_KAYLEE ===
 Name: KAYLEE
@@ -20550,6 +22242,15 @@ SPECIES_QUAGSIRE
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+SPECIES_WHISCASH
+Level: 50
+
+SPECIES_SHELLOS
+Level: 52
+
+SPECIES_DUCKLETT
+Level: 55
+
 === TRAINER_ROUTE42_SHANE ===
 Name: SHANE
 Class: TRAINER_CLASS_POKEMANIAC
@@ -20566,6 +22267,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_NIDORINO
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_BALTOY
+Level: 50
+
+SPECIES_SHIELDON
+Level: 55
+
+SPECIES_KROKOROK
+Level: 50
 
 === TRAINER_ROUTE43_SPENCER ===
 Name: SPENCER
@@ -20584,9 +22294,18 @@ SPECIES_SANDSLASH
 Level: 52
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_ZUBAT
+SPECIES_GOLBAT
 Level: 55
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_LAIRON
+Level: 50
+
+SPECIES_SHINX
+Level: 52
+
+SPECIES_KROKOROK
+Level: 55
 
 === TRAINER_ROUTE44_VANCE ===
 Name: VANCE

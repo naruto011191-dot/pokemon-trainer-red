@@ -50934,7 +50934,7 @@
               {
                 "min_level": 54,
                 "max_level": 54,
-                "species": "SPECIES_VENUSAUR"
+                "species": "SPECIES_SHIFTRY"
               },
               {
                 "min_level": 52,
@@ -50944,22 +50944,22 @@
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_CHARIZARD"
+                "species": "SPECIES_SALAMENCE"
               },
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_BLASTOISE"
+                "species": "SPECIES_WALREIN"
               },
               {
                 "min_level": 54,
                 "max_level": 54,
-                "species": "SPECIES_BLASTOISE"
+                "species": "SPECIES_WALREIN"
               },
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_CHARIZARD"
+                "species": "SPECIES_SALAMENCE"
               }
             ]
           },
@@ -51737,17 +51737,17 @@
               {
                 "min_level": 2,
                 "max_level": 3,
-                "species": "SPECIES_CHIKORITA"
+                "species": "SPECIES_SEEDOT"
               },
               {
                 "min_level": 2,
                 "max_level": 3,
-                "species": "SPECIES_CYNDAQUIL"
+                "species": "SPECIES_NUMEL"
               },
               {
                 "min_level": 2,
                 "max_level": 3,
-                "species": "SPECIES_TOTODILE"
+                "species": "SPECIES_LOTAD"
               },
               {
                 "min_level": 2,
