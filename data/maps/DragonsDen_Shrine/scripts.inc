@@ -5,12 +5,11 @@ DragonsDen_Shrine_EventScript_Elder::
 	lock
 	faceplayer
 	goto_if_set FLAG_DRAGONS_DEN_DRATINI_RECEIVED, DragonsDen_Shrine_EventScript_ElderAlreadyGotDratini
-	goto_if_set FLAG_DRAGONS_DEN_QUIZ_PASSED, DragonsDen_Shrine_EventScript_ElderChooseDratini
+	goto_if_set FLAG_DRAGONS_DEN_QUIZ_PERFECT, DragonsDen_Shrine_EventScript_ElderGiveSpecialDratini
 	goto DragonsDen_Shrine_EventScript_ElderOfferQuiz
 
 DragonsDen_Shrine_EventScript_ElderOfferQuiz::
 	msgbox DragonsDen_Shrine_Text_ElderGreeting, MSGBOX_DEFAULT
-	setvar VAR_0x8004, 0
 	goto DragonsDen_Shrine_EventScript_ElderQuiz1
 
 DragonsDen_Shrine_EventScript_ElderQuiz1::
@@ -20,8 +19,7 @@ DragonsDen_Shrine_EventScript_ElderQuiz1::
 	case 0, DragonsDen_Shrine_EventScript_ElderQuiz1Correct
 	case 2, DragonsDen_Shrine_EventScript_ElderQuiz1Correct
 	case MULTI_B_PRESSED, DragonsDen_Shrine_EventScript_ElderQuiz1
-	call DragonsDen_Shrine_EventScript_ElderWrong
-	goto DragonsDen_Shrine_EventScript_ElderQuiz1
+	goto DragonsDen_Shrine_EventScript_ElderWrong
 
 DragonsDen_Shrine_EventScript_ElderQuiz1Correct::
 	msgbox DragonsDen_Shrine_Text_RightAnswer, MSGBOX_DEFAULT
@@ -34,8 +32,7 @@ DragonsDen_Shrine_EventScript_ElderQuiz2::
 	case 0, DragonsDen_Shrine_EventScript_ElderQuiz2Correct
 	case 1, DragonsDen_Shrine_EventScript_ElderQuiz2Correct
 	case MULTI_B_PRESSED, DragonsDen_Shrine_EventScript_ElderQuiz2
-	call DragonsDen_Shrine_EventScript_ElderWrong
-	goto DragonsDen_Shrine_EventScript_ElderQuiz2
+	goto DragonsDen_Shrine_EventScript_ElderWrong
 
 DragonsDen_Shrine_EventScript_ElderQuiz2Correct::
 	msgbox DragonsDen_Shrine_Text_RightAnswer, MSGBOX_DEFAULT
@@ -48,8 +45,7 @@ DragonsDen_Shrine_EventScript_ElderQuiz3::
 	case 1, DragonsDen_Shrine_EventScript_ElderQuiz3Correct
 	case 2, DragonsDen_Shrine_EventScript_ElderQuiz3Correct
 	case MULTI_B_PRESSED, DragonsDen_Shrine_EventScript_ElderQuiz3
-	call DragonsDen_Shrine_EventScript_ElderWrong
-	goto DragonsDen_Shrine_EventScript_ElderQuiz3
+	goto DragonsDen_Shrine_EventScript_ElderWrong
 
 DragonsDen_Shrine_EventScript_ElderQuiz3Correct::
 	msgbox DragonsDen_Shrine_Text_RightAnswer, MSGBOX_DEFAULT
@@ -62,8 +58,7 @@ DragonsDen_Shrine_EventScript_ElderQuiz4::
 	case 0, DragonsDen_Shrine_EventScript_ElderQuiz4Correct
 	case 2, DragonsDen_Shrine_EventScript_ElderQuiz4Correct
 	case MULTI_B_PRESSED, DragonsDen_Shrine_EventScript_ElderQuiz4
-	call DragonsDen_Shrine_EventScript_ElderWrong
-	goto DragonsDen_Shrine_EventScript_ElderQuiz4
+	goto DragonsDen_Shrine_EventScript_ElderWrong
 
 DragonsDen_Shrine_EventScript_ElderQuiz4Correct::
 	msgbox DragonsDen_Shrine_Text_RightAnswer, MSGBOX_DEFAULT
@@ -75,13 +70,11 @@ DragonsDen_Shrine_EventScript_ElderQuiz5::
 	switch VAR_RESULT
 	case 2, DragonsDen_Shrine_EventScript_ElderQuizFinish
 	case MULTI_B_PRESSED, DragonsDen_Shrine_EventScript_ElderQuiz5
-	call DragonsDen_Shrine_EventScript_ElderWrong
-	goto DragonsDen_Shrine_EventScript_ElderQuiz5
+	goto DragonsDen_Shrine_EventScript_ElderWrong
 
 DragonsDen_Shrine_EventScript_ElderWrong::
 	msgbox DragonsDen_Shrine_Text_WrongAnswer1, MSGBOX_DEFAULT
-	setvar VAR_0x8004, 1
-	return
+	goto DragonsDen_Shrine_EventScript_ElderQuiz1
 
 DragonsDen_Shrine_EventScript_ElderQuizFinish::
 	msgbox DragonsDen_Shrine_Text_RightAnswer, MSGBOX_DEFAULT
@@ -89,12 +82,8 @@ DragonsDen_Shrine_EventScript_ElderQuizFinish::
 	msgbox DragonsDen_Shrine_Text_PassedTest, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_DRAGONS_DEN_QUIZ_PASSED
-	call_if_eq VAR_0x8004, 0, DragonsDen_Shrine_EventScript_SavePerfectQuiz
-	goto DragonsDen_Shrine_EventScript_ElderChooseDratini
-
-DragonsDen_Shrine_EventScript_SavePerfectQuiz:
 	setflag FLAG_DRAGONS_DEN_QUIZ_PERFECT
-	return
+	goto DragonsDen_Shrine_EventScript_ElderGiveSpecialDratini
 
 
 DragonsDen_Shrine_Text_ElderGreeting:
@@ -121,7 +110,8 @@ DragonsDen_Shrine_Text_Question5:
     .string "Which is more important?$"
 
 DragonsDen_Shrine_Text_WrongAnswer1:
-    .string "Hah? I didn't quite catch that…$"
+    .string "That answer won't do.\p"
+    .string "Let's start again from the beginning.$"
 
 DragonsDen_Shrine_Text_RightAnswer:
     .string "Oh, I understand…$"
@@ -156,16 +146,9 @@ DragonsDen_Shrine_Text_Elder3:
     .string "did in his youth.\p"
     .string "It's in their blood.$"
 
-DragonsDen_Shrine_EventScript_ElderChooseDratini:
-	msgbox DragonsDen_Shrine_Text_TakeThisDratini, MSGBOX_DEFAULT
-	goto_if_set FLAG_DRAGONS_DEN_QUIZ_PERFECT, DragonsDen_Shrine_EventScript_ElderGiveSpecialDratini
-	givemon SPECIES_DRATINI, 15
-	goto DragonsDen_Shrine_EventScript_ElderFinishGift
-
 DragonsDen_Shrine_EventScript_ElderGiveSpecialDratini:
-	givemon SPECIES_DRATINI, 15, move1=MOVE_EXTREME_SPEED
-
-DragonsDen_Shrine_EventScript_ElderFinishGift:
+	msgbox DragonsDen_Shrine_Text_TakeThisDratini, MSGBOX_DEFAULT
+	givemon SPECIES_DRATINI, 15, move1=MOVE_EXTREME_SPEED, shinyMode=SHINY_MODE_ALWAYS
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_NoMoreRoomForPokemon
 	setflag FLAG_DRAGONS_DEN_DRATINI_RECEIVED
 	msgbox DragonsDen_Shrine_Text_SymbolicDragon, MSGBOX_DEFAULT

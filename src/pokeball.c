@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_gimmick.h"
 #include "decompress.h"
 #include "graphics.h"
 #include "main.h"
@@ -77,6 +78,11 @@ static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler);
 #define GFX_TAG_PARK_BALL    55025
 #define GFX_TAG_BEAST_BALL   55026
 #define GFX_TAG_CHERISH_BALL 55027
+#define GFX_TAG_HIDDEN_BALL  55028
+#define BALL_HIDDEN POKEBALL_COUNT
+
+static const u32 sHiddenBallGfx[] = INCGFX_U32("graphics/balls/hidden.png", ".4bpp.smol");
+static const u16 sHiddenBallPal[] = INCGFX_U16("graphics/balls/hidden.png", ".gbapal");
 
 static const struct OamData sBallOamData =
 {
@@ -210,7 +216,7 @@ static const union AffineAnimCmd *const sAffineAnim_BallRotate[] =
         .callback = SpriteCB_BallThrow,        \
     }
 
-const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT] =
+const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT + 1] =
 {
     [BALL_STRANGE] =
     {
@@ -379,6 +385,11 @@ const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT] =
         POKE_BALL_SPRITE(GFX_TAG_CHERISH_BALL, gBallGfx_Cherish, gBallPal_Cherish),
         .itemId = ITEM_CHERISH_BALL,
     },
+
+    [BALL_HIDDEN] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_HIDDEN_BALL, sHiddenBallGfx, sHiddenBallPal),
+    },
 };
 
 u8 DoPokeballSendOutAnimation(enum BattlerId battler, s16 pan, u8 kindOfThrow)
@@ -505,6 +516,8 @@ static void SpriteCB_BallThrow(struct Sprite *sprite)
         sprite->y2 = 0;
         sprite->data[5] = 0;
         ballId = GetBattlerPokeballItemId(opponentBattler);
+        if (ballId == BALL_HIDDEN)
+            ballId = BALL_POKE;
         AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
         sprite->data[0] = LaunchBallFadeMonTask(FALSE, opponentBattler, 14, ballId);
         sprite->sBattler = opponentBattler;
@@ -821,6 +834,8 @@ static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
 
     StartSpriteAnim(sprite, 1);
     ballId = GetBattlerPokeballItemId(battler);
+    if (ballId == BALL_HIDDEN)
+        ballId = BALL_POKE;
     AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
     sprite->data[0] = LaunchBallFadeMonTask(TRUE, sprite->sBattler, 14, ballId);
     sprite->callback = HandleBallAnimEnd;
@@ -953,7 +968,7 @@ static void HandleBallAnimEnd(struct Sprite *sprite)
         }
         if (doneBattlers == MAX_BATTLERS_COUNT)
         {
-            for (i = 0; i < POKEBALL_COUNT; i++)
+            for (i = 0; i < ARRAY_COUNT(gPokeBalls); i++)
                 FreeBallGfx(i);
         }
     }
@@ -1430,6 +1445,9 @@ static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler)
 {
     struct Pokemon *illusionMon;
     struct Pokemon *mon = GetBattlerMon(battler);
+
+    if (!IsOnPlayerSide(battler) && IsDynamaxDenBattle() && GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+        return BALL_HIDDEN;
 
     illusionMon = GetIllusionMonPtr(battler);
     if (illusionMon != NULL)
