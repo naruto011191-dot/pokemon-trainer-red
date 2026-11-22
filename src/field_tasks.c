@@ -18,6 +18,7 @@
 #include "task.h"
 #include "constants/field_tasks.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
 
@@ -800,8 +801,15 @@ static void AshGrassPerStepCallback(u8 taskId)
 // and hole metatiles, such as gTileset_MirageTower.
 static void SetCrackedFloorHoleMetatile(s16 x, s16 y)
 {
-    u16 metatileId = MapGridGetMetatileIdAt(x, y) == METATILE_Cave_CrackedFloor ? METATILE_Cave_CrackedFloor_Hole : METATILE_Pacifidlog_SkyPillar_CrackedFloor_Hole;
-    MapGridSetMetatileIdAt(x, y, metatileId);
+    u16 floor = MapGridGetMetatileIdAt(x, y);
+    u16 hole = METATILE_Pacifidlog_SkyPillar_CrackedFloor_Hole;
+
+    if (floor == METATILE_Cave_CrackedFloor)
+        hole = METATILE_Cave_CrackedFloor_Hole;
+    else if (gMapHeader.mapLayoutId == LAYOUT_ICE_PATH_B1F && floor == METATILE_Cave_Ice_CrackedFloor)
+        hole = METATILE_Cave_Ice_CrackedFloor_Hole;
+
+    MapGridSetMetatileIdAt(x, y, hole);
     CurrentMapDrawMetatileAt(x, y);
 }
 

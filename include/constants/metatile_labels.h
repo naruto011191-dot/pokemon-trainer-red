@@ -124,6 +124,8 @@
 // gTileset_Cave
 #define METATILE_Cave_CrackedFloor                       0x22F
 #define METATILE_Cave_CrackedFloor_Hole                  0x206
+#define METATILE_Cave_Ice_CrackedFloor                   0x39E
+#define METATILE_Cave_Ice_CrackedFloor_Hole              0x39F
 #define METATILE_Cave_EntranceCover                      0x229
 #define METATILE_Cave_Floor_Ledge_Bottom                 0x2E1
 #define METATILE_Cave_Floor_Ledge_Top                    0x2D1

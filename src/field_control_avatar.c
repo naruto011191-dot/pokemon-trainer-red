@@ -108,7 +108,8 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
 {
     u8 tileTransitionState = gPlayerAvatar.tileTransitionState;
     u8 runningState = gPlayerAvatar.runningState;
-    bool8 forcedMove = MetatileBehavior_IsForcedMovementTile(GetPlayerCurMetatileBehavior(runningState));
+    u16 metatileBehavior = GetPlayerCurMetatileBehavior(runningState);
+    bool8 forcedMove = MetatileBehavior_IsForcedMovementTile(metatileBehavior);
 
     if ((tileTransitionState == T_TILE_CENTER && forcedMove == FALSE) || tileTransitionState == T_NOT_MOVING)
     {
@@ -135,11 +136,11 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
         }
     }
 
-    if (forcedMove == FALSE)
+    if (tileTransitionState == T_TILE_CENTER)
     {
-        if (tileTransitionState == T_TILE_CENTER && runningState == MOVING)
+        if (!forcedMove && runningState == MOVING)
             input->tookStep = TRUE;
-        if (forcedMove == FALSE && tileTransitionState == T_TILE_CENTER)
+        if (!forcedMove || IsIcePathIceEncounterTile(metatileBehavior))
             input->checkStandardWildEncounter = TRUE;
     }
 

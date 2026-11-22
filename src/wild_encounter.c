@@ -874,6 +874,24 @@ bool8 AreLegendariesInSootopolisPreventingEncounters(void)
     return FlagGet(FLAG_LEGENDARIES_IN_SOOTOPOLIS);
 }
 
+bool8 IsIcePathIceEncounterTile(u16 metatileBehavior)
+{
+    if (!MetatileBehavior_IsIce(metatileBehavior))
+        return FALSE;
+
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_ICE_PATH_1F:
+    case LAYOUT_ICE_PATH_B1F:
+    case LAYOUT_ICE_PATH_B2F:
+    case LAYOUT_ICE_PATH_B3F:
+    case LAYOUT_ICE_PATH_B4F:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 {
     u32 headerId;
@@ -922,7 +940,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE
+         || IsIcePathIceEncounterTile(curMetatileBehavior))
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
