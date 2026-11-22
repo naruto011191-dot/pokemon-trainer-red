@@ -51265,12 +51265,12 @@
               {
                 "min_level": 38,
                 "max_level": 42,
-                "species": "SPECIES_DODRIO"
+                "species": "SPECIES_DODUO"
               },
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_ARBOK"
+                "species": "SPECIES_SEVIPER"
               },
               {
                 "min_level": 39,
@@ -51295,12 +51295,12 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_BULBASAUR"
+                "species": "SPECIES_ZIGZAGOON"
               },
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_CHARMANDER"
+                "species": "SPECIES_PIDOVE"
               },
               {
                 "min_level": 38,
@@ -51310,17 +51310,17 @@
               {
                 "min_level": 42,
                 "max_level": 42,
-                "species": "SPECIES_RAPIDASH"
+                "species": "SPECIES_KADABRA"
               },
               {
                 "min_level": 39,
                 "max_level": 39,
-                "species": "SPECIES_PONYTA"
+                "species": "SPECIES_KIRLIA"
               },
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_CHARMANDER"
+                "species": "SPECIES_DARMANITAN_STANDARD"
               }
             ]
           },
@@ -51447,14 +51447,14 @@
                 "species": "SPECIES_ARBOK"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_CHIKORITA"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_GLOOM"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_CYNDAQUIL"
+                "min_level": 10,
+                "max_level": 18,
+                "species": "SPECIES_DARUMAKA"
               },
               {
                 "min_level": 38,
@@ -51472,9 +51472,9 @@
                 "species": "SPECIES_PONYTA"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_CYNDAQUIL"
+                "min_level": 34,
+                "max_level": 34,
+                "species": "SPECIES_TALONFLAME"
               }
             ]
           },
