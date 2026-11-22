@@ -777,7 +777,9 @@
 #define TRAINER_ROUTE46_BAILEY                      765
 #define TRAINER_ROUTE26_GAVEN                       766
 #define TRAINER_ROUTE27_REENA                       767
-#define TRAINERS_COUNT_FRLG                         768
+#define TRAINER_MAHOGANY_GYM_RONALD                 768
+#define TRAINER_MAHOGANY_GYM_DOUGLAS                769
+#define TRAINERS_COUNT_FRLG                         770
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

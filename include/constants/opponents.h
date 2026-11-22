@@ -874,6 +874,10 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
+#if IS_FRLG
+#define TRAINER_PARTNER(partner)           (TRAINERS_COUNT + partner)
+#else
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
+#endif
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

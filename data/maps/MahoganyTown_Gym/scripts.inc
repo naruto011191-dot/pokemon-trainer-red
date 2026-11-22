@@ -27,3 +27,13 @@ MahoganyTown_Gym_EventScript_Pryce_BattleEnd:
 MahoganyTown_Gym_EventScript_Pryce_After:
     .string "You earned that win.\n"
     .string "Well battled, {PLAYER}!$"
+
+MahoganyTown_Gym_EventScript_Ronald::
+	trainerbattle_single TRAINER_MAHOGANY_GYM_RONALD, MahoganyTown_Gym_Text_BoarderRonaldSeen, MahoganyTown_Gym_Text_BoarderRonaldBeaten
+	msgbox MahoganyTown_Gym_Text_BoarderRonaldAfter, MSGBOX_AUTOCLOSE
+	end
+
+MahoganyTown_Gym_EventScript_Douglas::
+	trainerbattle_single TRAINER_MAHOGANY_GYM_DOUGLAS, MahoganyTown_Gym_Text_BoarderDouglasSeen, MahoganyTown_Gym_Text_BoarderDouglasBeaten
+	msgbox MahoganyTown_Gym_Text_BoarderDouglasAfter, MSGBOX_AUTOCLOSE
+	end
