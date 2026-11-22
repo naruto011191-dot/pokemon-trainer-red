@@ -881,10 +881,6 @@ static void IcePathIcePerStepCallback(u8 taskId)
     switch (MapGridGetMetatileIdAt(x, y))
     {
     case METATILE_Cave_Ice_FragileFloor:
-        PlaySE(SE_ICE_CRACK);
-        MapGridSetMetatileIdAt(x, y, METATILE_Cave_Ice_CrackedFloor);
-        CurrentMapDrawMetatileAt(x, y);
-        break;
     case METATILE_Cave_Ice_CrackedFloor:
         PlaySE(SE_ICE_BREAK);
         MapGridSetMetatileIdAt(x, y, METATILE_Cave_Ice_CrackedFloor_Hole);

@@ -636,7 +636,7 @@ JohtoSign_GoldenrodCity_RadioTower_4F4_EventScript_Sign1::
 
 JohtoSign_IcePath_B1F_Text_Sign::
 	.string "FRAGILE ICE\n"
-	.string "Don't step on it too many times.$"
+	.string "It breaks as soon as you step on it.$"
 
 JohtoSign_IcePath_B1F_EventScript_Sign::
 	msgbox JohtoSign_IcePath_B1F_Text_Sign, MSGBOX_SIGN
