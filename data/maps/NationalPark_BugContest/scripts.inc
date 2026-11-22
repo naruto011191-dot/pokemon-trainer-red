@@ -25,7 +25,6 @@ BugContest_EventScript_ChooseCatch:
 	msgbox BugContest_Text_ChooseCatch, MSGBOX_DEFAULT
 	closemessage
 	special ChoosePartyMon
-	waitstate
 	goto_if_ge VAR_0x8004, PARTY_SIZE, BugContest_EventScript_ChooseCatch
 	lockall
 	specialvar VAR_RESULT, JudgeBugContestCatch
