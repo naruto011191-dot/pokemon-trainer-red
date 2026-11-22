@@ -9,6 +9,6 @@ IcePath_B1F_InitCrackedIce:
     end
 
 IcePath_B1F_SetHoleWarp:
-    setstepcallback STEP_CB_CRACKED_FLOOR
+    setstepcallback STEP_CB_ICE_PATH
     setholewarp MAP_ICE_PATH_B2F
     end

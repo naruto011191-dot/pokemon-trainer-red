@@ -635,11 +635,8 @@ JohtoSign_GoldenrodCity_RadioTower_4F4_EventScript_Sign1::
 	end
 
 JohtoSign_IcePath_B1F_Text_Sign::
-	.string "DANGER CRACKED ICE\n"
-	.string "GO FAST ON BICYCLE\l"
-	.string "SWITCH GEARS BY\l"
-	.string "PRESSING …\l"
-	.string "The sign is faded…$"
+	.string "FRAGILE ICE\n"
+	.string "Don't step on it too many times.$"
 
 JohtoSign_IcePath_B1F_EventScript_Sign::
 	msgbox JohtoSign_IcePath_B1F_Text_Sign, MSGBOX_SIGN

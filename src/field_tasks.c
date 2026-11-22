@@ -18,7 +18,6 @@
 #include "task.h"
 #include "constants/field_tasks.h"
 #include "constants/items.h"
-#include "constants/layouts.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
 
@@ -56,6 +55,7 @@ static void PacifidlogBridgePerStepCallback(u8);
 static void SootopolisGymIcePerStepCallback(u8);
 static void CrackedFloorPerStepCallback(u8);
 static void IcefallCaveIcePerStepCallback(u8);
+static void IcePathIcePerStepCallback(u8);
 static void Task_MuddySlope(u8);
 
 static const TaskFunc sPerStepCallbacks[] =
@@ -68,7 +68,8 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_TRUCK]             = EndTruckSequence,
     [STEP_CB_SECRET_BASE]       = SecretBasePerStepCallback,
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
-    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback
+    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback,
+    [STEP_CB_ICE_PATH]          = IcePathIcePerStepCallback
 };
 
 // The positions of each map space with crackable ice in Icefall Cave.
@@ -801,15 +802,8 @@ static void AshGrassPerStepCallback(u8 taskId)
 // and hole metatiles, such as gTileset_MirageTower.
 static void SetCrackedFloorHoleMetatile(s16 x, s16 y)
 {
-    u16 floor = MapGridGetMetatileIdAt(x, y);
-    u16 hole = METATILE_Pacifidlog_SkyPillar_CrackedFloor_Hole;
-
-    if (floor == METATILE_Cave_CrackedFloor)
-        hole = METATILE_Cave_CrackedFloor_Hole;
-    else if (gMapHeader.mapLayoutId == LAYOUT_ICE_PATH_B1F && floor == METATILE_Cave_Ice_CrackedFloor)
-        hole = METATILE_Cave_Ice_CrackedFloor_Hole;
-
-    MapGridSetMetatileIdAt(x, y, hole);
+    u16 metatileId = MapGridGetMetatileIdAt(x, y) == METATILE_Cave_CrackedFloor ? METATILE_Cave_CrackedFloor_Hole : METATILE_Pacifidlog_SkyPillar_CrackedFloor_Hole;
+    MapGridSetMetatileIdAt(x, y, metatileId);
     CurrentMapDrawMetatileAt(x, y);
 }
 
@@ -862,6 +856,41 @@ static void CrackedFloorPerStepCallback(u8 taskId)
             tFloor2X = x;
             tFloor2Y = y;
         }
+    }
+}
+
+static void IcePathIcePerStepCallback(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s16 x, y;
+    PlayerGetDestCoords(&x, &y);
+
+    // Resuming the map while standing on a tile does not count as another visit.
+    if (!data[1])
+    {
+        data[1] = TRUE;
+        tPrevX = x;
+        tPrevY = y;
+        return;
+    }
+    if (x == tPrevX && y == tPrevY)
+        return;
+
+    tPrevX = x;
+    tPrevY = y;
+    switch (MapGridGetMetatileIdAt(x, y))
+    {
+    case METATILE_Cave_Ice_FragileFloor:
+        PlaySE(SE_ICE_CRACK);
+        MapGridSetMetatileIdAt(x, y, METATILE_Cave_Ice_CrackedFloor);
+        CurrentMapDrawMetatileAt(x, y);
+        break;
+    case METATILE_Cave_Ice_CrackedFloor:
+        PlaySE(SE_ICE_BREAK);
+        MapGridSetMetatileIdAt(x, y, METATILE_Cave_Ice_CrackedFloor_Hole);
+        CurrentMapDrawMetatileAt(x, y);
+        VarSet(VAR_ICE_STEP_COUNT, 0);
+        break;
     }
 }
 
