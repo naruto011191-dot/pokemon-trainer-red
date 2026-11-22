@@ -528,7 +528,7 @@
 #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
 #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
+#define FLAG_GOT_ROUTE28_CELEBRITY_GIFT     0x1E2
 #define FLAG_GOT_ROUTE27_FRIENDSHIP_GIFT    0x1E3
 
 // Mystery Gift Flags (Unknown)
@@ -2073,7 +2073,6 @@
 #define FLAG_GOT_TM16_FROM_THIRSTY_GIRL                  0
 #define FLAG_GOT_TM03_FROM_MISTY                         0
 #define FLAG_GOT_TM26_FROM_GIOVANNI                      0
-#define FLAG_0x299                                       0
 #define FLAG_GOT_TM04_FROM_SABRINA                       0
 #define FLAG_GOT_FAME_CHECKER                            0
 #define FLAG_GOT_RECORD_SETTING_MAGIKARP                 0
