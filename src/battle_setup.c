@@ -1507,6 +1507,8 @@ void BattleSetup_StartTrainerBattle(void)
     ScriptContext_Stop();
 }
 
+static EWRAM_DATA bool8 sTrainerPracticeBattle = FALSE;
+
 static void CB2_EndDebugBattle(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
@@ -1524,6 +1526,7 @@ static void CB2_EndDebugBattle(void)
 
 void BattleSetup_StartTrainerBattle_Debug(void)
 {
+    sTrainerPracticeBattle = FALSE;
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
     gNoOfApproachingTrainers = 0;
     sShouldCheckTrainerBScript = FALSE;
@@ -1533,6 +1536,12 @@ void BattleSetup_StartTrainerBattle_Debug(void)
     CreateBattleStartTask_Debug(GetWildBattleTransition(), 0);
 
     ScriptContext_Stop();
+}
+
+void BattleSetup_StartTrainerBattle_Practice(void)
+{
+    BattleSetup_StartTrainerBattle_Debug();
+    sTrainerPracticeBattle = TRUE;
 }
 
 static void SaveChangesToPlayerParty(void)
@@ -1560,6 +1569,9 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    bool8 practiceBattle = sTrainerPracticeBattle;
+    sTrainerPracticeBattle = FALSE;
+
     TitleDefense_FinishFanClubBattle();
     CardExtras_FinishTimeBattle();
     HandleBattleVariantEndParty();
@@ -1595,7 +1607,8 @@ static void CB2_EndTrainerBattle(void)
         }
         DowngradeBadPoison();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        SetBattledTrainerFlag();
+        if (!practiceBattle)
+            SetBattledTrainerFlag();
     }
     else if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
     {
@@ -1625,7 +1638,7 @@ static void CB2_EndTrainerBattle(void)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
-        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
+        if (!practiceBattle && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
         {
             RegisterTrainerInMatchCall();
             SetBattledTrainersFlags();

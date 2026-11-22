@@ -694,7 +694,7 @@ static const struct DebugMenuOption sTrainerChallengeMenu[] =
 {
     { COMPOUND_STRING("Trainer: {STR_VAR_1}"), TrainerChallenge_ChooseTrainer },
     { COMPOUND_STRING("Heal Party"), DebugAction_Party_HealParty },
-    { COMPOUND_STRING("Try Battle"), TrainerChallenge_TryBattle },
+    { COMPOUND_STRING("Try Battle (Match {STR_VAR_2})"), TrainerChallenge_TryBattle },
     { COMPOUND_STRING("Recharge VS Seeker"), DebugAction_Trainers_RechargeVsSeeker },
     { COMPOUND_STRING("Cancel"), TrainerChallenge_Cancel },
     { NULL }
@@ -712,7 +712,7 @@ static const struct DebugMenuOption sChampionEmblemMenu[] =
     { COMPOUND_STRING("Trainer 1: {STR_VAR_1}"), ChampionEmblem_ChooseFromMap },
     { COMPOUND_STRING("Heal Party"), BadgeChamp_HealParty },
     { COMPOUND_STRING("Recharge VS Seeker"), BadgeChamp_RechargeVsSeeker },
-    { COMPOUND_STRING("Try Battle"), ChampionEmblem_TryBattle },
+    { COMPOUND_STRING("Try Battle (Match {STR_VAR_2})"), ChampionEmblem_TryBattle },
     { COMPOUND_STRING("Cancel"), ChampionEmblem_Cancel },
     { NULL }
 };
@@ -882,91 +882,79 @@ void Debug_ShowMainMenu(void)
     Debug_ShowMenu(DebugTask_HandleMenuInput_General, sDebugMenu_Actions_Main);
 }
 
-static void TrainerChallenge_SetTrainerText(void)
+static u16 TrainerPractice_GetUnlockedMatch(u16 trainerId, u8 *matchNumber)
 {
-    ConvertIntToDecimalStringN(
-        gStringVar1,
-        sDebugMenuListData->data[0],
-        STR_CONV_MODE_LEADING_ZEROS,
-        3
-    );
+    u8 unlocked = 0;
+    u16 opponent = TRAINER_NONE;
+    if (trainerId != TRAINER_NONE && trainerId < TRAINERS_COUNT)
+    {
+        s32 tableId = TrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, trainerId);
+
+        if (tableId < 0)
+        {
+            if (HasTrainerBeenFought(trainerId))
+            {
+                opponent = trainerId;
+                unlocked = 1;
+            }
+        }
+        else
+        {
+            const struct RematchTrainer *entry = &ACTIVE_REMATCH_TABLE[tableId];
+            for (u32 i = 0; i < REMATCHES_COUNT; i++)
+            {
+                u16 team = entry->trainerIds[i];
+                if (team == TRAINER_NONE || !HasTrainerBeenFought(team))
+                    break;
+                if (team == opponent)
+                    continue;
+                opponent = team;
+                unlocked++;
+            }
+        }
+    }
+
+    if (matchNumber != NULL)
+        *matchNumber = unlocked;
+    return opponent;
+}
+
+static void TrainerPractice_SetMenuText(void)
+{
+    u16 trainerId = sDebugMenuListData->data[0];
+    u8 matchNumber;
+    TrainerPractice_GetUnlockedMatch(trainerId, &matchNumber);
+    ConvertIntToDecimalStringN(gStringVar1, trainerId, STR_CONV_MODE_LEADING_ZEROS, 3);
+    if (matchNumber == 0)
+        StringCopy(gStringVar2, COMPOUND_STRING("-"));
+    else
+        ConvertIntToDecimalStringN(gStringVar2, matchNumber, STR_CONV_MODE_LEFT_ALIGN, 1);
 }
 
 static void TrainerChallenge_ShowMenu(void)
 {
     sDebugMenuListData->menuType = DEBUG_BASIC_MENU;
-    TrainerChallenge_SetTrainerText();
-    Debug_ShowMenu(
-        DebugTask_HandleMenuInput_General,
-        sTrainerChallengeMenu
-    );
+    TrainerPractice_SetMenuText();
+    Debug_ShowMenu(DebugTask_HandleMenuInput_General, sTrainerChallengeMenu);
 }
 
 static void ChampionEmblem_ShowMenu(void)
 {
     sDebugMenuListData->menuType = DEBUG_BASIC_MENU;
-    ConvertIntToDecimalStringN(
-        gStringVar1,
-        sDebugMenuListData->data[0],
-        STR_CONV_MODE_LEADING_ZEROS,
-        3
-    );
-    Debug_ShowMenu(
-        DebugTask_HandleMenuInput_General,
-        sChampionEmblemMenu
-    );
+    TrainerPractice_SetMenuText();
+    Debug_ShowMenu(DebugTask_HandleMenuInput_General, sChampionEmblemMenu);
 }
 
-static void ChampionEmblem_TryBattle(u8 taskId)
+static void TrainerPractice_TryBattle(u8 taskId, u16 trainerId)
 {
-    u32 trainerId = sDebugMenuListData->data[0];
-
-    if (trainerId == TRAINER_NONE || trainerId >= TRAINERS_COUNT)
+    u16 opponent = TrainerPractice_GetUnlockedMatch(trainerId, NULL);
+    if (opponent == TRAINER_NONE)
     {
         PlaySE(SE_FAILURE);
         return;
     }
 
-    // Use the active game's rematch table (FRLG or Emerald).
-    for (u32 rematchId = 0; rematchId < REMATCH_TABLE_ENTRIES; rematchId++)
-    {
-        const struct RematchTrainer *entry = &ACTIVE_REMATCH_TABLE[rematchId];
-        bool8 found = FALSE;
-        u32 nextMatch = 0;
-        u32 lastMatch = 0;
-
-        for (u32 i = 0; i < REMATCHES_COUNT; i++)
-        {
-            if (entry->trainerIds[i] == 0)
-                break;
-
-            lastMatch = i;
-
-            if (entry->trainerIds[i] == trainerId)
-                found = TRUE;
-        }
-
-        if (!found)
-            continue;
-
-        // Find the first rematch team not yet defeated.
-        for (u32 i = 0; i <= lastMatch; i++)
-        {
-            if (!HasTrainerBeenFought(entry->trainerIds[i]))
-            {
-                nextMatch = i;
-                break;
-            }
-
-            // All available teams have already been defeated.
-            nextMatch = lastMatch;
-        }
-
-        trainerId = entry->trainerIds[nextMatch];
-        break;
-    }
-
-    bool32 isDouble = GetTrainerBattleType(trainerId) == TRAINER_BATTLE_TYPE_DOUBLES;
+    bool32 isDouble = GetTrainerBattleType(opponent) == TRAINER_BATTLE_TYPE_DOUBLES;
     if (isDouble && GetMonsStateToDoubles() != PLAYER_HAS_TWO_USABLE_MONS)
     {
         PlaySE(SE_FAILURE);
@@ -976,13 +964,18 @@ static void ChampionEmblem_TryBattle(u8 taskId)
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     if (isDouble)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
-    TRAINER_BATTLE_PARAM.opponentA = trainerId;
+    TRAINER_BATTLE_PARAM.opponentA = opponent;
     TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
 
     CalculateEnemyPartyCount();
-    BattleSetup_StartTrainerBattle_Debug();
+    BattleSetup_StartTrainerBattle_Practice();
     Debug_DestroyMenu_Full(taskId);
+}
+
+static void ChampionEmblem_TryBattle(u8 taskId)
+{
+    TrainerPractice_TryBattle(taskId, sDebugMenuListData->data[0]);
 }
 
 static void ChampionEmblem_Cancel(u8 taskId)
@@ -1005,6 +998,27 @@ static void TrainerChallenge_ReturnToMenu(u8 taskId)
     TrainerChallenge_ShowMenu();
 }
 
+static bool32 TrainerChallenge_IsEligible(u32 trainerId)
+{
+    if (trainerId < 1 || trainerId > 225)
+        return FALSE;
+
+#if IS_FRLG
+    switch (trainerId)
+    {
+    case TRAINER_ROUTE27_BRIAN:
+    case TRAINER_ROUTE30_DON:
+    case TRAINER_ROUTE32_JUSTIN:
+    case TRAINER_ROUTE32_ALBERT:
+    case TRAINER_ROUTE32_HENRY:
+    case TRAINER_ROUTE32_PETER:
+    case TRAINER_ROUTE35_IRWIN:
+        return FALSE;
+    }
+#endif
+    return TRUE;
+}
+
 static void TrainerChallenge_DisplayTrainerID(u32 trainerID, u32 selection, u32 digit, u8 windowId)
 {
     (void)selection;
@@ -1018,7 +1032,7 @@ static void TrainerChallenge_DisplayTrainerID(u32 trainerID, u32 selection, u32 
         DEBUG_NUMBER_DIGITS_TRAINERS
     );
 
-    if (trainerID < 1 || trainerID > 225 || !HasTrainerBeenFought(trainerID))
+    if (!TrainerChallenge_IsEligible(trainerID) || !HasTrainerBeenFought(trainerID))
     {
         StringCopy(gStringVar1, COMPOUND_STRING("???????????????"));
     }
@@ -1074,6 +1088,9 @@ static void TrainerChallenge_ChooseTrainerInput(u8 taskId)
             3
         );
 
+        while (!TrainerChallenge_IsEligible(gTasks[taskId].tInput))
+            gTasks[taskId].tInput += JOY_NEW(DPAD_DOWN) ? -1 : 1;
+
         TrainerChallenge_DisplayTrainerID(
             gTasks[taskId].tInput,
             TRAINERS_DEBUG_SELECTION_TRAINER1,
@@ -1086,9 +1103,7 @@ static void TrainerChallenge_ChooseTrainerInput(u8 taskId)
     {
         u32 trainerId = gTasks[taskId].tInput;
 
-        if (trainerId == 0
-            || trainerId > 225
-            || !HasTrainerBeenFought(trainerId))
+        if (!TrainerChallenge_IsEligible(trainerId) || !HasTrainerBeenFought(trainerId))
         {
             PlaySE(SE_FAILURE);
             return;
@@ -1122,7 +1137,7 @@ static void TrainerChallenge_ChooseTrainer(u8 taskId)
     gTasks[taskId].tDigit = 0;
     gTasks[taskId].tInput = sDebugMenuListData->data[0];
 
-    if (gTasks[taskId].tInput < 1 || gTasks[taskId].tInput > 225)
+    if (!TrainerChallenge_IsEligible(gTasks[taskId].tInput))
         gTasks[taskId].tInput = 1;
 
     TrainerChallenge_DisplayTrainerID(
@@ -1137,25 +1152,13 @@ static void TrainerChallenge_TryBattle(u8 taskId)
 {
     u32 trainerId = sDebugMenuListData->data[0];
 
-    if (trainerId == 0
-        || trainerId > 225
-        || !HasTrainerBeenFought(trainerId))
+    if (!TrainerChallenge_IsEligible(trainerId) || !HasTrainerBeenFought(trainerId))
     {
         PlaySE(SE_FAILURE);
         return;
     }
 
-    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
-
-    TRAINER_BATTLE_PARAM.opponentA = trainerId;
-    TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
-
-    gBattleEnvironment = BattleSetup_GetEnvironmentId();
-
-    CalculateEnemyPartyCount();
-    BattleSetup_StartTrainerBattle_Debug();
-
-    Debug_DestroyMenu_Full(taskId);
+    TrainerPractice_TryBattle(taskId, trainerId);
 }
 
 static void TrainerChallenge_Cancel(u8 taskId)
@@ -1194,7 +1197,7 @@ static void Task_ShowTrainerBattleMenu(u8 taskId)
     // Se possibile, apri direttamente sul primo trainer già sconfitto.
     for (u32 trainerId = 1; trainerId <= 225; trainerId++)
     {
-        if (HasTrainerBeenFought(trainerId))
+        if (TrainerChallenge_IsEligible(trainerId) && HasTrainerBeenFought(trainerId))
         {
             sDebugMenuListData->data[0] = trainerId;
             break;
