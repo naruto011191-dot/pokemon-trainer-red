@@ -709,3 +709,4 @@ def_special FrontCityGym_PrepareBattle
 	def_special SetScriptedWildMonShiny
 	def_special GetElmHouseFriendshipScore
 	def_special HasStarTowerAccess
+	def_special IsSelectedMonFriendshipMax

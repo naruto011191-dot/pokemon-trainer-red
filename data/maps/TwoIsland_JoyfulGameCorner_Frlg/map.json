@@ -88,6 +88,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TwoIsland_JoyfulGameCorner_EventScript_FriendshipCare",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MAX_FRIEND",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_JoyfulGameCorner_EventScript_CheckFriendship",
+      "flag": "0"
     }
   ],
   "warp_events": [

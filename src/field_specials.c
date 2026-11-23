@@ -4952,6 +4952,12 @@ void DaisyMassageServices(void)
     VarSet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 0);
 }
 
+bool32 IsSelectedMonFriendshipMax(void)
+{
+    return gSpecialVar_0x8004 < PARTY_SIZE
+        && GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_FRIENDSHIP) == MAX_FRIENDSHIP;
+}
+
 u8 GetLeadMonFriendship(void)
 {
     struct Pokemon * pokemon = &gParties[B_TRAINER_PLAYER][GetLeadMonIndex()];

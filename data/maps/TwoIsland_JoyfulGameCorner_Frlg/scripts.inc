@@ -130,6 +130,39 @@ TwoIsland_JoyfulGameCorner_EventScript_FriendshipCare::
 	goto_if_eq VAR_RESULT, 1, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJump
 	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
 
+TwoIsland_JoyfulGameCorner_EventScript_CheckFriendship::
+	lock
+	faceplayer
+	msgbox TwoIsland_JoyfulGameCorner_Text_ChooseMonToCheck, MSGBOX_DEFAULT
+	closemessage
+	special ChoosePartyMon
+	lock
+	faceplayer
+	goto_if_ge VAR_0x8004, PARTY_SIZE, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEgg
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	specialvar VAR_RESULT, IsSelectedMonFriendshipMax
+	goto_if_eq VAR_RESULT, TRUE, TwoIsland_JoyfulGameCorner_EventScript_FriendshipMax
+	msgbox TwoIsland_JoyfulGameCorner_Text_FriendshipBelowMax, MSGBOX_DEFAULT
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_EventScript_FriendshipMax::
+	msgbox TwoIsland_JoyfulGameCorner_Text_FriendshipMax, MSGBOX_DEFAULT
+	goto TwoIsland_JoyfulGameCorner_EventScript_FriendshipJumpEnd
+
+TwoIsland_JoyfulGameCorner_Text_ChooseMonToCheck:
+	.string "Which POKéMON's friendship\n"
+	.string "should I check?$"
+
+TwoIsland_JoyfulGameCorner_Text_FriendshipMax:
+	.string "{STR_VAR_1}'s friendship is\n"
+	.string "at its maximum!$"
+
+TwoIsland_JoyfulGameCorner_Text_FriendshipBelowMax:
+	.string "{STR_VAR_1}'s friendship hasn't\n"
+	.string "reached its maximum yet.$"
+
 TwoIsland_JoyfulGameCorner_EventScript_FriendshipJump::
 	msgbox TwoIsland_JoyfulGameCorner_Text_ChooseFriendshipMon, MSGBOX_DEFAULT
 	closemessage
