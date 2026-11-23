@@ -1531,13 +1531,7 @@ static bool32 HandleEndTurnDynamax(enum BattlerId battler)
 
     gBattleStruct->eventState.endTurnBattler++;
 
-    // DYNAMAX_DEN_BOSS_TEST
-    if (!TESTING
-     && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
-                            | BATTLE_TYPE_SAFARI))
-     && !IsOnPlayerSide(battler)
-     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+    if (!IsOnPlayerSide(battler) && IsDynamaxBossBattle())
         return FALSE;
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX

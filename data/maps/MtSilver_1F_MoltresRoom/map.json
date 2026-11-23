@@ -17,7 +17,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(VOLCARONA)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES_SHINY(DURALUDON)",
       "x": 17,
       "y": 17,
       "elevation": 3,
@@ -26,8 +26,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MtSilver_1F_MoltresRoom_EventScript_Volcarona",
-      "flag": "FLAG_MT_SILVER_VOLCARONA_CAUGHT"
+      "script": "MtSilver_1F_MoltresRoom_EventScript_Duraludon",
+      "flag": "FLAG_MT_SILVER_DURALUDON_CAUGHT"
     }
   ],
   "warp_events": [

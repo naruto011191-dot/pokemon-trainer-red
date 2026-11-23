@@ -1446,7 +1446,7 @@ static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler)
     struct Pokemon *illusionMon;
     struct Pokemon *mon = GetBattlerMon(battler);
 
-    if (!IsOnPlayerSide(battler) && IsDynamaxDenBattle() && GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+    if (!IsOnPlayerSide(battler) && IsDynamaxBossBattle() && GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
         return BALL_HIDDEN;
 
     illusionMon = GetIllusionMonPtr(battler);

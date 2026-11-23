@@ -10069,9 +10069,9 @@ static void Cmd_handleballthrow(void)
 
         //Master Ball check occurs before critical capture check
         if (odds == CAPTURE_GUARANTEED
-         || (IsDynamaxDenBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG))
+         || (IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG))
         {
-            if (IsDynamaxDenBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
+            if (IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
                 gBattleStruct->denCatchState = DEN_CATCH_DONE;
             FinalizeCapture();
             return;
@@ -13948,7 +13948,7 @@ void BS_RestoreStatChangeQueue(void)
 // Both the move resolver and residual-damage scripts enter here before fainting.
 bool32 TryDynamaxDenFaint(enum BattlerId battler)
 {
-    if (!IsDynamaxDenBattle()
+    if (!IsDynamaxBossBattle()
      || battler != GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
      || IsBattlerAlive(battler)
      || gBattleStruct->denCatchState != DEN_CATCH_NONE

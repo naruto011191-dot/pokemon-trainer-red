@@ -9568,7 +9568,7 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
     // Apply the den boss bonus to freshly recalculated battle stats.
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
      && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
-     && IsDynamaxDenBattle())
+     && IsDynamaxBossBattle())
     {
         gBattleMons[battler].attack = gBattleMons[battler].attack * 125 / 100;
         gBattleMons[battler].spAttack = gBattleMons[battler].spAttack * 125 / 100;
@@ -11206,14 +11206,32 @@ void SetValuesOnFaint(enum BattlerId battler)
     }
 }
 
-// Dynamax Den capture rules apply only to ordinary single wild encounters here.
-bool32 IsDynamaxDenBattle(void)
+bool32 IsDynamaxBossEncounter(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 map = gSaveBlock1Ptr->location.mapNum;
+
+    if (group == MAP_GROUP(MAP_DYNAMAX_DEN) && map == MAP_NUM(MAP_DYNAMAX_DEN))
+        return TRUE;
+    if (group == MAP_GROUP(MAP_WHIRL_ISLANDS_LUGIA_CHAMBER) && map == MAP_NUM(MAP_WHIRL_ISLANDS_LUGIA_CHAMBER))
+    {
+        u32 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+        return species == SPECIES_LAPRAS || species == SPECIES_LAPRAS_GMAX;
+    }
+    if (group == MAP_GROUP(MAP_MT_SILVER_1F_MOLTRES_ROOM) && map == MAP_NUM(MAP_MT_SILVER_1F_MOLTRES_ROOM))
+    {
+        u32 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+        return species == SPECIES_DURALUDON || species == SPECIES_DURALUDON_GMAX;
+    }
+    return FALSE;
+}
+
+bool32 IsDynamaxBossBattle(void)
 {
     return !TESTING
         && gBattleStruct != NULL
         && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
                                | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_SAFARI
                                | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_GHOST))
-        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN);
+        && IsDynamaxBossEncounter();
 }

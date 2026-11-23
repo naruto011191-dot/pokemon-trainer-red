@@ -8,6 +8,7 @@ WhirlIslands_LugiaChamber_EventScript_Lapras::
 	playmoncry SPECIES_LAPRAS, CRY_MODE_ENCOUNTER
 	waitmoncry
 	setwildbattle SPECIES_LAPRAS, 60
+	special SetScriptedWildMonShiny
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, WhirlIslands_LugiaChamber_EventScript_LaprasCaught

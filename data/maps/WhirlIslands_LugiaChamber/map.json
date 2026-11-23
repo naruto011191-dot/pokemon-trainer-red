@@ -17,7 +17,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LAPRAS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES_SHINY(LAPRAS)",
       "x": 29,
       "y": 12,
       "elevation": 1,

@@ -7,6 +7,7 @@
 #include "battle_setup.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
+#include "battle_util.h"
 #include "main.h"
 #include "task.h"
 #include "safari_zone.h"
@@ -573,8 +574,7 @@ void StartOldManTutorialBattle(void)
 
 void BattleSetup_StartScriptedWildBattle(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+    if (IsDynamaxBossEncounter())
     {
         struct Pokemon *boss = &gParties[B_TRAINER_OPPONENT_A][0];
 

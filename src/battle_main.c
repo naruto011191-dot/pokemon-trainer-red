@@ -2043,6 +2043,33 @@ static enum BattleTrainer GetBattlerTrainerFromParty(struct Pokemon *party)
     return ((party - gParties[B_TRAINER_PLAYER]) / PARTY_SIZE);
 }
 
+#if IS_FRLG
+static u8 CreateJohtoGymParty(struct Pokemon *party, const struct Trainer *trainer, bool32 halfTeam)
+{
+    struct Trainer gymTrainer = *trainer;
+    u32 count = trainer->poolSize ? trainer->poolSize : trainer->partySize;
+    struct TrainerMon gymParty[count];
+
+    memcpy(gymParty, trainer->party, sizeof(gymParty));
+    for (u32 i = 0; i < count; i++)
+    {
+        struct TrainerMon *mon = &gymParty[i];
+        enum HoldEffect effect = GetItemHoldEffect(mon->heldItem);
+
+        mon->lvl = max(1, (s32)mon->lvl - 10);
+        if (effect == HOLD_EFFECT_MEGA_STONE || effect == HOLD_EFFECT_Z_CRYSTAL || effect == HOLD_EFFECT_PRIMAL_ORB)
+            mon->heldItem = ITEM_NONE;
+        mon->teraType = 0;
+        mon->dynamaxLevel = 0;
+        mon->shouldUseDynamax = FALSE;
+        mon->gigantamaxFactor = FALSE;
+    }
+
+    gymTrainer.party = gymParty;
+    return CreateNPCTrainerPartyFromTrainer(party, &gymTrainer, halfTeam, gBattleTypeFlags);
+}
+#endif
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u8 retVal;
@@ -2051,6 +2078,11 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (trainerNum == TRAINER_SECRET_BASE
      || (IsJohtoBattleNetBattle() && trainerNum == TRAINER_JOHTO_BATTLE_NET))
         return 0;
+#if IS_FRLG
+    if (trainerNum >= TRAINER_JOHTO_LEADER_FALKNER && trainerNum <= TRAINER_JOHTO_LEADER_CLAIR
+     && !IsJohtoBattleNetBattle())
+        return CreateJohtoGymParty(party, GetTrainerStructFromId(trainerNum), halfTeam);
+#endif
     if (GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         struct Trainer tempTrainer;
@@ -3790,12 +3822,7 @@ static void TryDoEventsBeforeFirstTurn(void)
         break;
     case FIRST_TURN_EVENTS_OVERWORLD_WEATHER:
         gBattleStruct->eventState.beforeFirstTurn++;
-        // DYNAMAX_DEN_BOSS_TEST
-        if (!TESTING
-         && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
-                                | BATTLE_TYPE_SAFARI))
-         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DYNAMAX_DEN)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DYNAMAX_DEN))
+        if (IsDynamaxBossBattle())
         {
             enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
             struct Pokemon *mon = GetBattlerMon(boss);
@@ -3810,7 +3837,8 @@ static void TryDoEventsBeforeFirstTurn(void)
                 || gBattleMons[boss].species == SPECIES_COALOSSAL
                 || gBattleMons[boss].species == SPECIES_SANDACONDA
                 || gBattleMons[boss].species == SPECIES_CENTISKORCH
-                || gBattleMons[boss].species == SPECIES_DURALUDON;
+                || gBattleMons[boss].species == SPECIES_DURALUDON
+                || gBattleMons[boss].species == SPECIES_LAPRAS;
             u32 level = 10;
 
             SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &factor);

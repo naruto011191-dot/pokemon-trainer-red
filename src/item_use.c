@@ -1180,7 +1180,7 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 
 static u32 GetBallThrowableState(void)
 {
-    if (IsDynamaxDenBattle() && gBattleStruct->denCatchState != DEN_CATCH_BAG)
+    if (IsDynamaxBossBattle() && gBattleStruct->denCatchState != DEN_CATCH_BAG)
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
@@ -1188,7 +1188,7 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_TWO_MONS;
     else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
         return BALL_THROW_UNABLE_NO_ROOM;
-    else if (!(IsDynamaxDenBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
+    else if (!(IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
           && GetConfig(B_SEMI_INVULNERABLE_CATCH) >= GEN_4
           && IsSemiInvulnerable(GetCatchingBattler(), CHECK_ALL))
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
@@ -1263,7 +1263,7 @@ static bool32 DenVictoryCatchRejectItem(u8 taskId)
 {
     static const u8 sText_ChooseBall[] = _("Choose a POKé BALL.\p");
 
-    if (!IsDynamaxDenBattle() || gBattleStruct->denCatchState != DEN_CATCH_BAG)
+    if (!IsDynamaxBossBattle() || gBattleStruct->denCatchState != DEN_CATCH_BAG)
         return FALSE;
 
     DisplayItemMessage(taskId, FONT_NORMAL, sText_ChooseBall, CloseItemMessage);
@@ -1449,7 +1449,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
 
 void ItemUseInBattle_BagMenu(u8 taskId)
 {
-    if (IsDynamaxDenBattle()
+    if (IsDynamaxBossBattle()
      && gBattleStruct->denCatchState == DEN_CATCH_BAG
      && GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL)
     {
