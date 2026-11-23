@@ -1265,6 +1265,16 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
     {gText_Exit}
 };
 
+static const struct MenuAction sMultichoiceList_TrainerTowerModeWithStar[] = {
+    {gText_Single},
+    {gText_Double},
+    {gText_Knockout},
+    {gText_Mixed},
+    {COMPOUND_STRING("GYM BATTLE")},
+    {COMPOUND_STRING("STAR BATTLE")},
+    {gText_Exit}
+};
+
 static const struct MenuAction sMultichoiceList_TrainerCardIconTint[] = {
     {gText_Normal},
     {gText_DexSearchColorBlack},
@@ -1582,6 +1592,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_MUSHROOMS]                                  = MULTICHOICE(sMultichoiceList_Mushrooms),
     [MULTI_ROOFTOP_B1F]                                = MULTICHOICE(sMultichoiceList_RooftopB1F),
     [MULTI_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
+    [MULTI_TRAINER_TOWER_MODE_WITH_STAR]               = MULTICHOICE(sMultichoiceList_TrainerTowerModeWithStar),
     [MULTI_TRAINER_CARD_ICON_TINT]                     = MULTICHOICE(sMultichoiceList_TrainerCardIconTint),
     [MULTI_HOF_QUIT]                                   = MULTICHOICE(sMultichoiceList_HOF_Quit),
     [MULTI_EGGS_QUIT]                                  = MULTICHOICE(sMultichoiceList_Eggs_Quit),

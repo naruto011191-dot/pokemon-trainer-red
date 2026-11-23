@@ -1,5 +1,5 @@
 #include "global.h"
-#include "constants/trainer_tower.h"
+#include "trainer_tower.h"
 #include "card_extra_records.h"
 #include "title_defense.h"
 #include "scanline_effect.h"
@@ -1308,7 +1308,7 @@ static void BufferBerryCrushPoints(void)
 }
 
 static const u8 sText_TimeBattles[] = _("TIME BATTLES");
-static const u8 sText_TowerLeaders[] = _("TOWER LEADERS");
+static const u8 sText_StarBattle[] = _("STAR BATTLE");
 static const u8 sText_NoTowerRecord[] = _("--:--.--");
 static const u8 sText_TowerRecordTime[] = _("{STR_VAR_1}:{STR_VAR_2}.{STR_VAR_3}");
 
@@ -1323,9 +1323,9 @@ static void PrintTimeBattleRecord(void)
     PrintStatOnBackOfCard(3, sText_TimeBattles, gStringVar4, sTrainerCardTextColors);
 }
 
-static void PrintTowerLeadersRecord(void)
+static void PrintStarBattleRecord(void)
 {
-    u32 time = CardExtras_GetTowerTime();
+    u32 time = GetStarTowerBestTime();
     if (time >= TRAINER_TOWER_MAX_TIME)
     {
         StringCopy(gStringVar4, sText_NoTowerRecord);
@@ -1337,14 +1337,15 @@ static void PrintTowerLeadersRecord(void)
         ConvertIntToDecimalStringN(gStringVar3, (time % 60) * 168 / 100, STR_CONV_MODE_LEADING_ZEROS, 2);
         StringExpandPlaceholders(gStringVar4, sText_TowerRecordTime);
     }
-    PrintStatOnBackOfCard(4, sText_TowerLeaders, gStringVar4, sTrainerCardStatColors);
+    PrintStatOnBackOfCard(4, sText_StarBattle, gStringVar4, sTrainerCardStatColors);
 }
 
 static void PrintBerryCrushStringOnCard(void)
 {
     if (sData->cardType == CARD_TYPE_FRLG && !sData->isLink)
     {
-        PrintTowerLeadersRecord();
+        if (HasStarTowerAccess())
+            PrintStarBattleRecord();
         return;
     }
     if (sData->cardType == CARD_TYPE_FRLG && sData->trainerCard.linkPoints.berryCrush)

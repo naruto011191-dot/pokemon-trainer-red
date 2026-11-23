@@ -708,3 +708,4 @@ def_special FrontCityGym_PrepareBattle
 	def_special IsShinyCelebiFollowing
 	def_special SetScriptedWildMonShiny
 	def_special GetElmHouseFriendshipScore
+	def_special HasStarTowerAccess

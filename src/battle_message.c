@@ -2914,9 +2914,10 @@ static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text,
         GetFrontierTrainerName(text, trainerId);
         toCpy = text;
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER
+          && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
     {
-        GetTrainerTowerOpponentName(text);
+        GetTrainerTowerOpponentName(text, GetBattlerPosition(battler) == B_POSITION_OPPONENT_RIGHT);
         toCpy = text;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
@@ -3028,7 +3029,8 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
         toCpy = gTrainerClasses[GetFrontierBrainTrainerClass()].name;
     else if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         toCpy = gTrainerClasses[GetFrontierOpponentClass(trainerId)].name;
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER
+          && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
         toCpy = gTrainerClasses[GetTrainerTowerOpponentClass()].name;
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
         toCpy = gTrainerClasses[GetTrainerHillOpponentClass(trainerId)].name;

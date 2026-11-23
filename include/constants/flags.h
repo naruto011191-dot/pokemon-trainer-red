@@ -527,7 +527,7 @@
 #define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
 #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
 #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
+#define FLAG_MT_SILVER_VOLCARONA_CAUGHT      0x1E1
 #define FLAG_GOT_ROUTE28_CELEBRITY_GIFT     0x1E2
 #define FLAG_GOT_ROUTE27_FRIENDSHIP_GIFT    0x1E3
 

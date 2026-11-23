@@ -320,9 +320,10 @@ static u32 OpponentGetTrainerPicId(enum BattlerId battlerId)
     {
         trainerPicId = GetFrontierBrainTrainerPicIndex();
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER
+          && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
     {
-        trainerPicId = GetTrainerTowerTrainerFrontSpriteId();
+        trainerPicId = GetTrainerTowerTrainerFrontSpriteId(GetBattlerPosition(battlerId) == B_POSITION_OPPONENT_RIGHT);
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
     {

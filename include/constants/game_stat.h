@@ -61,7 +61,8 @@
 #define GAME_STAT_GYM_BATTLE_RECORD    56
 #define GAME_STAT_TIME_BATTLE_RECORD  57
 #define GAME_STAT_TOWER_LEADERS_TIME  58
-#define NUM_USED_GAME_STATS           59
+#define GAME_STAT_STAR_TOWER_RECORD   59
+#define NUM_USED_GAME_STATS           60
 #define NUM_GAME_STATS                        64
 
 #endif // GUARD_CONSTANTS_GAME_STAT_H

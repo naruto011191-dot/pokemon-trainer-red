@@ -168,14 +168,23 @@ TrainerTower_Lobby_EventScript_ChallengeInfo::
 	end
 
 TrainerTower_Lobby_EventScript_ChooseChallenge::
-	multichoice 13, 3, MULTI_TRAINER_TOWER_MODE, FALSE
+	specialvar VAR_RESULT, HasStarTowerAccess
+	goto_if_eq VAR_RESULT, TRUE, TrainerTower_Lobby_EventScript_ChooseChallengeWithStar
+	multichoice 13, 2, MULTI_TRAINER_TOWER_MODE, FALSE
+	goto_if_eq VAR_RESULT, CHALLENGE_MENU_STAR, TrainerTower_Lobby_EventScript_DeclineChallenge
+	goto TrainerTower_Lobby_EventScript_HandleChallengeChoice
+
+TrainerTower_Lobby_EventScript_ChooseChallengeWithStar::
+	multichoice 13, 2, MULTI_TRAINER_TOWER_MODE_WITH_STAR, FALSE
+TrainerTower_Lobby_EventScript_HandleChallengeChoice::
 	switch VAR_RESULT
 	case 0, TrainerTower_Lobby_EventScript_BeginChallenge
 	case 1, TrainerTower_Lobby_EventScript_BeginChallenge
 	case 2, TrainerTower_Lobby_EventScript_BeginChallenge
 	case 3, TrainerTower_Lobby_EventScript_BeginChallenge
-	case 4, TrainerTower_Lobby_EventScript_BeginChallenge
-	case 5, TrainerTower_Lobby_EventScript_DeclineChallenge
+	case CHALLENGE_MENU_GYM, TrainerTower_Lobby_EventScript_BeginChallenge
+	case CHALLENGE_MENU_STAR, TrainerTower_Lobby_EventScript_BeginChallenge
+	case 6, TrainerTower_Lobby_EventScript_DeclineChallenge
 	case MULTI_B_PRESSED, TrainerTower_Lobby_EventScript_DeclineChallenge
 	end
 

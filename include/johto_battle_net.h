@@ -8,5 +8,6 @@ enum
 };
 
 bool32 IsJohtoBattleNetBattle(void);
+bool32 HasJohtoBattleNetAccess(void);
 
 #endif

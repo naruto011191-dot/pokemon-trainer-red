@@ -7,6 +7,8 @@
 #define CHALLENGE_TYPE_MIXED      3
 
 #define NUM_TOWER_CHALLENGE_TYPES 4
+#define CHALLENGE_MENU_GYM        4
+#define CHALLENGE_MENU_STAR       5
 // Mixed challenges use one of the above 3 for each floor
 
 #define TT_CHALLENGE_STATUS_LOST     0

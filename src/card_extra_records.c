@@ -70,7 +70,7 @@ void CardExtras_CaptureTowerTime(void)
 #endif
 }
 
-u32 CardExtras_GetTowerTime(void)
+u32 CardExtras_GetGymTowerTime(void)
 {
     CardExtras_CaptureTowerTime();
     return GetGameStat(GAME_STAT_TOWER_LEADERS_TIME);

@@ -1837,6 +1837,18 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
     .include "data/maps/Route44/text.inc"
 
 @ Trainer Red Johto World LAB V4 batch 30: IcePath_1F, BlackthornCity, Route45, Route46, Route33, AzaleaTown, IlexForest, Gate_AzaleaTown_IlexForest, AzaleaTown_Gym, AzaleaTown_House1, AzaleaTown_KurtsHouse, AzaleaTown_Mart, AzaleaTown_PokemonCenter, SlowpokeWell_B1F, BlackthornCity_Gym, BlackthornCity_House1, BlackthornCity_House2, BlackthornCity_House3, BlackthornCity_Mart, BlackthornCity_PokemonCenter, DragonsDen_Entrance, CherrygroveCity_House1, CherrygroveCity_House2, CherrygroveCity_House3, CherrygroveCity_Mart, CherrygroveCity_PokemonCenter, CianwoodGym, CianwoodHouse1, CianwoodHouse2, CianwoodHouse3
+JohtoCave_UpdateDecorativePokemonTime::
+    gettimeofday
+    goto_if_eq VAR_0x8000, TIME_NIGHT, JohtoCave_ShowNightPokemon
+    clearflag FLAG_TEMP_1F
+    setflag FLAG_TEMP_1E
+    end
+
+JohtoCave_ShowNightPokemon:
+    clearflag FLAG_TEMP_1E
+    setflag FLAG_TEMP_1F
+    end
+
     .include "data/maps/IcePath_1F/scripts.inc"
     .include "data/maps/IcePath_1F/text.inc"
     .include "data/maps/BlackthornCity/scripts.inc"
