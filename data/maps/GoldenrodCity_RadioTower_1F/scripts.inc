@@ -92,6 +92,8 @@ RadioTower1F_EventScript_ReceptionQuizWon::
 	waitmovement LOCALID_GOLDENROD_RADIOTOWER_WHITNEY
 	msgbox RadioTower1F_Text_Whitney2, MSGBOX_DEFAULT
 	closemessage
+	giveitem ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_GOLDENROD_RADIO_QUIZ_WON
 	removeobject LOCALID_GOLDENROD_RADIOTOWER_WHITNEY
 	release
@@ -253,17 +255,16 @@ RadioTower1F_Text_QuizThanks:
     .string "whenever you're in GOLDENROD.$"
 
 RadioTower1F_Text_Whitney1::
-	.string "WHITNEY: Hi!\p"
-	.string "My name is WHITNEY!\p"
+	.string "Hi there!\p"
 	.string "I heard about the QUIZ to win our\n"
 	.string "listeners' applause, so I came\l"
 	.string "here…\p"
 	.string "But this QUIZ is so hard!$"
 
 RadioTower1F_Text_Whitney2:
-	.string "WHITNEY: Wow, you got all five!\p"
-	.string "I forgot that KURT uses APRICORNS.\n"
-	.string "I'd better get back to the GYM!$"
+	.string "Thanks for taking the quiz!\p"
+	.string "I'm running late.\n"
+	.string "Here, take this before I go!$"
 
 RadioTower1F_Text_Lass:
     .string "BEN is a fabulous DJ.\p"
