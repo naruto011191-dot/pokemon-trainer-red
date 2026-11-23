@@ -2,8 +2,14 @@ SixIsland_OutcastIsland_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_OutcastIsland_EventScript_Rocket::
-	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_46, SixIsland_OutcastIsland_Text_RocketIntro, SixIsland_OutcastIsland_Text_RocketDefeat
-	msgbox SixIsland_OutcastIsland_Text_RocketPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_46, SixIsland_OutcastIsland_Text_RocketIntro, SixIsland_OutcastIsland_Text_RocketDefeat, SixIsland_OutcastIsland_EventScript_RocketDefeated
+	end
+
+SixIsland_OutcastIsland_EventScript_RocketDefeated::
+	msgbox SixIsland_OutcastIsland_Text_RocketPostBattle
+	closemessage
+	removeobject LOCALID_OUTCAST_ISLAND_ROCKET
+	releaseall
 	end
 
 SixIsland_OutcastIsland_Text_RocketIntro::
