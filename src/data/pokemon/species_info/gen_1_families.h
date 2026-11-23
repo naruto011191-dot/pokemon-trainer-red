@@ -3744,6 +3744,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
     },
 
+#endif
+#if P_CAP_PIKACHU_FORMS || P_KALOS_CAP_PIKACHU_FORM
     [SPECIES_PIKACHU_KALOS] =
     {
         .baseHP        = 35,
@@ -3809,6 +3811,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
     },
 
+#endif
+#if P_CAP_PIKACHU_FORMS
     [SPECIES_PIKACHU_ALOLA] =
     {
         .baseHP        = 35,

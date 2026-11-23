@@ -50343,7 +50343,7 @@
               {
                 "min_level": 63,
                 "max_level": 63,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_CORE_GREEN"
               },
               {
                 "min_level": 64,
@@ -50517,7 +50517,7 @@
               {
                 "min_level": 63,
                 "max_level": 63,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_CORE_GREEN"
               },
               {
                 "min_level": 64,
@@ -50691,7 +50691,7 @@
               {
                 "min_level": 63,
                 "max_level": 63,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_CORE_GREEN"
               },
               {
                 "min_level": 64,
@@ -50790,7 +50790,7 @@
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_CORE_GREEN"
               },
               {
                 "min_level": 65,
@@ -50810,7 +50810,7 @@
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_CORE_GREEN"
               },
               {
                 "min_level": 61,
@@ -50909,7 +50909,7 @@
               {
                 "min_level": 51,
                 "max_level": 51,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_GREEN"
               },
               {
                 "min_level": 54,
@@ -50929,7 +50929,7 @@
               {
                 "min_level": 52,
                 "max_level": 52,
-                "species": "SPECIES_GOLEM"
+                "species": "SPECIES_MINIOR_GREEN"
               },
               {
                 "min_level": 54,

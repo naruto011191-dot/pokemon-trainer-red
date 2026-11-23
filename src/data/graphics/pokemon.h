@@ -1074,12 +1074,16 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_PikachuUnova[] = INCGFX_U16("graphics/pokemon/pikachu/unova/shiny.pal", ".gbapal");
     const u8 gMonIcon_PikachuUnova[] = INCGFX_U8("graphics/pokemon/pikachu/unova/icon.png", ".4bpp");
 
+#endif
+#if P_CAP_PIKACHU_FORMS || P_KALOS_CAP_PIKACHU_FORM
     const u32 gMonFrontPic_PikachuKalos[] = INCGFX_U32("graphics/pokemon/pikachu/kalos/front.png", ".4bpp.smol");
     const u16 gMonPalette_PikachuKalos[] = INCGFX_U16("graphics/pokemon/pikachu/kalos/normal.pal", ".gbapal");
     const u32 gMonBackPic_PikachuKalos[] = INCGFX_U32("graphics/pokemon/pikachu/kalos/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_PikachuKalos[] = INCGFX_U16("graphics/pokemon/pikachu/kalos/shiny.pal", ".gbapal");
     const u8 gMonIcon_PikachuKalos[] = INCGFX_U8("graphics/pokemon/pikachu/kalos/icon.png", ".4bpp");
 
+#endif
+#if P_CAP_PIKACHU_FORMS
     const u32 gMonFrontPic_PikachuAlola[] = INCGFX_U32("graphics/pokemon/pikachu/alola/front.png", ".4bpp.smol");
     const u16 gMonPalette_PikachuAlola[] = INCGFX_U16("graphics/pokemon/pikachu/alola/normal.pal", ".gbapal");
     const u32 gMonBackPic_PikachuAlola[] = INCGFX_U32("graphics/pokemon/pikachu/alola/back.png", ".4bpp.smol");
@@ -22514,11 +22518,13 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonPalette_MiniorCoreRed[] = INCGFX_U16("graphics/pokemon/minior/core/red/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreRed[] = INCGFX_U8("graphics/pokemon/minior/core/red/icon.png", ".4bpp");
 
+#if P_EXTRA_MINIOR_COLORS
     const u16 gMonPalette_MiniorCoreOrange[] = INCGFX_U16("graphics/pokemon/minior/core/orange/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreOrange[] = INCGFX_U8("graphics/pokemon/minior/core/orange/icon.png", ".4bpp");
 
     const u16 gMonPalette_MiniorCoreYellow[] = INCGFX_U16("graphics/pokemon/minior/core/yellow/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreYellow[] = INCGFX_U8("graphics/pokemon/minior/core/yellow/icon.png", ".4bpp");
+#endif
 
     const u16 gMonPalette_MiniorCoreGreen[] = INCGFX_U16("graphics/pokemon/minior/core/green/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreGreen[] = INCGFX_U8("graphics/pokemon/minior/core/green/icon.png", ".4bpp");
@@ -22526,11 +22532,13 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonPalette_MiniorCoreBlue[] = INCGFX_U16("graphics/pokemon/minior/core/blue/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreBlue[] = INCGFX_U8("graphics/pokemon/minior/core/blue/icon.png", ".4bpp");
 
+#if P_EXTRA_MINIOR_COLORS
     const u16 gMonPalette_MiniorCoreIndigo[] = INCGFX_U16("graphics/pokemon/minior/core/indigo/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreIndigo[] = INCGFX_U8("graphics/pokemon/minior/core/indigo/icon.png", ".4bpp");
 
     const u16 gMonPalette_MiniorCoreViolet[] = INCGFX_U16("graphics/pokemon/minior/core/violet/normal.pal", ".gbapal");
     const u8 gMonIcon_MiniorCoreViolet[] = INCGFX_U8("graphics/pokemon/minior/core/violet/icon.png", ".4bpp");
+#endif
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_MiniorMeteor[] = INCGFX_COMP("graphics/pokemon/minior/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");

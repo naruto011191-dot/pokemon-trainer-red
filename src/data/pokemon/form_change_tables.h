@@ -1556,6 +1556,7 @@ static const struct FormChange sMiniorGreenFormChangeTable[] =
     {FORM_CHANGE_END_BATTLE,                 SPECIES_MINIOR_CORE_GREEN},
     {FORM_CHANGE_TERMINATOR},
 };
+#if P_EXTRA_MINIOR_COLORS
 static const struct FormChange sMiniorIndigoFormChangeTable[] =
 {
     {FORM_CHANGE_BEGIN_WILD_ENCOUNTER,       SPECIES_MINIOR_METEOR_INDIGO},
@@ -1608,6 +1609,7 @@ static const struct FormChange sMiniorYellowFormChangeTable[] =
     {FORM_CHANGE_END_BATTLE,                 SPECIES_MINIOR_CORE_YELLOW},
     {FORM_CHANGE_TERMINATOR},
 };
+#endif
 #endif //P_FAMILY_MINIOR
 
 #if P_FAMILY_MIMIKYU
