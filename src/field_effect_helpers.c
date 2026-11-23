@@ -72,7 +72,11 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
     
     struct Sprite *reflectionSprite;
 
-    reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152)];
+    u8 reflectionId = CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152);
+    if (reflectionId == MAX_SPRITES)
+        return;
+
+    reflectionSprite = &gSprites[reflectionId];
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
     reflectionSprite->usingSheet = TRUE;
@@ -179,7 +183,10 @@ static void LoadObjectRegularReflectionPalette(struct ObjectEvent *objectEvent, 
         else
             ApplyIceFilter(mainSprite->oam.paletteNum, filteredData);
         paletteNum = LoadSpritePalette(&filteredPal);
-        UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+        if (paletteNum != 0xFF)
+            UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+        else
+            paletteNum = mainSprite->oam.paletteNum;
     }
     sprite->oam.paletteNum = paletteNum;
     sprite->oam.objMode = ST_OAM_OBJ_BLEND;
@@ -192,8 +199,12 @@ static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEven
     u16 blueData[16];
     struct SpritePalette bluePalette = {.tag = HIGH_BRIDGE_PAL_TAG, .data = blueData};
     CpuFill16(0x55C9, blueData, PLTT_SIZE_4BPP);
-    sprite->oam.paletteNum = LoadSpritePalette(&bluePalette);
-    UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, TRUE);
+    u8 paletteNum = LoadSpritePalette(&bluePalette);
+    if (paletteNum != 0xFF)
+        UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+    else
+        paletteNum = gSprites[objectEvent->spriteId].oam.paletteNum;
+    sprite->oam.paletteNum = paletteNum;
 }
 
 static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
@@ -229,7 +240,10 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
             else
                 ApplyIceFilter(mainSprite->oam.paletteNum, filteredData);
             paletteNum = LoadSpritePalette(&filteredPal);
-            UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+            if (paletteNum != 0xFF)
+                UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+            else
+                paletteNum = mainSprite->oam.paletteNum;
         }
         reflectionSprite->oam.paletteNum = paletteNum;
     }
