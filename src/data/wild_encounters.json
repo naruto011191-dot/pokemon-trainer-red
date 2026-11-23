@@ -49195,7 +49195,7 @@
               {
                 "min_level": 12,
                 "max_level": 12,
-                "species": "SPECIES_ODDISH"
+                "species": "SPECIES_VIVILLON_ELEGANT"
               },
               {
                 "min_level": 13,
@@ -49204,13 +49204,13 @@
               },
               {
                 "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_ODDISH"
+                "max_level": 14,
+                "species": "SPECIES_VIVILLON_GARDEN"
               },
               {
-                "min_level": 9,
-                "max_level": 9,
-                "species": "SPECIES_KAKUNA"
+                "min_level": 12,
+                "max_level": 14,
+                "species": "SPECIES_VIVILLON_POKEBALL"
               }
             ]
           },
