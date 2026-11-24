@@ -8,7 +8,7 @@ Route40_EventScript_Ferry::
 	msgbox Route40_Text_Ferry, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, Route40_EventScript_FerryDecline
 	closemessage
-	warp MAP_CIANWOOD_CITY, 21, 33
+	warp MAP_CIANWOOD_CITY, 22, 27
 	waitstate
 	release
 	end
