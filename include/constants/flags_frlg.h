@@ -732,7 +732,7 @@
 #define FLAG_0x2E8                                       0x2E8
 #define FLAG_0x2E9                                       0x2E9
 #define FLAG_0x2EA                                       0x2EA
-#define FLAG_0x2EB                                       0x2EB
+#define FLAG_JOHTO_DECORATION_FLAGS_MIGRATED             0x2EB
 #define FLAG_REVIVED_DOME                                0x2EC
 #define FLAG_REVIVED_HELIX                               0x2ED
 #define FLAG_REVIVED_AMBER                               0x2EE
@@ -1504,7 +1504,7 @@
 #define FLAG_SPECIAL_FLAG_UNUSED_0x4003         (SPECIAL_FLAGS_START + 0x3) // Unused Flag
 #define FLAG_SPECIAL_FLAG_UNUSED_0x4004         (SPECIAL_FLAGS_START + 0x4) // Unused Flag
 #define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
-// FLAG_SPECIAL_FLAG_0x4002 - 0x407F also exist and are unused
+// 0x4010–0x401D are used for decoration visibility.
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 #define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
 
@@ -1604,20 +1604,20 @@
 #define FLAG_RECEIVED_TM_CALM_MIND           0
 #define FLAG_RECEIVED_TM_WATER_PULSE         0
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0
-#define FLAG_DECORATION_1                    0x8E5
-#define FLAG_DECORATION_2                    0x8E6
-#define FLAG_DECORATION_3                    0x8E7
-#define FLAG_DECORATION_4                    0x8E8
-#define FLAG_DECORATION_5                    0x8E9
-#define FLAG_DECORATION_6                    0x8EA
-#define FLAG_DECORATION_7                    0x8EB
-#define FLAG_DECORATION_8                    0x8EC
-#define FLAG_DECORATION_9                    0x8ED
-#define FLAG_DECORATION_10                   0x8EE
-#define FLAG_DECORATION_11                   0x8EF
-#define FLAG_DECORATION_12                   0x8F0
-#define FLAG_DECORATION_13                   0x8F1
-#define FLAG_DECORATION_14                   0x8F2
+#define FLAG_DECORATION_1                    (SPECIAL_FLAGS_START + 0x10)
+#define FLAG_DECORATION_2                    (SPECIAL_FLAGS_START + 0x11)
+#define FLAG_DECORATION_3                    (SPECIAL_FLAGS_START + 0x12)
+#define FLAG_DECORATION_4                    (SPECIAL_FLAGS_START + 0x13)
+#define FLAG_DECORATION_5                    (SPECIAL_FLAGS_START + 0x14)
+#define FLAG_DECORATION_6                    (SPECIAL_FLAGS_START + 0x15)
+#define FLAG_DECORATION_7                    (SPECIAL_FLAGS_START + 0x16)
+#define FLAG_DECORATION_8                    (SPECIAL_FLAGS_START + 0x17)
+#define FLAG_DECORATION_9                    (SPECIAL_FLAGS_START + 0x18)
+#define FLAG_DECORATION_10                   (SPECIAL_FLAGS_START + 0x19)
+#define FLAG_DECORATION_11                   (SPECIAL_FLAGS_START + 0x1A)
+#define FLAG_DECORATION_12                   (SPECIAL_FLAGS_START + 0x1B)
+#define FLAG_DECORATION_13                   (SPECIAL_FLAGS_START + 0x1C)
+#define FLAG_DECORATION_14                   (SPECIAL_FLAGS_START + 0x1D)
 #define FLAG_RECEIVED_POKENAV                0
 #define FLAG_DELIVERED_STEVEN_LETTER         0
 #define FLAG_DEFEATED_WALLY_MAUVILLE         0

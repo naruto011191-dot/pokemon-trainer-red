@@ -184,6 +184,9 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+#if IS_FRLG
+    FlagSet(FLAG_JOHTO_DECORATION_FLAGS_MIGRATED);
+#endif
     FlagSet(FLAG_SYS_B_DASH);
     ClearTVShowData();
     ResetGabbyAndTy();

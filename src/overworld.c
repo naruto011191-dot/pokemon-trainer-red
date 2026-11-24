@@ -573,6 +573,16 @@ void LoadSaveblockObjEventScripts(void)
 
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+
+#if IS_FRLG
+    for (i = 0; i < min(gMapHeader.events->objectEventCount, OBJECT_EVENT_TEMPLATES_COUNT); i++)
+    {
+        u16 flag = mapHeaderObjTemplates[i].flagId;
+        if (flag >= FLAG_DECORATION_1 && flag <= FLAG_DECORATION_14
+         && savObjTemplates[i].localId == mapHeaderObjTemplates[i].localId)
+            savObjTemplates[i].flagId = flag;
+    }
+#endif
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)
@@ -2128,6 +2138,16 @@ void CB2_ContinueSavedGame(void)
     ResetSafariZoneFlag_();
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
+
+#if IS_FRLG
+    if (!FlagGet(FLAG_JOHTO_DECORATION_FLAGS_MIGRATED))
+    {
+        // Older saves cannot distinguish decoration visibility from these Johto flags.
+        for (u16 flag = FLAG_ITEM_MT_SILVER_MAX_POTION; flag <= FLAG_VISITED_JOHTO_CHERRYGROVE_CITY_CENTER; flag++)
+            FlagClear(flag);
+        FlagSet(FLAG_JOHTO_DECORATION_FLAGS_MIGRATED);
+    }
+#endif
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();

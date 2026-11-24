@@ -2,6 +2,25 @@
 Route40_MapScripts::
     .byte 0
 
+Route40_EventScript_Ferry::
+	lock
+	faceplayer
+	msgbox Route40_Text_Ferry, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Route40_EventScript_FerryDecline
+	closemessage
+	warp MAP_CIANWOOD_CITY, 21, 33
+	waitstate
+	release
+	end
+
+Route40_EventScript_FerryDecline::
+	release
+	end
+
+Route40_Text_Ferry:
+	.string "Would you like a ride to\n"
+	.string "CIANWOOD CITY?$"
+
 Route40_EventScript_Simon::
     trainerbattle_single TRAINER_ROUTE40_SIMON, Route40_Text_SIMONSeen, Route40_Text_SIMONBeaten
     msgbox Route40_Text_SIMONAfter, MSGBOX_AUTOCLOSE

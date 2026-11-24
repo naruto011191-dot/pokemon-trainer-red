@@ -254,14 +254,14 @@
 #define VAR_0x40EF                 0x40EF
 #define VAR_0x40F0                 0x40F0
 #define VAR_DAILY_BP               0x40F1
-// 0x40F2-0x40F5: slots available for Johto in FRLG.
+// Johto event variables.
 #define VAR_GOLDENROD_SALON_DAY    0x40F2
 #define VAR_GOLDENROD_LOTTERY_DAY    0x40F3
 #define VAR_GOLDENROD_LOTTERY_PRIZE  0x40F4
-#define VAR_0x40F5                 0x40F5
-#define VAR_BLACKTHORN_GYM_STATE   0x40F6
 // 0–5: Oran Berries fed to Moomoo. 6: thanked with Moomoo Milk.
-#define VAR_ROUTE39_BARN           0x40F7
+#define VAR_ROUTE39_BARN           0x40F5
+#define VAR_BLACKTHORN_GYM_STATE   0x40F6
+// 0x40F7 is reserved for VAR_TITLE_DEFENSE_WINS.
 #define VAR_0x40F8                 0x40F8
 #define VAR_COLOSSEUM_CHALLENGER   0x40FD
 #define VAR_FRONT_CITY_GYM_CHALLENGER 0x40FA
