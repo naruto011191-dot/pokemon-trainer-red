@@ -285,6 +285,16 @@ static const struct SpriteFrameImage sPicTable_PikachuWorld[] = {
 static const struct SpriteFrameImage sPicTable_Raichu[] = {
     overworld_ascending_frames(gObjectEventPic_Raichu, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_RaichuMegaY[] = {
+    overworld_ascending_frames(gObjectEventPic_RaichuMegaY, 4, 4),
+};
+#endif
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_RaichuMegaX[] = {
+    overworld_ascending_frames(gObjectEventPic_RaichuMegaX, 4, 4),
+};
+#endif
 #if P_GENDER_DIFFERENCES
 static const struct SpriteFrameImage sPicTable_RaichuF[] = {
     overworld_ascending_frames(gObjectEventPic_RaichuF, 4, 4),
@@ -347,6 +357,11 @@ static const struct SpriteFrameImage sPicTable_Clefairy[] = {
 static const struct SpriteFrameImage sPicTable_Clefable[] = {
     overworld_ascending_frames(gObjectEventPic_Clefable, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_ClefableMega[] = {
+    overworld_ascending_frames(gObjectEventPic_ClefableMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_CLEFAIRY
 
 #if P_FAMILY_VULPIX
@@ -616,6 +631,11 @@ static const struct SpriteFrameImage sPicTable_Weepinbell[] = {
 static const struct SpriteFrameImage sPicTable_Victreebel[] = {
     overworld_ascending_frames(gObjectEventPic_Victreebel, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_VictreebelMega[] = {
+    overworld_ascending_frames(gObjectEventPic_VictreebelMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_BELLSPROUT
 
 #if P_FAMILY_TENTACOOL
@@ -1063,6 +1083,11 @@ static const struct SpriteFrameImage sPicTable_Staryu[] = {
 static const struct SpriteFrameImage sPicTable_Starmie[] = {
     overworld_ascending_frames(gObjectEventPic_Starmie, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_StarmieMega[] = {
+    overworld_ascending_frames(gObjectEventPic_StarmieMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_STARYU
 
 #if P_FAMILY_MR_MIME
@@ -3457,6 +3482,11 @@ static const struct SpriteFrameImage sPicTable_Riolu[] = {
 static const struct SpriteFrameImage sPicTable_Lucario[] = {
     overworld_ascending_frames(gObjectEventPic_Lucario, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_LucarioMegaZ[] = {
+    overworld_ascending_frames(gObjectEventPic_LucarioMegaZ, 4, 4),
+};
+#endif
 #if OW_BATTLE_ONLY_FORMS
 #if P_MEGA_EVOLUTIONS
 static const struct SpriteFrameImage sPicTable_LucarioMega[] = {
@@ -4915,6 +4945,11 @@ static const struct SpriteFrameImage sPicTable_Inkay[] = {
 static const struct SpriteFrameImage sPicTable_Malamar[] = {
     overworld_ascending_frames(gObjectEventPic_Malamar, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_MalamarMega[] = {
+    overworld_ascending_frames(gObjectEventPic_MalamarMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_INKAY
 
 #if P_FAMILY_BINACLE
@@ -4975,6 +5010,11 @@ static const struct SpriteFrameImage sPicTable_Aurorus[] = {
 static const struct SpriteFrameImage sPicTable_Hawlucha[] = {
     overworld_ascending_frames(gObjectEventPic_Hawlucha, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_HawluchaMega[] = {
+    overworld_ascending_frames(gObjectEventPic_HawluchaMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_HAWLUCHA
 
 #if P_FAMILY_DEDENNE

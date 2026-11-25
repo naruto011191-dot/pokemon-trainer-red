@@ -1190,10 +1190,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_RaichuMegaX[] = INCGFX_U16("graphics/pokemon/raichu/mega_x/shiny.pal", ".gbapal");
     const u8 gMonIcon_RaichuMegaX[] = INCGFX_U8("graphics/pokemon/raichu/mega_x/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_RaichuMegaX[] = INCGFX_COMP("graphics/pokemon/raichu/mega_x/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_RaichuMegaX[] = INCGFX_COMP("graphics/pokemon/raichu/mega_x/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_RaichuMegaX[] = INCGFX_U16("graphics/pokemon/raichu/mega_x/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_RaichuMegaX[] = INCGFX_U16("graphics/pokemon/raichu/mega_x/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_RaichuMegaX[] = INCGFX_U16("graphics/pokemon/raichu/mega_x/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_RaichuMegaX[] = INCGFX_U16("graphics/pokemon/raichu/mega_x/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 
@@ -1203,10 +1203,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_RaichuMegaY[] = INCGFX_U16("graphics/pokemon/raichu/mega_y/shiny.pal", ".gbapal");
     const u8 gMonIcon_RaichuMegaY[] = INCGFX_U8("graphics/pokemon/raichu/mega_y/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_RaichuMegaY[] = INCGFX_COMP("graphics/pokemon/raichu/mega_y/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_RaichuMegaY[] = INCGFX_COMP("graphics/pokemon/raichu/mega_y/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_RaichuMegaY[] = INCGFX_U16("graphics/pokemon/raichu/mega_y/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_RaichuMegaY[] = INCGFX_U16("graphics/pokemon/raichu/mega_y/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_RaichuMegaY[] = INCGFX_U16("graphics/pokemon/raichu/mega_y/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_RaichuMegaY[] = INCGFX_U16("graphics/pokemon/raichu/mega_y/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -1551,10 +1551,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_ClefableMega[] = INCGFX_U16("graphics/pokemon/clefable/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_ClefableMega[] = INCGFX_U8("graphics/pokemon/clefable/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_ClefableMega[] = INCGFX_COMP("graphics/pokemon/clefable/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_ClefableMega[] = INCGFX_COMP("graphics/pokemon/clefable/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_ClefableMega[] = INCGFX_U16("graphics/pokemon/clefable/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_ClefableMega[] = INCGFX_U16("graphics/pokemon/clefable/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_ClefableMega[] = INCGFX_U16("graphics/pokemon/clefable/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ClefableMega[] = INCGFX_U16("graphics/pokemon/clefable/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -2919,10 +2919,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_VictreebelMega[] = INCGFX_U16("graphics/pokemon/victreebel/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_VictreebelMega[] = INCGFX_U8("graphics/pokemon/victreebel/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_VictreebelMega[] = INCGFX_COMP("graphics/pokemon/victreebel/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_VictreebelMega[] = INCGFX_COMP("graphics/pokemon/victreebel/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_VictreebelMega[] = INCGFX_U16("graphics/pokemon/victreebel/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_VictreebelMega[] = INCGFX_U16("graphics/pokemon/victreebel/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_VictreebelMega[] = INCGFX_U16("graphics/pokemon/victreebel/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_VictreebelMega[] = INCGFX_U16("graphics/pokemon/victreebel/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -5019,10 +5019,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_StarmieMega[] = INCGFX_U16("graphics/pokemon/starmie/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_StarmieMega[] = INCGFX_U8("graphics/pokemon/starmie/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_StarmieMega[] = INCGFX_COMP("graphics/pokemon/starmie/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_StarmieMega[] = INCGFX_COMP("graphics/pokemon/starmie/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_StarmieMega[] = INCGFX_U16("graphics/pokemon/starmie/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_StarmieMega[] = INCGFX_U16("graphics/pokemon/starmie/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_StarmieMega[] = INCGFX_U16("graphics/pokemon/starmie/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_StarmieMega[] = INCGFX_U16("graphics/pokemon/starmie/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -15440,10 +15440,10 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_LucarioMegaZ[] = INCGFX_U16("graphics/pokemon/lucario/mega_z/shiny.pal", ".gbapal");
     const u8 gMonIcon_LucarioMegaZ[] = INCGFX_U8("graphics/pokemon/lucario/mega_z/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_LucarioMegaZ[] = INCGFX_COMP("graphics/pokemon/lucario/mega_z/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_LucarioMegaZ[] = INCGFX_COMP("graphics/pokemon/lucario/mega_z/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_LucarioMegaZ[] = INCGFX_U16("graphics/pokemon/lucario/mega_z/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_LucarioMegaZ[] = INCGFX_U16("graphics/pokemon/lucario/mega_z/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_LucarioMegaZ[] = INCGFX_U16("graphics/pokemon/lucario/mega_z/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_LucarioMegaZ[] = INCGFX_U16("graphics/pokemon/lucario/mega_z/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -20656,10 +20656,10 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_MalamarMega[] = INCGFX_U16("graphics/pokemon/malamar/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_MalamarMega[] = INCGFX_U8("graphics/pokemon/malamar/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_MalamarMega[] = INCGFX_COMP("graphics/pokemon/malamar/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_MalamarMega[] = INCGFX_COMP("graphics/pokemon/malamar/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_MalamarMega[] = INCGFX_U16("graphics/pokemon/malamar/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_MalamarMega[] = INCGFX_U16("graphics/pokemon/malamar/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_MalamarMega[] = INCGFX_U16("graphics/pokemon/malamar/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MalamarMega[] = INCGFX_U16("graphics/pokemon/malamar/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -20923,10 +20923,10 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_HawluchaMega[] = INCGFX_U16("graphics/pokemon/hawlucha/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_HawluchaMega[] = INCGFX_U8("graphics/pokemon/hawlucha/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_HawluchaMega[] = INCGFX_COMP("graphics/pokemon/hawlucha/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_HawluchaMega[] = INCGFX_COMP("graphics/pokemon/hawlucha/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_HawluchaMega[] = INCGFX_U16("graphics/pokemon/hawlucha/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_HawluchaMega[] = INCGFX_U16("graphics/pokemon/hawlucha/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_HawluchaMega[] = INCGFX_U16("graphics/pokemon/hawlucha/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_HawluchaMega[] = INCGFX_U16("graphics/pokemon/hawlucha/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
