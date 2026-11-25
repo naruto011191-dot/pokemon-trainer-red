@@ -8,9 +8,12 @@
 #define CALL_BOND_FLAGS_START FLAG_CALL_BOND_BIT_00
 #define CALL_BOND_FIRST_BLOCK_BITS 92
 #define CALL_BOND_BITS 105
-#define CALL_BOND_CALLS_PER_WINDOW 9
+#define CALL_BOND_FLAG_SLOTS 9
+#define CALL_BOND_CALLS_PER_WINDOW 15
 #define CALL_BOND_CALLS_PER_CONTACT 3
 #define CALL_BOND_CONTACT_BITS 7
+#define CALL_BOND_SLOT_GIFT_SENT (1 << CALL_BOND_CONTACT_BITS)
+#define CALL_BOND_SLOT_CONTACT_MASK (CALL_BOND_SLOT_GIFT_SENT - 1)
 #define CALL_BOND_GIFT_SENT_BITS 63
 #define CALL_BOND_STARTED_BIT 72
 #define CALL_BOND_TIMESTAMP_BIT 73
@@ -18,6 +21,8 @@
 
 STATIC_ASSERT(FLAG_0x36B < DAILY_FLAGS_START, CallBond_NineCallsOutsideDailyReset);
 STATIC_ASSERT(FLAG_0x36A - FLAG_0x362 == 8, CallBond_ExtraBitsContiguous);
+STATIC_ASSERT(ARRAY_COUNT(((struct SaveBlock1 *)0)->callBondExtraCalls)
+           == CALL_BOND_CALLS_PER_WINDOW - CALL_BOND_FLAG_SLOTS, CallBond_ExtraSlotsFit);
 
 STATIC_ASSERT(REMATCH_TABLE_ENTRIES < 128, CallBond_ContactsFitInSevenBits);
 STATIC_ASSERT(FLAG_CALL_BOND_BIT_91 < DAILY_FLAGS_START
@@ -27,8 +32,8 @@ STATIC_ASSERT(FLAG_CALL_BOND_BIT_91 < FLAG_SET_WALL_CLOCK
            && FLAG_CALL_BOND_BIT_92 > FLAG_SET_WALL_CLOCK, CallBond_PreservesWallClock);
 
 // Nine contact IDs (index + 1), nine gift-sent bits, the window state,
-// and an RTC timestamp use existing saved flags. A format bit handles upgrades.
-// No SaveBlock or event variable changes.
+// and an RTC timestamp use existing saved flags. The six extra call records
+// use previously reserved SaveBlock1 bytes.
 // Skip FLAG_SET_WALL_CLOCK (0x35C); none of these bits belong to
 // DAILY_FLAGS_START..DAILY_FLAGS_END, which ClearDailyFlags clears in bulk.
 static u16 GetBondFlag(u32 offset)
@@ -67,16 +72,24 @@ static void ClearBondWindow(void)
     u32 bit;
     for (bit = 0; bit < CALL_BOND_BITS; bit++)
         FlagClear(GetBondFlag(bit));
+    memset(gSaveBlock1Ptr->callBondExtraCalls, 0, sizeof(gSaveBlock1Ptr->callBondExtraCalls));
 }
 
 static void EnsureBondFormat(void)
 {
+    static const u8 extraFormat[4] = { 'B', 'N', 'D', 15 };
+
     if (!FlagGet(FLAG_0x36B))
     {
         // Upgrade the three-call layout to nine calls with per-slot gift state.
         // Renew the allowance once on upgrade; pending gifts stay untouched.
         ClearBondWindow();
         FlagSet(FLAG_0x36B);
+    }
+    if (memcmp(gSaveBlock1Ptr->callBondExtraFormat, extraFormat, sizeof(extraFormat)) != 0)
+    {
+        memset(gSaveBlock1Ptr->callBondExtraCalls, 0, sizeof(gSaveBlock1Ptr->callBondExtraCalls));
+        memcpy(gSaveBlock1Ptr->callBondExtraFormat, extraFormat, sizeof(extraFormat));
     }
 }
 
@@ -108,11 +121,31 @@ static bool32 RefreshBondWindow(u32 now)
     return TRUE;
 }
 
+static u8 ReadCallSlot(u32 slot)
+{
+    if (slot >= CALL_BOND_FLAG_SLOTS)
+        return gSaveBlock1Ptr->callBondExtraCalls[slot - CALL_BOND_FLAG_SLOTS];
+
+    return ReadBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS)
+         | (ReadBondBits(CALL_BOND_GIFT_SENT_BITS + slot, 1) << CALL_BOND_CONTACT_BITS);
+}
+
+static void WriteCallSlot(u32 slot, u8 value)
+{
+    if (slot >= CALL_BOND_FLAG_SLOTS)
+        gSaveBlock1Ptr->callBondExtraCalls[slot - CALL_BOND_FLAG_SLOTS] = value;
+    else
+    {
+        WriteBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS, value & CALL_BOND_SLOT_CONTACT_MASK);
+        WriteBondBits(CALL_BOND_GIFT_SENT_BITS + slot, 1, value >> CALL_BOND_CONTACT_BITS);
+    }
+}
+
 static u32 CountCallsToContact(u32 rematchIdx)
 {
     u32 slot, count = 0;
     for (slot = 0; slot < CALL_BOND_CALLS_PER_WINDOW; slot++)
-        if (ReadBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS) == rematchIdx + 1)
+        if ((ReadCallSlot(slot) & CALL_BOND_SLOT_CONTACT_MASK) == rematchIdx + 1)
             count++;
     return count;
 }
@@ -121,8 +154,7 @@ static bool32 ContactHasSentGift(u32 rematchIdx)
 {
     u32 slot;
     for (slot = 0; slot < CALL_BOND_CALLS_PER_WINDOW; slot++)
-        if (ReadBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS) == rematchIdx + 1
-         && ReadBondBits(CALL_BOND_GIFT_SENT_BITS + slot, 1))
+        if (ReadCallSlot(slot) == ((rematchIdx + 1) | CALL_BOND_SLOT_GIFT_SENT))
             return TRUE;
     return FALSE;
 }
@@ -185,9 +217,9 @@ void CallFriendship_RecordOutgoing(u32 rematchIdx)
         return;
     for (slot = 0; slot < CALL_BOND_CALLS_PER_WINDOW; slot++)
     {
-        if (ReadBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS) == 0)
+        if (ReadCallSlot(slot) == 0)
         {
-            WriteBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS, rematchIdx + 1);
+            WriteCallSlot(slot, rematchIdx + 1);
             return;
         }
     }
@@ -212,8 +244,8 @@ void CallFriendship_OnGiftSent(u32 rematchIdx)
     if (rematchIdx >= REMATCH_TABLE_ENTRIES || !RefreshBondWindow(GetBondRtcSeconds()))
         return;
     for (slot = 0; slot < CALL_BOND_CALLS_PER_WINDOW; slot++)
-        if (ReadBondBits(slot * CALL_BOND_CONTACT_BITS, CALL_BOND_CONTACT_BITS) == rematchIdx + 1)
-            WriteBondBits(CALL_BOND_GIFT_SENT_BITS + slot, 1, TRUE);
+        if (ReadCallSlot(slot) == rematchIdx + 1)
+            WriteCallSlot(slot, (rematchIdx + 1) | CALL_BOND_SLOT_GIFT_SENT);
 }
 #else
 u32 CallFriendship_GetCallbackContact(void)

@@ -5,6 +5,13 @@ Route39_MapScripts::
 
 Route39_EventScript_Norman::
     trainerbattle_single TRAINER_ROUTE39_NORMAN, Route39_Text_NORMANSeen, Route39_Text_NORMANBeaten
+    specialvar VAR_RESULT, ShouldTryRematchBattle
+    goto_if_eq VAR_RESULT, TRUE, Route39_EventScript_NormanRematch
+    msgbox Route39_Text_NORMANAfter, MSGBOX_AUTOCLOSE
+    end
+
+Route39_EventScript_NormanRematch::
+    trainerbattle_rematch TRAINER_ROUTE39_NORMAN, Route39_Text_NORMANSeen, Route39_Text_NORMANBeaten
     msgbox Route39_Text_NORMANAfter, MSGBOX_AUTOCLOSE
     end
 

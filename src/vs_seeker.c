@@ -577,6 +577,7 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 {
     u32 tableId = FirstBattleTrainerIdToRematchTableId(ACTIVE_REMATCH_TABLE, trainerId);
     u32 rematchTrainerIdx = GetGameProgressFlags();
+    const u16 *trainerIds;
 
     if (!I_VS_SEEKER_CHARGING)
         return 0;
@@ -593,13 +594,15 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
     if (rematchTrainerIdx == 0)
         return 0;
 
+    trainerIds = ACTIVE_REMATCH_TABLE[tableId].trainerIds;
     while (rematchTrainerIdx > 0
-        && !HasTrainerBeenFought(ACTIVE_REMATCH_TABLE[tableId].trainerIds[rematchTrainerIdx - 1]))
+        && (trainerIds[rematchTrainerIdx] == TRAINER_NONE
+         || !HasTrainerBeenFought(trainerIds[rematchTrainerIdx - 1])))
     {
         rematchTrainerIdx--;
     }
 
-    return ACTIVE_REMATCH_TABLE[tableId].trainerIds[rematchTrainerIdx];
+    return trainerIds[rematchTrainerIdx];
 }
 
 bool32 IsVsSeekerEnabled(void)

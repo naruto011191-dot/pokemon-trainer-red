@@ -126,5 +126,13 @@ static const struct FrlgCallQuestion sFrlgCallQuestions[] =
       COMPOUND_STRING("Hi, {STR_VAR_1} here!\pDo you like a tricky show?"),
       COMPOUND_STRING("Then watch the timing!\nPractice keeps a trick\psmooth."),
       COMPOUND_STRING("A simple act can shine,\ntoo. It's all in the\ppresentation.") },
+    { TRAINER_CLASS_POKEFAN,
+      COMPOUND_STRING("Hi, {STR_VAR_1} here!\pDo you groom your\npartners?"),
+      COMPOUND_STRING("Mine know where I keep\nthe brush. They line\pright up!"),
+      COMPOUND_STRING("Try a soft brush first.\nLet your partner sniff\pit.") },
+    { TRAINER_CLASS_GENTLEMAN,
+      COMPOUND_STRING("Hi, {STR_VAR_1} here!\pDo you train every day?"),
+      COMPOUND_STRING("A steady routine keeps\nboth you and your team\psharp."),
+      COMPOUND_STRING("Rest has its place. I\ntake an easy walk after a\plong day.") },
 };
 #endif

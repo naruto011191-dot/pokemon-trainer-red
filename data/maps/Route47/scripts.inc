@@ -22,6 +22,13 @@ Route47_Text_HikerAfter::
 
 Route47_EventScript_Camper::
 	trainerbattle_single TRAINER_ROUTE47_GRANT, Route47_Text_CamperSeen, Route47_Text_CamperBeaten
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route47_EventScript_CamperRematch
+	msgbox Route47_Text_CamperAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route47_EventScript_CamperRematch::
+	trainerbattle_rematch TRAINER_ROUTE47_GRANT, Route47_Text_CamperSeen, Route47_Text_CamperBeaten
 	msgbox Route47_Text_CamperAfter, MSGBOX_AUTOCLOSE
 	end
 

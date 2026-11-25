@@ -1389,6 +1389,11 @@ static const struct SpriteFrameImage sPicTable_Dragonair[] = {
 static const struct SpriteFrameImage sPicTable_Dragonite[] = {
     overworld_ascending_frames(gObjectEventPic_Dragonite, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_DragoniteMega[] = {
+    overworld_ascending_frames(gObjectEventPic_DragoniteMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_DRATINI
 
 #if P_FAMILY_MEWTWO
@@ -1423,6 +1428,11 @@ static const struct SpriteFrameImage sPicTable_Bayleef[] = {
 static const struct SpriteFrameImage sPicTable_Meganium[] = {
     overworld_ascending_frames(gObjectEventPic_Meganium, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_MeganiumMega[] = {
+    overworld_ascending_frames(gObjectEventPic_MeganiumMega, 4, 4),
+};
+#endif
 #if P_GENDER_DIFFERENCES
 static const struct SpriteFrameImage sPicTable_MeganiumF[] = {
     overworld_ascending_frames(gObjectEventPic_MeganiumF, 4, 4),
@@ -1457,6 +1467,11 @@ static const struct SpriteFrameImage sPicTable_Croconaw[] = {
 static const struct SpriteFrameImage sPicTable_Feraligatr[] = {
     overworld_ascending_frames(gObjectEventPic_Feraligatr, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_FeraligatrMega[] = {
+    overworld_ascending_frames(gObjectEventPic_FeraligatrMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_TOTODILE
 
 #if P_FAMILY_SENTRET
@@ -4613,6 +4628,11 @@ static const struct SpriteFrameImage sPicTable_Frogadier[] = {
 static const struct SpriteFrameImage sPicTable_Greninja[] = {
     overworld_ascending_frames(gObjectEventPic_Greninja, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_GreninjaMega[] = {
+    overworld_ascending_frames(gObjectEventPic_GreninjaMega, 4, 4),
+};
+#endif
 #if OW_BATTLE_ONLY_FORMS
 static const struct SpriteFrameImage sPicTable_GreninjaAsh[] = {
     overworld_ascending_frames(gObjectEventPic_GreninjaAsh, 4, 4),

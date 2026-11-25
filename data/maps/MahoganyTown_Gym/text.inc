@@ -21,3 +21,14 @@ MahoganyTown_Gym_Text_BoarderDouglasAfter:
     .string "He meditates under a waterfall\n"
     .string "daily to strengthen his mind\l"
     .string "and body.$"
+
+MahoganyTown_Gym_Text_BoarderBradSeen:
+    .string "Good balance helps on the ice.\p"
+    .string "Let's see how you battle!$"
+
+MahoganyTown_Gym_Text_BoarderBradBeaten:
+    .string "Whoa! I lost my footing there.$"
+
+MahoganyTown_Gym_Text_BoarderBradAfter:
+    .string "I practice here with my POKéMON.\p"
+    .string "GLALIE never slips up like I do!$"

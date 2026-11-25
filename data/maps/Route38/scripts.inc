@@ -5,6 +5,13 @@ Route38_MapScripts::
 
 Route38_EventScript_Dana::
     trainerbattle_single TRAINER_ROUTE38_DANA, Route38_Text_DANASeen, Route38_Text_DANABeaten
+    specialvar VAR_RESULT, ShouldTryRematchBattle
+    goto_if_eq VAR_RESULT, TRUE, Route38_EventScript_DanaRematch
+    msgbox Route38_Text_DANAAfter, MSGBOX_AUTOCLOSE
+    end
+
+Route38_EventScript_DanaRematch::
+    trainerbattle_rematch TRAINER_ROUTE38_DANA, Route38_Text_DANASeen, Route38_Text_DANABeaten
     msgbox Route38_Text_DANAAfter, MSGBOX_AUTOCLOSE
     end
 

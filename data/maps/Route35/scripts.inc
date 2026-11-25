@@ -27,6 +27,13 @@ Route35_Text_IRWINSeen:
 
 Route35_EventScript_BirdKeeperBryan::
     trainerbattle_single TRAINER_ROUTE35_BRYAN, Route35_Text_BRYANSeen, Route35_Text_ExtraTrainersDefeat
+    specialvar VAR_RESULT, ShouldTryRematchBattle
+    goto_if_eq VAR_RESULT, TRUE, Route35_EventScript_BirdKeeperBryanRematch
+    msgbox Route35_Text_ExtraTrainersAfter, MSGBOX_AUTOCLOSE
+    end
+
+Route35_EventScript_BirdKeeperBryanRematch::
+    trainerbattle_rematch TRAINER_ROUTE35_BRYAN, Route35_Text_BRYANSeen, Route35_Text_ExtraTrainersDefeat
     msgbox Route35_Text_ExtraTrainersAfter, MSGBOX_AUTOCLOSE
     end
 
@@ -35,6 +42,13 @@ Route35_Text_BRYANSeen:
 
 Route35_EventScript_CamperElliot::
     trainerbattle_single TRAINER_ROUTE35_ELLIOT, Route35_Text_ELLIOTSeen, Route35_Text_ExtraTrainersDefeat
+    specialvar VAR_RESULT, ShouldTryRematchBattle
+    goto_if_eq VAR_RESULT, TRUE, Route35_EventScript_CamperElliotRematch
+    msgbox Route35_Text_ExtraTrainersAfter, MSGBOX_AUTOCLOSE
+    end
+
+Route35_EventScript_CamperElliotRematch::
+    trainerbattle_rematch TRAINER_ROUTE35_ELLIOT, Route35_Text_ELLIOTSeen, Route35_Text_ExtraTrainersDefeat
     msgbox Route35_Text_ExtraTrainersAfter, MSGBOX_AUTOCLOSE
     end
 

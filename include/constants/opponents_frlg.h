@@ -779,7 +779,21 @@
 #define TRAINER_ROUTE27_REENA                       767
 #define TRAINER_MAHOGANY_GYM_RONALD                 768
 #define TRAINER_MAHOGANY_GYM_DOUGLAS                769
-#define TRAINERS_COUNT_FRLG                         770
+#define TRAINER_GOLDENROD_GYM_BRIDGET                   770
+#define TRAINER_GOLDENROD_GYM_VICTORIA                  771
+#define TRAINER_GOLDENROD_GYM_SAMANTHA                  772
+#define TRAINER_MAHOGANY_GYM_BRAD                   773
+#define TRAINER_ROUTE34_SAMUEL_REMATCH                774
+#define TRAINER_ROUTE34_BRANDON_REMATCH               775
+#define TRAINER_ROUTE34_TODD_REMATCH                  776
+#define TRAINER_ROUTE34_KEITH_REMATCH                 777
+#define TRAINER_ROUTE35_BRYAN_REMATCH                 778
+#define TRAINER_ROUTE35_ELLIOT_REMATCH                779
+#define TRAINER_ROUTE38_DANA_REMATCH                  780
+#define TRAINER_ROUTE39_NORMAN_REMATCH                781
+#define TRAINER_ROUTE44_VANCE_REMATCH                 782
+#define TRAINER_ROUTE47_GRANT_REMATCH                 783
+#define TRAINERS_COUNT_FRLG                         784
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

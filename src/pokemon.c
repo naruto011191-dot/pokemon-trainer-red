@@ -237,7 +237,7 @@ static union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 perso
 static void EncryptBoxMon(struct BoxPokemon *boxMon);
 static void DecryptBoxMon(struct BoxPokemon *boxMon);
 static void Task_PlayMapChosenOrBattleBGM(u8 taskId);
-void TrySpecialOverworldEvo();
+static void ContinueSpecialOverworldEvo(void);
 
 EWRAM_DATA static u8 sLearningMoveTableID = 0;
 EWRAM_DATA u8 gPartiesCount[MAX_BATTLE_TRAINERS] = {0};
@@ -6747,7 +6747,7 @@ void RemoveIVIndexFromList(u8 *ivs, u8 selectedIv)
     }
 }
 
-void TrySpecialOverworldEvo(void)
+bool32 TrySpecialOverworldEvo(void)
 {
     u8 i;
     bool32 canStopEvo = FALSE;
@@ -6761,18 +6761,24 @@ void TrySpecialOverworldEvo(void)
             GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][i], EVO_MODE_OVERWORLD_SPECIAL, 0, NULL, &canStopEvo, DO_EVO);
             gTriedEvolving |= 1u << i;
 
-            if (gMain.callback2 == TrySpecialOverworldEvo) // This fixes small graphics glitches.
+            if (gMain.callback2 == ContinueSpecialOverworldEvo) // This fixes small graphics glitches.
                 EvolutionScene(&gParties[B_TRAINER_PLAYER][i], targetSpecies, canStopEvo, i);
             else
                 BeginEvolutionScene(&gParties[B_TRAINER_PLAYER][i], targetSpecies, canStopEvo, i);
 
-            gCB2_AfterEvolution = TrySpecialOverworldEvo;
-            return;
+            gCB2_AfterEvolution = ContinueSpecialOverworldEvo;
+            return TRUE;
         }
     }
 
     gTriedEvolving = 0;
-    SetMainCallback2(CB2_ReturnToField);
+    return FALSE;
+}
+
+static void ContinueSpecialOverworldEvo(void)
+{
+    if (!TrySpecialOverworldEvo())
+        SetMainCallback2(CB2_ReturnToField);
 }
 
 bool32 SpeciesHasGenderDifferences(enum Species species)

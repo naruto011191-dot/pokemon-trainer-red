@@ -87,6 +87,13 @@ Route34_EventScript_CheckOnTwoMons::
 
 Route34_EventScript_YoungsterSamuel::
 	trainerbattle_single TRAINER_ROUTE34_SAMUEL, Route34_Text_YoungsterSamuelSeen, Route34_Text_YoungsterSamuelBeaten
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route34_EventScript_YoungsterSamuelRematch
+	msgbox Route34_Text_YoungsterSamuelAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route34_EventScript_YoungsterSamuelRematch::
+	trainerbattle_rematch TRAINER_ROUTE34_SAMUEL, Route34_Text_YoungsterSamuelSeen, Route34_Text_YoungsterSamuelBeaten
 	msgbox Route34_Text_YoungsterSamuelAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -101,6 +108,13 @@ Route34_Text_YoungsterSamuelAfter:
 
 Route34_EventScript_PokefanMBrandon::
 	trainerbattle_single TRAINER_ROUTE34_BRANDON, Route34_Text_PokefanMBrandonSeen, Route34_Text_PokefanMBrandonBeaten
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route34_EventScript_PokefanMBrandonRematch
+	msgbox Route34_Text_PokefanMBrandonAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route34_EventScript_PokefanMBrandonRematch::
+	trainerbattle_rematch TRAINER_ROUTE34_BRANDON, Route34_Text_PokefanMBrandonSeen, Route34_Text_PokefanMBrandonBeaten
 	msgbox Route34_Text_PokefanMBrandonAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -115,6 +129,13 @@ Route34_Text_PokefanMBrandonAfter:
 
 Route34_EventScript_CamperTodd::
 	trainerbattle_single TRAINER_ROUTE34_TODD, Route34_Text_CamperToddSeen, Route34_Text_CamperToddBeaten
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route34_EventScript_CamperToddRematch
+	msgbox Route34_Text_CamperToddAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route34_EventScript_CamperToddRematch::
+	trainerbattle_rematch TRAINER_ROUTE34_TODD, Route34_Text_CamperToddSeen, Route34_Text_CamperToddBeaten
 	msgbox Route34_Text_CamperToddAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -185,6 +206,13 @@ Route34_Text_KateAfter:
 
 Route34_EventScript_OfficerKeith::
 	trainerbattle_single TRAINER_ROUTE34_KEITH, Route34_Text_OfficerKeithSeen, Route34_Text_OfficerKeithBeaten
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route34_EventScript_OfficerKeithRematch
+	msgbox Route34_Text_OfficerKeithAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route34_EventScript_OfficerKeithRematch::
+	trainerbattle_rematch TRAINER_ROUTE34_KEITH, Route34_Text_OfficerKeithSeen, Route34_Text_OfficerKeithBeaten
 	msgbox Route34_Text_OfficerKeithAfter, MSGBOX_AUTOCLOSE
 	end
 

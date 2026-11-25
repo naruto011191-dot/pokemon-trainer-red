@@ -252,6 +252,26 @@ static u32 GetFrlgCallQuestionIndex(u32 trainerId)
 {
     u32 i;
     u32 trainerClass = GetTrainerClassFromId(trainerId);
+
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_YOUNGSTER:
+        trainerClass = TRAINER_CLASS_YOUNGSTER_FRLG;
+        break;
+    case TRAINER_CLASS_CAMPER:
+        trainerClass = TRAINER_CLASS_CAMPER_FRLG;
+        break;
+    case TRAINER_CLASS_BIRD_KEEPER:
+        trainerClass = TRAINER_CLASS_BIRD_KEEPER_FRLG;
+        break;
+    case TRAINER_CLASS_LASS:
+        trainerClass = TRAINER_CLASS_LASS_FRLG;
+        break;
+    case TRAINER_CLASS_PSYCHIC:
+        trainerClass = TRAINER_CLASS_PSYCHIC_FRLG;
+        break;
+    }
+
     for (i = 0; i < ARRAY_COUNT(sFrlgCallQuestions); i++)
         if (sFrlgCallQuestions[i].trainerClass == trainerClass)
             return i;
@@ -1438,20 +1458,20 @@ static bool32 SelectFrlgConversationTrainer(void)
     u32 callbackIdx = CallFriendship_GetCallbackContact();
     u16 chosen;
 
-    // 55% priority roll; the remaining 45% uses the usual caller selection.
+    // 68% priority roll; the remaining 32% uses the usual caller selection.
     // Keep the preference if another trainer calls or the target is ineligible.
     // The preferred callback may repeat the previous caller.
     if (callbackIdx < REMATCH_TABLE_ENTRIES
      && IsRematchEntryRegistered(callbackIdx)
      && GetRematchTrainerLocation(callbackIdx) != gMapHeader.regionMapSectionId
-     && Random() % 100 < 55)
+     && Random() % 100 < 68)
     {
         sMatchCallState.trainerId = ACTIVE_REMATCH_TABLE[callbackIdx].trainerIds[0];
         sMatchCallState.triggeredFromScript = FALSE;
         return TRUE;
     }
 
-    // Swarm witnesses may report once per date/session, after the 55% callback roll.
+    // Swarm witnesses may report once per date/session, after the 68% callback roll.
     // Only registered contacts actually based in the swarm route are eligible.
     for (pass = 0; pass < 2; pass++)
     {

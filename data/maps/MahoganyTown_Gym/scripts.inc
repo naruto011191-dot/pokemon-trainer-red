@@ -37,3 +37,8 @@ MahoganyTown_Gym_EventScript_Douglas::
 	trainerbattle_single TRAINER_MAHOGANY_GYM_DOUGLAS, MahoganyTown_Gym_Text_BoarderDouglasSeen, MahoganyTown_Gym_Text_BoarderDouglasBeaten
 	msgbox MahoganyTown_Gym_Text_BoarderDouglasAfter, MSGBOX_AUTOCLOSE
 	end
+
+MahoganyTown_Gym_EventScript_Brad::
+	trainerbattle_single TRAINER_MAHOGANY_GYM_BRAD, MahoganyTown_Gym_Text_BoarderBradSeen, MahoganyTown_Gym_Text_BoarderBradBeaten
+	msgbox MahoganyTown_Gym_Text_BoarderBradAfter, MSGBOX_AUTOCLOSE
+	end

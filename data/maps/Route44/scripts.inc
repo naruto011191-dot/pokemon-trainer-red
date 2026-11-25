@@ -5,6 +5,13 @@ Route44_MapScripts::
 
 Route44_EventScript_Vance::
     trainerbattle_single TRAINER_ROUTE44_VANCE, Route44_Text_VANCESeen, Route44_Text_VANCEBeaten
+    specialvar VAR_RESULT, ShouldTryRematchBattle
+    goto_if_eq VAR_RESULT, TRUE, Route44_EventScript_VanceRematch
+    msgbox Route44_Text_VANCEAfter, MSGBOX_AUTOCLOSE
+    end
+
+Route44_EventScript_VanceRematch::
+    trainerbattle_rematch TRAINER_ROUTE44_VANCE, Route44_Text_VANCESeen, Route44_Text_VANCEBeaten
     msgbox Route44_Text_VANCEAfter, MSGBOX_AUTOCLOSE
     end
 
