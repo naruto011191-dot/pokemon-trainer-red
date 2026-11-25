@@ -13783,13 +13783,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         SHADOW(0, 12, SHADOW_SIZE_M)
         FOOTPRINT(Keldeo)
         OVERWORLD(
-            sPicTable_KeldeoOrdinary,
+            sPicTable_KeldeoResolute,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_KeldeoOrdinary,
-            gShinyOverworldPalette_KeldeoOrdinary
+            gOverworldPalette_KeldeoResolute,
+            gShinyOverworldPalette_KeldeoResolute
         )
         .isMythical = TRUE,
         .isFrontierBanned = TRUE,

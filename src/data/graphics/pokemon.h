@@ -19454,10 +19454,10 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_KeldeoResolute[] = INCGFX_U16("graphics/pokemon/keldeo/resolute/shiny.pal", ".gbapal");
     const u8 gMonIcon_KeldeoResolute[] = INCGFX_U8("graphics/pokemon/keldeo/resolute/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS
-    // const u32 gObjectEventPic_KeldeoResolute[] = INCGFX_COMP("graphics/pokemon/keldeo/resolute/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_KeldeoResolute[] = INCGFX_COMP("graphics/pokemon/keldeo/resolute/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    // const u16 gOverworldPalette_KeldeoResolute[] = INCGFX_U16("graphics/pokemon/keldeo/resolute/overworld_normal.pal", ".gbapal");
-    // const u16 gShinyOverworldPalette_KeldeoResolute[] = INCGFX_U16("graphics/pokemon/keldeo/resolute/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_KeldeoResolute[] = INCGFX_U16("graphics/pokemon/keldeo/resolute/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_KeldeoResolute[] = INCGFX_U16("graphics/pokemon/keldeo/resolute/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_KELDEO
