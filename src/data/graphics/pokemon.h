@@ -16375,10 +16375,9 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_EmboarMega[] = INCGFX_U16("graphics/pokemon/emboar/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_EmboarMega[] = INCGFX_U8("graphics/pokemon/emboar/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_EmboarMega[] = INCGFX_COMP("graphics/pokemon/emboar/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_EmboarMega[] = INCGFX_COMP("graphics/pokemon/emboar/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_EmboarMega[] = INCGFX_U16("graphics/pokemon/emboar/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_EmboarMega[] = INCGFX_U16("graphics/pokemon/emboar/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_EmboarMega[] = INCGFX_U16("graphics/pokemon/emboar/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -19577,10 +19576,10 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_ChesnaughtMega[] = INCGFX_U16("graphics/pokemon/chesnaught/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_ChesnaughtMega[] = INCGFX_U8("graphics/pokemon/chesnaught/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_ChesnaughtMega[] = INCGFX_COMP("graphics/pokemon/chesnaught/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_ChesnaughtMega[] = INCGFX_COMP("graphics/pokemon/chesnaught/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_ChesnaughtMega[] = INCGFX_U16("graphics/pokemon/chesnaught/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_ChesnaughtMega[] = INCGFX_U16("graphics/pokemon/chesnaught/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_ChesnaughtMega[] = INCGFX_U16("graphics/pokemon/chesnaught/mega/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ChesnaughtMega[] = INCGFX_U16("graphics/pokemon/chesnaught/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS
@@ -19642,10 +19641,9 @@ const u16 gOverworldPalette_SpecialPirate[] = INCGFX_U16("graphics/pokemon/speci
     const u16 gMonShinyPalette_DelphoxMega[] = INCGFX_U16("graphics/pokemon/delphox/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_DelphoxMega[] = INCGFX_U8("graphics/pokemon/delphox/mega/icon.png", ".4bpp");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
-//    const u32 gObjectEventPic_DelphoxMega[] = INCGFX_COMP("graphics/pokemon/delphox/mega/overworld.png", ".4bpp");
+    const u32 gObjectEventPic_DelphoxMega[] = INCGFX_COMP("graphics/pokemon/delphox/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-//    const u16 gOverworldPalette_DelphoxMega[] = INCGFX_U16("graphics/pokemon/delphox/mega/overworld_normal.pal", ".gbapal");
-//    const u16 gShinyOverworldPalette_DelphoxMega[] = INCGFX_U16("graphics/pokemon/delphox/mega/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_DelphoxMega[] = INCGFX_U16("graphics/pokemon/delphox/mega/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_GEN_9_MEGA_EVOLUTIONS

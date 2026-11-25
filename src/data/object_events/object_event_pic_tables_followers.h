@@ -3753,6 +3753,11 @@ static const struct SpriteFrameImage sPicTable_Pignite[] = {
 static const struct SpriteFrameImage sPicTable_Emboar[] = {
     overworld_ascending_frames(gObjectEventPic_Emboar, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_EmboarMega[] = {
+    overworld_ascending_frames(gObjectEventPic_EmboarMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_TEPIG
 
 #if P_FAMILY_OSHAWOTT
@@ -4604,6 +4609,11 @@ static const struct SpriteFrameImage sPicTable_Quilladin[] = {
 static const struct SpriteFrameImage sPicTable_Chesnaught[] = {
     overworld_ascending_frames(gObjectEventPic_Chesnaught, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_ChesnaughtMega[] = {
+    overworld_ascending_frames(gObjectEventPic_ChesnaughtMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_CHESPIN
 
 #if P_FAMILY_FENNEKIN
@@ -4616,6 +4626,11 @@ static const struct SpriteFrameImage sPicTable_Braixen[] = {
 static const struct SpriteFrameImage sPicTable_Delphox[] = {
     overworld_ascending_frames(gObjectEventPic_Delphox, 4, 4),
 };
+#if OW_BATTLE_ONLY_FORMS && P_GEN_9_MEGA_EVOLUTIONS
+static const struct SpriteFrameImage sPicTable_DelphoxMega[] = {
+    overworld_ascending_frames(gObjectEventPic_DelphoxMega, 4, 4),
+};
+#endif
 #endif //P_FAMILY_FENNEKIN
 
 #if P_FAMILY_FROAKIE
