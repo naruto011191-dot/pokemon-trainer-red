@@ -159,8 +159,8 @@
 #define VAR_0x408F                 0x408F
 #define VAR_0x4090                 0x4090
 // 0x4091 reserved for VAR_MAGIKARP_SIZE_RECORD.
-#define VAR_0x4092                 0x4092
-#define VAR_0x4093                 0x4093
+#define VAR_MAIN_MENU_GIFT_LEGENDARIES 0x4092
+#define VAR_MAIN_MENU_GIFT_LAST_DAY    0x4093
 #define VAR_0x4094                 0x4094
 #define VAR_0x4095                 0x4095
 #define VAR_0x4096                 0x4096

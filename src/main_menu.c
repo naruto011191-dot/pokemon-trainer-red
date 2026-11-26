@@ -643,6 +643,81 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
 
 #define tArrowTaskIsScrolled data[15]   // For scroll indicator arrow task
 
+#if IS_FRLG
+static const enum Species sMainMenuGiftLegendaries[] =
+{
+    SPECIES_UXIE,
+    SPECIES_MESPRIT,
+    SPECIES_AZELF,
+    SPECIES_DIALGA,
+    SPECIES_PALKIA,
+    SPECIES_GIRATINA,
+    SPECIES_CRESSELIA,
+    SPECIES_DARKRAI,
+};
+
+static const u8 *ClaimMainMenuMysteryGift(void)
+{
+    const u16 allLegendariesClaimed = (1 << ARRAY_COUNT(sMainMenuGiftLegendaries)) - 1;
+    u16 claimed = VarGet(VAR_MAIN_MENU_GIFT_LEGENDARIES) & allLegendariesClaimed;
+    struct SiiRtcInfo rtc;
+
+    RtcGetInfo(&rtc);
+    u32 month = ConvertBcdToBinary(rtc.month);
+    bool32 rtcValid = RtcGetErrorStatus() == 0 && month >= 1 && month <= MONTH_COUNT
+                   && rtc.day != 0 && RtcCheckInfo(&rtc) == 0;
+    // Zero in an existing save means no gift day has been recorded.
+    u16 today = rtcValid ? RtcGetDayCount(&rtc) + 1 : 0;
+
+    if (claimed != allLegendariesClaimed)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sMainMenuGiftLegendaries); i++)
+        {
+            if (claimed & (1 << i))
+                continue;
+            if (ScriptGiveMon(sMainMenuGiftLegendaries[i], 50, ITEM_NONE) == MON_CANT_GIVE)
+                return COMPOUND_STRING("Make room in your party or PC.\nThen try MYSTERY GIFT again.");
+
+            claimed |= 1 << i;
+            VarSet(VAR_MAIN_MENU_GIFT_LEGENDARIES, claimed);
+        }
+        VarSet(VAR_MAIN_MENU_GIFT_LAST_DAY, today);
+        return COMPOUND_STRING("The eight POKéMON are yours!\nSave in-game to keep your gifts.");
+    }
+
+    if (!rtcValid)
+        return COMPOUND_STRING("The clock is unavailable.\nTry again when it is working.");
+    if (today <= VarGet(VAR_MAIN_MENU_GIFT_LAST_DAY))
+        return COMPOUND_STRING("Today's gift was already claimed.\nCome back on a new day!");
+
+    enum Species species;
+    do
+    {
+        species = NationalPokedexNumToSpecies(RandomUniform(RNG_NONE, 1, NATIONAL_DEX_COUNT));
+    } while (species == SPECIES_NONE);
+
+    if (ScriptGiveMon(species, 50, ITEM_NONE) == MON_CANT_GIVE)
+        return COMPOUND_STRING("Make room in your party or PC.\nThen try MYSTERY GIFT again.");
+
+    VarSet(VAR_MAIN_MENU_GIFT_LAST_DAY, today);
+    StringCopy(gStringVar1, GetSpeciesName(species));
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("You received {STR_VAR_1}!\nSave in-game to keep your gift."));
+    return gStringVar4;
+}
+
+static void Task_WaitForMainMenuMysteryGift(u8 taskId)
+{
+    RunTextPrinters();
+    if (!gPaletteFade.active && !IsTextPrinterActiveOnWindow(7) && JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        FreeAllWindowBuffers();
+        sCurrItemAndOptionMenuCheck = 0;
+        SetMainCallback2(CB2_ReinitMainMenu);
+        DestroyTask(taskId);
+    }
+}
+#endif
+
 static void Task_MainMenuCheckSaveFile(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1101,6 +1176,13 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             DestroyTask(taskId);
             break;
         case ACTION_MYSTERY_GIFT:
+#if IS_FRLG
+            FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+            CreateMainMenuErrorWindow(ClaimMainMenuMysteryGift());
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            gTasks[taskId].func = Task_WaitForMainMenuMysteryGift;
+            return;
+#else
             ScriptGiveMon(SPECIES_UXIE, 50, ITEM_NONE);
             ScriptGiveMon(SPECIES_MESPRIT, 50, ITEM_NONE);
             ScriptGiveMon(SPECIES_AZELF, 50, ITEM_NONE);
@@ -1113,6 +1195,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             SetMainCallback2(CB2_ReinitMainMenu);
             DestroyTask(taskId);
             break;
+#endif
         case ACTION_MYSTERY_EVENTS:
             SetMainCallback2(CB2_InitMysteryEventMenu);
             DestroyTask(taskId);
