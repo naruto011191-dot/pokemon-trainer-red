@@ -9,10 +9,17 @@ GoldenrodCity_Gym_EventScript_Whitney::
     msgbox GoldenrodCity_Gym_EventScript_Whitney_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_WHITNEY, GoldenrodCity_Gym_EventScript_Whitney_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_WHITNEY, GoldenrodCity_Gym_EventScript_Whitney_Defeated
     release
     end
 
 GoldenrodCity_Gym_EventScript_Whitney_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_WHITNEY_RARE_CANDY, GoldenrodCity_Gym_EventScript_Whitney_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_WHITNEY_RARE_CANDY
+
+GoldenrodCity_Gym_EventScript_Whitney_PostReward:
     msgbox GoldenrodCity_Gym_EventScript_Whitney_After, MSGBOX_DEFAULT
     release
     end
@@ -25,8 +32,9 @@ GoldenrodCity_Gym_EventScript_Whitney_BattleEnd:
     .string "That was a fine battle!$"
 
 GoldenrodCity_Gym_EventScript_Whitney_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is ATTRACT.\n"
+    .string "A little charm goes a long way!$"
 
 GoldenrodCity_Gym_EventScript_Bridget::
 	trainerbattle_single TRAINER_GOLDENROD_GYM_BRIDGET, GoldenrodCity_Gym_Text_LassBridgetSeen, GoldenrodCity_Gym_Text_LassBridgetBeaten

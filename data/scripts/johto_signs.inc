@@ -471,7 +471,7 @@ JohtoSign_GoldenrodDeptStore1_Text_Directory::
 	.string "2F TRAINER'S MARKET\p"
 	.string "3F BATTLE COLLECTION\p"
 	.string "4F MEDICINE BOX\p"
-	.string "5F TM CORNER\p"
+	.string "5F POKéMON ITEMS\p"
 	.string "6F TRANQUIL SQUARE\p"
 	.string "ROOFTOP LOOKOUT$"
 
@@ -517,7 +517,7 @@ JohtoSign_GoldenrodDeptStore4_EventScript_Sign::
 
 JohtoSign_GoldenrodDeptStore_Text_5FDirectory::
 	.string "Customize Your POKéMON\p"
-	.string "5F TM CORNER$"
+	.string "5F POKéMON ITEMS$"
 
 JohtoSign_GoldenrodDeptStore5_EventScript_Sign::
 	lock

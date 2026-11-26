@@ -26,8 +26,8 @@ GoldenrodDeptStore5_EventScript_Girl::
 	end
 
 GoldenrodDeptStore_Text_5FLass:
-	.string "I always check which TMs a POKéMON\n"
-	.string "can learn before I buy one.$"
+	.string "I always check which items my\n"
+	.string "POKéMON can use before I buy one.$"
 
 GoldenrodDeptStore_Text_5FPokefanM:
     .string "You can't rename a POKéMON you get\n"
@@ -36,5 +36,5 @@ GoldenrodDeptStore_Text_5FPokefanM:
     .string "original trainer's feelings for it.$"
 
 GoldenrodDeptStore_Text_Girl:
-	.string "I like picking moves that suit\n"
+	.string "I like picking items that suit\n"
 	.string "the POKéMON I train.$"

@@ -9,10 +9,17 @@ CianwoodGym_EventScript_Chuck::
     msgbox CianwoodGym_EventScript_Chuck_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_CHUCK, CianwoodGym_EventScript_Chuck_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_CHUCK, CianwoodGym_EventScript_Chuck_Defeated
     release
     end
 
 CianwoodGym_EventScript_Chuck_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_CHUCK_RARE_CANDY, CianwoodGym_EventScript_Chuck_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_CHUCK_RARE_CANDY
+
+CianwoodGym_EventScript_Chuck_PostReward:
     msgbox CianwoodGym_EventScript_Chuck_After, MSGBOX_DEFAULT
     release
     end
@@ -25,8 +32,9 @@ CianwoodGym_EventScript_Chuck_BattleEnd:
     .string "That was a fine battle!$"
 
 CianwoodGym_EventScript_Chuck_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is FOCUS PUNCH.\n"
+    .string "It takes patience and good timing.$"
 
 CianwoodGym_EventScript_Nob::
 	trainerbattle_single TRAINER_CIANWOOD_GYM_NOB, CianwoodGym_Text_NobSeen, CianwoodGym_Text_NobBeaten

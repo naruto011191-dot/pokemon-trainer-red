@@ -177,10 +177,17 @@ BlackthornGym_EventScript_Clair::
     msgbox BlackthornGym_EventScript_Clair_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_CLAIR, BlackthornGym_EventScript_Clair_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_CLAIR, BlackthornGym_EventScript_Clair_Defeated
     release
     end
 
 BlackthornGym_EventScript_Clair_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_CLAIR_RARE_CANDY, BlackthornGym_EventScript_Clair_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_CLAIR_RARE_CANDY
+
+BlackthornGym_EventScript_Clair_PostReward:
     msgbox BlackthornGym_EventScript_Clair_After, MSGBOX_DEFAULT
     release
     end
@@ -193,8 +200,9 @@ BlackthornGym_EventScript_Clair_BattleEnd:
     .string "That was a fine battle!$"
 
 BlackthornGym_EventScript_Clair_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is DRAGON CLAW.\n"
+    .string "Direct and powerful. Just my style.$"
 
 BlackthornGym_EventScript_Mike::
 	trainerbattle_single TRAINER_BLACKTHORN_GYM_MIKE, BlackthornGym_Text_CooltrainermMikeSeenText, BlackthornGym_Text_CooltrainermMikeBeatenText

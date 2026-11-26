@@ -8,10 +8,17 @@ EcruteakCity_Gym_EventScript_Morty::
     msgbox EcruteakCity_Gym_EventScript_Morty_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_MORTY, EcruteakCity_Gym_EventScript_Morty_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_MORTY, EcruteakCity_Gym_EventScript_Morty_Defeated
     release
     end
 
 EcruteakCity_Gym_EventScript_Morty_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_MORTY_RARE_CANDY, EcruteakCity_Gym_EventScript_Morty_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_MORTY_RARE_CANDY
+
+EcruteakCity_Gym_EventScript_Morty_PostReward:
     msgbox EcruteakCity_Gym_EventScript_Morty_After, MSGBOX_DEFAULT
     release
     end
@@ -24,8 +31,9 @@ EcruteakCity_Gym_EventScript_Morty_BattleEnd:
     .string "That was a fine battle!$"
 
 EcruteakCity_Gym_EventScript_Morty_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is SHADOW BALL.\n"
+    .string "Even one shadow can hit hard.$"
 
 EcruteakCity_Gym_EventScript_GymGuy::
 	lock

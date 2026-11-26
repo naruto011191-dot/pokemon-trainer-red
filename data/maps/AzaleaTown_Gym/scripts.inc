@@ -583,10 +583,17 @@ AzaleaTown_Gym_EventScript_Bugsy::
     msgbox AzaleaTown_Gym_EventScript_Bugsy_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_BUGSY, AzaleaTown_Gym_EventScript_Bugsy_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_BUGSY, AzaleaTown_Gym_EventScript_Bugsy_Defeated
     release
     end
 
 AzaleaTown_Gym_EventScript_Bugsy_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_BUGSY_RARE_CANDY, AzaleaTown_Gym_EventScript_Bugsy_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_BUGSY_RARE_CANDY
+
+AzaleaTown_Gym_EventScript_Bugsy_PostReward:
     msgbox AzaleaTown_Gym_EventScript_Bugsy_After, MSGBOX_DEFAULT
     release
     end
@@ -599,8 +606,9 @@ AzaleaTown_Gym_EventScript_Bugsy_BattleEnd:
     .string "That was a fine battle!$"
 
 AzaleaTown_Gym_EventScript_Bugsy_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is BULLET SEED.\n"
+    .string "I like how the hits add up!$"
 
 AzaleaTown_Gym_EventScript_GymGuy::
 	lock

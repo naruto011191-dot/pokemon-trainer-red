@@ -8,10 +8,17 @@ VioletCity_Gym_EventScript_Falkner::
     msgbox VioletCity_Gym_EventScript_Falkner_Challenge, MSGBOX_DEFAULT
     closemessage
     trainerbattle_no_intro TRAINER_JOHTO_LEADER_FALKNER, VioletCity_Gym_EventScript_Falkner_BattleEnd
+    goto_if_defeated TRAINER_JOHTO_LEADER_FALKNER, VioletCity_Gym_EventScript_Falkner_Defeated
     release
     end
 
 VioletCity_Gym_EventScript_Falkner_Defeated::
+    goto_if_set FLAG_GOT_JOHTO_FALKNER_RARE_CANDY, VioletCity_Gym_EventScript_Falkner_PostReward
+    giveitem ITEM_RARE_CANDY
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setflag FLAG_GOT_JOHTO_FALKNER_RARE_CANDY
+
+VioletCity_Gym_EventScript_Falkner_PostReward:
     msgbox VioletCity_Gym_EventScript_Falkner_After, MSGBOX_DEFAULT
     release
     end
@@ -24,8 +31,9 @@ VioletCity_Gym_EventScript_Falkner_BattleEnd:
     .string "That was a fine battle!$"
 
 VioletCity_Gym_EventScript_Falkner_After:
-    .string "You earned that win.\n"
-    .string "Well battled, {PLAYER}!$"
+    .string "Well battled, {PLAYER}!\p"
+    .string "My favorite move is DOUBLE TEAM.\n"
+    .string "It keeps opponents guessing.$"
 
 VioletCity_Gym_EventScript_Abe::
 	trainerbattle_single TRAINER_VIOLET_GYM_ABE, VioletGym_Text_BirdKeeperAbe_Seen, VioletGym_Text_BirdKeeperAbe_Beaten

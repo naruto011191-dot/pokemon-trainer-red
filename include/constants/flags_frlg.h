@@ -1378,6 +1378,16 @@
 #define FLAG_ENABLE_SHIP_NAVEL_ROCK                                 (SYS_FLAGS + 0x4A)
 #define FLAG_ENABLE_SHIP_BIRTH_ISLAND                               (SYS_FLAGS + 0x4B)
 
+// One-time Johto Gym rewards
+#define FLAG_GOT_JOHTO_FALKNER_RARE_CANDY                            (SYS_FLAGS + 0x4C)
+#define FLAG_GOT_JOHTO_BUGSY_RARE_CANDY                              (SYS_FLAGS + 0x4D)
+#define FLAG_GOT_JOHTO_WHITNEY_RARE_CANDY                            (SYS_FLAGS + 0x4E)
+#define FLAG_GOT_JOHTO_MORTY_RARE_CANDY                              (SYS_FLAGS + 0x4F)
+#define FLAG_GOT_JOHTO_CHUCK_RARE_CANDY                              (SYS_FLAGS + 0x50)
+#define FLAG_GOT_JOHTO_JASMINE_RARE_CANDY                            (SYS_FLAGS + 0x51)
+#define FLAG_GOT_JOHTO_PRYCE_RARE_CANDY                              (SYS_FLAGS + 0x52)
+#define FLAG_GOT_JOHTO_CLAIR_RARE_CANDY                              (SYS_FLAGS + 0x53)
+
 // World Map Flags
 #define FLAG_WORLD_MAP_PALLET_TOWN                                  (SYS_FLAGS + 0x90)
 #define FLAG_WORLD_MAP_VIRIDIAN_CITY                                (SYS_FLAGS + 0x91)
