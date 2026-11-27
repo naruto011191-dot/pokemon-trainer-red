@@ -25,6 +25,11 @@ static const u8 sRadioText_HoennBroadcast2[] = _("faraway region called HOENN!")
 static const u8 sRadioText_HoennBroadcast3[] = _("Enjoy the sounds of HOENN!");
 static const u8 sRadioText_HoennBroadcast4[] = _("Let the music take you there!");
 
+static const u8 sRadioStationName_JohtoSound[] = _("Johto Sound");
+static const u8 sRadioText_JohtoSound1[] = _("You're listening to Johto Sound!");
+static const u8 sRadioText_JohtoSound2[] = _("From quiet towns to deep caves,");
+static const u8 sRadioText_JohtoSound3[] = _("enjoy the music of JOHTO!");
+
 // ==========================================================
 // Hoenn Sound
 // ==========================================================

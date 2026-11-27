@@ -75,6 +75,7 @@ enum RadioStation
     RADIO_STATION_HOENN_BROADCAST,
     RADIO_STATION_HOENN_SOUND,
     RADIO_STATION_ROCKET_FIVE_ISLAND,
+    RADIO_STATION_JOHTO_SOUND,
     NUM_RADIO_STATIONS,
 };
 
@@ -284,6 +285,7 @@ static const struct RadioChannelEntry sRadioChannels[] =
     { .tuningPos = 22, .station = RADIO_STATION_POKEMON_MUSIC,    .name = sRadioStationName_PokemonMusic },
     { .tuningPos = 32, .station = RADIO_STATION_BUENAS_PASSWORD,  .name = sRadioStationName_BuenasPassword },
     { .tuningPos =  5, .station = RADIO_STATION_HOENN_SOUND,     .name = sRadioStationName_HoennSound },
+    { .tuningPos =  9, .station = RADIO_STATION_JOHTO_SOUND,     .name = sRadioStationName_JohtoSound },
     { .tuningPos = 41, .station = RADIO_STATION_UNOWN,            .name = sRadioStationName_Unown },
     { .tuningPos = 50, .station = RADIO_STATION_PLACES_AND_PEOPLE,.name = sRadioStationName_PlacesAndPeople },
     { .tuningPos = 57, .station = RADIO_STATION_LETS_ALL_SING,    .name = sRadioStationName_LetsAllSing },
@@ -313,6 +315,7 @@ static const u16 sRadioStationMusic[NUM_RADIO_STATIONS] =
     [RADIO_STATION_EVOLUTION]        = MUS_HG_RADIO_ROCKET,
     [RADIO_STATION_HOENN_BROADCAST]           = MUS_HG_RADIO_ROUTE201,
     [RADIO_STATION_HOENN_SOUND]      = MUS_HG_RADIO_ROUTE101,
+    [RADIO_STATION_JOHTO_SOUND]      = MUS_HG_NEW_BARK,
 };
 
 static const u16 sHoennSoundSongs[] =
@@ -327,6 +330,24 @@ static const u16 sHoennSoundSongs[] =
 };
 
 #define NUM_HOENN_SOUND_SONGS ARRAY_COUNT(sHoennSoundSongs)
+
+static const u16 sJohtoSoundSongs[] =
+{
+    MUS_HG_AZALEA,
+    MUS_HG_CHERRYGROVE,
+    MUS_HG_CIANWOOD,
+    MUS_HG_DRAGONS_DEN,
+    MUS_HG_ECRUTEAK,
+    MUS_HG_GOLDENROD,
+    MUS_HG_GYM,
+    MUS_HG_ICE_PATH,
+    MUS_HG_LIGHTHOUSE,
+    MUS_HG_NEW_BARK,
+    MUS_HG_ROUTE47,
+    MUS_HG_RUINS_OF_ALPH,
+    MUS_HG_UNION_CAVE,
+    MUS_HG_VIOLET,
+};
 
 struct OPTRouteEntry
 {
@@ -1167,6 +1188,12 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         radio->lines[n++] = sRadioText_Hoenn4;
         break;
 
+    case RADIO_STATION_JOHTO_SOUND:
+        radio->lines[n++] = sRadioText_JohtoSound1;
+        radio->lines[n++] = sRadioText_JohtoSound2;
+        radio->lines[n++] = sRadioText_JohtoSound3;
+        break;
+
     case RADIO_STATION_EVOLUTION:
         radio->lines[n++] = sRadioText_Rocket1;
         radio->lines[n++] = sRadioText_Rocket2;
@@ -1576,6 +1603,10 @@ static u32 LoopedTask_TuneRadio(s32 state)
             else if (radio->currentStation == RADIO_STATION_HOENN_SOUND)
             {
                 music = sHoennSoundSongs[Random() % NUM_HOENN_SOUND_SONGS];
+            }
+            else if (radio->currentStation == RADIO_STATION_JOHTO_SOUND)
+            {
+                music = sJohtoSoundSongs[Random() % ARRAY_COUNT(sJohtoSoundSongs)];
             }
         }
         else
