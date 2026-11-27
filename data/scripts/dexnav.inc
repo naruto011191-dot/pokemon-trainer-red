@@ -4,8 +4,13 @@ EventScript_StartDexNavBattle::
 	applymovement OBJ_EVENT_ID_PLAYER Common_Movement_ExclamationMark
 	waitmovement 0
 	waitse
+	goto_if_set FLAG_SYS_SAFARI_MODE, EventScript_StartDexNavSafariBattle
 	dowildbattle	
 	release
+	end
+
+EventScript_StartDexNavSafariBattle:
+	special BattleSetup_StartWildBattle
 	end
 
 EventScript_NotFoundNearby::

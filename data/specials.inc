@@ -710,3 +710,4 @@ def_special FrontCityGym_PrepareBattle
 	def_special GetElmHouseFriendshipScore
 	def_special HasStarTowerAccess
 	def_special IsSelectedMonFriendshipMax
+	def_special BattleSetup_StartWildBattle
