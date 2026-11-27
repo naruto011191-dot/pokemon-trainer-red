@@ -1178,6 +1178,8 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         case ACTION_MYSTERY_GIFT:
 #if IS_FRLG
             FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+            gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = RGB_WHITE;
+            gPlttBufferFaded[BG_PLTT_ID(15) + 1] = RGB_WHITE;
             CreateMainMenuErrorWindow(ClaimMainMenuMysteryGift());
             BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             gTasks[taskId].func = Task_WaitForMainMenuMysteryGift;
