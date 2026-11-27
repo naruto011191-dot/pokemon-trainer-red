@@ -646,6 +646,9 @@ gSongTable::
 	song mus_hg_ruins_of_alph, MUSIC_PLAYER_BGM, 0
 	song mus_hg_union_cave, MUSIC_PLAYER_BGM, 0
 	song mus_hg_violet, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bell_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_burned_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_sprout_tower, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

@@ -582,5 +582,8 @@
 #define MUS_HG_RUINS_OF_ALPH             633
 #define MUS_HG_UNION_CAVE                634
 #define MUS_HG_VIOLET                    635
+#define MUS_HG_BELL_TOWER                636
+#define MUS_HG_BURNED_TOWER              637
+#define MUS_HG_SPROUT_TOWER              638
 
 #endif  // GUARD_CONSTANTS_SONGS_H
