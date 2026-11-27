@@ -47,5 +47,6 @@ void InitTilesetAnim_AzaleaTownGym(void);
 void InitTilesetAnim_Goldenrod(void);
 void InitTilesetAnim_NationalPark(void);
 void InitTilesetAnim_JohtoDayCare(void);
+void InitTilesetAnim_JohtoTowerPendulum(void);
 
 #endif // GUARD_TILESET_ANIMS_H

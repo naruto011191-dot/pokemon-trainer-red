@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "tilesets.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -1792,4 +1793,37 @@ void InitTilesetAnim_JohtoDayCare(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 960;
     sSecondaryTilesetAnimCallback = TilesetAnim_JohtoDayCare;
+}
+
+// Each pose holds three pairs of tiles, from the head of the pendulum to its base.
+static const u16 sJohtoTowerPendulumGfx[] = INCGFX_U16("data/tilesets/secondary/power_plant_generator_room/anim/pendulum.png", ".4bpp");
+static const u8 sJohtoTowerPendulumPoses[] = {0, 1, 2, 1, 0, 3, 4, 3};
+
+#define JOHTO_TOWER_PENDULUM_FRAME_DELAY 8
+
+static void TilesetAnim_JohtoTowerPendulum(u16 timer)
+{
+    static const u16 tileIds[] = {0x39C, 0x3AC, 0x3BC};
+    const u16 pairSize = 2 * TILE_SIZE_4BPP;
+    const u16 pairLength = pairSize / sizeof(u16);
+    const u16 *pose;
+    u32 row;
+
+    if (timer % JOHTO_TOWER_PENDULUM_FRAME_DELAY != 1)
+        return;
+
+    pose = sJohtoTowerPendulumGfx
+         + sJohtoTowerPendulumPoses[timer / JOHTO_TOWER_PENDULUM_FRAME_DELAY] * ARRAY_COUNT(tileIds) * pairLength;
+    for (row = 0; row < ARRAY_COUNT(tileIds); row++)
+        AppendTilesetAnimToBuffer(pose + row * pairLength, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(tileIds[row])), pairSize);
+}
+
+void InitTilesetAnim_JohtoTowerPendulum(void)
+{
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_Johto_Building)
+        return;
+
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = JOHTO_TOWER_PENDULUM_FRAME_DELAY * ARRAY_COUNT(sJohtoTowerPendulumPoses);
+    sSecondaryTilesetAnimCallback = TilesetAnim_JohtoTowerPendulum;
 }

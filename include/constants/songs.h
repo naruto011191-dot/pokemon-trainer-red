@@ -567,4 +567,20 @@
 #define MUS_HG_RADIO_UNOWN               620
 #define MUS_HG_RADIO_VARIETY             621
 
+// HGSS Johto map themes. Reuse the instrument bank installed for the radio.
+#define MUS_HG_AZALEA                    622
+#define MUS_HG_CHERRYGROVE               623
+#define MUS_HG_CIANWOOD                  624
+#define MUS_HG_DRAGONS_DEN               625
+#define MUS_HG_ECRUTEAK                  626
+#define MUS_HG_GOLDENROD                 627
+#define MUS_HG_GYM                       628
+#define MUS_HG_ICE_PATH                  629
+#define MUS_HG_LIGHTHOUSE                630
+#define MUS_HG_NEW_BARK                  631
+#define MUS_HG_ROUTE47                   632
+#define MUS_HG_RUINS_OF_ALPH             633
+#define MUS_HG_UNION_CAVE                634
+#define MUS_HG_VIOLET                    635
+
 #endif  // GUARD_CONSTANTS_SONGS_H

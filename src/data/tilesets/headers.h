@@ -2318,7 +2318,7 @@ const struct Tileset gTileset_PowerPlant_GeneratorRoom =
     .tiles = gTilesetTiles_PowerPlant_GeneratorRoom,
     .palettes = gTilesetPalettes_PowerPlant_GeneratorRoom,
     TILESET_METATILES(gMetatiles_PowerPlant_GeneratorRoom, gMetatileAttributes_PowerPlant_GeneratorRoom),
-    .callback = NULL,
+    .callback = InitTilesetAnim_JohtoTowerPendulum,
 };
 
 // @ Trainer Red Johto World LAB V4 batch 14: OlivineCity_Lighthouse, RuinsOfAlph_Lab
