@@ -2232,3 +2232,5 @@ JohtoCave_ShowNightPokemon:
 
 	.include "data/maps/RuinsOfAlph_B1F_4/scripts.inc"
 	.include "data/maps/RuinsOfAlph_B1F_4/text.inc"
+
+	.include "data/maps/SafariZoneGate_PokemonCenter/scripts.inc"

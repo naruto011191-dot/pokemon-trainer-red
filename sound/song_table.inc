@@ -649,6 +649,14 @@ gSongTable::
 	song mus_hg_bell_tower, MUSIC_PLAYER_BGM, 0
 	song mus_hg_burned_tower, MUSIC_PLAYER_BGM, 0
 	song mus_hg_sprout_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route26, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route29, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route30, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route34, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route38, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route42, MUSIC_PLAYER_BGM, 0
+	song mus_hg_national_park, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_catching_contest, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

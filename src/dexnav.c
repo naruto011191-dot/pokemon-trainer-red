@@ -68,6 +68,16 @@ STATIC_ASSERT(DN_VAR_STEP_COUNTER != 0, DNVarStepCounter_Must_Not_Be_Zero);
 #endif
 
 // Defines
+// Hidden encounter tables use encounterRate to select their terrain.
+enum HiddenEncounterTerrain
+{
+    HIDDEN_ENCOUNTER_LAND,
+    HIDDEN_ENCOUNTER_WATER,
+    HIDDEN_ENCOUNTER_MIXED, // Slots 0 and 1 are land, slot 2 is water.
+};
+
+#define HIDDEN_MIXED_WATER_SLOT 2
+
 enum WindowIds
 {
     WINDOW_INFO,
@@ -1539,14 +1549,13 @@ static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType 
             {
                 min = (min < hiddenMonsInfo->wildPokemon[i].minLevel) ? min : hiddenMonsInfo->wildPokemon[i].minLevel;
                 max = (max > hiddenMonsInfo->wildPokemon[i].maxLevel) ? max : hiddenMonsInfo->wildPokemon[i].maxLevel;
+                if (hiddenMonsInfo->encounterRate == HIDDEN_ENCOUNTER_WATER
+                 || (hiddenMonsInfo->encounterRate == HIDDEN_ENCOUNTER_MIXED && i == HIDDEN_MIXED_WATER_SLOT))
+                    sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_WATER;
+                else
+                    sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_LAND;
             }
         }
-
-        // use encounter rate to signify is hidden Pokémon are on land or in water
-        if (hiddenMonsInfo->encounterRate == 1)
-            sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_WATER;
-        else
-            sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_LAND;
         break;
     default:
         return MON_LEVEL_NONEXISTENT;
@@ -2016,7 +2025,7 @@ static void DexNavLoadEncounterData(void)
     }
 
     // hidden mons
-    if (hiddenMonsInfo != NULL && DexNavAllNormalMonsSeen(headerId)) // no encounter rate check since 0 means land, 1 means water encounters
+    if (hiddenMonsInfo != NULL && DexNavAllNormalMonsSeen(headerId))
     {
         for (i = 0; i < NUM_HIDDEN_MONS_ENCOUNTER_SLOTS; i++)
         {
@@ -2580,62 +2589,46 @@ bool32 TryFindHiddenPokemon(void)
         if (hiddenMonsInfo == NULL)
             return FALSE;
 
-        // encounter rate signifies surfing (1) or land mons (0)!
-        // again, for simplicity
-        switch (hiddenMonsInfo->encounterRate)
-        {
-        case 0: // land
-            // there are surely better ways to do this, but this allows greatest flexibility
-            if (Random() % 100 < HIDDEN_MON_PROBABILTY)
-            {
-                index = ChooseHiddenMonIndex();
-                if (index == 0xFF)
-                    return FALSE;//no hidden info
-                species = hiddenMonsInfo->wildPokemon[index].species;
-                isHiddenMon = TRUE;
-                environment = ENCOUNTER_TYPE_HIDDEN;
-            }
-            else
-            {
-                timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-                normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
-                if (normalMonsInfo == NULL)
-                    return FALSE;
-                species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
-                environment = ENCOUNTER_TYPE_LAND;
-            }
-            break;
-        case 1: // water
-            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-            {
-                if (Random() % 100 < HIDDEN_MON_PROBABILTY)
-                {
-                    index = ChooseHiddenMonIndex();
-                    if (index == 0xFF)
-                        return FALSE;//no hidden info
-                    species = hiddenMonsInfo->wildPokemon[index].species;
-                    isHiddenMon = TRUE;
-                    environment = ENCOUNTER_TYPE_HIDDEN;
-                }
-                else
-                {
-                    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
-                    normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
-                    if (normalMonsInfo == NULL)
-                        return FALSE;
-                    species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
-                    environment = ENCOUNTER_TYPE_WATER;
+        bool32 surfing = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
+        bool32 mixed = hiddenMonsInfo->encounterRate == HIDDEN_ENCOUNTER_MIXED;
+        bool32 water = hiddenMonsInfo->encounterRate == HIDDEN_ENCOUNTER_WATER || (mixed && surfing);
 
-                }
-            }
-            else
-            {
-                // not surfing -> can't find hidden water mons
-                return FALSE;
-            }
-            break;
-        default:
+        if (hiddenMonsInfo->encounterRate > HIDDEN_ENCOUNTER_MIXED || (water && !surfing))
             return FALSE;
+
+        if (Random() % 100 < HIDDEN_MON_PROBABILTY)
+        {
+            if (mixed)
+                index = water ? HIDDEN_MIXED_WATER_SLOT : Random() % HIDDEN_MIXED_WATER_SLOT;
+            else
+                index = ChooseHiddenMonIndex();
+
+            if (index == 0xFF)
+                return FALSE;
+
+            species = hiddenMonsInfo->wildPokemon[index].species;
+            isHiddenMon = TRUE;
+            environment = ENCOUNTER_TYPE_HIDDEN;
+        }
+        else if (water)
+        {
+            timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
+            normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
+            if (normalMonsInfo == NULL)
+                return FALSE;
+
+            species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+            environment = ENCOUNTER_TYPE_WATER;
+        }
+        else
+        {
+            timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+            normalMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+            if (normalMonsInfo == NULL)
+                return FALSE;
+
+            species = normalMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+            environment = ENCOUNTER_TYPE_LAND;
         }
 
         if (species == SPECIES_NONE)

@@ -585,5 +585,13 @@
 #define MUS_HG_BELL_TOWER                636
 #define MUS_HG_BURNED_TOWER              637
 #define MUS_HG_SPROUT_TOWER              638
+#define MUS_HG_ROUTE26                   639
+#define MUS_HG_ROUTE29                   640
+#define MUS_HG_ROUTE30                   641
+#define MUS_HG_ROUTE34                   642
+#define MUS_HG_ROUTE38                   643
+#define MUS_HG_ROUTE42                   644
+#define MUS_HG_NATIONAL_PARK             645
+#define MUS_HG_BUG_CATCHING_CONTEST      646
 
 #endif  // GUARD_CONSTANTS_SONGS_H

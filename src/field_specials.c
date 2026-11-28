@@ -6208,6 +6208,49 @@ void SetScriptedWildMonShiny(void)
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
 }
 
+void SetIlexCelebiRoarOfTime(void)
+{
+    SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_ROAR_OF_TIME, 0);
+}
+
+u16 ScriptGetDayOfWeek(void)
+{
+    // Match the PokéNav calendar: the RTC day count starts at one.
+    return (GetDayOfWeek() + WEEKDAY_COUNT - 1) % WEEKDAY_COUNT;
+}
+
+void SetScriptedWildMonHiddenAbility(void)
+{
+    u8 abilitySlot = NUM_NORMAL_ABILITY_SLOTS;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_ABILITY_NUM, &abilitySlot);
+}
+
+void UpdateLakeOfRageDondozo(void)
+{
+#if IS_FRLG
+    const u8 localId = LOCALID_LAKE_OF_RAGE_DONDOZO;
+    bool32 hide = gSaveBlock1Ptr->mapLayoutId == LAYOUT_LAKE_OF_RAGE_LOW_TIDE
+               || FlagGet(FLAG_HIDE_LAKE_OF_RAGE_DONDOZO);
+    struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[localId - 1];
+    u8 objectEventId;
+
+    // A save made at the lake can still have the previous template's flag.
+    if (template->localId == localId)
+        template->flagId = FLAG_TEMP_1;
+
+    if (!hide)
+    {
+        FlagClear(FLAG_TEMP_1);
+        return;
+    }
+
+    FlagSet(FLAG_TEMP_1);
+    if (!TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum,
+                                          gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+        RemoveObjectEvent(&gObjectEvents[objectEventId]);
+#endif
+}
+
 u16 GetElmHouseFriendshipScore(void)
 {
     const struct ObjectEvent *follower = GetFollowerObject();

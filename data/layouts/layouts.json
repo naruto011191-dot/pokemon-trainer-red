@@ -12961,6 +12961,19 @@
       "border_filepath": "data/layouts/RuinsOfAlph_B1F_3/border.bin",
       "blockdata_filepath": "data/layouts/RuinsOfAlph_B1F_3/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_GATE_POKEMON_CENTER",
+      "name": "SafariZoneGate_PokemonCenter_Layout",
+      "width": 16,
+      "height": 10,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
+      "border_filepath": "data/layouts/SafariZoneGate_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZoneGate_PokemonCenter/map.bin",
+      "layout_version": "johto"
     }
   ]
 }

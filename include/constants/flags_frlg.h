@@ -2,7 +2,7 @@
 #define GUARD_CONSTANTS_FLAGS_FRLG_H
 
 
-#define FLAG_0x020               0x020
+#define FLAG_ITEM_UNION_CAVE_CARBOS                         0x020
 #define FLAG_FRONT_CITY_FAN_CLUB_WELCOMED  0x021
 #define FLAG_COLOSSEUM_REWARDS_INITIALIZED  0x022
 #define FLAG_LOCAL_BATTLE_RECORDS_INITIALIZED  0x023
@@ -886,6 +886,7 @@
 #define FLAG_ITEM_GOLDENROD_UNDERGROUND_PARALYZE_HEAL        0x380
 #define FLAG_ITEM_GOLDENROD_UNDERGROUND_ANTIDOTE             0x381
 #define FLAG_ITEM_GOLDENROD_UNDERGROUND_SUPER_POTION         0x382
+#define FLAG_HIDE_LAKE_OF_RAGE_DONDOZO                       0x383
 #define FLAG_RECEIVED_ECRUTEAK_KIMONO_BLACK_BELT 0x384
 #define FLAG_HIDE_GOLDENROD_OLDER_BROTHER                    0x385
 #define FLAG_HIDE_GOLDENROD_YOUNGER_BROTHER                  0x386
@@ -1362,7 +1363,7 @@
 #define FLAG_JOHTO_BERRY_TREES_INITIALIZED                         (SYS_FLAGS + 0x3A)
 #define FLAG_SYS_RIBBON_GET                                         (SYS_FLAGS + 0x3B)
 #define FLAG_SYS_SAW_HELP_SYSTEM_INTRO                              (SYS_FLAGS + 0x3C)
-#define FLAG_0x83D                                                  (SYS_FLAGS + 0x3D)
+#define FLAG_CAUGHT_UNION_CAVE_JELLICENT                            (SYS_FLAGS + 0x3D)
 #define FLAG_OPENED_START_MENU                                      (SYS_FLAGS + 0x3E)
 #define FLAG_SYS_CLOCK_SET                                          (SYS_FLAGS + 0x3F) // FLAG_0x83F
 #define FLAG_SYS_NATIONAL_DEX                                       (SYS_FLAGS + 0x40)
@@ -1454,7 +1455,7 @@
 #define FLAG_ITEM_TIN_TOWER_9F_BIG_NUGGET                           (SYS_FLAGS + 0xCD)
 // 0x8CE was used to hide Morty on Bellchime Trail.
 #define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
-#define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
+#define FLAG_ITEM_UNION_CAVE_RARE_CANDY                             (SYS_FLAGS + 0xCF)
 #define FLAG_ITEM_BURNED_TOWER_1F_HP_UP                             (SYS_FLAGS + 0xD0)
 #define FLAG_ITEM_BURNED_TOWER_1F_ETHER                             (SYS_FLAGS + 0xD1)
 #define FLAG_ITEM_BURNED_TOWER_B1F_ULTRA_BALL                       (SYS_FLAGS + 0xD2)
@@ -1503,6 +1504,8 @@
 #define FLAG_ELM_CYNDAQUIL_TAKEN (SYS_FLAGS + 0xFD)
 #define FLAG_ELM_OSHAWOTT_TAKEN (SYS_FLAGS + 0xFE)
 #define FLAG_0x8FF                                                  (SYS_FLAGS + 0xFF)
+
+#define FLAG_ITEM_UNION_CAVE_IRON FLAG_0x8FF
 
 #define FLAGS_COUNT (FLAG_0x8FF + 1)
 

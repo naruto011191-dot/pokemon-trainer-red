@@ -711,3 +711,7 @@ def_special FrontCityGym_PrepareBattle
 	def_special HasStarTowerAccess
 	def_special IsSelectedMonFriendshipMax
 	def_special BattleSetup_StartWildBattle
+	def_special ScriptGetDayOfWeek
+	def_special SetScriptedWildMonHiddenAbility
+	def_special UpdateLakeOfRageDondozo
+	def_special SetIlexCelebiRoarOfTime

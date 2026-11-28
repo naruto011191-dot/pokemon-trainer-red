@@ -20,8 +20,9 @@ IlexForest_EventScript_Shrine::
     playse SE_M_PETAL_DANCE
     playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
     waitmoncry
-    setwildbattle SPECIES_CELEBI, 40
+    setwildbattle SPECIES_CELEBI, 70
     special SetScriptedWildMonShiny
+    special SetIlexCelebiRoarOfTime
     special BattleSetup_StartLegendaryBattle
     specialvar VAR_RESULT, GetBattleOutcome
     call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_EventScript_CelebiCaught

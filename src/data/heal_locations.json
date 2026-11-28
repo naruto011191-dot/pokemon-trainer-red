@@ -471,6 +471,14 @@
       "y": 42,
       "respawn_map": "MAP_MAHOGANY_TOWN_POKEMON_CENTER",
       "respawn_npc": "LOCALID_JOHTO_MAHOGANY_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SAFARI_ZONE_GATE",
+      "map": "MAP_SAFARI_ZONE_GATE",
+      "x": 11,
+      "y": 16,
+      "respawn_map": "MAP_SAFARI_ZONE_GATE_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_SAFARI_ZONE_GATE_NURSE"
     }
   ]
 }
