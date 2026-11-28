@@ -10,12 +10,13 @@
   "allow_cycling": false,
   "allow_escaping": true,
   "allow_running": true,
-  "show_map_name": true,
+  "show_map_name": false,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAGE",
       "x": 14,
       "y": 13,
@@ -29,6 +30,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAGE",
       "x": 8,
       "y": 14,
@@ -42,6 +44,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAGE",
       "x": 11,
       "y": 11,
@@ -55,6 +58,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAGE",
       "x": 11,
       "y": 3,
@@ -68,6 +72,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
       "x": 16,
       "y": 3,
@@ -81,6 +86,7 @@
       "flag": "FLAG_ITEM_SPROUT_TOWER_ESCAPE_ROPE"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
       "x": 7,
       "y": 16,
