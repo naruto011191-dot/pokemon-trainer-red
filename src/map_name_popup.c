@@ -11,6 +11,7 @@
 #include "map_name_popup.h"
 #include "palette.h"
 #include "region_map.h"
+#include "regions.h"
 #include "rtc.h"
 #include "start_menu.h"
 #include "strings.h"
@@ -671,6 +672,35 @@ static void DrawMapNamePopUpFrame(u8 bg, u8 x, u8 y, u8 deltaX, u8 deltaY, u8 un
         FillBgTilemapBufferRect(bg, TILE_BOT_EDGE_START + i, i - 1 + x, y + deltaY, 1, 1, 14);
 }
 
+static u8 GetClassicMapPopupTheme(mapsec_u16_t themeIndex)
+{
+    mapsec_u16_t section = gMapHeader.regionMapSectionId;
+    enum MapType type = gMapHeader.mapType;
+    bool32 johto = gMapHeader.mapLayout->isJohto;
+    bool32 mainlandKanto = GetRegionForSectionId(section) == REGION_KANTO
+                        && GetKantoSubregion(section) == KANTO_SUBREGION_KANTO;
+
+    if (!IS_FRLG || (!johto && !mainlandKanto))
+        return sMapSectionToThemeId[themeIndex];
+
+    if (type == MAP_TYPE_UNDERGROUND)
+        return MAPPOPUP_THEME_STONE;
+
+    if (type == MAP_TYPE_OCEAN_ROUTE
+     || section == MAPSEC_ROUTE_40 || section == MAPSEC_ROUTE_41
+     || section == MAPSEC_ROUTE_19 || section == MAPSEC_ROUTE_20 || section == MAPSEC_ROUTE_21)
+        return MAPPOPUP_THEME_UNDERWATER;
+
+    if ((type == MAP_TYPE_CITY || type == MAP_TYPE_TOWN)
+     && section != MAPSEC_SAFARI_ZONE_GATE
+     && section != MAPSEC_MT_SILVER
+     && section != MAPSEC_LAKE_OF_RAGE
+     && section != MAPSEC_INDIGO_PLATEAU)
+        return MAPPOPUP_THEME_BRICK;
+
+    return MAPPOPUP_THEME_WOOD;
+}
+
 static void LoadMapNamePopUpWindowBg(void)
 {
     u8 popUpThemeId;
@@ -711,7 +741,7 @@ static void LoadMapNamePopUpWindowBg(void)
     }
     else
     {
-        popUpThemeId = sMapSectionToThemeId[regionMapSectionId];
+        popUpThemeId = GetClassicMapPopupTheme(regionMapSectionId);
         LoadBgTiles(GetWindowAttribute(popupWindowId, WINDOW_BG), sMapPopUp_OutlineTable[popUpThemeId], 0x400, 0x21D);
         CallWindowFunction(popupWindowId, DrawMapNamePopUpFrame);
         PutWindowTilemap(popupWindowId);
