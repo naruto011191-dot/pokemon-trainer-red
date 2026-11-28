@@ -3,6 +3,7 @@ SafariZoneGate_PokemonCenter_MapScripts::
 	.byte 0
 
 SafariZoneGate_PokemonCenter_OnTransition::
+	setflag FLAG_VISITED_JOHTO_HIDDEN_FOREST_CENTER
 	setrespawn HEAL_LOCATION_SAFARI_ZONE_GATE
 	end
 
