@@ -88,6 +88,7 @@ static u8 ProcessRegionMapInput_Zoomed(void);
 static u8 MoveRegionMapCursor_Zoomed(void);
 static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, u16 f, u8 rotation);
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
+static void UpdateCursorMapSection(mapsec_u16_t mapSecId);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
@@ -140,6 +141,36 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_layout_johto.h"
 #include "data/region_map/region_map_entries.h"
+
+static bool32 IsFrontCityMapView(void)
+{
+    return IS_FRLG && gMapHeader.regionMapSectionId == MAPSEC_FRONT_CITY;
+}
+
+static const u8 *GetFrontCityMapLabel(mapsec_u16_t mapSecId)
+{
+    switch (mapSecId)
+    {
+    case MAPSEC_RUSTBORO_CITY: return COMPOUND_STRING("HOENN");
+    case MAPSEC_ROUTE_109: return COMPOUND_STRING("KALOS");
+    case MAPSEC_ROUTE_125: return COMPOUND_STRING("UNIMA");
+    case MAPSEC_ROUTE_112: return COMPOUND_STRING("ALOLA");
+    case MAPSEC_ROUTE_130: return COMPOUND_STRING("PALDEA");
+    case MAPSEC_ROUTE_119: return COMPOUND_STRING("GALAR");
+    default: return NULL;
+    }
+}
+
+static void UpdateCursorMapSection(mapsec_u16_t mapSecId)
+{
+    sRegionMap->mapSecId = mapSecId;
+    sRegionMap->mapSecType = GetMapsecType(mapSecId);
+
+    if (IsFrontCityMapView() && mapSecId != MAPSEC_NONE)
+        StringCopy(sRegionMap->mapSecName, GetFrontCityMapLabel(mapSecId));
+    else
+        GetMapName(sRegionMap->mapSecName, mapSecId, MAP_NAME_LENGTH);
+}
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
@@ -809,9 +840,10 @@ bool8 LoadRegionMapGfx(void)
         InitMapBasedOnPlayerLocation();
         sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
-        sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
-        sRegionMap->mapSecType = GetMapsecType(sRegionMap->mapSecId);
-        GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
+        if (IsFrontCityMapView())
+            UpdateCursorMapSection(GetMapSecIdAt(sRegionMap->cursorPosX, sRegionMap->cursorPosY));
+        else
+            UpdateCursorMapSection(CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId));
         break;
     case 6:
         if (sRegionMap->zoomed == FALSE)
@@ -950,12 +982,7 @@ static u8 MoveRegionMapCursor_Full(void)
     }
 
     mapSecId = GetMapSecIdAt(sRegionMap->cursorPosX, sRegionMap->cursorPosY);
-    sRegionMap->mapSecType = GetMapsecType(mapSecId);
-    if (mapSecId != sRegionMap->mapSecId)
-    {
-        sRegionMap->mapSecId = mapSecId;
-        GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
-    }
+    UpdateCursorMapSection(mapSecId);
     GetPositionOfCursorWithinMapSec();
     sRegionMap->inputCallback = ProcessRegionMapInput_Full;
     return MAP_INPUT_MOVE_END;
@@ -1027,12 +1054,7 @@ static u8 MoveRegionMapCursor_Zoomed(void)
             sRegionMap->zoomedCursorPosX = x;
             sRegionMap->zoomedCursorPosY = y;
             mapSecId = GetMapSecIdAt(x, y);
-            sRegionMap->mapSecType = GetMapsecType(mapSecId);
-            if (mapSecId != sRegionMap->mapSecId)
-            {
-                sRegionMap->mapSecId = mapSecId;
-                GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
-            }
+            UpdateCursorMapSection(mapSecId);
             GetPositionOfCursorWithinMapSec();
         }
         sRegionMap->zoomedCursorMovementFrameCounter = 0;
@@ -1228,6 +1250,12 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (IsFrontCityMapView())
+    {
+        mapsec_u16_t mapSecId = sRegionMap_MapSectionLayout[y][x];
+        return GetFrontCityMapLabel(mapSecId) != NULL ? mapSecId : MAPSEC_NONE;
+    }
 
     switch (GetCurrentRegion())
     {
@@ -1483,6 +1511,9 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
 
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
+    if (IsFrontCityMapView())
+        return mapSecId == MAPSEC_NONE ? MAPSECTYPE_NONE : MAPSECTYPE_CITY_CANTFLY;
+
     switch (mapSecId)
     {
     case MAPSEC_NONE:
@@ -2444,6 +2475,9 @@ static void CreateFlyDestIcons(void)
     u16 shape;
     u8 spriteId;
 
+    if (IsFrontCityMapView())
+        return;
+
     for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
     {
         if (sFlyLocations[i].regionMapType != regionMapType)
@@ -2487,6 +2521,9 @@ static void TryCreateRedOutlineFlyDestIcons(void)
     u16 height;
     mapsec_u16_t mapSecId;
     u8 spriteId;
+
+    if (IsFrontCityMapView())
+        return;
 
     for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; i++)
     {
