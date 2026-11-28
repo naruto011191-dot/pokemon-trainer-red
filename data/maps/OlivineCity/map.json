@@ -382,7 +382,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CeladonCity_Hotel_EventScript_FurfrouStylist",
+      "script": "CeladonCity_DepartmentStore_4F_EventScript_Clerk",
       "flag": "0"
     },
     {
