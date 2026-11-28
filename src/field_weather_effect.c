@@ -472,14 +472,33 @@ static const struct SpriteSheet sRainSpriteSheet =
     .tag = GFXTAG_RAIN,
 };
 
+#define LIGHT_RAIN_SPRITE_COUNT 10
+
+static bool32 IsCianwoodRain(void)
+{
+    return gMapHeader.regionMapSectionId == MAPSEC_CIANWOOD_CITY;
+}
+
 void Rain_InitVars(void)
 {
+    // Thunderstorms can carry their sprites across a connected map boundary.
+    if (IsCianwoodRain())
+    {
+        while (gWeatherPtr->rainSpriteCount > LIGHT_RAIN_SPRITE_COUNT)
+        {
+            u8 index = --gWeatherPtr->rainSpriteCount;
+            DestroySprite(gWeatherPtr->sprites.s1.rainSprites[index]);
+            gWeatherPtr->sprites.s1.rainSprites[index] = NULL;
+        }
+        gWeatherPtr->curRainSpriteIndex = min(gWeatherPtr->curRainSpriteIndex, gWeatherPtr->rainSpriteCount);
+    }
+
     gWeatherPtr->initStep = 0;
     gWeatherPtr->weatherGfxLoaded = FALSE;
     gWeatherPtr->rainSpriteVisibleCounter = 0;
     gWeatherPtr->rainSpriteVisibleDelay = 8;
     gWeatherPtr->isDownpour = FALSE;
-    gWeatherPtr->targetRainSpriteCount = 10;
+    gWeatherPtr->targetRainSpriteCount = LIGHT_RAIN_SPRITE_COUNT;
     gWeatherPtr->targetColorMapIndex = 3;
     gWeatherPtr->colorMapStepDelay = 20;
     SetRainStrengthFromSoundEffect(SE_RAIN);
@@ -672,60 +691,45 @@ static bool8 CreateRainSprite(void)
 {
     u8 spriteIndex;
     u8 spriteId;
+    u8 spriteLimit = IsCianwoodRain() ? LIGHT_RAIN_SPRITE_COUNT : MAX_RAIN_SPRITES;
 
-    if (gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
-        return FALSE;
-
-    spriteIndex = gWeatherPtr->rainSpriteCount;
-    spriteId = CreateSpriteAtEnd(&sRainSpriteTemplate,
-      sRainSpriteCoords[spriteIndex].x, sRainSpriteCoords[spriteIndex].y, 78);
-
-    if (spriteId != MAX_SPRITES)
+    if (gWeatherPtr->rainSpriteCount < spriteLimit)
     {
-        gSprites[spriteId].tActive = FALSE;
-        gSprites[spriteId].tRandom = spriteIndex * 145;
-        while (gSprites[spriteId].tRandom >= 600)
-            gSprites[spriteId].tRandom -= 600;
-
-        StartRainSpriteFall(&gSprites[spriteId]);
-        InitRainSpriteMovement(&gSprites[spriteId], spriteIndex * 9);
-        gSprites[spriteId].invisible = TRUE;
-        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = &gSprites[spriteId];
-    }
-    else
-    {
-        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = NULL;
-    }
-
-    if (++gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
-    {
-        u16 i;
-        for (i = 0; i < MAX_RAIN_SPRITES; i++)
+        spriteIndex = gWeatherPtr->rainSpriteCount;
+        spriteId = CreateSpriteAtEndUnchecked(&sRainSpriteTemplate,
+          sRainSpriteCoords[spriteIndex].x, sRainSpriteCoords[spriteIndex].y, 78);
+        if (spriteId != MAX_SPRITES)
         {
-            if (gWeatherPtr->sprites.s1.rainSprites[i])
-            {
-                if (!gWeatherPtr->sprites.s1.rainSprites[i]->tWaiting)
-                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = UpdateRainSprite;
-                else
-                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = WaitRainSprite;
-            }
+            gSprites[spriteId].tActive = FALSE;
+            gSprites[spriteId].tRandom = (spriteIndex * 145) % 600;
+            StartRainSpriteFall(&gSprites[spriteId]);
+            InitRainSpriteMovement(&gSprites[spriteId], spriteIndex * 9);
+            gSprites[spriteId].invisible = TRUE;
+            gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = &gSprites[spriteId];
+            if (++gWeatherPtr->rainSpriteCount < spriteLimit)
+                return TRUE;
         }
-
-        return FALSE;
     }
 
-    return TRUE;
+    for (u16 i = 0; i < gWeatherPtr->rainSpriteCount; i++)
+    {
+        struct Sprite *sprite = gWeatherPtr->sprites.s1.rainSprites[i];
+        sprite->callback = sprite->tWaiting ? WaitRainSprite : UpdateRainSprite;
+    }
+    return FALSE;
 }
 
 static bool8 UpdateVisibleRainSprites(void)
 {
-    if (gWeatherPtr->curRainSpriteIndex == gWeatherPtr->targetRainSpriteCount)
+    u8 target = min(gWeatherPtr->targetRainSpriteCount, gWeatherPtr->rainSpriteCount);
+
+    if (gWeatherPtr->curRainSpriteIndex == target)
         return FALSE;
 
     if (++gWeatherPtr->rainSpriteVisibleCounter > gWeatherPtr->rainSpriteVisibleDelay)
     {
         gWeatherPtr->rainSpriteVisibleCounter = 0;
-        if (gWeatherPtr->curRainSpriteIndex < gWeatherPtr->targetRainSpriteCount)
+        if (gWeatherPtr->curRainSpriteIndex < target)
         {
             gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex++]->tActive = TRUE;
         }
