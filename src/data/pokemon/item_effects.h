@@ -90,9 +90,22 @@ const u8 gItemEffect_Lemonade[7] = {
     [6] = I_HEALTH_RECOVERY >= GEN_7 ? 70 : 80, // Amount of HP to recover
 };
 
-const u8 gItemEffect_MoomooMilk[7] = {
+const u8 gItemEffect_MoomooMilk[10] = {
     [4] = ITEM4_HEAL_HP,
+    [5] = ITEM5_FRIENDSHIP_ALL,
     [6] = 100, // Amount of HP to recover
+    [7] = 3,   // Friendship change, low
+    [8] = 3,   // Friendship change, mid
+    [9] = 3,   // Friendship change, high
+};
+
+const u8 gItemEffect_BerryJuice[10] = {
+    [4] = ITEM4_HEAL_HP,
+    [5] = ITEM5_FRIENDSHIP_ALL,
+    [6] = 20, // Amount of HP to recover
+    [7] = 1,  // Friendship change, low
+    [8] = 1,  // Friendship change, mid
+    [9] = 1,  // Friendship change, high
 };
 
 const u8 gItemEffect_EnergyPowder[10] = {

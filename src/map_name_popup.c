@@ -686,6 +686,12 @@ static u8 GetClassicMapPopupTheme(mapsec_u16_t themeIndex)
     if (type == MAP_TYPE_UNDERGROUND)
         return MAPPOPUP_THEME_STONE;
 
+    if (section == MAPSEC_INDIGO_PLATEAU)
+        return MAPPOPUP_THEME_MARBLE;
+
+    if (gMapHeader.mapLayoutId == LAYOUT_OLIVINE_CITY_PORT_OUTSIDE)
+        return MAPPOPUP_THEME_BRICK;
+
     if (type == MAP_TYPE_OCEAN_ROUTE
      || section == MAPSEC_ROUTE_40 || section == MAPSEC_ROUTE_41
      || section == MAPSEC_ROUTE_19 || section == MAPSEC_ROUTE_20 || section == MAPSEC_ROUTE_21)
@@ -694,8 +700,7 @@ static u8 GetClassicMapPopupTheme(mapsec_u16_t themeIndex)
     if ((type == MAP_TYPE_CITY || type == MAP_TYPE_TOWN)
      && section != MAPSEC_SAFARI_ZONE_GATE
      && section != MAPSEC_MT_SILVER
-     && section != MAPSEC_LAKE_OF_RAGE
-     && section != MAPSEC_INDIGO_PLATEAU)
+     && section != MAPSEC_LAKE_OF_RAGE)
         return MAPPOPUP_THEME_BRICK;
 
     return MAPPOPUP_THEME_WOOD;

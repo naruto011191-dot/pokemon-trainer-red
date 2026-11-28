@@ -1,10 +1,9 @@
 Route34_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route34_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route34_OnLoad
 	.byte 0
 
 Route34_OnTransition::
-	gettimeofday
-	call_if_ne VAR_0x8000, TIME_NIGHT, Route34_HideOfficerKeith
 	setflag FLAG_TEMP_1
 	setflag FLAG_TEMP_2
 	specialvar VAR_RESULT, GetDaycareState
@@ -14,9 +13,9 @@ Route34_OnTransition::
 	goto_if_eq VAR_RESULT, 1, Route34_ShowOneDaycareMon
 	end
 
-Route34_HideOfficerKeith:
-	setflag FLAG_TEMP_1E
-	return
+Route34_OnLoad:
+	clearflag FLAG_TEMP_1E
+	end
 
 Route34_PositionDaycareMan::
 	setobjectxyperm LOCALID_ROUTE34_DAYCARE_MAN, 30, 34
@@ -217,13 +216,13 @@ Route34_EventScript_OfficerKeithRematch::
 	end
 
 Route34_Text_OfficerKeithSeen:
-	.string "Keep your eyes open after dark.\nShow me how you handle a battle!$"
+	.string "Stay alert out here.\nShow me how you handle a battle!$"
 
 Route34_Text_OfficerKeithBeaten:
 	.string "You can look after yourself.$"
 
 Route34_Text_OfficerKeithAfter:
-	.string "All clear. Have a safe night.$"
+	.string "All clear. Safe travels!$"
 
 Route34_EventScript_PicnickerGina::
 	trainerbattle_single TRAINER_ROUTE34_GINA, Route34_Text_PicnickerGinaSeen, Route34_Text_PicnickerGinaBeaten
