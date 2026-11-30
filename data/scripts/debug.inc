@@ -825,3 +825,22 @@ Debug_EventScript_TellTheTime_Text_0:
 
 DebugEventScript_PrintWeekday_Text_0:
 	.string "Time of day: {STR_VAR_1}$"
+
+Debug_EventScript_TotemTest::
+	@ Rows correspond to Wild Land 1, 2, and 3.
+	multichoicegrid 1, 1, MULTI_WILD_LAND_TOTEM_TEST, 3, FALSE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_EventScript_TotemTestEnd
+	startwildlandtotembattle VAR_RESULT
+	goto_if_eq VAR_RESULT, FALSE, Debug_EventScript_TotemNeedsParty
+	waitstate
+Debug_EventScript_TotemTestEnd:
+	releaseall
+	end
+
+Debug_EventScript_TotemNeedsParty:
+	msgbox Debug_Text_TotemNeedsParty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Debug_Text_TotemNeedsParty:
+	.string "You need a POKéMON that can battle.$"

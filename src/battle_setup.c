@@ -3,6 +3,8 @@
 #include "card_extra_records.h"
 #include "title_defense.h"
 #include "battle.h"
+#include "battle_controllers.h"
+#include "wild_encounter.h"
 #include "load_save.h"
 #include "battle_setup.h"
 #include "battle_tower.h"
@@ -623,6 +625,250 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+}
+
+struct TotemProfile
+{
+    u16 map;
+    enum Species species;
+    enum Species allies[2];
+    u8 level;
+    u8 allyLevel;
+    s8 aura[STAT_SPDEF - STAT_ATK + 1];
+};
+
+static const struct TotemProfile sTotemProfiles[TOTEM_PROFILE_COUNT] =
+{
+    [TOTEM_PROFILE_URSARING] = {
+        .map = MAP_SAFARI_ZONE1, .species = SPECIES_URSARING,
+        .allies = {SPECIES_TEDDIURSA, SPECIES_VIGOROTH}, .level = 62, .allyLevel = 57,
+        .aura = {[STAT_ATK - STAT_ATK] = 2},
+    },
+    [TOTEM_PROFILE_HERACROSS] = {
+        .map = MAP_SAFARI_ZONE1, .species = SPECIES_HERACROSS,
+        .allies = {SPECIES_COMBEE, SPECIES_LEDIAN}, .level = 62, .allyLevel = 57,
+        .aura = {[STAT_ATK - STAT_ATK] = 1, [STAT_SPEED - STAT_ATK] = 1},
+    },
+    [TOTEM_PROFILE_LURANTIS] = {
+        .map = MAP_SAFARI_ZONE1, .species = SPECIES_LURANTIS,
+        .allies = {SPECIES_FOMANTIS, SPECIES_ROSELIA}, .level = 62, .allyLevel = 57,
+        .aura = {[STAT_DEF - STAT_ATK] = 1, [STAT_SPDEF - STAT_ATK] = 1},
+    },
+    [TOTEM_PROFILE_RHYPERIOR] = {
+        .map = MAP_SAFARI_ZONE2, .species = SPECIES_RHYPERIOR,
+        .allies = {SPECIES_RHYHORN, SPECIES_RHYDON}, .level = 65, .allyLevel = 60,
+        .aura = {[STAT_DEF - STAT_ATK] = 2},
+    },
+    [TOTEM_PROFILE_LUXRAY] = {
+        .map = MAP_SAFARI_ZONE2, .species = SPECIES_LUXRAY,
+        .allies = {SPECIES_SHINX, SPECIES_LUXIO}, .level = 65, .allyLevel = 60,
+        .aura = {[STAT_ATK - STAT_ATK] = 1, [STAT_SPEED - STAT_ATK] = 1},
+    },
+    [TOTEM_PROFILE_KOMMO_O] = {
+        .map = MAP_SAFARI_ZONE2, .species = SPECIES_KOMMO_O,
+        .allies = {SPECIES_JANGMO_O, SPECIES_HAKAMO_O}, .level = 65, .allyLevel = 60,
+        .aura = {
+            [STAT_ATK - STAT_ATK] = 1, [STAT_DEF - STAT_ATK] = 1,
+            [STAT_SPEED - STAT_ATK] = 1, [STAT_SPATK - STAT_ATK] = 1,
+            [STAT_SPDEF - STAT_ATK] = 1,
+        },
+    },
+    [TOTEM_PROFILE_DUSKNOIR] = {
+        .map = MAP_SAFARI_ZONE3, .species = SPECIES_DUSKNOIR,
+        .allies = {SPECIES_DUSKULL, SPECIES_DUSCLOPS}, .level = 68, .allyLevel = 63,
+        .aura = {[STAT_DEF - STAT_ATK] = 1, [STAT_SPDEF - STAT_ATK] = 2},
+    },
+    [TOTEM_PROFILE_DRAPION] = {
+        .map = MAP_SAFARI_ZONE3, .species = SPECIES_DRAPION,
+        .allies = {SPECIES_SKORUPI, SPECIES_ARIADOS}, .level = 68, .allyLevel = 63,
+        .aura = {[STAT_ATK - STAT_ATK] = 1, [STAT_DEF - STAT_ATK] = 1, [STAT_SPEED - STAT_ATK] = 1},
+    },
+    [TOTEM_PROFILE_VIKAVOLT] = {
+        .map = MAP_SAFARI_ZONE3, .species = SPECIES_VIKAVOLT,
+        .allies = {SPECIES_GRUBBIN, SPECIES_CHARJABUG}, .level = 68, .allyLevel = 63,
+        .aura = {[STAT_SPATK - STAT_ATK] = 2, [STAT_SPEED - STAT_ATK] = 1},
+    },
+};
+
+// Each map owns three consecutive entries in sTotemProfiles.
+enum
+{
+    WILD_LAND_AREA_COUNT = 3,
+    WILD_LAND_PROFILES_PER_AREA = 3,
+    WILD_LAND_CHOICE_BITS = 2,
+    WILD_LAND_CHOICE_MASK = (1 << WILD_LAND_CHOICE_BITS) - 1,
+    WILD_LAND_DEFEATED_SHIFT = WILD_LAND_AREA_COUNT * WILD_LAND_CHOICE_BITS,
+    WILD_LAND_VISIT_INITIALIZED = 1 << 9,
+    WILD_LAND_SIGNATURE_MASK = 0xFC00,
+    WILD_LAND_SIGNATURE = 0xB400,
+};
+
+STATIC_ASSERT(TOTEM_PROFILE_COUNT == WILD_LAND_AREA_COUNT * WILD_LAND_PROFILES_PER_AREA, TotemProfileCount);
+
+static bool32 IsValidWildLandVisit(u16 state)
+{
+    const u16 mask = WILD_LAND_SIGNATURE_MASK | WILD_LAND_VISIT_INITIALIZED;
+    if ((state & mask) != (WILD_LAND_SIGNATURE | WILD_LAND_VISIT_INITIALIZED))
+        return FALSE;
+
+    for (u32 area = 0; area < WILD_LAND_AREA_COUNT; area++)
+    {
+        if (((state >> (area * WILD_LAND_CHOICE_BITS)) & WILD_LAND_CHOICE_MASK) >= WILD_LAND_PROFILES_PER_AREA)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void WildLandTotem_UpdateVisit(bool32 inWildLand)
+{
+    if (!IS_FRLG)
+        return;
+
+    u16 state = VarGet(VAR_WILD_LAND_TOTEM_STATE);
+    if (!inWildLand)
+    {
+        if (IsValidWildLandVisit(state))
+            VarSet(VAR_WILD_LAND_TOTEM_STATE, 0);
+        return;
+    }
+
+    if (IsValidWildLandVisit(state))
+        return;
+
+    state = WILD_LAND_SIGNATURE | WILD_LAND_VISIT_INITIALIZED;
+    for (u32 area = 0; area < WILD_LAND_AREA_COUNT; area++)
+    {
+        u16 roll;
+        // Reject the last RNG value so the remaining 65535 values split evenly.
+        do
+        {
+            roll = Random();
+        } while (roll == 0xFFFF);
+        state |= (roll % WILD_LAND_PROFILES_PER_AREA) << (area * WILD_LAND_CHOICE_BITS);
+    }
+    VarSet(VAR_WILD_LAND_TOTEM_STATE, state);
+}
+
+static u32 GetCurrentWildLandTotemArea(void)
+{
+    u16 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    for (u32 area = 0; area < WILD_LAND_AREA_COUNT; area++)
+    {
+        if (sTotemProfiles[area * WILD_LAND_PROFILES_PER_AREA].map == map)
+            return area;
+    }
+    return WILD_LAND_AREA_COUNT;
+}
+
+static u32 GetWildLandTotemProfile(u16 state, u32 area)
+{
+    return area * WILD_LAND_PROFILES_PER_AREA
+         + ((state >> (area * WILD_LAND_CHOICE_BITS)) & WILD_LAND_CHOICE_MASK);
+}
+
+static u16 GetWildLandTotemDefeatedBit(u32 area)
+{
+    return 1u << (WILD_LAND_DEFEATED_SHIFT + area);
+}
+
+void WildLandTotem_PrepareMap(void)
+{
+    if (!IS_FRLG)
+        return;
+
+    u32 area = GetCurrentWildLandTotemArea();
+    u16 state = VarGet(VAR_WILD_LAND_TOTEM_STATE);
+    if (area == WILD_LAND_AREA_COUNT || !IsValidWildLandVisit(state))
+        return;
+
+    u32 profile = GetWildLandTotemProfile(state, area);
+    VarSet(VAR_OBJ_GFX_ID_C, OBJ_EVENT_MON + sTotemProfiles[profile].species);
+    if (state & GetWildLandTotemDefeatedBit(area))
+        FlagSet(FLAG_TEMP_1F);
+    else
+        FlagClear(FLAG_TEMP_1F);
+}
+
+u16 Special_GetWildLandTotemProfile(void)
+{
+    u32 area = GetCurrentWildLandTotemArea();
+    u16 state = VarGet(VAR_WILD_LAND_TOTEM_STATE);
+    if (!IS_FRLG || area == WILD_LAND_AREA_COUNT || !IsValidWildLandVisit(state)
+     || (state & GetWildLandTotemDefeatedBit(area)))
+        return TOTEM_PROFILE_COUNT;
+
+    return GetWildLandTotemProfile(state, area);
+}
+
+void Special_RecordWildLandTotemVictory(void)
+{
+    u32 area = GetCurrentWildLandTotemArea();
+    u16 state = VarGet(VAR_WILD_LAND_TOTEM_STATE);
+    if (!IS_FRLG || area == WILD_LAND_AREA_COUNT || !IsValidWildLandVisit(state))
+        return;
+    if (gBattleOutcome != B_OUTCOME_WON && gBattleOutcome != B_OUTCOME_CAUGHT)
+        return;
+
+    VarSet(VAR_WILD_LAND_TOTEM_STATE, state | GetWildLandTotemDefeatedBit(area));
+    FlagSet(FLAG_TEMP_1F);
+}
+
+static EWRAM_DATA u8 sActiveTotemProfile = TOTEM_PROFILE_URSARING;
+
+void QueueWildLandTotemAura(void)
+{
+    const struct TotemProfile *profile = &sTotemProfiles[sActiveTotemProfile];
+    struct QueuedStatBoost *boost = &gQueuedStatBoosts[B_BATTLER_1];
+
+    *boost = (struct QueuedStatBoost){0};
+    for (enum Stat stat = STAT_ATK; stat <= STAT_SPDEF; stat++)
+    {
+        s8 stages = profile->aura[stat - STAT_ATK];
+        if (stages != 0)
+        {
+            boost->stats |= 1u << stat;
+            boost->statChanges[stat - STAT_ATK] = stages;
+        }
+    }
+}
+
+bool32 BattleSetup_StartTotemBattle(u16 profileId)
+{
+    if (profileId >= ARRAY_COUNT(sTotemProfiles))
+        return FALSE;
+
+    bool32 hasUsableMon = FALSE;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        hasUsableMon |= IsValidForBattle(&gParties[B_TRAINER_PLAYER][i]);
+    if (!hasUsableMon)
+        return FALSE;
+
+    sActiveTotemProfile = profileId;
+    const struct TotemProfile *profile = &sTotemProfiles[profileId];
+    CreateWildMon(profile->species, profile->level);
+    QueueWildLandTotemAura();
+    BattleSetup_StartScriptedDoubleWildBattle();
+    gBattleTypeFlags |= BATTLE_TYPE_TOTEM;
+    return TRUE;
+}
+
+bool32 Special_StartWildLandTotemBattle(void)
+{
+    return BattleSetup_StartTotemBattle(gSpecialVar_0x8004);
+}
+
+void TotemGenerateAllies(void)
+{
+    const struct TotemProfile *profile = &sTotemProfiles[sActiveTotemProfile];
+    for (u32 i = 0; i < ARRAY_COUNT(profile->allies); i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i + 1];
+        CreateMonWithIVs(mon, profile->allies[i], profile->allyLevel,
+                         Random32(), OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+        GiveMonInitialMoveset(mon);
+    }
+    CalculateEnemyPartyCount();
 }
 
 void StartMarowakBattle(void)

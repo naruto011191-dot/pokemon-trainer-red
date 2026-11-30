@@ -1180,7 +1180,9 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 
 static u32 GetBallThrowableState(void)
 {
-    if (IsDynamaxBossBattle() && gBattleStruct->denCatchState != DEN_CATCH_BAG)
+    bool32 isVictoryCatch = IsBossVictoryCatchBag();
+
+    if (((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle()) && !isVictoryCatch)
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
@@ -1188,7 +1190,7 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_TWO_MONS;
     else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
         return BALL_THROW_UNABLE_NO_ROOM;
-    else if (!(IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
+    else if (!isVictoryCatch
           && GetConfig(B_SEMI_INVULNERABLE_CATCH) >= GEN_4
           && IsSemiInvulnerable(GetCatchingBattler(), CHECK_ALL))
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
@@ -1259,11 +1261,11 @@ static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
     }
 }
 
-static bool32 DenVictoryCatchRejectItem(u8 taskId)
+static bool32 BossVictoryCatchRejectItem(u8 taskId)
 {
     static const u8 sText_ChooseBall[] = _("Choose a POKé BALL.\p");
 
-    if (!IsDynamaxBossBattle() || gBattleStruct->denCatchState != DEN_CATCH_BAG)
+    if (!IsBossVictoryCatchBag())
         return FALSE;
 
     DisplayItemMessage(taskId, FONT_NORMAL, sText_ChooseBall, CloseItemMessage);
@@ -1272,7 +1274,7 @@ static bool32 DenVictoryCatchRejectItem(u8 taskId)
 
 void ItemUseInBattle_PartyMenu(u8 taskId)
 {
-    if (DenVictoryCatchRejectItem(taskId))
+    if (BossVictoryCatchRejectItem(taskId))
         return;
 
     gItemUseCB = ItemUseCB_BattleScript;
@@ -1281,7 +1283,7 @@ void ItemUseInBattle_PartyMenu(u8 taskId)
 
 void ItemUseInBattle_PartyMenuChooseMove(u8 taskId)
 {
-    if (DenVictoryCatchRejectItem(taskId))
+    if (BossVictoryCatchRejectItem(taskId))
         return;
 
     gItemUseCB = ItemUseCB_BattleChooseMove;
@@ -1449,15 +1451,14 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
 
 void ItemUseInBattle_BagMenu(u8 taskId)
 {
-    if (IsDynamaxBossBattle()
-     && gBattleStruct->denCatchState == DEN_CATCH_BAG
+    if (IsBossVictoryCatchBag()
      && GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL)
     {
         ItemUseInBattle_PokeBall(taskId);
         return;
     }
 
-    if (DenVictoryCatchRejectItem(taskId))
+    if (BossVictoryCatchRejectItem(taskId))
         return;
 
     gPartyMenu.slotId = gBattleStruct->itemPartyIndex[gBattlerInMenuId] = gBattlerPartyIndexes[gBattlerInMenuId];

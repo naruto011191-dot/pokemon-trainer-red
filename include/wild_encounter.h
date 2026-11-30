@@ -6,6 +6,7 @@
 #include "wild_encounter_ow.h"
 
 #define HEADER_NONE 0xFFFF
+#define WILD_USE_OW_WEATHER (1 << 2)
 
 enum WildPokemonArea {
     WILD_AREA_LAND,
@@ -68,6 +69,7 @@ bool8 TryDoDoubleWildBattle(void);
 bool8 StandardWildEncounter_Debug(void);
 u32 CalculateChainFishingShinyRolls(void);
 void CreateWildMon(enum Species species, u8 level);
+u8 PickWildMonNature(enum Species species);
 bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags);
 bool8 SetUpMassOutbreakEncounter(u8 flags);
 bool8 DoMassOutbreakEncounterTest(void);

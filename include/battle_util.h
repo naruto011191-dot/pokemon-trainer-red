@@ -186,6 +186,21 @@ void CancelMultiTurnMoves(enum BattlerId battler);
 bool32 IsLastMonToMove(enum BattlerId battler);
 void PrepareStringBattle(enum StringID stringId, enum BattlerId battler);
 void ResetSentPokesToOpponentValue(void);
+enum TotemBattlePhase
+{
+    TOTEM_FIRST_LIFE,
+    TOTEM_CALL_PENDING,
+    TOTEM_ALLIES_ACTIVE,
+    TOTEM_SECOND_LIFE,
+};
+
+#define TOTEM_SLIDE_SPEED 4
+#define TOTEM_OFFSCREEN_X (DISPLAY_WIDTH + 48)
+
+bool32 TryTotemFirstLifeBreak(enum BattlerId battler);
+bool32 TryTotemPhaseTransition(void);
+void TotemGenerateAllies(void);
+
 void OpponentSwitchInResetSentPokesToOpponentValue(enum BattlerId battler);
 void UpdateSentPokesToOpponentValue(enum BattlerId battler);
 void BattleScriptPush(const u8 *bsPtr);
@@ -425,5 +440,6 @@ void SetValuesOnFaint(enum BattlerId battler);
 
 bool32 IsDynamaxBossEncounter(void);
 bool32 IsDynamaxBossBattle(void);
+bool32 IsBossVictoryCatchBag(void);
 
 #endif // GUARD_BATTLE_UTIL_H

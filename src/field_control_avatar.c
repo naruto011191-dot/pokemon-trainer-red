@@ -512,7 +512,13 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     if (MetatileBehavior_IsCableBoxResults1(metatileBehavior) == TRUE)
         return EventScript_CableBoxResults;
     if (MetatileBehavior_IsPokeblockFeeder(metatileBehavior) == TRUE)
+    {
+#if IS_FRLG
+        if (IsJohennSafariArea())
+            return EventScript_JohennBerryFeeder;
+#endif
         return EventScript_PokeBlockFeeder;
+    }
     if (MetatileBehavior_IsTrickHousePuzzleDoor(metatileBehavior) == TRUE)
         return Route110_TrickHousePuzzle_EventScript_Door;
     if (MetatileBehavior_IsRegionMap(metatileBehavior) == TRUE)
@@ -932,6 +938,9 @@ static bool32 ShouldDisableRandomEncounters(void)
 static bool8 CheckStandardWildEncounter(u16 metatileBehavior)
 {
     if (ShouldDisableRandomEncounters())
+        return FALSE;
+
+    if (MetatileBehavior_IsLandWildEncounter(metatileBehavior) && IsJohennSafariArea())
         return FALSE;
 
     if (sWildEncounterImmunitySteps < 4)

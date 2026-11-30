@@ -271,6 +271,9 @@ static void ClearBattleBgCntBaseBlocks(void)
 
 static bool8 LoadBattlerSpriteGfx(enum BattlerId battler)
 {
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && battler == B_BATTLER_2)
+        return TRUE;
+
     if (battler < gBattlersCount)
     {
         enum BattlerPosition position = GetBattlerPosition(battler);
@@ -302,6 +305,12 @@ static bool8 LoadBattlerSpriteGfx(enum BattlerId battler)
 
 void CreateBattlerSprite(enum BattlerId battler)
 {
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && battler == B_BATTLER_2)
+    {
+        gBattlerSpriteIds[battler] = MAX_SPRITES;
+        return;
+    }
+
     if (battler < gBattlersCount)
     {
         u8 posY;

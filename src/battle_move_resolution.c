@@ -2915,7 +2915,13 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_CONTINUE;
             }
 
-            if (TryDynamaxDenFaint(cv->battlerDef))
+            if (TryTotemFirstLifeBreak(cv->battlerDef))
+            {
+                gBattleScripting.moveendState++;
+                return MOVEEND_RESULT_CONTINUE;
+            }
+
+            if (TryBossFaint(cv->battlerDef))
                 return MOVEEND_RESULT_RUN_SCRIPT;
 
             gBattleStruct->eventState.moveEndBlock++;

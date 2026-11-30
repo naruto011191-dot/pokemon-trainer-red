@@ -1376,6 +1376,17 @@
     "RuinsOfAlph_B1F_3",
     "RuinsOfAlph_B1F_4",
     "RuinsOfAlph_B1F_5",
-    "SafariZoneGate_PokemonCenter"
+    "SafariZoneGate_PokemonCenter",
+    "SafariZoneGate_SafariZoneEntrance",
+    "SafariZone_Enterance",
+    "SafariZone_Low_Left",
+    "SafariZone_Low_Mid",
+    "SafariZone_Low_Right",
+    "SafariZone_Top_Mid",
+    "SafariZone_Top_Right",
+    "SafariZone1",
+    "SafariZone2",
+    "SafariZone3",
+    "SafariZone_Top_Left"
   ]
 }

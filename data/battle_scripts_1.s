@@ -5637,10 +5637,14 @@ BattleScript_OpportunistCopyStatChange::
 	return
 
 BattleScript_TotemBoost::
+	call BattleScript_ShowTotemAura
+	end3
+
+BattleScript_ShowTotemAura:
 	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
 	printstring STRINGID_AURAFLAREDTOLIFE
 	waitmessage B_WAIT_TIME_LONG
-    end3
+	return
 
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
@@ -6379,6 +6383,10 @@ BattleScript_SilphScopeUnveiled::
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
+BattleScript_TotemVictoryCatch::
+	callnative BS_DenPrepareVictoryCatch
+	goto BattleScript_DenVictoryCatchPrompt
+
 @ SoulGold-style post-victory capture for Dynamax Den bosses.
 BattleScript_DenVictoryCatch::
 	callnative BS_DenPrepareVictoryCatch
@@ -6403,4 +6411,53 @@ BattleScript_DenFirstBarBreak::
 	callnative BS_DenRefreshBossHealthbox
 	printstring STRINGID_DEN_FIRST_BAR_BREAK
 	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_TotemAlliesEnter::
+	setatktoplayer0
+	printstring STRINGID_TOTEM_CALL_ALLIES
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_TotemSlideOut
+	waitstate
+	callnative BS_TotemPrepareAllies
+	getswitchedmondata BS_OPPONENT1
+	callnative BS_TotemActivateSlot
+	.byte BS_OPPONENT1
+	switchindataupdate BS_OPPONENT1
+	printstring STRINGID_TOTEM_ALLY_APPEARED
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_TotemShowEntrant
+	.byte BS_OPPONENT1
+	waitstate
+	getswitchedmondata BS_OPPONENT2
+	callnative BS_TotemActivateSlot
+	.byte BS_OPPONENT2
+	switchindataupdate BS_OPPONENT2
+	printstring STRINGID_TOTEM_ALLY_APPEARED
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_TotemShowEntrant
+	.byte BS_OPPONENT2
+	waitstate
+	switchineffects BS_OPPONENT1
+	switchineffects BS_OPPONENT2
+	switchinevents
+	return
+
+BattleScript_TotemReturns::
+	setatktoplayer0
+	printstring STRINGID_TOTEM_RETURNS
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_TotemPrepareReturn
+	getswitchedmondata BS_OPPONENT1
+	callnative BS_TotemActivateSlot
+	.byte BS_OPPONENT1
+	switchindataupdate BS_OPPONENT1
+	callnative BS_TotemShowEntrant
+	.byte BS_OPPONENT1
+	waitstate
+	callnative BS_TotemRestoreAura
+	call BattleScript_ShowTotemAura
+	setatktoplayer0
+	switchineffects BS_OPPONENT1
+	switchinevents
 	return

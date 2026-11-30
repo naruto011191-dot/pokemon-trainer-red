@@ -737,8 +737,11 @@ extern const u8 BattleScript_Memento[];
 extern const u8 BattleScript_TakeHeart[];
 
 extern const u8 BattleScript_DenFirstBarBreak[];
+extern const u8 BattleScript_TotemAlliesEnter[];
+extern const u8 BattleScript_TotemReturns[];
 extern const u8 BattleScript_DenVictoryCatch[];
 extern const u8 BattleScript_DenVictoryCatchPrompt[];
+extern const u8 BattleScript_TotemVictoryCatch[];
 extern const u8 BattleScript_DenVictoryCatchDeclined[];
 extern const u8 BattleScript_DenVictoryCatchUnavailable[];
 

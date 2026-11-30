@@ -13,4 +13,16 @@
 #define TRAINER_BATTLE_TWO_TRAINERS_NO_INTRO            13
 #define TRAINER_BATTLE_EARLY_RIVAL                      14
 
+// Wild Land Totem profiles, in area order.
+#define TOTEM_PROFILE_URSARING     0
+#define TOTEM_PROFILE_HERACROSS    1
+#define TOTEM_PROFILE_LURANTIS     2
+#define TOTEM_PROFILE_RHYPERIOR    3
+#define TOTEM_PROFILE_LUXRAY       4
+#define TOTEM_PROFILE_KOMMO_O      5
+#define TOTEM_PROFILE_DUSKNOIR     6
+#define TOTEM_PROFILE_DRAPION      7
+#define TOTEM_PROFILE_VIKAVOLT     8
+#define TOTEM_PROFILE_COUNT        9
+
 #endif // GUARD_CONSTANTS_BATTLE_SETUP_H

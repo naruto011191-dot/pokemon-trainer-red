@@ -1986,6 +1986,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_PIDGEOTTO] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 63,
         .baseAttack    = 60,
         .baseDefense   = 55,
@@ -2224,6 +2225,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_RATTATA
     [SPECIES_RATTATA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 30,
         .baseAttack    = 56,
         .baseDefense   = 35,
@@ -2308,6 +2310,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_RATICATE] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 55,
         .baseAttack    = 81,
         .baseDefense   = 60,
@@ -2683,6 +2686,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_FEAROW] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 65,
         .baseAttack    = 90,
         .baseDefense   = 65,
@@ -2760,6 +2764,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_EKANS
     [SPECIES_EKANS] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 35,
         .baseAttack    = 60,
         .baseDefense   = 44,
@@ -2833,6 +2838,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_ARBOK] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 60,
         .baseAttack    = P_UPDATED_STATS >= GEN_7 ? 95 : 85,
         .baseDefense   = 69,
@@ -4548,6 +4554,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_SANDSHREW
     [SPECIES_SANDSHREW] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 50,
         .baseAttack    = 75,
         .baseDefense   = 85,
@@ -4621,6 +4628,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_SANDSLASH] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 75,
         .baseAttack    = 100,
         .baseDefense   = 110,
@@ -4920,6 +4928,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_NIDORINA] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 70,
         .baseAttack    = 62,
         .baseDefense   = 67,
@@ -5142,6 +5151,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_NIDORINO] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 61,
         .baseAttack    = 72,
         .baseDefense   = 57,
@@ -7932,6 +7942,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_PSYDUCK
     [SPECIES_PSYDUCK] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 50,
         .baseAttack    = 52,
         .baseDefense   = 48,
@@ -8003,6 +8014,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_GOLDUCK] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 80,
         .baseAttack    = 82,
         .baseDefense   = 78,
@@ -8576,6 +8588,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_POLIWAG
     [SPECIES_POLIWAG] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 40,
         .baseAttack    = 50,
         .baseDefense   = 40,
@@ -8646,6 +8659,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_POLIWHIRL] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 65,
         .baseAttack    = 65,
         .baseDefense   = 65,
@@ -9245,6 +9259,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_MACHOP
     [SPECIES_MACHOP] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 70,
         .baseAttack    = 80,
         .baseDefense   = 50,
@@ -9623,6 +9638,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_WEEPINBELL] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 65,
         .baseAttack    = 90,
         .baseDefense   = 50,
@@ -10004,6 +10020,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_GEODUDE
     [SPECIES_GEODUDE] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 40,
         .baseAttack    = 80,
         .baseDefense   = 100,
@@ -10082,6 +10099,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_GRAVELER] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 55,
         .baseAttack    = 95,
         .baseDefense   = 115,
@@ -10455,6 +10473,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_PONYTA
     [SPECIES_PONYTA] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 50,
         .baseAttack    = 85,
         .baseDefense   = 55,
@@ -11231,6 +11250,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_MAGNEMITE] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 25,
         .baseAttack    = 35,
         .baseDefense   = 70,
@@ -11303,6 +11323,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_MAGNETON] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 50,
         .baseAttack    = 60,
         .baseDefense   = 95,
@@ -12534,6 +12555,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_HAUNTER] =
     {
+        .overworldEncounterBehavior = OWE_DESPAWN_ON_NOTICE,
         .baseHP        = 45,
         .baseAttack    = 50,
         .baseDefense   = 45,
@@ -12832,6 +12854,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_ONIX
     [SPECIES_ONIX] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 35,
         .baseAttack    = 45,
         .baseDefense   = 160,
@@ -13236,6 +13259,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_KRABBY
     [SPECIES_KRABBY] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 30,
         .baseAttack    = 105,
         .baseDefense   = 90,
@@ -13308,6 +13332,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_KINGLER] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 55,
         .baseAttack    = 130,
         .baseDefense   = 115,
@@ -13723,6 +13748,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_EXEGGCUTE
     [SPECIES_EXEGGCUTE] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 60,
         .baseAttack    = 40,
         .baseDefense   = 80,
@@ -13958,6 +13984,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_CUBONE
     [SPECIES_CUBONE] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 50,
         .baseAttack    = 50,
         .baseDefense   = 95,
@@ -14924,6 +14951,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_RHYHORN
     [SPECIES_RHYHORN] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 80,
         .baseAttack    = 85,
         .baseDefense   = 95,
@@ -15567,6 +15595,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_KANGASKHAN
     [SPECIES_KANGASKHAN] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 105,
         .baseAttack    = 95,
         .baseDefense   = 80,
@@ -15718,6 +15747,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_HORSEA
     [SPECIES_HORSEA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 30,
         .baseAttack    = 40,
         .baseDefense   = 70,
@@ -15794,6 +15824,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_SEADRA] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 55,
         .baseAttack    = 65,
         .baseDefense   = 95,
@@ -16439,6 +16470,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_MR_MIME] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 40,
         .baseAttack    = 45,
         .baseDefense   = 65,
@@ -16649,6 +16681,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_SCYTHER
     [SPECIES_SCYTHER] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 70,
         .baseAttack    = 110,
         .baseDefense   = 80,
@@ -17578,6 +17611,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_PINSIR
     [SPECIES_PINSIR] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 65,
         .baseAttack    = 125,
         .baseDefense   = 100,
@@ -17740,6 +17774,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_TAUROS
     [SPECIES_TAUROS] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 75,
         .baseAttack    = 100,
         .baseDefense   = 95,
@@ -18105,6 +18140,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
     [SPECIES_GYARADOS] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW,
         .baseHP        = 95,
         .baseAttack    = 125,
         .baseDefense   = 79,
@@ -20691,6 +20727,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #if P_FAMILY_DRATINI
     [SPECIES_DRATINI] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 41,
         .baseAttack    = 64,
         .baseDefense   = 45,

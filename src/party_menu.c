@@ -7583,6 +7583,8 @@ void ChooseMonForWirelessMinigame(void)
 
 static u8 GetPartyLayoutFromBattleType(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_TOTEM)
+        return PARTY_LAYOUT_SINGLE;
     if (IsMultiBattle() == TRUE && !AreMultiPartiesFullTeams())
         return PARTY_LAYOUT_MULTI;
     if (IsMultiBattle() == TRUE && AreMultiPartiesFullTeams())
@@ -7735,7 +7737,7 @@ static void BufferBattlePartyOrder(u8 *partyBattleOrder, u8 flankId)
         }
         return;
     }
-    else if (IsDoubleBattle() == FALSE)
+    else if (!IsDoubleBattle() || (gBattleTypeFlags & BATTLE_TYPE_TOTEM))
     {
         j = 1;
         partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
@@ -7806,7 +7808,7 @@ static void BufferBattlePartyOrderBySide(u8 *partyBattleOrder, u8 flankId, enum 
         }
         return;
     }
-    else if (IsDoubleBattle() == FALSE)
+    else if (!IsDoubleBattle() || ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && IsOnPlayerSide(battler)))
     {
         j = 1;
         partyIndexes[0] = gBattlerPartyIndexes[leftBattler];

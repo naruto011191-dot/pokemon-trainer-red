@@ -301,6 +301,7 @@ static void DebugAction_Party_ClearPokerus(u8 taskId);
 static void DebugAction_Party_ClearParty(u8 taskId);
 static void DebugAction_Party_SetParty(u8 taskId);
 static void DebugAction_Party_BattleSingle(u8 taskId);
+static void DebugAction_Party_TotemTest(u8 taskId);
 
 static void Debug_Trainers_ResetTrainersData(void);
 static void TrainerChallenge_ChooseTrainer(u8 taskId);
@@ -652,6 +653,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Party[] =
     { COMPOUND_STRING("Clear Party"),        DebugAction_Party_ClearParty },
     { COMPOUND_STRING("Set Party"),          DebugAction_Party_SetParty },
     { COMPOUND_STRING("Start Debug Battle"), DebugAction_Party_BattleSingle },
+    { COMPOUND_STRING("Totem Battle Test"), DebugAction_Party_TotemTest },
     { NULL }
 };
 
@@ -5537,6 +5539,12 @@ static void DebugAction_Party_BattleSingle(u8 taskId)
     CalculateEnemyPartyCount();
     BattleSetup_StartTrainerBattle_Debug();
     Debug_DestroyMenu_Full(taskId);
+}
+
+static void DebugAction_Party_TotemTest(u8 taskId)
+{
+    extern const u8 Debug_EventScript_TotemTest[];
+    Debug_DestroyMenu_Full_Script(taskId, Debug_EventScript_TotemTest);
 }
 
 void CheckEWRAMCounters(struct ScriptContext *ctx)

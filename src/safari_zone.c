@@ -1,5 +1,8 @@
 #include "global.h"
 #include "battle.h"
+#include "berry.h"
+#include "item.h"
+#include "item_menu.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
 #include "overworld.h"
@@ -16,9 +19,10 @@ struct PokeblockFeeder
 {
     /*0x00*/ s16 x;
     /*0x02*/ s16 y;
-    /*0x04*/ s8 mapNum;
+    /*0x04*/ u8 mapNum;
     /*0x05*/ u8 stepCounter;
-    /*0x08*/ struct Pokeblock pokeblock;
+    /*0x06*/ u8 mapGroup;
+    /*0x07*/ struct Pokeblock pokeblock;
 };
 
 #define NUM_POKEBLOCK_FEEDERS 10
@@ -77,12 +81,8 @@ void ExitSafariMode(void)
 
 bool8 SafariZoneTakeStep(void)
 {
-    if (GetSafariZoneFlag() == FALSE)
-    {
-        return FALSE;
-    }
-
-    DecrementFeederStepCounters();
+    if (IS_FRLG || GetSafariZoneFlag())
+        DecrementFeederStepCounters();
 
     // Infinite Safari Zone: walking no longer ends the session.
     return FALSE;
@@ -127,55 +127,67 @@ static void ClearAllPokeblockFeeders(void)
     memset(sPokeblockFeeders, 0, sizeof(sPokeblockFeeders));
 }
 
-void GetPokeblockFeederInFront(void)
+bool32 IsJohennSafariArea(void)
 {
-    s16 x, y;
-    u16 i;
-
-    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-
-    for (i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
+    if (IS_FRLG)
     {
-        if (gSaveBlock1Ptr->location.mapNum == sPokeblockFeeders[i].mapNum
-         && sPokeblockFeeders[i].x == x
-         && sPokeblockFeeders[i].y == y)
+        switch (((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8)
+              | (u8)gSaveBlock1Ptr->location.mapNum)
         {
-            gSpecialVar_Result = i;
-            StringCopy(gStringVar1, gPokeblockNames[sPokeblockFeeders[i].pokeblock.color]);
-            return;
+        case MAP_SAFARI_ZONE_LOW_LEFT:
+        case MAP_SAFARI_ZONE_LOW_MID:
+        case MAP_SAFARI_ZONE_LOW_RIGHT:
+        case MAP_SAFARI_ZONE_TOP_LEFT:
+        case MAP_SAFARI_ZONE_TOP_MID:
+        case MAP_SAFARI_ZONE_TOP_RIGHT:
+            return TRUE;
         }
     }
+    return FALSE;
+}
 
-    gSpecialVar_Result = -1;
+static struct PokeblockFeeder *FindActiveFeeder(s16 x, s16 y, u8 distance)
+{
+    for (u32 i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
+    {
+        struct PokeblockFeeder *feeder = &sPokeblockFeeders[i];
+        if (feeder->stepCounter != 0
+         && feeder->mapGroup == (u8)gSaveBlock1Ptr->location.mapGroup
+         && feeder->mapNum == (u8)gSaveBlock1Ptr->location.mapNum
+         && abs(x - feeder->x) + abs(y - feeder->y) <= distance)
+            return feeder;
+    }
+    return NULL;
+}
+
+static struct PokeblockFeeder *FindActiveFeederInFront(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    return FindActiveFeeder(x, y, 0);
+}
+
+void GetPokeblockFeederInFront(void)
+{
+    struct PokeblockFeeder *feeder = FindActiveFeederInFront();
+
+    gSpecialVar_Result = 0xFFFF;
+    if (feeder != NULL)
+    {
+        gSpecialVar_Result = feeder - sPokeblockFeeders;
+        StringCopy(gStringVar1, gPokeblockNames[feeder->pokeblock.color]);
+    }
 }
 
 void GetPokeblockFeederWithinRange(void)
 {
     s16 x, y;
-    u16 i;
+    struct PokeblockFeeder *feeder;
 
     PlayerGetDestCoords(&x, &y);
-
-    for (i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
-    {
-        if (gSaveBlock1Ptr->location.mapNum == sPokeblockFeeders[i].mapNum)
-        {
-            // Get absolute value of x and y distance from Pokeblock feeder on current map.
-            x -= sPokeblockFeeders[i].x;
-            y -= sPokeblockFeeders[i].y;
-            if (x < 0)
-                x *= -1;
-            if (y < 0)
-                y *= -1;
-            if ((x + y) <= 5)
-            {
-                gSpecialVar_Result = i;
-                return;
-            }
-        }
-    }
-
-    gSpecialVar_Result = -1;
+    feeder = FindActiveFeeder(x, y, 5);
+    gSpecialVar_Result = feeder == NULL ? 0xFFFF : feeder - sPokeblockFeeders;
 }
 
 // unused
@@ -199,29 +211,61 @@ struct Pokeblock *SafariZoneGetActivePokeblock(void)
         return &sPokeblockFeeders[gSpecialVar_Result].pokeblock;
 }
 
+static struct PokeblockFeeder *FindFreeFeeder(void)
+{
+    for (u32 i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
+    {
+        if (sPokeblockFeeders[i].stepCounter == 0)
+            return &sPokeblockFeeders[i];
+    }
+    return NULL;
+}
+
+static void ActivateFeeder(struct PokeblockFeeder *feeder, struct Pokeblock pokeblock)
+{
+    GetXYCoordsOneStepInFrontOfPlayer(&feeder->x, &feeder->y);
+    feeder->mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    feeder->mapNum = gSaveBlock1Ptr->location.mapNum;
+    feeder->pokeblock = pokeblock;
+    feeder->stepCounter = 100;
+}
+
 void SafariZoneActivatePokeblockFeeder(u8 pkblId)
 {
-    s16 x, y;
-    u8 i;
+    struct PokeblockFeeder *feeder = FindFreeFeeder();
 
-    for (i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
-    {
-        // Find free entry in sPokeblockFeeders
-        if (sPokeblockFeeders[i].mapNum == 0
-         && sPokeblockFeeders[i].x == 0
-         && sPokeblockFeeders[i].y == 0)
-        {
-            // Initialize Pokeblock feeder
-            GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-            sPokeblockFeeders[i].mapNum = gSaveBlock1Ptr->location.mapNum;
-            sPokeblockFeeders[i].pokeblock = gSaveBlock1Ptr->pokeblocks[pkblId];
-            sPokeblockFeeders[i].stepCounter = 100;
-            sPokeblockFeeders[i].x = x;
-            sPokeblockFeeders[i].y = y;
-            break;
-        }
-    }
+    if (feeder != NULL)
+        ActivateFeeder(feeder, gSaveBlock1Ptr->pokeblocks[pkblId]);
 }
+
+#if IS_FRLG
+bool32 HasJohennFeederBerry(void)
+{
+    return FindActiveFeederInFront() != NULL;
+}
+
+bool32 TryPlaceJohennFeederBerry(void)
+{
+    enum Item item = gSpecialVar_ItemId;
+    enum BerryId berryId = ItemIdToBerryType(item);
+    struct PokeblockFeeder *feeder = FindFreeFeeder();
+
+    if (!IsJohennSafariArea() || berryId == BERRY_ID_NONE || feeder == NULL
+     || FindActiveFeederInFront() != NULL || !RemoveBagItem(item, 1))
+        return FALSE;
+
+    const struct BerryInfo *berry = GetBerryInfo(berryId);
+    ActivateFeeder(feeder, (struct Pokeblock){
+        .spicy = berry->spicy,
+        .dry = berry->dry,
+        .sweet = berry->sweet,
+        .bitter = berry->bitter,
+        .sour = berry->sour,
+    });
+    CopyItemName(item, gStringVar1);
+    return TRUE;
+}
+#endif
 
 static void DecrementFeederStepCounters(void)
 {

@@ -2331,3 +2331,13 @@ const struct Tileset gTileset_Lighthouse =
     TILESET_METATILES(gMetatiles_Lighthouse, gMetatileAttributes_Lighthouse),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SafariZone_Entrance =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SafariZone_Entrance,
+    .palettes = gTilesetPalettes_SafariZone_Entrance,
+    TILESET_METATILES(gMetatiles_SafariZone_Entrance, gMetatileAttributes_SafariZone_Entrance),
+    .callback = NULL,
+};

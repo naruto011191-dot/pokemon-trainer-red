@@ -11,6 +11,7 @@ extern u8 GetPokenavRadioEncounterModifier(u8 mapType);
 #include "battle_pyramid.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "field_weather.h"
 #include "fishing.h"
 #include "follower_npc.h"
 #include "item.h"
@@ -511,13 +512,13 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
         return GenConfigTimeOfDay(timeOfDay);
 }
 
-static u8 PickWildMonNature(enum Species species)
+u8 PickWildMonNature(enum Species species)
 {
     u8 i;
     struct Pokeblock *safariPokeblock;
     u8 natures[NUM_NATURES];
 
-    if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
+    if ((GetSafariZoneFlag() || IsJohennSafariArea()) && Random() % 100 < 80)
     {
         safariPokeblock = SafariZoneGetActivePokeblock();
         if (safariPokeblock != NULL)
@@ -676,6 +677,182 @@ void CreateWildMon(enum Species species, u8 level)
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr)
 #endif
 
+static const u8 sWeatherLandSlotEnds[] =
+{
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_0, ENCOUNTER_CHANCE_LAND_MONS_SLOT_1,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_2, ENCOUNTER_CHANCE_LAND_MONS_SLOT_3,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_4, ENCOUNTER_CHANCE_LAND_MONS_SLOT_5,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_6, ENCOUNTER_CHANCE_LAND_MONS_SLOT_7,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_8, ENCOUNTER_CHANCE_LAND_MONS_SLOT_9,
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_10, ENCOUNTER_CHANCE_LAND_MONS_SLOT_11,
+};
+
+static const u8 sWeatherWaterSlotEnds[] =
+{
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_0, ENCOUNTER_CHANCE_WATER_MONS_SLOT_1,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_2, ENCOUNTER_CHANCE_WATER_MONS_SLOT_3,
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_4,
+};
+
+struct WildWeatherModifiers
+{
+    s8 water;
+    s8 fire;
+    s8 ground;
+};
+
+static const struct WildWeatherModifiers sWildWeatherModifiers[] =
+{
+    [WEATHER_SUNNY]    = {  0,   0,  15},
+    [WEATHER_RAIN]     = { 15, -15, -15},
+    [WEATHER_DROUGHT]  = {-15,  15,   0},
+    [WEATHER_DOWNPOUR] = { 25, -25, -25},
+};
+
+static s32 GetWildWeatherTypeModifier(enum Type type, const struct WildWeatherModifiers *modifiers)
+{
+    switch (type)
+    {
+    case TYPE_WATER:  return modifiers->water;
+    case TYPE_FIRE:   return modifiers->fire;
+    case TYPE_GROUND: return modifiers->ground;
+    default:         return 0;
+    }
+}
+
+static u32 GetWildWeatherSlotWeight(const u8 *slotEnds, u32 slot)
+{
+    return slotEnds[slot] - (slot == 0 ? 0 : slotEnds[slot - 1]);
+}
+
+static u32 RollWildWeatherWeight(u32 bound)
+{
+    u32 roll;
+    u32 threshold = (0u - bound) % bound;
+    do
+    {
+        roll = Random32();
+    } while (roll < threshold);
+    return roll % bound;
+}
+
+struct WildWeatherSpecies
+{
+    u16 species;
+    u16 weight;
+    s8 modifier;
+};
+
+// Returns slotCount when the original weighted selector should be used.
+static u32 ChooseWildWeatherSlot(const struct WildPokemon *mons, const u8 *slotEnds, u32 slotCount)
+{
+    if (!IsJohennSafariArea())
+        return slotCount;
+
+    u32 weather = GetCurrentWeather();
+    if (weather >= ARRAY_COUNT(sWildWeatherModifiers))
+        return slotCount;
+
+    const struct WildWeatherModifiers *modifiers = &sWildWeatherModifiers[weather];
+    if (modifiers->water == 0 && modifiers->fire == 0 && modifiers->ground == 0)
+        return slotCount;
+
+    struct WildWeatherSpecies species[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    u16 slotWeights[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    u8 slotSpecies[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    u32 speciesCount = 0;
+    bool32 differentModifiers = FALSE;
+    bool32 lure = LURE_STEP_COUNT != 0;
+    u32 scale = lure ? 5 : 1;
+
+    for (u32 slot = 0; slot < slotCount; slot++)
+    {
+        u32 index;
+        for (index = 0; index < speciesCount; index++)
+        {
+            if (species[index].species == mons[slot].species)
+                break;
+        }
+        if (index == speciesCount)
+        {
+            s32 first = GetWildWeatherTypeModifier(GetSpeciesType(mons[slot].species, 0), modifiers);
+            s32 second = GetWildWeatherTypeModifier(GetSpeciesType(mons[slot].species, 1), modifiers);
+            s32 modifier = first == second ? first : first + second;
+            species[index] = (struct WildWeatherSpecies){mons[slot].species, 0, modifier};
+            differentModifiers |= modifier != species[0].modifier;
+            speciesCount++;
+        }
+
+        u32 weight = GetWildWeatherSlotWeight(slotEnds, slot);
+        // The existing Lure reverses the selected slot on one roll in five.
+        if (lure)
+            weight = 4 * weight + GetWildWeatherSlotWeight(slotEnds, slotCount - 1 - slot);
+        slotWeights[slot] = weight;
+        slotSpecies[slot] = index;
+        species[index].weight += weight;
+    }
+
+    if (!differentModifiers)
+        return slotCount;
+
+    u32 remainingWeight = 0;
+    for (u32 i = 0; i < speciesCount; i++)
+    {
+        s32 weight = (s32)species[i].weight + species[i].modifier * (s32)scale;
+        species[i].weight = max((s32)scale, weight);
+        remainingWeight += species[i].weight;
+    }
+
+    // Reserve exactly 1% for each species under the floor and renormalize
+    // the others proportionally. Each pass removes one underweight species.
+    u32 remainingPercent = 100;
+    while (TRUE)
+    {
+        u32 lightest = speciesCount;
+        for (u32 i = 0; i < speciesCount; i++)
+        {
+            if (species[i].weight != 0 && (lightest == speciesCount || species[i].weight < species[lightest].weight))
+                lightest = i;
+        }
+        if (lightest == speciesCount || species[lightest].weight * remainingPercent >= remainingWeight)
+            break;
+        remainingWeight -= species[lightest].weight;
+        species[lightest].weight = 0;
+        remainingPercent--;
+    }
+
+    u32 roll = RollWildWeatherWeight(100 * remainingWeight);
+    u32 chosenSpecies;
+    for (chosenSpecies = 0; chosenSpecies < speciesCount; chosenSpecies++)
+    {
+        u32 weight = species[chosenSpecies].weight == 0
+                   ? remainingWeight : species[chosenSpecies].weight * remainingPercent;
+        if (roll < weight)
+            break;
+        roll -= weight;
+    }
+
+    u32 chosenBaseWeight = 0;
+    for (u32 slot = 0; slot < slotCount; slot++)
+    {
+        if (slotSpecies[slot] == chosenSpecies)
+            chosenBaseWeight += slotWeights[slot];
+    }
+    if (chosenBaseWeight == 0)
+        return slotCount;
+    roll = RollWildWeatherWeight(chosenBaseWeight);
+    for (u32 slot = 0; slot < slotCount; slot++)
+    {
+        if (slotSpecies[slot] == chosenSpecies)
+        {
+            if (roll < slotWeights[slot])
+                return slot;
+            roll -= slotWeights[slot];
+        }
+    }
+    return slotCount;
+}
+
 bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
     u8 wildMonIndex = 0;
@@ -697,7 +874,11 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         if (OW_STORM_DRAIN >= GEN_8 && TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildMonInfo->wildPokemon, TYPE_WATER, ABILITY_STORM_DRAIN, &wildMonIndex, NUM_LAND_MONS_ENCOUNTER_SLOTS))
             break;
 
-        wildMonIndex = ChooseWildMonIndex_Land();
+        wildMonIndex = ARRAY_COUNT(sWeatherLandSlotEnds);
+        if (flags & WILD_USE_OW_WEATHER)
+            wildMonIndex = ChooseWildWeatherSlot(wildMonInfo->wildPokemon, sWeatherLandSlotEnds, ARRAY_COUNT(sWeatherLandSlotEnds));
+        if (wildMonIndex == ARRAY_COUNT(sWeatherLandSlotEnds))
+            wildMonIndex = ChooseWildMonIndex_Land();
         break;
     case WILD_AREA_WATER:
         if (TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildMonInfo->wildPokemon, TYPE_STEEL, ABILITY_MAGNET_PULL, &wildMonIndex, NUM_WATER_MONS_ENCOUNTER_SLOTS))
@@ -713,7 +894,11 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         if (OW_STORM_DRAIN >= GEN_8 && TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildMonInfo->wildPokemon, TYPE_WATER, ABILITY_STORM_DRAIN, &wildMonIndex, NUM_WATER_MONS_ENCOUNTER_SLOTS))
             break;
 
-        wildMonIndex = ChooseWildMonIndex_Water();
+        wildMonIndex = ARRAY_COUNT(sWeatherWaterSlotEnds);
+        if (flags & WILD_USE_OW_WEATHER)
+            wildMonIndex = ChooseWildWeatherSlot(wildMonInfo->wildPokemon, sWeatherWaterSlotEnds, ARRAY_COUNT(sWeatherWaterSlotEnds));
+        if (wildMonIndex == ARRAY_COUNT(sWeatherWaterSlotEnds))
+            wildMonIndex = ChooseWildMonIndex_Water();
         break;
     case WILD_AREA_ROCKS:
         wildMonIndex = ChooseWildMonIndex_Rocks();
@@ -1434,6 +1619,17 @@ bool8 StandardWildEncounter_Debug(void)
 u32 ChooseHiddenMonIndex(void)
 {
     #ifdef ENCOUNTER_CHANCE_HIDDEN_MONS_TOTAL
+        // The imported Wild Zone tables use World's 60/35/5 slot weights.
+        if (IsJohennSafariArea())
+        {
+            u32 roll = Random() % 100;
+            if (roll < 60)
+                return 0;
+            if (roll < 95)
+                return 1;
+            return 2;
+        }
+
         u8 rand = Random() % ENCOUNTER_CHANCE_HIDDEN_MONS_TOTAL;
 
         if (rand < ENCOUNTER_CHANCE_HIDDEN_MONS_SLOT_0)

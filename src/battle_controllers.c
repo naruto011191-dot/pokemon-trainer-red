@@ -9,6 +9,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "battle_tv.h"
 #include "cable_club.h"
 #include "event_data.h"
@@ -515,6 +516,13 @@ static void SetBattlePartyIds(void)
 
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             gBattlerPartyIndexes[1] = 0, gBattlerPartyIndexes[3] = 0;
+
+        if (gBattleTypeFlags & BATTLE_TYPE_TOTEM)
+        {
+            gBattlerPartyIndexes[B_BATTLER_2] = gBattlerPartyIndexes[B_BATTLER_0];
+            gAbsentBattlerFlags |= (1u << B_BATTLER_2) | (1u << B_BATTLER_3);
+            gBattleStruct->battlerState[B_BATTLER_2].notOnField = TRUE;
+        }
     }
 }
 
@@ -2341,11 +2349,25 @@ void BtlController_HandleSetRawMonData(enum BattlerId battler)
     BtlController_Complete(battler);
 }
 
+static void SpriteCB_TotemEntrantSlideIn(struct Sprite *sprite)
+{
+    if (sprite->x2 > TOTEM_SLIDE_SPEED)
+    {
+        sprite->x2 -= TOTEM_SLIDE_SPEED;
+        return;
+    }
+
+    sprite->x2 = 0;
+    sprite->callback = SpriteCallbackDummy;
+    SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->data[0]]);
+}
+
 void BtlController_HandleLoadMonSprite(enum BattlerId battler)
 {
     u32 y;
     struct Pokemon *mon = GetBattlerMon(battler);
     enum Species species = GetBattlerVisualSpecies(battler);
+    bool32 totemEntrant = (gBattleTypeFlags & BATTLE_TYPE_TOTEM) && gBattleStruct->totemPhase != TOTEM_FIRST_LIFE;
 
     if (gBattleTypeFlags & BATTLE_TYPE_GHOST && GetBattlerSide(battler) == B_SIDE_OPPONENT)
     {
@@ -2360,17 +2382,27 @@ void BtlController_HandleLoadMonSprite(enum BattlerId battler)
         y = GetBattlerSpriteDefault_Y(battler);
     }
     SetMultiuseSpriteTemplateToPokemon(species, GetBattlerPosition(battler));
+    if (totemEntrant)
+        gMultiuseSpriteTemplate.callback = SpriteCB_TotemEntrantSlideIn;
 
     gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2),
                                                y,
                                                GetBattlerSpriteSubpriority(battler));
 
-    gSprites[gBattlerSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
+    gSprites[gBattlerSpriteIds[battler]].x2 = totemEntrant
+        ? TOTEM_OFFSCREEN_X - gSprites[gBattlerSpriteIds[battler]].x
+        : -DISPLAY_WIDTH;
     gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
     gSprites[gBattlerSpriteIds[battler]].data[2] = species;
     gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+
+    if (totemEntrant)
+    {
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
+        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+    }
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_GHOST))
         SetBattlerShadowSpriteCallback(battler, species);
@@ -2833,7 +2865,8 @@ void BtlController_HandleSpriteInvisibility(enum BattlerId battler)
 
 bool32 TwoPlayerIntroMons(enum BattlerId battler) // Double battle with both player Pokémon active.
 {
-    return (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(battler ^ BIT_FLANK)));
+    return (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_TOTEM)
+            && IsValidForBattle(GetBattlerMon(battler ^ BIT_FLANK)));
 }
 
 bool32 TwoOpponentIntroMons(enum BattlerId battler) // Double battle with both opponent Pokémon active.

@@ -1439,6 +1439,19 @@ static const struct MenuAction sMultichoiceList_KurtBalls[] =
     {COMPOUND_STRING("Exit")},
 };
 
+static const struct MenuAction sMultichoiceList_WildLandTotemTest[TOTEM_PROFILE_COUNT] =
+{
+    [TOTEM_PROFILE_URSARING] = {COMPOUND_STRING("Ursaring")},
+    [TOTEM_PROFILE_HERACROSS] = {COMPOUND_STRING("Heracross")},
+    [TOTEM_PROFILE_LURANTIS] = {COMPOUND_STRING("Lurantis")},
+    [TOTEM_PROFILE_RHYPERIOR] = {COMPOUND_STRING("Rhyperior")},
+    [TOTEM_PROFILE_LUXRAY] = {COMPOUND_STRING("Luxray")},
+    [TOTEM_PROFILE_KOMMO_O] = {COMPOUND_STRING("Kommo-o")},
+    [TOTEM_PROFILE_DUSKNOIR] = {COMPOUND_STRING("Dusknoir")},
+    [TOTEM_PROFILE_DRAPION] = {COMPOUND_STRING("Drapion")},
+    [TOTEM_PROFILE_VIKAVOLT] = {COMPOUND_STRING("Vikavolt")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1630,6 +1643,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DRAGONS_DEN_QUIZ_3] = MULTICHOICE(MultichoiceList_ElderQuiz3),
     [MULTI_DRAGONS_DEN_QUIZ_4] = MULTICHOICE(MultichoiceList_ElderQuiz4),
     [MULTI_DRAGONS_DEN_QUIZ_5] = MULTICHOICE(MultichoiceList_ElderQuiz5),
+    [MULTI_WILD_LAND_TOTEM_TEST] = MULTICHOICE(sMultichoiceList_WildLandTotemTest),
     [MULTI_BNET_SIM_MENU] = MULTICHOICE(MultichoiceList_BnetSimMenu),
     [MULTI_BNET_TYPE_1] = MULTICHOICE(MultichoiceList_BnetType1),
     [MULTI_BNET_TYPE_2] = MULTICHOICE(MultichoiceList_BnetType2),

@@ -18,6 +18,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "johto_battle_net.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
@@ -3491,7 +3492,8 @@ static void DoBattleIntro(void)
     case BATTLE_INTRO_STATE_DRAW_SPRITES:
         for (battler = 0; battler < gBattlersCount; battler++)
         {
-            if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(battler))
+            if (((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(battler))
+             || ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && battler == B_BATTLER_2))
             {
                 memset(&gBattleMons[battler], 0, sizeof(struct BattlePokemon));
             }
@@ -3756,9 +3758,12 @@ static void DoBattleIntro(void)
             gBattleStruct->switchInBattlerCounter = 0;
             Ai_InitPartyStruct(); // Save mons party counts, and first 2/4 mons on the battlefield.
 
-            // mark all battlers as sent out
+            // The unused player slot in a Totem battle has no mon on the field.
             for (battler = 0; battler < gBattlersCount; battler++)
-                GetBattlerPartyState(battler)->sentOut = TRUE;
+            {
+                if (!(gBattleTypeFlags & BATTLE_TYPE_TOTEM) || !(gAbsentBattlerFlags & (1u << battler)))
+                    GetBattlerPartyState(battler)->sentOut = TRUE;
+            }
 
 #define UNPACK_STARTING_STATUS_TO_BATTLE(_enum, _fieldName, ...) gStartingStatuses._fieldName = (statusesOpponentA._fieldName || statusesOpponentB._fieldName || gStartingStatuses._fieldName);
 
@@ -3868,24 +3873,10 @@ static void TryDoEventsBeforeFirstTurn(void)
     case FIRST_TURN_EVENTS_TOTEM_BOOST:
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
-            if (gQueuedStatBoosts[battler].stats == 0)
+            if (!ApplyQueuedTotemBoost(battler))
                 continue;
 
-            for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
-            {
-                if (gQueuedStatBoosts[battler].stats & (1 << stat))
-                {
-                    s32 stage = gQueuedStatBoosts[battler].statChanges[stat];
-                    gBattleMons[battler].statStages[stat] += stage;
-                    if (gBattleMons[battler].statStages[stat] > MAX_STAT_STAGE)
-                        gBattleMons[battler].statStages[stat] = MAX_STAT_STAGE;
-                    else if (gBattleMons[battler].statStages[stat] < MIN_STAT_STAGE)
-                        gBattleMons[battler].statStages[stat] = MIN_STAT_STAGE;
-                }
-            }
-
             gBattlerAttacker = battler;
-            gQueuedStatBoosts[battler].stats = 0;
             BattleScriptPushCursorAndCallback(BattleScript_TotemBoost);
             return;
         }
@@ -4001,6 +3992,13 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     TurnValuesCleanUp(TRUE);
 
     if (DoEndTurnEffects())
+        return TRUE;
+
+    // A Totem phase can introduce new switch-in effects after the residual
+    // effect loop has already finished. Resolve their KOs before any menu.
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && HandleFaintedMonActions())
+        return TRUE;
+    if (TryTotemPhaseTransition())
         return TRUE;
 
     gBattleStruct->eventState.faintedAction = 0;
@@ -5427,6 +5425,11 @@ static void HandleEndTurn_BattleWon(void)
 {
     gCurrentActionFuncId = 0;
 
+    if (gBattleTypeFlags & BATTLE_TYPE_TOTEM)
+    {
+        BattleStopLowHpSound();
+        PlayBGM(MUS_VICTORY_WILD);
+    }
 
     if (IsJohtoBattleNetBattle())
     {
@@ -6345,6 +6348,29 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler)
     }
 }
 
+bool32 ApplyQueuedTotemBoost(enum BattlerId battler)
+{
+    struct QueuedStatBoost *boost = &gQueuedStatBoosts[battler];
+
+    if (boost->stats == 0)
+        return FALSE;
+
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+    {
+        if (boost->stats & (1u << stat))
+        {
+            s32 stage = gBattleMons[battler].statStages[stat] + boost->statChanges[stat - STAT_ATK];
+            if (stage > MAX_STAT_STAGE)
+                stage = MAX_STAT_STAGE;
+            else if (stage < MIN_STAT_STAGE)
+                stage = MIN_STAT_STAGE;
+            gBattleMons[battler].statStages[stat] = stage;
+        }
+    }
+    *boost = (struct QueuedStatBoost){0};
+    return TRUE;
+}
+
 // Queues stat boosts for a given battler for totem battles
 void ScriptSetTotemBoost(struct ScriptContext *ctx)
 {
@@ -6358,7 +6384,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
         if (stage)
         {
             gQueuedStatBoosts[battler].stats |= (1 << stat);
-            gQueuedStatBoosts[battler].statChanges[stat] = stage;
+            gQueuedStatBoosts[battler].statChanges[stat - STAT_ATK] = stage;
         }
     }
 }

@@ -191,6 +191,9 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
     [STRINGID_DEN_FIRST_BAR_BREAK] = COMPOUND_STRING("The boss's first HP bar broke!\nIt restored its HP!"),
+    [STRINGID_TOTEM_CALL_ALLIES] = COMPOUND_STRING("The Totem called for help!"),
+    [STRINGID_TOTEM_RETURNS] = COMPOUND_STRING("The Totem returned to battle!"),
+    [STRINGID_TOTEM_ALLY_APPEARED] = COMPOUND_STRING("{B_BUFF1} answered the call!"),
     [STRINGID_DEN_VICTORY_CATCH] = COMPOUND_STRING("The boss Pokémon was defeated!\nWould you like to catch it?"),
     [STRINGID_DEN_CATCH_UNAVAILABLE] = COMPOUND_STRING("You cannot catch this Pokémon now.\nCheck your Poké Balls and PC space."),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),
@@ -2497,7 +2500,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     case STRINGID_INTROSENDOUT: // poke first send-out
         if (IsOnPlayerSide(battler))
         {
-            if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetPartnerBattler(battler))))
+            if (TwoPlayerIntroMons(battler))
             {
                 if (gBattleTypeFlags & BATTLE_TYPE_MULTI && (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK || gBattleTypeFlags & BATTLE_TYPE_LINK))
                 {

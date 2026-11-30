@@ -542,6 +542,12 @@ void HandleAction_Switch(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
 
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && gBattlerAttacker == B_BATTLER_2)
+    {
+        gCurrentActionFuncId = B_ACTION_FINISHED;
+        return;
+    }
+
     // if switching to a mon that is already on field, cancel switch
     if (!(gAbsentBattlerFlags & (1u << GetPartnerBattler(gBattlerAttacker)))
      && IsBattlerAlive(GetPartnerBattler(gBattlerAttacker))
@@ -1863,8 +1869,51 @@ bool32 HandleFaintedMonActions(void)
     return FALSE;
 }
 
+bool32 TryTotemFirstLifeBreak(enum BattlerId battler)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TOTEM) || battler != B_BATTLER_1
+     || gBattleMons[battler].hp != 0 || gBattleStruct->totemPhase != TOTEM_FIRST_LIFE)
+        return FALSE;
+
+    struct Pokemon *boss = GetBattlerMon(battler);
+    u16 hp = GetMonData(boss, MON_DATA_MAX_HP);
+    SetMonData(boss, MON_DATA_HP, &hp);
+    gBattleStruct->totemPhase = TOTEM_CALL_PENDING;
+    gAbsentBattlerFlags |= 1u << battler;
+    gBattleStruct->battlerState[battler].notOnField = TRUE;
+    if (gMultiHitCounter > 1)
+        gMultiHitCounter = 1;
+    return TRUE;
+}
+
+bool32 TryTotemPhaseTransition(void)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TOTEM) || gBattleOutcome || gBattleControllerExecFlags
+     || NoAliveMonsForEitherParty())
+        return FALSE;
+
+    if (gBattleStruct->totemPhase == TOTEM_CALL_PENDING)
+    {
+        gBattleStruct->totemPhase = TOTEM_ALLIES_ACTIVE;
+        BattleScriptCall(BattleScript_TotemAlliesEnter);
+        return TRUE;
+    }
+    if (gBattleStruct->totemPhase == TOTEM_ALLIES_ACTIVE
+     && !IsValidForBattle(&gParties[B_TRAINER_OPPONENT_A][1])
+     && !IsValidForBattle(&gParties[B_TRAINER_OPPONENT_A][2]))
+    {
+        gBattleStruct->totemPhase = TOTEM_SECOND_LIFE;
+        BattleScriptCall(BattleScript_TotemReturns);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyIdBattlerOn2)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_TOTEM && battler != B_BATTLER_0)
+        return TRUE;
+
     u32 i, playerId, flankId;
     s32 lastId = GetAILastPartyIndex(battler); // + 1
     struct Pokemon *party = GetBattlerParty(battler);
@@ -11115,7 +11164,7 @@ enum BattlerId GetTargetFromSlotId(enum BattlerId battlerAtk, enum BattlerId bat
 
 bool32 IsNaturalEnemy(enum Species speciesAttacker, enum Species speciesTarget)
 {
-    if (WE_WILD_NATURAL_ENEMIES != TRUE)
+    if (WE_WILD_NATURAL_ENEMIES != TRUE || (gBattleTypeFlags & BATTLE_TYPE_TOTEM))
         return FALSE;
 
     switch (speciesAttacker)
@@ -11234,4 +11283,11 @@ bool32 IsDynamaxBossBattle(void)
                                | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_SAFARI
                                | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_GHOST))
         && IsDynamaxBossEncounter();
+}
+
+bool32 IsBossVictoryCatchBag(void)
+{
+    return gBattleStruct != NULL
+        && gBattleStruct->denCatchState == DEN_CATCH_BAG
+        && ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle());
 }

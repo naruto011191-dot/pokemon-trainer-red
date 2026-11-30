@@ -17,6 +17,7 @@
 #include "malloc.h"
 #include "util.h"
 #include "item_icon.h"
+#include "constants/battle_setup.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"

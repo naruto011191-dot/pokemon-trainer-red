@@ -35,7 +35,8 @@ DynamaxDen_EventScript_TestBoss::
         msgbox DynamaxDen_Text_TestBoss, MSGBOX_YESNO
         goto_if_eq VAR_RESULT, NO, DynamaxDen_EventScript_Cancel
         closemessage
-        copyvar VAR_0x8004, VAR_OBJ_GFX_ID_1
+        copyvar VAR_0x8004, VAR_OBJ_GFX_ID_D
+        subvar VAR_0x8004, OBJ_EVENT_MON
         goto_if_eq VAR_0x8004, SPECIES_BUTTERFREE, DynamaxDen_EventScript_Battle_BUTTERFREE
         goto_if_eq VAR_0x8004, SPECIES_PIKACHU, DynamaxDen_EventScript_Battle_PIKACHU
         goto_if_eq VAR_0x8004, SPECIES_MEOWTH, DynamaxDen_EventScript_Battle_MEOWTH
@@ -96,8 +97,7 @@ DynamaxDen_EventScript_PickBoss:
         end
 
 DynamaxDen_EventScript_Pick_BUTTERFREE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_BUTTERFREE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_BUTTERFREE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_BUTTERFREE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_BUTTERFREE:
@@ -105,8 +105,7 @@ DynamaxDen_EventScript_Battle_BUTTERFREE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_PIKACHU:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_PIKACHU
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_PIKACHU + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_PIKACHU + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_PIKACHU:
@@ -114,8 +113,7 @@ DynamaxDen_EventScript_Battle_PIKACHU:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_MEOWTH:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_MEOWTH
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_MEOWTH + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_MEOWTH + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_MEOWTH:
@@ -123,8 +121,7 @@ DynamaxDen_EventScript_Battle_MEOWTH:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_KINGLER:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_KINGLER
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_KINGLER + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_KINGLER + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_KINGLER:
@@ -132,8 +129,7 @@ DynamaxDen_EventScript_Battle_KINGLER:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_EEVEE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_EEVEE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_EEVEE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_EEVEE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_EEVEE:
@@ -141,8 +137,7 @@ DynamaxDen_EventScript_Battle_EEVEE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_GARBODOR:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_GARBODOR
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_GARBODOR + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_GARBODOR + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_GARBODOR:
@@ -150,8 +145,7 @@ DynamaxDen_EventScript_Battle_GARBODOR:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_ORBEETLE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_ORBEETLE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_ORBEETLE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_ORBEETLE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_ORBEETLE:
@@ -159,8 +153,7 @@ DynamaxDen_EventScript_Battle_ORBEETLE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_DREDNAW:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_DREDNAW
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_DREDNAW + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_DREDNAW + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_DREDNAW:
@@ -168,8 +161,7 @@ DynamaxDen_EventScript_Battle_DREDNAW:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_COALOSSAL:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_COALOSSAL
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_COALOSSAL + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_COALOSSAL + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_COALOSSAL:
@@ -177,8 +169,7 @@ DynamaxDen_EventScript_Battle_COALOSSAL:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_SANDACONDA:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_SANDACONDA
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_SANDACONDA + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_SANDACONDA + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_SANDACONDA:
@@ -186,8 +177,7 @@ DynamaxDen_EventScript_Battle_SANDACONDA:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_CENTISKORCH:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_CENTISKORCH
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_CENTISKORCH + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_CENTISKORCH + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_CENTISKORCH:
@@ -195,8 +185,7 @@ DynamaxDen_EventScript_Battle_CENTISKORCH:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_DURALUDON:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_DURALUDON
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_DURALUDON + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_DURALUDON + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_DURALUDON:
@@ -204,8 +193,7 @@ DynamaxDen_EventScript_Battle_DURALUDON:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_HAUNTER:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_HAUNTER
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_HAUNTER + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_HAUNTER + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_HAUNTER:
@@ -213,8 +201,7 @@ DynamaxDen_EventScript_Battle_HAUNTER:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_PINSIR:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_PINSIR
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_PINSIR + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_PINSIR + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_PINSIR:
@@ -222,8 +209,7 @@ DynamaxDen_EventScript_Battle_PINSIR:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_HERACROSS:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_HERACROSS
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_HERACROSS + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_HERACROSS + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_HERACROSS:
@@ -231,8 +217,7 @@ DynamaxDen_EventScript_Battle_HERACROSS:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_MAWILE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_MAWILE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_MAWILE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_MAWILE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_MAWILE:
@@ -240,8 +225,7 @@ DynamaxDen_EventScript_Battle_MAWILE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_MANECTRIC:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_MANECTRIC
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_MANECTRIC + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_MANECTRIC + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_MANECTRIC:
@@ -249,8 +233,7 @@ DynamaxDen_EventScript_Battle_MANECTRIC:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_ABSOL:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_ABSOL
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_ABSOL + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_ABSOL + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_ABSOL:
@@ -258,8 +241,7 @@ DynamaxDen_EventScript_Battle_ABSOL:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_GABITE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_GABITE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_GABITE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_GABITE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_GABITE:
@@ -267,8 +249,7 @@ DynamaxDen_EventScript_Battle_GABITE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_SABLEYE:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_SABLEYE
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_SABLEYE + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_SABLEYE + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_SABLEYE:
@@ -276,8 +257,7 @@ DynamaxDen_EventScript_Battle_SABLEYE:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_TORKOAL:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_TORKOAL
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_TORKOAL + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_TORKOAL + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_TORKOAL:
@@ -285,8 +265,7 @@ DynamaxDen_EventScript_Battle_TORKOAL:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_LOPUNNY:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_LOPUNNY
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_LOPUNNY + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_LOPUNNY + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_LOPUNNY:
@@ -294,8 +273,7 @@ DynamaxDen_EventScript_Battle_LOPUNNY:
         goto DynamaxDen_EventScript_RunBattle
 
 DynamaxDen_EventScript_Pick_AUDINO:
-        setvar VAR_OBJ_GFX_ID_1, SPECIES_AUDINO
-        setvar VAR_OBJ_GFX_ID_0, (SPECIES_AUDINO + OBJ_EVENT_MON), warn=FALSE
+        setvar VAR_OBJ_GFX_ID_D, (SPECIES_AUDINO + OBJ_EVENT_MON), warn=FALSE
         goto DynamaxDen_EventScript_WarpIn
 
 DynamaxDen_EventScript_Battle_AUDINO:

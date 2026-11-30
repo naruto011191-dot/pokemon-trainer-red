@@ -2234,3 +2234,16 @@ JohtoCave_ShowNightPokemon:
 	.include "data/maps/RuinsOfAlph_B1F_4/text.inc"
 
 	.include "data/maps/SafariZoneGate_PokemonCenter/scripts.inc"
+
+@ Johto Safari maps
+	.include "data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc"
+	.include "data/maps/SafariZone_Enterance/scripts.inc"
+	.include "data/maps/SafariZone_Low_Left/scripts.inc"
+	.include "data/maps/SafariZone_Low_Mid/scripts.inc"
+	.include "data/maps/SafariZone_Low_Right/scripts.inc"
+	.include "data/maps/SafariZone_Top_Mid/scripts.inc"
+	.include "data/maps/SafariZone_Top_Right/scripts.inc"
+	.include "data/maps/SafariZone1/scripts.inc"
+	.include "data/maps/SafariZone2/scripts.inc"
+	.include "data/maps/SafariZone3/scripts.inc"
+	.include "data/maps/SafariZone_Top_Left/scripts.inc"

@@ -2,10 +2,10 @@
   "id": "MAP_SAFARI_ZONE_GATE",
   "name": "SafariZoneGate",
   "layout": "LAYOUT_SAFARI_ZONE_GATE",
-  "music": "MUS_SAFARI_ZONE",
+  "music": "MUS_HG_ROUTE47",
   "region_map_section": "MAPSEC_SAFARI_ZONE_GATE",
   "requires_flash": false,
-  "weather": "WEATHER_SHADE",
+  "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_TOWN",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -23,9 +23,9 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 20,
-      "y": 15,
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 8,
+      "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -67,7 +67,7 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
       "x": 20,
-      "y": 21,
+      "y": 15,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -108,7 +108,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
-      "x": 12,
+      "x": 9,
       "y": 23,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -122,12 +122,12 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_TWIN",
-      "x": 18,
+      "x": 22,
       "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
+      "movement_range_x": 1,
+      "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SafariZoneGate_EventScript_Girl",
@@ -150,8 +150,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
-      "x": 22,
-      "y": 11,
+      "x": 19,
+      "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -164,8 +164,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(JIGGLYPUFF)",
-      "x": 23,
-      "y": 11,
+      "x": 20,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
       "movement_range_x": 0,
@@ -262,8 +262,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 16,
-      "y": 14,
+      "x": 14,
+      "y": 21,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -271,90 +271,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PartyPhoto_EventScript_Photographer",
-      "flag": "0"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HOOTHOOT)",
-      "x": 19,
-      "y": 6,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 3,
-      "movement_range_y": 3,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_1E"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HOOTHOOT)",
-      "x": 6,
-      "y": 18,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 3,
-      "movement_range_y": 3,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_1E"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HOOTHOOT)",
-      "x": 25,
-      "y": 18,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 3,
-      "movement_range_y": 3,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_1E"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PIDGEY",
-      "x": 6,
-      "y": 12,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PIDGEY",
-      "x": 24,
-      "y": 24,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PIDGEOT",
-      "x": 11,
-      "y": 12,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
       "flag": "0"
     },
     {
@@ -386,18 +302,19 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_GATE_BARRY_SHOP",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PIDGEOTTO)",
-      "x": 13,
-      "y": 6,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 20,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "FLAG_TEMP_1F"
+      "script": "CeruleanCity_House5_EventScript_BerryShop",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -407,6 +324,20 @@
       "elevation": 0,
       "dest_map": "MAP_SAFARI_ZONE_GATE_POKEMON_CENTER",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 17,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [],
@@ -418,6 +349,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SafariZoneGate_EventScript_HiddenForestSign"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SafariZoneGate_EventScript_WildAreaSign"
     }
   ],
   "region": "REGION_KANTO"

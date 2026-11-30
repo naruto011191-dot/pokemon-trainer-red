@@ -5,6 +5,10 @@ SafariZoneGate_EventScript_HiddenForestSign::
     msgbox SafariZoneGate_Text_HiddenForestSign, MSGBOX_SIGN
     end
 
+SafariZoneGate_EventScript_WildAreaSign::
+    msgbox SafariZoneGate_Text_WildAreaSign, MSGBOX_SIGN
+    end
+
 SafariZoneGate_EventScript_Silent::
 	msgbox SafariZoneGate_Text_Silent, MSGBOX_NPC
 	end
@@ -17,21 +21,21 @@ SafariZoneGate_EventScript_WorkerM::
 	end
 
 SafariZoneGate_Text_WorkerM:
-	.string "HIDDEN FOREST feels like another\ncountry to me.$"
+	.string "The WILD AREA feels like another\ncountry to me.$"
 
 SafariZoneGate_EventScript_Girl::
 	msgbox SafariZoneGate_Text_Girl, MSGBOX_NPC
 	end
 
 SafariZoneGate_Text_Girl:
-	.string "I've always wanted to catch my\nfirst POKéMON in HIDDEN FOREST.$"
+	.string "I've always wanted to catch my first\nPOKéMON in the WILD AREA.$"
 
 SafariZoneGate_EventScript_Engineer::
 	msgbox SafariZoneGate_Text_Engineer, MSGBOX_NPC
 	end
 
 SafariZoneGate_Text_Engineer:
-	.string "I spent all day looking for POKéMON\nin HIDDEN FOREST!\pMy JIGGLYPUFF got tired of waiting.$"
+	.string "I spent all day looking for POKéMON\nin the WILD AREA!\pMy JIGGLYPUFF got tired of waiting.$"
 
 SafariZoneGate_EventScript_SlowpokeLady::
 	msgbox SafariZoneGate_Text_SlowpokeLady, MSGBOX_NPC

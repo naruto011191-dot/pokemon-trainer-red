@@ -715,3 +715,13 @@ def_special FrontCityGym_PrepareBattle
 	def_special SetScriptedWildMonHiddenAbility
 	def_special UpdateLakeOfRageDondozo
 	def_special SetIlexCelebiRoarOfTime
+
+.if IS_FRLG
+	def_special HasJohennFeederBerry
+	def_special TryPlaceJohennFeederBerry
+.endif
+
+	def_special Special_StartWildLandTotemBattle
+	def_special WildLandTotem_PrepareMap
+	def_special Special_GetWildLandTotemProfile
+	def_special Special_RecordWildLandTotemVictory

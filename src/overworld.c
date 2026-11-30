@@ -678,12 +678,16 @@ struct MapHeader const *const GetDestinationWarpMapHeader(void)
     return Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
 }
 
+static bool32 IsJohennWildLandMap(u8 mapGroup, u8 mapNum);
+
 static void LoadCurrentMapData(void)
 {
     sLastMapSectionId = gMapHeader.regionMapSectionId;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    WildZoneSwarm_OnMapLoad();
+    WildLandTotem_UpdateVisit(IsJohennWildLandMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum));
 }
 
 static void LoadSaveblockMapHeader(void)
@@ -888,8 +892,29 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
+static bool32 IsJohennWildLandMap(u8 mapGroup, u8 mapNum)
+{
+    u16 map = ((u16)mapGroup << 8) | mapNum;
+    return IS_FRLG && (map == MAP_SAFARI_ZONE1 || map == MAP_SAFARI_ZONE2 || map == MAP_SAFARI_ZONE3);
+}
+
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    u16 fromMap = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    u16 toMap = ((u16)mapGroup << 8) | mapNum;
+    bool32 fromWildZone = IsJohennSafariArea();
+    bool32 withinWildLand = IsJohennWildLandMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum)
+                         && IsJohennWildLandMap(mapGroup, mapNum);
+    bool32 atWildZoneEntrance = IS_FRLG
+        && ((fromMap == MAP_SAFARI_ZONE_ENTERANCE && toMap == MAP_SAFARI_ZONE_LOW_MID)
+         || (fromMap == MAP_SAFARI_ZONE_LOW_MID && toMap == MAP_SAFARI_ZONE_ENTERANCE));
+
+    if (fromWildZone)
+    {
+        DespawnAllOverworldWildEncounters(OWE_GENERATED, 0);
+        SetMinimumOWESpawnTimer();
+    }
+
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -930,7 +955,18 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
-    if (OW_HIDE_REPEAT_MAP_POPUP)
+    if (atWildZoneEntrance)
+    {
+        HideMapNamePopUpWindow();
+    }
+    else if (withinWildLand || (fromWildZone && IsJohennSafariArea()))
+    {
+        if (gMapHeader.showMapName)
+            ShowMapNamePopup();
+        else
+            HideMapNamePopUpWindow();
+    }
+    else if (OW_HIDE_REPEAT_MAP_POPUP)
     {
         if (gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
@@ -2129,6 +2165,81 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+#if IS_FRLG
+static bool32 IsDenBossGraphics(u16 graphics)
+{
+    return graphics > OBJ_EVENT_MON && graphics < OBJ_EVENT_MON + NUM_SPECIES;
+}
+
+static void RestoreSavedBossObject(void)
+{
+    u8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    u8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    bool32 inWildLand = IsJohennWildLandMap(mapGroup, mapNum);
+    u16 map = ((u16)mapGroup << 8) | mapNum;
+    u16 graphicsVar;
+    u16 graphicsId;
+
+    WildLandTotem_UpdateVisit(inWildLand);
+    if (inWildLand)
+    {
+        WildLandTotem_PrepareMap();
+        graphicsVar = VAR_OBJ_GFX_ID_C;
+        graphicsId = OBJ_EVENT_GFX_VAR_C;
+    }
+    else if (map == MAP_DYNAMAX_DEN)
+    {
+        graphicsVar = VAR_OBJ_GFX_ID_D;
+        graphicsId = OBJ_EVENT_GFX_VAR_D;
+    }
+    else
+    {
+        return;
+    }
+
+    // Continue restores both a saved template and a resolved live object.
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *current = &gMapHeader.events->objectEvents[i];
+        if (current->graphicsId != graphicsId)
+            continue;
+
+        struct ObjectEventTemplate *saved = GetObjectEventTemplate(current->localId);
+        if (saved != NULL)
+        {
+            saved->graphicsId = graphicsId;
+            saved->flagId = current->flagId;
+        }
+
+        u8 objectId;
+        bool32 present = !TryGetObjectEventIdByLocalIdAndMap(current->localId, mapNum, mapGroup, &objectId);
+        u16 graphics = VarGet(graphicsVar);
+        if (!inWildLand && !IsDenBossGraphics(graphics))
+        {
+            // Legacy Dens directly saved the resolved sprite and stored the raw species in slot 1.
+            graphics = present ? gObjectEvents[objectId].graphicsId : 0;
+            if (!IsDenBossGraphics(graphics))
+            {
+                u16 species = VarGet(VAR_OBJ_GFX_ID_1);
+                if (species > SPECIES_NONE && species < NUM_SPECIES)
+                    graphics = OBJ_EVENT_MON + species;
+            }
+            if (IsDenBossGraphics(graphics))
+                VarSet(graphicsVar, graphics);
+        }
+
+        if (present)
+        {
+            if (FlagGet(current->flagId) || (!inWildLand && !IsDenBossGraphics(graphics)))
+                gObjectEvents[objectId].active = FALSE;
+            else
+                gObjectEvents[objectId].graphicsId = graphics;
+        }
+        break;
+    }
+}
+#endif
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2158,6 +2269,10 @@ void CB2_ContinueSavedGame(void)
         LoadTrainerHillFloorObjectEventScripts();
     else
         LoadSaveblockObjEventScripts();
+
+#if IS_FRLG
+    RestoreSavedBossObject();
+#endif
 
     UnfreezeObjectEvents();
     DoTimeBasedEvents();
@@ -2647,6 +2762,8 @@ static void InitObjectEventsLocal(void)
     gTotalCameraPixelOffsetX = 0;
     gTotalCameraPixelOffsetY = 0;
     ResetObjectEvents();
+    if (IsJohennSafariArea())
+        SetMinimumOWESpawnTimer();
     GetCameraFocusCoords(&x, &y);
     player = GetInitialPlayerAvatarState();
     InitPlayerAvatar(x, y, player->direction, gSaveBlock2Ptr->playerGender);
@@ -2661,6 +2778,8 @@ static void InitObjectEventsLocal(void)
 static void InitObjectEventsReturnToField(void)
 {
     SpawnObjectEventsOnReturnToField(0, 0);
+    if (IsJohennWildLandMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+        TrySpawnObjectEvents(0, 0);
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
 }

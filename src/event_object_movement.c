@@ -209,7 +209,7 @@ static bool8 AnimateSpriteInFigure8(struct Sprite *);
 enum Direction GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2);
 static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32 female);
 static void FollowerSetGraphics(struct ObjectEvent *objEvent, enum Species species, bool32 shiny, bool32 female);
-static void ObjectEventSetGraphics(struct ObjectEvent *, const struct ObjectEventGraphicsInfo *);
+static bool32 ObjectEventSetGraphics(struct ObjectEvent *, const struct ObjectEventGraphicsInfo *, u16 graphicsId);
 static void SpriteCB_VirtualObject(struct Sprite *);
 static void DoShadowFieldEffect(struct ObjectEvent *);
 static void SetJumpSpriteData(struct Sprite *, enum Direction, u8, u8);
@@ -1736,12 +1736,11 @@ static void RemoveObjectEventInternal(struct ObjectEvent *objectEvent)
     else
     {
         u32 paletteNum = gSprites[objectEvent->spriteId].oam.paletteNum;
-        u16 tileStart;
-        if (OW_GFX_COMPRESS)
-            tileStart = gSprites[objectEvent->spriteId].sheetTileStart;
+        bool32 usedSheet = gSprites[objectEvent->spriteId].usingSheet;
+        u16 tileStart = gSprites[objectEvent->spriteId].sheetTileStart;
         DestroySprite(&gSprites[objectEvent->spriteId]);
         FieldEffectFreePaletteIfUnused(paletteNum);
-        if (OW_GFX_COMPRESS && tileStart)
+        if (OW_GFX_COMPRESS && usedSheet)
             FieldEffectFreeTilesIfUnused(tileStart);
     }
 }
@@ -1787,82 +1786,70 @@ static s16 ReallocSpriteTiles(struct Sprite *sprite, u32 byteSize)
     return i;
 }
 
-u16 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, struct Sprite *sprite)
+#define OBJECT_SHEET_LOAD_FAILED (1u << 16)
+
+static bool32 UsesObjectSpriteSheet(const struct ObjectEventGraphicsInfo *info)
+{
+    return info->tileTag != TAG_NONE || info->compressed;
+}
+
+static u32 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, struct Sprite *sprite)
 {
     u16 tag = info->tileTag;
-    if (tag != TAG_NONE || info->compressed)
+    if (UsesObjectSpriteSheet(info))
     {
-        // sheet-based gfx
         u32 sheetSpan = GetSpanPerImage(info->oam->shape, info->oam->size);
-        u16 oldTiles = 0;
-        u16 tileStart;
-        bool32 oldInvisible;
         if (tag == TAG_NONE)
             tag = COMP_OW_TILE_TAG_BASE + uuid;
 
-        if (sprite)
-        {
-            oldInvisible = sprite->invisible;
-            oldTiles = sprite->sheetTileStart;
-            sprite->sheetTileStart = 0; // mark unused
-            // Note: If sprite was not allocated to use a sheet,
-            // the tiles assigned to it will leak here,
-            // as its tileNum will be repointed to the new tileStart
-            // TODO: Unload static tiles!
-        }
-
-        tileStart = GetSpriteTileStartByTag(tag);
-        // sheet not loaded; unload any old tiles and load it
+        u16 tileStart = GetSpriteTileStartByTag(tag);
         if (tileStart == TAG_NONE)
         {
             struct SpriteFrameImage image = {.size = info->size, .data = info->images->data};
             struct SpriteTemplate template = {.tileTag = tag, .images = &image};
-            // Load, then free, in order to avoid displaying garbage data
-            // before sprite's `sheetTileStart` is repointed
-            tileStart = LoadCompressedSpriteSheetByTemplate(&template, TILE_SIZE_4BPP << sheetSpan);
-            if (oldTiles)
-            {
-                FieldEffectFreeTilesIfUnused(oldTiles);
-                // We weren't able to load the sheet;
-                // retry (after having freed), and set sprite to invisible until done
-                if (tileStart <= 0)
-                {
-                    if (sprite)
-                        sprite->invisible = TRUE;
-                    tileStart = LoadCompressedSpriteSheetByTemplate(&template, TILE_SIZE_4BPP << sheetSpan);
-                }
-            }
-        // sheet loaded; unload any *other* sheet for sprite
-        }
-        else if (oldTiles && oldTiles != tileStart)
-        {
-            FieldEffectFreeTilesIfUnused(oldTiles);
+            LoadCompressedSpriteSheetByTemplate(&template, TILE_SIZE_4BPP << sheetSpan);
+            // The loader can return zero for both failure and a valid first tile.
+            tileStart = GetSpriteTileStartByTag(tag);
+            if (tileStart == TAG_NONE)
+                return OBJECT_SHEET_LOAD_FAILED;
         }
 
         if (sprite)
         {
+            u16 oldTiles = sprite->sheetTileStart;
+            bool32 usedSheet = sprite->usingSheet;
+            if (!usedSheet)
+                FreeSpriteFrameTiles(sprite);
             sprite->sheetTileStart = tileStart;
             sprite->sheetSpan = sheetSpan;
             sprite->usingSheet = TRUE;
-            sprite->invisible = oldInvisible;
+            sprite->oam.tileNum = tileStart + (1u << sheetSpan);
+            if (usedSheet && oldTiles != tileStart)
+                FieldEffectFreeTilesIfUnused(oldTiles);
         }
-    // Going from sheet -> !sheet, reset tile number
-    // (sheet stays loaded)
-    // Note: It's possible to load a non-sheet gfx
-    // larger than the allocated prefix space,
-    // in which case we would have to realloc
-    // TODO: Realloc usingSheet -> !usingSheet larger gfx
     }
     else if (sprite && sprite->usingSheet)
     {
-        sprite->oam.tileNum = sprite->sheetTileStart;
+        // Allocate private tiles before releasing the possibly shared sheet.
+        s16 tiles = AllocSpriteTiles(info->images->size / TILE_SIZE_4BPP);
+        if (tiles < 0)
+            return OBJECT_SHEET_LOAD_FAILED;
+        u16 oldTiles = sprite->sheetTileStart;
+        sprite->oam.tileNum = tiles;
+        sprite->sheetTileStart = 0;
+        sprite->sheetSpan = 0;
         sprite->usingSheet = FALSE;
-
+        CpuFastFill16(0, (u8 *)OBJ_VRAM0 + TILE_SIZE_4BPP * tiles, info->images->size);
+        FieldEffectFreeTilesIfUnused(oldTiles);
     }
-    else if (sprite && !sprite->usingSheet && sprite->images->size != info->images->size)
+    else if (sprite && sprite->images->size != info->images->size)
     {
-        // Not usingSheet and frame size differs; realloc tiles
-        ReallocSpriteTiles(sprite, info->images->size);
+        s16 tiles = AllocSpriteTiles(info->images->size / TILE_SIZE_4BPP);
+        if (tiles < 0)
+            return OBJECT_SHEET_LOAD_FAILED;
+        FreeSpriteFrameTiles(sprite);
+        sprite->oam.tileNum = tiles;
+        CpuFastFill16(0, (u8 *)OBJ_VRAM0 + TILE_SIZE_4BPP * tiles, info->images->size);
     }
     return tag;
 }
@@ -1871,6 +1858,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
 {
     u8 spriteId;
     u8 objectEventId;
+    u32 dynamicPalette = 0xFF;
     struct Sprite *sprite;
     struct ObjectEvent *objectEvent;
     const struct ObjectEventGraphicsInfo *graphicsInfo;
@@ -1888,22 +1876,45 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
         objectEvent->invisible = TRUE;
 
     if (OW_GFX_COMPRESS)
-        spriteTemplate->tileTag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+    {
+        u32 tag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+        if (tag == OBJECT_SHEET_LOAD_FAILED)
+        {
+            objectEvent->active = FALSE;
+            return OBJECT_EVENTS_COUNT;
+        }
+        spriteTemplate->tileTag = tag;
+    }
 
     if (objectEvent->graphicsId & OBJ_EVENT_MON && objectEvent->graphicsId & OBJ_EVENT_MON_SHINY)
         objectEvent->shiny = TRUE;
 
+    if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
+    {
+        dynamicPalette = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+        if (dynamicPalette >= 16)
+        {
+            if (spriteTemplate->tileTag != TAG_NONE)
+                FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(spriteTemplate->tileTag));
+            objectEvent->active = FALSE;
+            return OBJECT_EVENTS_COUNT;
+        }
+    }
+
     spriteId = CreateSpriteUnchecked(spriteTemplate, 0, 0, 0);
     if (spriteId == MAX_SPRITES)
     {
-        gObjectEvents[objectEventId].active = FALSE;
+        if (spriteTemplate->tileTag != TAG_NONE)
+            FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(spriteTemplate->tileTag));
+        if (dynamicPalette < 16)
+            FieldEffectFreePaletteIfUnused(dynamicPalette);
+        objectEvent->active = FALSE;
         return OBJECT_EVENTS_COUNT;
     }
 
     sprite = &gSprites[spriteId];
-    // Use palette from species palette table
-    if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
-        sprite->oam.paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+    if (dynamicPalette < 16)
+        sprite->oam.paletteNum = dynamicPalette;
     if (OW_GFX_COMPRESS && sprite->usingSheet)
         sprite->sheetSpan = GetSpanPerImage(sprite->oam.shape, sprite->oam.size);
     GetMapCoordsFromSpritePos(objectEvent->currentCoords.x + cameraX, objectEvent->currentCoords.y + cameraY, &sprite->x, &sprite->y);
@@ -2046,7 +2057,15 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     {
         // Checking only for compressed here so as not to mess with decorations
         if (graphicsInfo->compressed)
-            spriteTemplate->tileTag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, NULL);
+        {
+            u32 tag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, NULL);
+            if (tag == OBJECT_SHEET_LOAD_FAILED)
+            {
+                Free(spriteTemplate);
+                return MAX_SPRITES;
+            }
+            spriteTemplate->tileTag = tag;
+        }
     }
 
     if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
@@ -2097,6 +2116,13 @@ u8 CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevati
 
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCB_VirtualObject, &spriteTemplate, &subspriteTables);
+    if (OW_GFX_COMPRESS && graphicsInfo->compressed)
+    {
+        u32 tag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, NULL);
+        if (tag == OBJECT_SHEET_LOAD_FAILED)
+            return MAX_SPRITES;
+        spriteTemplate.tileTag = tag;
+    }
     x += MAP_OFFSET;
     y += MAP_OFFSET;
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 16);
@@ -2123,7 +2149,7 @@ u8 CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevati
         sprite->sVirtualObjElev = elevation;
 
         if (OW_GFX_COMPRESS && graphicsInfo->compressed)
-            spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite);
+            sprite->sheetSpan = GetSpanPerImage(sprite->oam.shape, sprite->oam.size);
 
         if (subspriteTables != NULL)
         {
@@ -2259,38 +2285,61 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
         paletteNum = IndexOfSpritePaletteTag(species); // Tag is always present
     }
 
-    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
+    if (paletteNum < 16 && gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
     return paletteNum;
+}
+
+static void SetFollowerSpritePalette(struct Sprite *sprite, u32 palette)
+{
+    u32 previousPalette = sprite->oam.paletteNum;
+    sprite->oam.paletteNum = palette;
+    if (previousPalette != palette)
+        FieldEffectFreePaletteIfUnused(previousPalette);
 }
 
 // Set graphics & sprite for a follower object event by species & shininess.
 static void FollowerSetGraphics(struct ObjectEvent *objEvent, enum Species species, bool32 shiny, bool32 female)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
-    ObjectEventSetGraphics(objEvent, graphicsInfo);
-    objEvent->graphicsId = GetGraphicsIdForMon(species, shiny, female);
-    if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC) // Use palette from species palette table
+    u16 graphicsId = GetGraphicsIdForMon(species, shiny, female);
+    bool32 dynamic = graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC;
+    u32 palette = dynamic ? LoadDynamicFollowerPalette(species, shiny, female) : 0xFF;
+    if (dynamic && palette >= 16)
+        return;
+    if (!ObjectEventSetGraphics(objEvent, graphicsInfo, graphicsId))
     {
-        struct Sprite *sprite = &gSprites[objEvent->spriteId];
-        // Free palette if otherwise unused
-        sprite->inUse = FALSE;
-        FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
-        sprite->inUse = TRUE;
-        sprite->oam.paletteNum = LoadDynamicFollowerPalette(species, shiny, female);
+        if (dynamic)
+            FieldEffectFreePaletteIfUnused(palette);
+        return;
     }
+
+    objEvent->graphicsId = graphicsId;
+    if (dynamic)
+        SetFollowerSpritePalette(&gSprites[objEvent->spriteId], palette);
 }
 
 // Like FollowerSetGraphics, but does not recenter sprite on a metatile
 // Intended to be used for mid-movement form changes, etc.
-static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
+static bool32 RefreshFollowerGraphics(struct ObjectEvent *objEvent, u16 graphicsId)
 {
-    enum Species species = OW_SPECIES(objEvent);
-    bool32 shiny = OW_SHINY(objEvent);
-    bool32 female = OW_FEMALE(objEvent);
+    enum Species species = graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
+    bool32 shiny = (graphicsId & OBJ_EVENT_MON_SHINY) != 0;
+    bool32 female = (graphicsId & OBJ_EVENT_MON_FEMALE) != 0;
     const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
     struct Sprite *sprite = &gSprites[objEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
+
+    bool32 dynamic = graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC;
+    u32 palette = dynamic ? LoadDynamicFollowerPalette(species, shiny, female) : 0xFF;
+    if (dynamic && palette >= 16)
+        return FALSE;
+    if (OW_GFX_COMPRESS && LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite) == OBJECT_SHEET_LOAD_FAILED)
+    {
+        if (dynamic)
+            FieldEffectFreePaletteIfUnused(palette);
+        return FALSE;
+    }
 
     if (graphicsInfo->oam->size != sprite->oam.size)
     {
@@ -2299,9 +2348,6 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
         // Add difference in Y vectors
         sprite->y += -(graphicsInfo->height >> 1) - sprite->centerToCornerVecY;
     }
-
-    if (OW_GFX_COMPRESS)
-        LoadSheetGraphicsInfo(graphicsInfo, objEvent->graphicsId, sprite);
 
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
@@ -2312,19 +2358,15 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
     sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
 
-    if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
-    {
-        sprite->inUse = FALSE;
-        FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
-        sprite->inUse = TRUE;
-        sprite->oam.paletteNum = LoadDynamicFollowerPalette(species, shiny, female);
-    }
+    if (dynamic)
+        SetFollowerSpritePalette(sprite, palette);
     else if (i != 0xFF)
     {
         UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
         if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
             UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
     }
+    return TRUE;
 }
 
 enum Species GetOverworldWeatherSpecies(enum Species species)
@@ -2640,6 +2682,23 @@ static void DestroyPartyPhotoLineupSprites(void)
     }
 }
 
+static bool32 IsPartyPhotoAtSafariGate(void)
+{
+    return IS_FRLG
+        && (u8)gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SAFARI_ZONE_GATE)
+        && (u8)gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SAFARI_ZONE_GATE);
+}
+
+static void SuspendSafariGatePhotoObjects(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *object = &gObjectEvents[i];
+        if (object->active && i != gPlayerAvatar.objectEventId && i != gSelectedObjectEvent)
+            RemoveObjectEvent(object);
+    }
+}
+
 void HidePartyPhotoLineup(void)
 {
     bool8 restoreFollower = sPartyPhotoLineupActive;
@@ -2663,6 +2722,8 @@ void HidePartyPhotoLineup(void)
         SetCameraPanning(0, 0);
         CameraObjectSetFollowedSpriteId(GetPlayerAvatarSpriteId());
         InstallCameraPanAheadCallback();
+        if (IsPartyPhotoAtSafariGate())
+            TrySpawnObjectEvents(0, 0);
         UpdateFollowingPokemon();
     }
 }
@@ -2747,6 +2808,8 @@ void ShowPartyPhotoLineup(void)
     CameraObjectSetFollowedSpriteId(GetPlayerAvatarSpriteId());
     SetCameraPanningCallback(NULL);
     SetCameraPanning(0, PARTY_PHOTO_CAMERA_PAN_Y);
+    if (IsPartyPhotoAtSafariGate())
+        SuspendSafariGatePhotoObjects();
 
     // Large sprites are assigned the outer positions before smaller sprites.
     // With uncompressed overworld graphics, even six 64x64 sprites use only
@@ -3403,6 +3466,9 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
     u8 i;
     u8 objectCount;
 
+    if (sPartyPhotoLineupActive && IsPartyPhotoAtSafariGate())
+        return;
+
     if (gMapHeader.events != NULL)
     {
         s16 left = gSaveBlock1Ptr->pos.x - 2;
@@ -3524,11 +3590,26 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
     spriteTemplate.images = &spriteFrameImage;
 
     if (OW_GFX_COMPRESS)
-        spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+    {
+        u32 tag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+        if (tag == OBJECT_SHEET_LOAD_FAILED)
+        {
+            objectEvent->active = FALSE;
+            return;
+        }
+        spriteTemplate.tileTag = tag;
+    }
 
     if (spriteTemplate.paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {
         u32 paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+        if (paletteNum >= 16)
+        {
+            if (spriteTemplate.tileTag != TAG_NONE)
+                FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(spriteTemplate.tileTag));
+            objectEvent->active = FALSE;
+            return;
+        }
         spriteTemplate.paletteTag = GetSpritePaletteTagByPaletteNum(paletteNum);
     }
     else if (spriteTemplate.paletteTag != TAG_NONE)
@@ -3620,20 +3701,19 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
 }
 
 // Set graphics *by info*
-static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct ObjectEventGraphicsInfo *graphicsInfo)
+static bool32 ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct ObjectEventGraphicsInfo *graphicsInfo, u16 graphicsId)
 {
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
+    if (OW_GFX_COMPRESS && LoadSheetGraphicsInfo(graphicsInfo, graphicsId, sprite) == OBJECT_SHEET_LOAD_FAILED)
+        return FALSE;
+
     if (i != 0xFF)
         UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
 
     // If frame size changes, we need to reallocate tiles.
     if (OW_LARGE_OW_SUPPORT && !OW_GFX_COMPRESS && graphicsInfo->images->size != sprite->images->size)
         ReallocSpriteTiles(sprite, graphicsInfo->images->size);
-
-    #if OW_GFX_COMPRESS
-    LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, sprite);
-    #endif
 
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
@@ -3648,13 +3728,13 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
     sprite->y += 16 + sprite->centerToCornerVecY;
     if (objectEvent->trackedByCamera)
         CameraObjectReset();
+    return TRUE;
 }
 
 void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId)
 {
-    objectEvent->graphicsId = graphicsId;
-    ObjectEventSetGraphics(objectEvent, GetObjectEventGraphicsInfo(graphicsId));
-    objectEvent->graphicsId = graphicsId;
+    if (ObjectEventSetGraphics(objectEvent, GetObjectEventGraphicsInfo(graphicsId), graphicsId))
+        objectEvent->graphicsId = graphicsId;
 }
 
 void ObjectEventSetGraphicsIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u16 graphicsId)
@@ -6232,30 +6312,17 @@ static bool8 UpdateFollowerTransformEffect(struct ObjectEvent *objectEvent, stru
         switch (type)
         {
         case TRANSFORM_TYPE_PERMANENT:
-            RefreshFollowerGraphics(objectEvent);
+            RefreshFollowerGraphics(objectEvent, objectEvent->graphicsId);
             break;
         case TRANSFORM_TYPE_WEATHER:
-            multi = objectEvent->graphicsId;
-            objectEvent->graphicsId = GetOverworldWeatherSpecies(OW_SPECIES(objectEvent));
-            if (!objectEvent->graphicsId)
-            {
-                objectEvent->graphicsId = multi;
-                break;
-            }
-            objectEvent->graphicsId += OBJ_EVENT_MON;
-            RefreshFollowerGraphics(objectEvent);
+            multi = GetOverworldWeatherSpecies(OW_SPECIES(objectEvent));
+            if (multi && RefreshFollowerGraphics(objectEvent, multi + OBJ_EVENT_MON))
+                objectEvent->graphicsId = multi + OBJ_EVENT_MON;
             break;
         case TRANSFORM_TYPE_RANDOM_WILD:
-            multi = objectEvent->graphicsId;
-            objectEvent->graphicsId = GetLocalWildMon(FALSE);
-            if (!objectEvent->graphicsId)
-            {
-                objectEvent->graphicsId = multi;
-                break;
-            }
-            objectEvent->graphicsId += OBJ_EVENT_MON;
-            RefreshFollowerGraphics(objectEvent);
-            objectEvent->graphicsId = multi;
+            multi = GetLocalWildMon(FALSE);
+            if (multi)
+                RefreshFollowerGraphics(objectEvent, multi + OBJ_EVENT_MON);
             break;
         }
     }
@@ -8292,7 +8359,7 @@ static void ObjectEventSetPokeballGfx(struct ObjectEvent *objEvent)
         const struct ObjectEventGraphicsInfo *info = &gPokeballGraphics[ball];
         if (info->tileTag == TAG_NONE)
         {
-            ObjectEventSetGraphics(objEvent, info);
+            ObjectEventSetGraphics(objEvent, info, objEvent->graphicsId);
             return;
         }
     }
@@ -12428,7 +12495,7 @@ bool8 MovementType_OverworldWildEncounter_WanderAround_Step4(struct ObjectEvent 
 
 bool8 MovementType_OverworldWildEncounter_WanderAround_Step5(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    ObjectEventSetSingleMovement(objectEvent, sprite, GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, OWE_GetIdleSpeedFromSpecies(OW_SPECIES(objectEvent))));
+    ObjectEventSetSingleMovement(objectEvent, sprite, GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, GetOWEBehavior(objectEvent)->idleSpeed));
     objectEvent->singleMovementActive = TRUE;
     sprite->sTypeFuncId = 6;
     return TRUE;
@@ -12478,8 +12545,8 @@ bool8 MovementType_OverworldWildEncounter_ChasePlayer_Step10(struct ObjectEvent 
 
 bool8 MovementType_OverworldWildEncounter_ChasePlayer_Step11(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    u32 speciesId = OW_SPECIES(objectEvent);
-    u32 movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+    enum SpeedOWE speed = GetOWEBehavior(objectEvent)->activeSpeed;
+    u32 movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, speed);
     sprite->sTypeFuncId = 12;
 
     if (CheckRestrictedOWEMovement(objectEvent, objectEvent->movementDirection))
@@ -12496,7 +12563,7 @@ bool8 MovementType_OverworldWildEncounter_ChasePlayer_Step11(struct ObjectEvent 
         }
 
         enum Direction newDirection = DirectionOfOWEToPlayerFromCollision(objectEvent);
-        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, speed);
         if (CheckRestrictedOWEMovement(objectEvent, newDirection))
             movementActionId = GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection);
     }
@@ -12513,7 +12580,7 @@ bool8 MovementType_OverworldWildEncounter_Common_Step12(struct ObjectEvent *obje
         objectEvent->singleMovementActive = FALSE;
         sprite->sTypeFuncId = 10;
         bool32 returnToIdle;
-        switch(OWE_GetReturnToIdleFromSpecies(OW_SPECIES(objectEvent)))
+        switch(GetOWEBehavior(objectEvent)->returnToIdle)
         {
         case NEVER_RETURN:
             returnToIdle = FALSE;
@@ -12565,15 +12632,15 @@ bool8 MovementType_OverworldWildEncounter_FleePlayer_Step10(struct ObjectEvent *
 
 bool8 MovementType_OverworldWildEncounter_FleePlayer_Step11(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    u32 speciesId = OW_SPECIES(objectEvent);
-    u32 movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+    enum SpeedOWE speed = GetOWEBehavior(objectEvent)->activeSpeed;
+    u32 movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, speed);
     if (CheckRestrictedOWEMovement(objectEvent, objectEvent->movementDirection))
     {
         enum Direction newDirection = DirectionOfOWEToPlayerFromCollision(objectEvent);
         if (newDirection != objectEvent->movementDirection)
             newDirection = GetOppositeDirection(newDirection);
         
-        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, speed);
         if (CheckRestrictedOWEMovement(objectEvent, newDirection))
         {
             sCollisionTimer++;
@@ -12658,12 +12725,12 @@ bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step11(struct ObjectEve
 {
     bool32 equalDistances = FALSE;
     u32 distance = GetApproachingOWEDistanceToPlayer(objectEvent, &equalDistances);
-    u32 speciesId = OW_SPECIES(objectEvent);
+    enum SpeedOWE speed = GetOWEBehavior(objectEvent)->activeSpeed;
     u32 movementActionId;
     if (distance <= 1)
     {
         SetObjectEventDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
-        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, speed);
         if (CheckRestrictedOWEMovement(objectEvent, objectEvent->movementDirection))
         {
             struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -12671,7 +12738,7 @@ bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step11(struct ObjectEve
             if (objectEvent->currentCoords.x != player->currentCoords.x && objectEvent->currentCoords.y != player->currentCoords.y)
                 newDirection = GetOppositeDirection(newDirection);
 
-            movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+            movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, speed);
             if (CheckRestrictedOWEMovement(objectEvent, newDirection))
                 movementActionId = GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection);
         }
@@ -12692,7 +12759,7 @@ bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step11(struct ObjectEve
     }
     else
     {
-        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(objectEvent->movementDirection, speed);
 
         if (CheckRestrictedOWEMovement(objectEvent, objectEvent->movementDirection))
         {
@@ -12707,7 +12774,7 @@ bool8 MovementType_OverworldWildEncounter_ApproachPlayer_Step11(struct ObjectEve
                 return FALSE;
             }
             enum Direction newDirection = DirectionOfOWEToPlayerFromCollision(objectEvent);
-            movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+            movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(newDirection, speed);
 
             if (CheckRestrictedOWEMovement(objectEvent, newDirection))
                 movementActionId = GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection);

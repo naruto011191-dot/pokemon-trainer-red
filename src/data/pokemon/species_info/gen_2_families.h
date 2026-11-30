@@ -3324,6 +3324,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_YANMA
     [SPECIES_YANMA] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 65,
         .baseAttack    = 65,
         .baseDefense   = 45,
@@ -3512,6 +3513,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_WOOPER
     [SPECIES_WOOPER] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW,
         .baseHP        = 55,
         .baseAttack    = 45,
         .baseDefense   = 45,
@@ -3595,6 +3597,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_QUAGSIRE] =
     {
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER,
         .baseHP        = 95,
         .baseAttack    = 85,
         .baseDefense   = 85,
@@ -3808,6 +3811,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_MURKROW
     [SPECIES_MURKROW] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 60,
         .baseAttack    = 85,
         .baseDefense   = 42,
@@ -3969,6 +3973,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_MISDREAVUS
     [SPECIES_MISDREAVUS] =
     {
+        .overworldEncounterBehavior = OWE_DESPAWN_ON_NOTICE,
         .baseHP        = 60,
         .baseAttack    = 60,
         .baseDefense   = 60,
@@ -4894,6 +4899,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_GLIGAR
     [SPECIES_GLIGAR] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL,
         .baseHP        = 65,
         .baseAttack    = 75,
         .baseDefense   = 105,
@@ -6891,6 +6897,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_REMORAID
     [SPECIES_REMORAID] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 35,
         .baseAttack    = 65,
         .baseDefense   = 35,
@@ -8325,6 +8332,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_LARVITAR
     [SPECIES_LARVITAR] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL,
         .baseHP        = 50,
         .baseAttack    = 64,
         .baseDefense   = 50,

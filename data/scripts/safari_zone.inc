@@ -55,6 +55,57 @@ SafariZone_EventScript_OutOfBalls::
 	releaseall
 	goto SafariZone_EventScript_Exit
 
+.if IS_FRLG
+EventScript_JohennBerryFeeder::
+	lockall
+	specialvar VAR_RESULT, HasJohennFeederBerry
+	goto_if_eq VAR_RESULT, TRUE, JohennBerryFeeder_BerryPresent
+	msgbox JohennBerryFeeder_Text_Ask, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, JohennBerryFeeder_Done
+	specialvar VAR_RESULT, PlayerHasBerries
+	goto_if_eq VAR_RESULT, FALSE, JohennBerryFeeder_NoBerries
+	setvar VAR_ITEM_ID, ITEM_NONE
+	fadescreen FADE_TO_BLACK
+	closemessage
+	special Bag_ChooseBerry
+	goto_if_eq VAR_ITEM_ID, ITEM_NONE, JohennBerryFeeder_Done
+	specialvar VAR_RESULT, TryPlaceJohennFeederBerry
+	goto_if_eq VAR_RESULT, FALSE, JohennBerryFeeder_Failed
+	msgbox JohennBerryFeeder_Text_Placed, MSGBOX_DEFAULT
+	goto JohennBerryFeeder_Done
+
+JohennBerryFeeder_BerryPresent:
+	msgbox JohennBerryFeeder_Text_Occupied, MSGBOX_DEFAULT
+	goto JohennBerryFeeder_Done
+
+JohennBerryFeeder_NoBerries:
+	msgbox JohennBerryFeeder_Text_NoBerries, MSGBOX_DEFAULT
+	goto JohennBerryFeeder_Done
+
+JohennBerryFeeder_Failed:
+	msgbox JohennBerryFeeder_Text_Failed, MSGBOX_DEFAULT
+JohennBerryFeeder_Done:
+	releaseall
+	end
+
+JohennBerryFeeder_Text_Ask:
+	.string "Place a BERRY in this feeder?$"
+
+JohennBerryFeeder_Text_Occupied:
+	.string "The BERRY you left is still here.$"
+
+JohennBerryFeeder_Text_Placed:
+	.string "You put the {STR_VAR_1}\n"
+	.string "in the feeder.$"
+
+JohennBerryFeeder_Text_NoBerries:
+	.string "You don't have any BERRIES.$"
+
+JohennBerryFeeder_Text_Failed:
+	.string "You couldn't put a BERRY\n"
+	.string "in the feeder.$"
+.endif
+
 EventScript_PokeBlockFeeder::
 	lockall
 	special GetPokeblockFeederInFront

@@ -226,7 +226,7 @@ static u64 GetWildAiFlags(void)
     u32 avgLevel = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL);
     u64 flags = 0;
 
-    if (IsDoubleBattle())
+    if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_TOTEM))
         avgLevel = (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL) + GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_LEVEL)) / 2;
 
     flags |= AI_FLAG_CHECK_BAD_MOVE;

@@ -8,16 +8,20 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_effect.h"
+#include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "follower_npc.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "palette.h"
 #include "random.h"
 #include "roamer.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "script_movement.h"
 #include "sprite.h"
 #include "sound.h"
+#include "string_util.h"
 #include "task.h"
 #include "trainer_hill.h"
 #include "wild_encounter.h"
@@ -177,6 +181,96 @@ static bool32 CheckValidOWESpecies(enum Species speciesId);
 
 static EWRAM_DATA u8 sOWESpawnCountdown = 0;
 
+#define WILD_ZONE_SWARM_SPAWN_CHANCE 60
+
+static const u8 sWildZoneNorthwest[] = _("the northwest");
+static const u8 sWildZoneNorth[] = _("the north");
+static const u8 sWildZoneNortheast[] = _("the northeast");
+static const u8 sWildZoneSouthwest[] = _("the southwest");
+static const u8 sWildZoneSouth[] = _("the south");
+static const u8 sWildZoneSoutheast[] = _("the southeast");
+
+static const struct WildZoneSwarmArea
+{
+    u16 map;
+    const u8 *name;
+} sWildZoneSwarmAreas[] =
+{
+    {MAP_SAFARI_ZONE_TOP_LEFT,  sWildZoneNorthwest},
+    {MAP_SAFARI_ZONE_TOP_MID,   sWildZoneNorth},
+    {MAP_SAFARI_ZONE_TOP_RIGHT, sWildZoneNortheast},
+    {MAP_SAFARI_ZONE_LOW_LEFT,  sWildZoneSouthwest},
+    {MAP_SAFARI_ZONE_LOW_MID,   sWildZoneSouth},
+    {MAP_SAFARI_ZONE_LOW_RIGHT, sWildZoneSoutheast},
+};
+
+static EWRAM_DATA struct
+{
+    const struct WildPokemon *slot;
+    u8 areaIndex;
+    bool8 announcementPending;
+} sWildZoneSwarm = {0};
+
+extern const u8 EventScript_WildZoneSwarmAnnouncement[];
+
+void WildZoneSwarm_OnMapLoad(void)
+{
+    if (!IsJohennSafariArea())
+        memset(&sWildZoneSwarm, 0, sizeof(sWildZoneSwarm));
+}
+
+static void StartWildZoneSwarm(void)
+{
+    u32 areaIndex = Random() % ARRAY_COUNT(sWildZoneSwarmAreas);
+    u16 map = sWildZoneSwarmAreas[areaIndex].map;
+    const struct WildPokemonHeader *header;
+
+    for (header = gWildMonHeaders; header->mapGroup != MAP_GROUP(MAP_UNDEFINED); header++)
+    {
+        if (header->mapGroup == MAP_GROUP(map) && header->mapNum == MAP_NUM(map))
+        {
+            // The imported World land tables are stored in the fallback time slot.
+            const struct WildPokemonInfo *land = header->encounterTypes[OW_TIME_OF_DAY_FALLBACK].landMonsInfo;
+            if (land != NULL)
+            {
+                sWildZoneSwarm.slot = &land->wildPokemon[Random() % NUM_LAND_MONS_ENCOUNTER_SLOTS];
+                sWildZoneSwarm.areaIndex = areaIndex;
+                sWildZoneSwarm.announcementPending = TRUE;
+            }
+            break;
+        }
+    }
+}
+
+static bool32 TryAnnounceWildZoneSwarm(void)
+{
+    if (!sWildZoneSwarm.announcementPending || gPaletteFade.active
+     || ScriptContext_IsEnabled() || !IsFieldMessageBoxHidden())
+        return FALSE;
+
+    StringCopy(gStringVar1, GetSpeciesName(sWildZoneSwarm.slot->species));
+    StringCopy(gStringVar2, sWildZoneSwarmAreas[sWildZoneSwarm.areaIndex].name);
+    sWildZoneSwarm.announcementPending = FALSE;
+    ScriptContext_SetupScript(EventScript_WildZoneSwarmAnnouncement);
+    return TRUE;
+}
+
+static bool32 TryGenerateWildZoneSwarmMon(enum WildPokemonArea wildArea)
+{
+    if (wildArea != WILD_AREA_LAND || sWildZoneSwarm.slot == NULL)
+        return FALSE;
+
+    u16 map = sWildZoneSwarmAreas[sWildZoneSwarm.areaIndex].map;
+    if ((u8)gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(map)
+     || (u8)gSaveBlock1Ptr->location.mapNum != MAP_NUM(map)
+     || Random() % 100 >= WILD_ZONE_SWARM_SPAWN_CHANCE)
+        return FALSE;
+
+    const struct WildPokemon *slot = sWildZoneSwarm.slot;
+    CreateWildMon(slot->species, ChooseWildMonLevel(slot, 0, WILD_AREA_LAND));
+    return TRUE;
+}
+
 struct AgeSort
 {
     u8 slot:4;
@@ -229,19 +323,30 @@ const struct FieldEffectInfoOWE gOverworldWildEncounterFieldEffectInfo[] =
 };
 
 
+static bool32 CanGenerateOWEsOnCurrentMap(void)
+{
+    return WE_OW_ENCOUNTERS || (OW_POKEMON_OBJECT_EVENTS && IsJohennSafariArea());
+}
+
+static const struct BehaviorOWE *GetGeneratedOWEBehavior(enum Species species)
+{
+    if (IsJohennSafariArea())
+        return &gOWESpeciesBehavior[gSpeciesInfo[SanitizeSpeciesId(species)].overworldEncounterBehavior];
+    return &gOWESpeciesBehavior[OWE_IGNORE_PLAYER];
+}
+
+const struct BehaviorOWE *GetOWEBehavior(struct ObjectEvent *owe)
+{
+    if (IsOverworldWildEncounter(owe, OWE_GENERATED))
+        return GetGeneratedOWEBehavior(OW_SPECIES(owe));
+    return &gOWESpeciesBehavior[OWE_IGNORE_PLAYER];
+}
+
 void UpdateOverworldWildEncounter(void)
 {
-    //Check if possible to spawn.
-
-    bool32 shouldSpawnWaterMons = ShouldSpawnWaterOWE();
-    
-    if (ArePlayerFieldControlsLocked() || FlagGet(DN_FLAG_SEARCHING) || !CheckCurrentWildMonHeaderForOWE(shouldSpawnWaterMons))
-        return;
-
-    if (!WE_OW_ENCOUNTERS
+    if (!CanGenerateOWEsOnCurrentMap()
      || FlagGet(WE_OWE_FLAG_DISABLED)
      || FlagGet(WE_FLAG_NO_ENCOUNTER)
-     || FlagGet(DN_FLAG_SEARCHING)
      || (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && !WE_OWE_BATTLE_PIKE)
      || (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR && !WE_OWE_BATTLE_PYRAMID)
      || InTrainerHillChallenge())
@@ -253,10 +358,24 @@ void UpdateOverworldWildEncounter(void)
         }
         return;
     }
-    else if (sOWESpawnCountdown == OWE_NO_ENCOUNTER_SET)
+
+    if (ArePlayerFieldControlsLocked())
+        return;
+
+    if (IsJohennSafariArea())
     {
-        SetMinimumOWESpawnTimer();
+        if (sWildZoneSwarm.slot == NULL)
+            StartWildZoneSwarm();
+        if (TryAnnounceWildZoneSwarm())
+            return;
     }
+
+    bool32 shouldSpawnWaterMons = ShouldSpawnWaterOWE();
+    if (FlagGet(DN_FLAG_SEARCHING) || !CheckCurrentWildMonHeaderForOWE(shouldSpawnWaterMons))
+        return;
+
+    if (sOWESpawnCountdown == OWE_NO_ENCOUNTER_SET)
+        SetMinimumOWESpawnTimer();
 
     if (sOWESpawnCountdown)
     {
@@ -307,22 +426,21 @@ void UpdateOverworldWildEncounter(void)
         .x = x - MAP_OFFSET,
         .y = y - MAP_OFFSET,
         .elevation = MapGridGetElevationAt(x, y),
-        .movementType = OWE_GetMovementTypeFromSpecies(infoOWE.speciesId),
+        .movementType = GetGeneratedOWEBehavior(infoOWE.speciesId)->movementType,
         .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
     };
     u32 objectEventId = GetObjectEventIdByLocalId(infoOWE.localId);
-    struct ObjectEvent *owe = &gObjectEvents[objectEventId];
-    if (ShouldDespawnGeneratedForNewOWE(owe))
-        RemoveObjectEvent(owe);
+    if (objectEventId < OBJECT_EVENTS_COUNT && ShouldDespawnGeneratedForNewOWE(&gObjectEvents[objectEventId]))
+        RemoveObjectEvent(&gObjectEvents[objectEventId]);
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
 
-    assertf(objectEventId < OBJECT_EVENTS_COUNT, "could not spawn generated overworld encounter. too many object events exist")
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
     {
         SetMinimumOWESpawnTimer();
         return;
     }
 
-    owe = &gObjectEvents[objectEventId];
+    struct ObjectEvent *owe = &gObjectEvents[objectEventId];
     owe->disableCoveringGroundEffects = TRUE;
     owe->sOverworldEncounterLevel = infoOWE.noDespawn ? (infoOWE.level | OWE_NO_DESPAWN_FLAG) : infoOWE.level;
     owe->sOverworldEncounterCategory = infoOWE.category;
@@ -366,17 +484,17 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     u32 localId = VarGet(ScriptReadHalfword(ctx));
     u32 objEventId = GetObjectEventIdByLocalId(localId);
     u32 headerId = GetCurrentMapWildMonHeaderId();
-    struct ObjectEvent *owe = &gObjectEvents[objEventId];
-    enum CategoryOWE category = GetOWECategory(owe);
-
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
-    assertf(objEventId < OBJECT_EVENTS_COUNT && IsOverworldWildEncounter(owe, OWE_ANY), "cannot start overworld wild enocunter as the selected object is invalid.\nlocalId: %d", localId)
+    if (objEventId >= OBJECT_EVENTS_COUNT || !IsOverworldWildEncounter(&gObjectEvents[objEventId], OWE_ANY))
     {
         UnlockPlayerFieldControls();
         UnfreezeObjectEvents();
         return;
     }
+
+    struct ObjectEvent *owe = &gObjectEvents[objEventId];
+    enum CategoryOWE category = GetOWECategory(owe);
 
     if (category < ROAMER_COUNT && StartWildBattleWithOWE_CheckRoamer(category))
         return;
@@ -385,7 +503,12 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     bool32 shiny = OW_SHINY(owe) ? TRUE : FALSE;
     u32 gender = OW_FEMALE(owe) ? MON_FEMALE : MON_MALE;
     u32 level = owe->sOverworldEncounterLevel & ~OWE_NO_DESPAWN_FLAG;
-    u32 personality;
+    u8 nature = IsJohennSafariArea() ? PickWildMonNature(speciesId) : NATURE_RANDOM;
+    u8 unownLetter = RANDOM_UNOWN_LETTER;
+    if (speciesId == SPECIES_UNOWN)
+        unownLetter = 1;
+    else if (speciesId >= SPECIES_UNOWN_B && speciesId <= SPECIES_UNOWN_QUESTION)
+        unownLetter = speciesId - SPECIES_UNOWN_B + 2;
 
     assertf(level >= MIN_LEVEL && level <= MAX_LEVEL, "overworld wild encounter does not have valid level.\nlocalId: %d", localId)
     {
@@ -393,7 +516,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     }
 
     ZeroEnemyPartyMons();
-    personality = GetMonPersonality(speciesId, gender, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+    u32 personality = GetMonPersonality(speciesId, gender, nature, unownLetter);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], speciesId, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
@@ -895,7 +1018,7 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
         }
         else
         {
-            return TryGenerateWildMon(wildMonInfo, wildArea, 0);
+            return TryGenerateWildZoneSwarmMon(wildArea) || TryGenerateWildMon(wildMonInfo, wildArea, WILD_USE_OW_WEATHER);
         }
     }
 
@@ -979,7 +1102,7 @@ static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, 
     const struct WildPokemonInfo *wildMonInfo;
     u32 metatileBehavior = MapGridGetMetatileBehaviorAt(owe->currentCoords.x, owe->currentCoords.y);
 
-    if (TryDoDoubleWildBattle())
+    if (headerId != HEADER_NONE && TryDoDoubleWildBattle())
     {
         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
 
@@ -996,7 +1119,7 @@ static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, 
             wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
         }
 
-        if (TryGenerateWildMon(wildMonInfo, wildArea, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE))
+        if (wildMonInfo != NULL && TryGenerateWildMon(wildMonInfo, wildArea, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE))
         {
             gParties[B_TRAINER_OPPONENT_A][1] = mon1;
             BattleSetup_StartDoubleWildBattle();
@@ -1009,7 +1132,7 @@ static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, 
 
 void SetInstantOWESpawnTimer(void)
 {
-    if (!WE_OW_ENCOUNTERS)
+    if (!CanGenerateOWEsOnCurrentMap())
         return;
 
     sOWESpawnCountdown = 0;
@@ -1017,7 +1140,7 @@ void SetInstantOWESpawnTimer(void)
 
 void SetMinimumOWESpawnTimer(void)
 {
-    if (!WE_OW_ENCOUNTERS)
+    if (!CanGenerateOWEsOnCurrentMap())
         return;
 
     sOWESpawnCountdown = OWE_SPAWN_TIME_MINIMUM;
@@ -1101,33 +1224,21 @@ static bool32 CheckCurrentWildMonHeaderForOWE(bool32 shouldSpawnWaterMons)
 
 static u32 GetOldestActiveOWESlot(bool32 forceRemove)
 {
-    struct ObjectEvent *slotMon, *oldest = &gObjectEvents[GetObjectEventIdByLocalId(LOCALID_OW_ENCOUNTER_END)];
-    u32 spawnSlot;
+    struct ObjectEvent *oldest = NULL;
 
-    for (spawnSlot = 0; spawnSlot < OWE_SPAWNS_MAX; spawnSlot++)
+    for (u32 i = 0; i < OWE_SPAWNS_MAX; i++)
     {
-        slotMon = &gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(spawnSlot))];
-        if (OW_SPECIES(slotMon) != SPECIES_NONE && (!HasOWENoDespawnFlag(slotMon) || forceRemove == TRUE))
-        {
+        u32 id = GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(i));
+        if (id >= OBJECT_EVENTS_COUNT)
+            continue;
+        struct ObjectEvent *slotMon = &gObjectEvents[id];
+        if (IsOverworldWildEncounter(slotMon, OWE_GENERATED)
+         && (forceRemove || !HasOWENoDespawnFlag(slotMon))
+         && (oldest == NULL || slotMon->sOverworldEncounterAge > oldest->sOverworldEncounterAge))
             oldest = slotMon;
-            break;
-        }
     }
 
-    if (spawnSlot >= OWE_SPAWNS_MAX)
-        return OWE_INVALID_SPAWN_SLOT;
-
-    for (u32 i = spawnSlot; i < OWE_SPAWNS_MAX; i++)
-    {
-        slotMon = &gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(i))];
-        if (OW_SPECIES(slotMon) != SPECIES_NONE && (!HasOWENoDespawnFlag(slotMon) || forceRemove == TRUE))
-        {
-            if (slotMon->sOverworldEncounterAge > oldest->sOverworldEncounterAge)
-                oldest = slotMon;
-        }
-    }
-
-    return GetSpawnSlotByOWELocalId(oldest->localId);
+    return oldest == NULL ? OWE_INVALID_SPAWN_SLOT : GetSpawnSlotByOWELocalId(oldest->localId);
 }
 
 static u32 GetNextOWESpawnSlot(void)
@@ -1270,17 +1381,17 @@ static u32 GetGraphicsIdForOWE(const struct InfoOWE *info)
 
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
 {
-    assertf(CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y), "could not load palette for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
+    // Leave space for both the Pokémon and its spawn effect.
+    u32 freeSprites = 0;
+    for (u32 i = 0; i < MAX_SPRITES && freeSprites < 2; i++)
     {
-        return FALSE;
+        if (!gSprites[i].inUse)
+            freeSprites++;
     }
 
-    assertf(CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y), "could not load sprite tiles for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
-    {
-        return FALSE;
-    }
-
-    return TRUE;
+    return freeSprites >= 2
+        && CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y)
+        && CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y);
 }
 
 static bool32 CheckCanLoadOWE_Palette(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
@@ -1364,9 +1475,11 @@ static void SortOWEAges(void)
 
     for (i = 0; i < OWE_SPAWNS_MAX; i++)
     {
-        slotMon = &gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(i))];
-        // OWE_ANY can be used here as localId is guarenteed to be in the OWE_GENERATED range by GetLocalIdByOWESpawnSlot.
-        if (IsOverworldWildEncounter(slotMon, OWE_ANY) && OW_SPECIES(slotMon) != SPECIES_NONE)
+        u32 id = GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(i));
+        if (id >= OBJECT_EVENTS_COUNT)
+            continue;
+        slotMon = &gObjectEvents[id];
+        if (IsOverworldWildEncounter(slotMon, OWE_GENERATED) && OW_SPECIES(slotMon) != SPECIES_NONE)
         {
             array[count].slot = i;
             array[count].age = slotMon->sOverworldEncounterAge;
@@ -1376,7 +1489,7 @@ static void SortOWEAges(void)
             break;
     }
 
-    for (i = 1; i < numActive; i++)
+    for (i = 1; i < count; i++)
     {
         current = array[i];
         j = i - 1;
@@ -1390,10 +1503,10 @@ static void SortOWEAges(void)
         array[j + 1] = current;
     }
     
-    for (i = 0; i < numActive; i++)
+    for (i = 0; i < count; i++)
     {
         slotMon = &gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(array[i].slot))];
-        slotMon->sOverworldEncounterAge = numActive - i;
+        slotMon->sOverworldEncounterAge = count - i;
     }
 }
 
@@ -1484,7 +1597,7 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags)
 
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject(void)
 {
-    if (!WE_OW_ENCOUNTERS)
+    if (!CanGenerateOWEsOnCurrentMap())
         return OBJECT_EVENTS_COUNT;
 
     return RemoveOldestGeneratedOWE();
@@ -1492,7 +1605,11 @@ u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject(void)
 
 void DespawnOWEOnBattleStart(void)
 {
-    struct ObjectEvent *owe = &gObjectEvents[GetObjectEventIdByLocalId(gSpecialVar_LastTalked)];
+    u32 objectEventId = GetObjectEventIdByLocalId(gSpecialVar_LastTalked);
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return;
+
+    struct ObjectEvent *owe = &gObjectEvents[objectEventId];
     if (!IsOverworldWildEncounter(owe, OWE_ANY))
         return;
 
@@ -1745,8 +1862,9 @@ static bool32 CheckRestrictedOWEMovementMap(struct ObjectEvent *owe, s32 xNew, s
     if (!WE_OWE_RESTRICT_MAP)
         return FALSE;
     
-    if (owe->mapGroup == gSaveBlock1Ptr->location.mapGroup
-     && owe->mapNum == gSaveBlock1Ptr->location.mapNum)
+    // WarpData stores map IDs in signed bytes, unlike ObjectEvent.
+    if (owe->mapGroup == (u8)gSaveBlock1Ptr->location.mapGroup
+     && owe->mapNum == (u8)gSaveBlock1Ptr->location.mapNum)
         return !AreCoordsInsidePlayerMap(xNew, yNew);
     else
         return AreCoordsInsidePlayerMap(xNew, yNew);
@@ -1763,9 +1881,9 @@ bool32 CanAwareOWESeePlayer(struct ObjectEvent *owe)
         return TRUE;
 
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    enum Species speciesId = OW_SPECIES(owe);
-    u32 viewDistance = OWE_GetViewDistanceFromSpecies(speciesId);
-    u32 viewWidth = OWE_GetViewWidthFromSpecies(speciesId);
+    const struct BehaviorOWE *behavior = GetOWEBehavior(owe);
+    u32 viewDistance = behavior->viewDistance;
+    u32 viewWidth = behavior->viewWidth;
     s32 halfWidth = (viewWidth - 1) / 2;
     enum Direction direction = owe->facingDirection;
 
@@ -1824,7 +1942,7 @@ bool32 IsPlayerInsideOWEActiveDistance(struct ObjectEvent *owe)
     enum Species speciesId = OW_SPECIES(owe);
 
     if (speciesId != SPECIES_NONE)
-        distance = OWE_GetViewActiveDistanceFromSpecies(speciesId);
+        distance = GetOWEBehavior(owe)->activeDistance;
 
     s32 absX = abs(player->currentCoords.x - owe->currentCoords.x);
     s32 absY = abs(player->currentCoords.y - owe->currentCoords.y);
@@ -2008,12 +2126,12 @@ static void Task_OWEApproachForBattle(u8 taskId)
             return;
         }
 
-        enum Species speciesId = OW_SPECIES(OWE);
+        enum SpeedOWE speed = GetOWEBehavior(OWE)->activeSpeed;
         enum Direction direction = DetermineObjectEventDirectionFromObject(player, OWE);
         u32 movementActionId;
     
         SetObjectEventDirection(OWE, direction);
-        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(OWE->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+        movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(OWE->movementDirection, speed);
         
         if (CheckRestrictedOWEMovement(OWE, OWE->movementDirection))
         {
@@ -2048,7 +2166,7 @@ static void Task_OWEApproachForBattle(u8 taskId)
             {
                 direction = DirectionOfOWEToPlayerFromCollision(OWE);
                 SetObjectEventDirection(OWE, direction);
-                movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(OWE->movementDirection, OWE_GetActiveSpeedFromSpecies(speciesId));
+                movementActionId = GetOWEWalkMovementActionInDirectionWithSpeed(OWE->movementDirection, speed);
             }
         }
         ObjectEventSetHeldMovement(OWE, movementActionId);
@@ -2132,7 +2250,7 @@ const struct ObjectEventTemplate TryGetObjectEventTemplateForOWE(const struct Ob
         info.isFemale = GetGenderFromSpeciesAndPersonality(info.speciesId, Random32()) == MON_FEMALE;
 
     if (templateOWE.movementType == MOVEMENT_TYPE_NONE)
-        templateOWE.movementType = OWE_GetMovementTypeFromSpecies(info.speciesId);
+        templateOWE.movementType = gOWESpeciesBehavior[OWE_IGNORE_PLAYER].movementType;
 
     templateOWE.graphicsId = GetGraphicsIdForOWE(&info);
     templateOWE.sOverworldEncounterLevel = info.level;

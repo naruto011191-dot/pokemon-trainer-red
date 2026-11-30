@@ -76,6 +76,7 @@ extern const struct FieldEffectInfoOWE gOverworldWildEncounterFieldEffectInfo[];
 
 void UpdateOverworldWildEncounter(void);
 bool32 IsOverworldWildEncounter(struct ObjectEvent *owe, enum TypeOWE oweType);
+const struct BehaviorOWE *GetOWEBehavior(struct ObjectEvent *owe);
 void SetInstantOWESpawnTimer(void);
 void SetMinimumOWESpawnTimer(void);
 void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct ObjectEvent *collider);
@@ -88,6 +89,7 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags);
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject();
 void DespawnOWEOnBattleStart(void);
 void TryDespawnOWEsCrossingMapConnection(void);
+void WildZoneSwarm_OnMapLoad(void);
 void RestoreSavedOWEBehaviorState(struct ObjectEvent *owe, struct Sprite *sprite);
 void SetSavedOWEMovementState(struct ObjectEvent *owe);
 void ClearSavedOWEMovementState(struct ObjectEvent *owe);

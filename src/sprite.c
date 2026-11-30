@@ -564,17 +564,20 @@ u32 CreateSpriteAndAnimate(const struct SpriteTemplate *template, s16 x, s16 y, 
     return MAX_SPRITES;
 }
 
+void FreeSpriteFrameTiles(struct Sprite *sprite)
+{
+    u16 tileEnd = sprite->oam.tileNum + sprite->images->size / TILE_SIZE_4BPP;
+
+    for (u16 tile = sprite->oam.tileNum; tile < tileEnd; tile++)
+        FREE_SPRITE_TILE(tile);
+}
+
 void DestroySprite(struct Sprite *sprite)
 {
     if (sprite->inUse)
     {
         if (!sprite->usingSheet)
-        {
-            u16 i;
-            u16 tileEnd = (sprite->images->size / TILE_SIZE_4BPP) + sprite->oam.tileNum;
-            for (i = sprite->oam.tileNum; i < tileEnd; i++)
-                FREE_SPRITE_TILE(i);
-        }
+            FreeSpriteFrameTiles(sprite);
         ResetSprite(sprite);
     }
 }
@@ -1506,7 +1509,9 @@ void SetOamMatrixRotationScaling(u8 matrixNum, s16 xScale, s16 yScale, u16 rotat
 
 static u16 LoadSpriteSheetWithOffset(const struct SpriteSheet *sheet, u32 offset)
 {
-    s16 tileStart = AllocSpriteTiles(sheet->size / TILE_SIZE_4BPP);
+    s16 tileStart = -1;
+    if (IndexOfSpriteTileTag(TAG_NONE) != 0xFF)
+        tileStart = AllocSpriteTiles(sheet->size / TILE_SIZE_4BPP);
 
     if (tileStart < 0)
     {

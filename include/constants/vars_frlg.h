@@ -87,7 +87,7 @@
 #define VAR_LINK_WIN_BRAG_STATE  0x40A8
 #define VAR_POKELOT_RND2                   0x404C
 #define VAR_QL_ENTRANCE                    0x404D
-#define VAR_NATIONAL_DEX_FRLG              0x404E
+// 0x404E is reserved for VAR_WILD_LAND_TOTEM_STATE.
 #define VAR_LOTAD_SIZE_RECORD              0x404F
 
 // Map Scene

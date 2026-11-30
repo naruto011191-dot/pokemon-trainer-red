@@ -20,6 +20,7 @@
 #include "random.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
+#include "battle_gfx_sfx_util.h"
 #include "text.h"
 #include "sound.h"
 #include "pokedex.h"
@@ -3615,7 +3616,13 @@ static void Cmd_tryfaintmon(void)
         if (!IsBattlerAlive(battler)
          && !(gBattleStruct->battlerState[battler].notOnField))
         {
-            if (TryDynamaxDenFaint(battler))
+            if (TryTotemFirstLifeBreak(battler))
+            {
+                gBattlescriptCurrInstr = cmd->nextInstr;
+                return;
+            }
+
+            if (TryBossFaint(battler))
                 return;
 
             if (gBattleMons[battler].volatiles.neutralizingGas)
@@ -4011,7 +4018,7 @@ static void Cmd_getexp(void)
             else
             {
                 // Music change in a wild battle after fainting opposing Pokémon.
-                if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_TOTEM))
                     && (gBattleMons[0].hp || (IsDoubleBattle() && gBattleMons[2].hp))
                     && !IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
                     && (!IsDoubleBattle() || !IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
@@ -4287,7 +4294,8 @@ static void Cmd_checkteamslost(void)
 
     if (NoAliveMonsForPlayer())
         gBattleOutcome |= B_OUTCOME_LOST;
-    if (NoAliveMonsForOpponent())
+    if (NoAliveMonsForOpponent()
+     && (!(gBattleTypeFlags & BATTLE_TYPE_TOTEM) || gBattleStruct->totemPhase == TOTEM_SECOND_LIFE))
         gBattleOutcome |= B_OUTCOME_WON;
 
     // Fair switching - everyone has to switch in most at the same time, without knowing which Pokémon the other trainer selected.
@@ -4982,6 +4990,8 @@ static void Cmd_getswitchedmondata(void)
     }
 
     gBattlerPartyIndexes[battler] = gBattleStruct->monToSwitchIntoId[battler];
+    if (gBattleTypeFlags & BATTLE_TYPE_TOTEM && battler == B_BATTLER_0)
+        gBattlerPartyIndexes[B_BATTLER_2] = gBattlerPartyIndexes[battler];
 
     BtlController_EmitGetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_ALL_BATTLE, 1u << gBattlerPartyIndexes[battler]);
     MarkBattlerForControllerExec(battler);
@@ -5070,6 +5080,11 @@ static void Cmd_switchinanim(void)
         return;
 
     battler = GetBattlerForBattleScript(cmd->battler);
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && battler == B_BATTLER_2)
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
 
     GetBattlerPartyState(battler)->sentOut = TRUE;
 
@@ -5086,6 +5101,9 @@ static void Cmd_switchinanim(void)
 
 bool32 CanBattlerSwitch(enum BattlerId battler)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_TOTEM && battler != B_BATTLER_0)
+        return FALSE;
+
     s32 lastMonId;
     enum BattlerId battlerIn1, battlerIn2;
     struct Pokemon *party = GetBattlerParty(battler);
@@ -7266,6 +7284,12 @@ static void Cmd_forcerandomswitch(void)
 {
     CMD_ARGS(const u8 *failInstr);
 
+    if ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && !IsOnPlayerSide(gBattlerTarget))
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
     s32 battler1PartyId = 0;
     s32 battler2PartyId = 0;
 
@@ -7317,6 +7341,7 @@ static void Cmd_forcerandomswitch(void)
         || (WILD_DOUBLE_BATTLE
             && IsOnPlayerSide(gBattlerAttacker)
             && IsOnPlayerSide(gBattlerTarget))
+        || ((gBattleTypeFlags & BATTLE_TYPE_TOTEM) && IsOnPlayerSide(gBattlerTarget))
         || redCardForcedSwitch
        )
     {
@@ -10069,9 +10094,9 @@ static void Cmd_handleballthrow(void)
 
         //Master Ball check occurs before critical capture check
         if (odds == CAPTURE_GUARANTEED
-         || (IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG))
+         || IsBossVictoryCatchBag())
         {
-            if (IsDynamaxBossBattle() && gBattleStruct->denCatchState == DEN_CATCH_BAG)
+            if (IsBossVictoryCatchBag())
                 gBattleStruct->denCatchState = DEN_CATCH_DONE;
             FinalizeCapture();
             return;
@@ -11280,7 +11305,7 @@ void BS_ItemRestoreHP(void)
 
             enum BattlerId partner = GetPartnerBattler(gBattlerAttacker);
             // Absent battlers on the field need to be replaced
-            if (IsDoubleBattle() && (gAbsentBattlerFlags & (1u << partner)))
+            if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_TOTEM) && (gAbsentBattlerFlags & (1u << partner)))
             {
                 gAbsentBattlerFlags &= ~(1u << partner);
                 gBattleCommunication[MULTIUSE_STATE] = TRUE;
@@ -11936,8 +11961,8 @@ void BS_TryRevivalBlessing(void)
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_SPECIES));
 
         // If an on-field battler is revived, it needs to be sent out again.
-        if (IsDoubleBattle() &&
-            gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)] == gSelectedMonPartyId)
+        if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_TOTEM)
+         && gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)] == gSelectedMonPartyId)
         {
             enum BattlerId i = GetPartnerBattler(gBattlerAttacker);
             gAbsentBattlerFlags &= ~(1u << i);
@@ -13945,11 +13970,98 @@ void BS_RestoreStatChangeQueue(void)
 }
 
 
-// Both the move resolver and residual-damage scripts enter here before fainting.
-bool32 TryDynamaxDenFaint(enum BattlerId battler)
+void BS_TotemSlideOut(void)
 {
-    if (!IsDynamaxBossBattle()
-     || battler != GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+    NATIVE_ARGS();
+    enum BattlerId battler = B_BATTLER_1;
+    u8 spriteId = gBattlerSpriteIds[battler];
+
+    if (gBattleControllerExecFlags)
+        return;
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+        HideBattlerShadowSprite(battler);
+        if (sprite->x + sprite->x2 < TOTEM_OFFSCREEN_X)
+        {
+            sprite->x2 += TOTEM_SLIDE_SPEED;
+            return;
+        }
+
+        BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, TRUE);
+        MarkBattlerForControllerExec(battler);
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TotemPrepareAllies(void)
+{
+    NATIVE_ARGS();
+    TotemGenerateAllies();
+    gCurrentMove = MOVE_NONE;
+    gBattleStruct->monToSwitchIntoId[B_BATTLER_1] = 1;
+    gBattleStruct->monToSwitchIntoId[B_BATTLER_3] = 2;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TotemPrepareReturn(void)
+{
+    NATIVE_ARGS();
+    gCurrentMove = MOVE_NONE;
+    gAbsentBattlerFlags |= (1u << B_BATTLER_1) | (1u << B_BATTLER_3);
+    gBattleStruct->monToSwitchIntoId[B_BATTLER_1] = 0;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TotemRestoreAura(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+
+    if (gBattleControllerExecFlags)
+        return;
+
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+        gBattleMons[boss].statStages[stat] = DEFAULT_STAT_STAGE;
+
+    QueueWildLandTotemAura();
+    ApplyQueuedTotemBoost(boss);
+    gBattlerAttacker = boss;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TotemActivateSlot(void)
+{
+    NATIVE_ARGS(u8 battler);
+    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+    if (gBattleControllerExecFlags)
+        return;
+    memset(&gBattleStruct->battlerState[battler], 0, sizeof(gBattleStruct->battlerState[battler]));
+    gAbsentBattlerFlags &= ~(1u << battler);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TotemShowEntrant(void)
+{
+    NATIVE_ARGS(u8 battler);
+    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+    if (gBattleControllerExecFlags)
+        return;
+    GetBattlerPartyState(battler)->sentOut = TRUE;
+    BtlController_EmitLoadMonSprite(battler, B_COMM_TO_CONTROLLER);
+    MarkBattlerForControllerExec(battler);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Both the move resolver and residual-damage scripts enter here before fainting.
+bool32 TryBossFaint(enum BattlerId battler)
+{
+    bool32 isTotem = (gBattleTypeFlags & BATTLE_TYPE_TOTEM) != 0;
+
+    if (isTotem ? gBattleStruct->totemPhase != TOTEM_SECOND_LIFE : !IsDynamaxBossBattle())
+        return FALSE;
+    if (battler != GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
      || IsBattlerAlive(battler)
      || gBattleStruct->denCatchState != DEN_CATCH_NONE
      || gBattleOutcome != 0
@@ -13959,7 +14071,7 @@ bool32 TryDynamaxDenFaint(enum BattlerId battler)
     if (gMultiHitCounter > 1)
         gMultiHitCounter = 1;
 
-    if (!gBattleStruct->denFirstBarBroken)
+    if (!isTotem && !gBattleStruct->denFirstBarBroken)
     {
         u16 hp = gBattleMons[battler].maxHP;
 
@@ -13976,7 +14088,7 @@ bool32 TryDynamaxDenFaint(enum BattlerId battler)
     gBattleStruct->denCatchSavedScripting = gBattleScripting.battler;
     gBattleStruct->denCatchSavedState = gBattleCommunication[MULTIUSE_STATE];
     gBattleStruct->denCatchSavedCursor = gBattleCommunication[CURSOR_POSITION];
-    BattleScriptCall(BattleScript_DenVictoryCatch);
+    BattleScriptCall(isTotem ? BattleScript_TotemVictoryCatch : BattleScript_DenVictoryCatch);
     return TRUE;
 }
 

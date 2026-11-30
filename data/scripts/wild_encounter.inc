@@ -10,3 +10,13 @@ InteractWithOverworldWildEncounter::
     waitstate
     end
 
+EventScript_WildZoneSwarmAnnouncement::
+    lockall
+    msgbox WildZoneSwarm_Text_Announcement, MSGBOX_DEFAULT
+    releaseall
+    end
+
+WildZoneSwarm_Text_Announcement:
+    .string "A swarm of {STR_VAR_1}\n"
+    .string "was spotted in {STR_VAR_2}!$"
+

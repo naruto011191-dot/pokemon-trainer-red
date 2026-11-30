@@ -594,6 +594,7 @@ struct BattleStruct
     // Battle-local capture state, never written to the save blocks.
     u8 denCatchState;
     bool8 denFirstBarBroken;
+    u8 totemPhase;
     u8 denCatchSavedAttacker;
     u8 denCatchSavedTarget;
     u8 denCatchSavedScripting;
@@ -1092,6 +1093,7 @@ extern struct FieldTimer gFieldTimers;
 extern u16 gBattleTurnCounter;
 extern enum BattlerId gBattlerAbility;
 extern struct QueuedStatBoost gQueuedStatBoosts[MAX_BATTLERS_COUNT];
+bool32 ApplyQueuedTotemBoost(enum BattlerId battler);
 
 extern MainCallback gPreBattleCallback1;
 extern void (*gBattleMainFunc)(void);
