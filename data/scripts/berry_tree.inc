@@ -237,7 +237,9 @@ BerryTree_EventScript_WaterBerry::
 	message BerryTree_Text_WateredTheBerry
 	waitmessage
 	special ObjectEventInteractionWaterBerryTree
+.if IS_FRLG == FALSE
 	special DoWateringBerryTreeAnim
+.endif
 	message BerryTree_Text_PlantIsDelighted
 	waitmessage
 	waitbuttonpress
