@@ -952,7 +952,7 @@
 #define FLAG_DAILY_HAIRCUT1_RECEIVED                         0x3C0
 #define FLAG_DAILY_HAIRCUT2_RECEIVED                         0x3C1
 #define FLAG_DAILY_BUG_CONTEST_COMPLETED                  0x3C2
-#define FLAG_0x3C3               0x3C3
+#define FLAG_DAILY_ELM_LAB_BOOSTER_ENERGY_SOLD            0x3C3
 #define FLAG_0x3C4               0x3C4
 #define FLAG_0x3C5               0x3C5
 #define FLAG_0x3C6               0x3C6
@@ -1307,10 +1307,10 @@
 #define FLAG_VISITED_JOHTO_HIDDEN_FOREST_CENTER                      (SYS_FLAGS + 0x9)
 #define FLAG_AZALEA_SQUAD_QUEST_STARTED                                                  (SYS_FLAGS + 0xA)
 #define FLAG_AZALEA_SQUAD_GOGGLES_RECEIVED                                                  (SYS_FLAGS + 0xB)
-#define FLAG_0x80C                                                  (SYS_FLAGS + 0xC)
-#define FLAG_0x80D                                                  (SYS_FLAGS + 0xD)
-#define FLAG_0x80E                                                  (SYS_FLAGS + 0xE)
-#define FLAG_0x80F                                                  (SYS_FLAGS + 0xF)
+#define FLAG_ELM_STARTER_REWARD_2                                                  (SYS_FLAGS + 0xC)
+#define FLAG_ELM_STARTER_REWARD_4                                                  (SYS_FLAGS + 0xD)
+#define FLAG_ELM_STARTER_REWARD_6                                                  (SYS_FLAGS + 0xE)
+#define FLAG_ELM_REAR_LAB_OPEN                                                  (SYS_FLAGS + 0xF)
 #define FLAG_0x810                                                  (SYS_FLAGS + 0x10)
 #define FLAG_0x811                                                  (SYS_FLAGS + 0x11)
 #define FLAG_0x812                                                  (SYS_FLAGS + 0x12)

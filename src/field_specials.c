@@ -6268,3 +6268,24 @@ u16 GetElmHouseFriendshipScore(void)
 
     return GetMonFriendshipScore(mon);
 }
+
+#if IS_FRLG
+u16 GetElmJohtoBadgeCount(void)
+{
+    u16 count = 0;
+    for (u32 badge = 0; badge < NUM_BADGES; badge++)
+        count += HasJohtoBadge(badge);
+    return count;
+}
+
+u16 GetElmAvailableStarters(void)
+{
+    s32 allowed = FlagGet(FLAG_ELM_STARTER_REWARD_2)
+                + FlagGet(FLAG_ELM_STARTER_REWARD_4)
+                + FlagGet(FLAG_ELM_STARTER_REWARD_6);
+    s32 taken = FlagGet(FLAG_ELM_ROWLET_TAKEN)
+              + FlagGet(FLAG_ELM_CYNDAQUIL_TAKEN)
+              + FlagGet(FLAG_ELM_OSHAWOTT_TAKEN);
+    return max(0, allowed - taken);
+}
+#endif

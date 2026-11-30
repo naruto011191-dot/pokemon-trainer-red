@@ -725,3 +725,8 @@ def_special FrontCityGym_PrepareBattle
 	def_special WildLandTotem_PrepareMap
 	def_special Special_GetWildLandTotemProfile
 	def_special Special_RecordWildLandTotemVictory
+
+.if IS_FRLG
+	def_special GetElmJohtoBadgeCount
+	def_special GetElmAvailableStarters
+.endif

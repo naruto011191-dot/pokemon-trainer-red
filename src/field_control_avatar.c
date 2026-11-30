@@ -1169,6 +1169,12 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
     const struct WarpEvent *warpEvent = mapHeader->events->warps;
     u8 warpCount = mapHeader->events->warpCount;
 
+#if IS_FRLG
+    if (!FlagGet(FLAG_ELM_REAR_LAB_OPEN)
+     && mapHeader->mapLayoutId == LAYOUT_NEW_BARK_TOWN && x == 12 && y == 7)
+        return WARP_ID_NONE;
+#endif
+
     for (i = 0; i < warpCount; i++, warpEvent++)
     {
         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)

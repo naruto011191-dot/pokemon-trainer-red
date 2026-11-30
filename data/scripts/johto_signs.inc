@@ -796,9 +796,18 @@ JohtoSign_NewBarkTown_Text_Door::
 	.string "The door is locked.$"
 
 JohtoSign_NewBarkTown_EventScript_Door::
+	goto_if_set FLAG_ELM_REAR_LAB_OPEN, JohtoSign_NewBarkTown_RearDoorOpen
 	msgbox JohtoSign_NewBarkTown_Text_Door, MSGBOX_SIGN
 	closemessage
 	end
+
+JohtoSign_NewBarkTown_RearDoorOpen:
+	msgbox JohtoSign_NewBarkTown_Text_RearDoorOpen, MSGBOX_SIGN
+	closemessage
+	end
+
+JohtoSign_NewBarkTown_Text_RearDoorOpen:
+	.string "The door is open!$"
 
 JohtoSign_NewBarkTown_Text_PlayersHouse::
 	.string "{PLAYER}'S HOUSE$"
