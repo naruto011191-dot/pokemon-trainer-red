@@ -161,3 +161,12 @@ NewBarkTown_Lab_EventScript_BoosterNoMoney:
 NewBarkTown_Lab_EventScript_BoosterBagFull:
 	msgbox NewBarkTown_Lab_Text_BoosterBagFull, MSGBOX_DEFAULT
 	goto NewBarkTown_Lab_EventScript_BoosterEnd
+
+NewBarkTown_Lab_EventScript_Birch::
+	msgbox NewBarkTown_Lab_Text_Birch, MSGBOX_NPC
+	end
+
+NewBarkTown_Lab_Text_Birch:
+	.string "Congratulations! You've earned\n"
+	.string "your title.\p"
+	.string "You should take on the STAR BATTLE!$"
