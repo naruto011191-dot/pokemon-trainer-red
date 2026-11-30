@@ -221,13 +221,13 @@ static struct PokeblockFeeder *FindFreeFeeder(void)
     return NULL;
 }
 
-static void ActivateFeeder(struct PokeblockFeeder *feeder, struct Pokeblock pokeblock)
+static void ActivateFeeder(struct PokeblockFeeder *feeder, struct Pokeblock pokeblock, u8 steps)
 {
     GetXYCoordsOneStepInFrontOfPlayer(&feeder->x, &feeder->y);
     feeder->mapGroup = gSaveBlock1Ptr->location.mapGroup;
     feeder->mapNum = gSaveBlock1Ptr->location.mapNum;
     feeder->pokeblock = pokeblock;
-    feeder->stepCounter = 100;
+    feeder->stepCounter = steps;
 }
 
 void SafariZoneActivatePokeblockFeeder(u8 pkblId)
@@ -235,7 +235,7 @@ void SafariZoneActivatePokeblockFeeder(u8 pkblId)
     struct PokeblockFeeder *feeder = FindFreeFeeder();
 
     if (feeder != NULL)
-        ActivateFeeder(feeder, gSaveBlock1Ptr->pokeblocks[pkblId]);
+        ActivateFeeder(feeder, gSaveBlock1Ptr->pokeblocks[pkblId], 100);
 }
 
 #if IS_FRLG
@@ -261,7 +261,7 @@ bool32 TryPlaceJohennFeederBerry(void)
         .sweet = berry->sweet,
         .bitter = berry->bitter,
         .sour = berry->sour,
-    });
+    }, 150);
     CopyItemName(item, gStringVar1);
     return TRUE;
 }

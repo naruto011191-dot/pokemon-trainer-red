@@ -76,7 +76,7 @@ enum TransitionType
 static void DoBattlePikeWildBattle(void);
 static void DoSafariBattle(void);
 static void DoGhostBattle(void);
-static void DoStandardWildBattle(bool32 isDouble);
+static void DoStandardWildBattle(u32 battleFlags);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndMarowakBattle(void);
@@ -438,12 +438,57 @@ void BattleSetup_StartWildBattle(void)
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         DoGhostBattle();
     else
-        DoStandardWildBattle(FALSE);
+        DoStandardWildBattle(0);
 }
 
 void BattleSetup_StartDoubleWildBattle(void)
 {
-    DoStandardWildBattle(TRUE);
+    DoStandardWildBattle(BATTLE_TYPE_DOUBLE);
+}
+
+bool32 TryStartWildTeraEncounter(void)
+{
+    if (!IS_FRLG || GetSafariZoneFlag() || IsBugContestActive())
+        return FALSE;
+
+    u16 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE:
+    case MAP_FOUR_ISLAND_ICEFALL_CAVE_1F:
+    case MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM10:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM11:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM12:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM13:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM14:
+        break;
+    default:
+        return FALSE;
+    }
+
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    if (!gSpeciesInfo[species].forceTeraType)
+    {
+        // The 18 ordinary types are Normal through Fairy, skipping Mystery.
+        // Reject the highest values to split the 16-bit RNG range evenly.
+        const u32 typeCount = TYPE_FAIRY - TYPE_NORMAL;
+        const u32 limit = (0x10000 / typeCount) * typeCount;
+        u32 roll;
+        do
+        {
+            roll = Random();
+        } while (roll >= limit);
+
+        enum Type type = TYPE_NORMAL + roll % typeCount;
+        if (type >= TYPE_MYSTERY)
+            type++;
+        SetMonData(mon, MON_DATA_TERA_TYPE, &type);
+    }
+
+    DoStandardWildBattle(BATTLE_TYPE_WILD_TERA);
+    return TRUE;
 }
 
 void BattleSetup_StartBattlePikeWildBattle(void)
@@ -451,19 +496,17 @@ void BattleSetup_StartBattlePikeWildBattle(void)
     DoBattlePikeWildBattle();
 }
 
-static void DoStandardWildBattle(bool32 isDouble)
+static void DoStandardWildBattle(u32 battleFlags)
 {
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
-    gBattleTypeFlags = 0;
-    if (!IsBugContestActive() && IsNPCFollowerWildBattle())
-    {
+    gBattleTypeFlags = battleFlags;
+    if (IsBugContestActive())
+        gBattleTypeFlags &= ~BATTLE_TYPE_DOUBLE;
+    else if (!(battleFlags & BATTLE_TYPE_WILD_TERA) && IsNPCFollowerWildBattle())
         gBattleTypeFlags |= BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
-    }
-    else if (isDouble && !IsBugContestActive())
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
     {
         VarSet(VAR_TEMP_E, 0);

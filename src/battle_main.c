@@ -23,6 +23,7 @@
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
+#include "battle_terastal.h"
 #include "berry.h"
 #include "bg.h"
 #include "data.h"
@@ -3882,6 +3883,19 @@ static void TryDoEventsBeforeFirstTurn(void)
         }
         memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts)); // erase all totem boosts for Mirror Herb and Opportunist
         gBattleStruct->eventState.beforeFirstTurn++;
+        break;
+    case FIRST_TURN_EVENTS_WILD_TERA:
+        gBattleStruct->eventState.beforeFirstTurn++;
+        if (gBattleTypeFlags & BATTLE_TYPE_WILD_TERA)
+        {
+            enum BattlerId wild = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            if (IsBattlerAlive(wild))
+            {
+                gBattlerAttacker = wild;
+                ActivateTera(wild);
+                return;
+            }
+        }
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
         gBattleStruct->eventState.switchIn = 0;
