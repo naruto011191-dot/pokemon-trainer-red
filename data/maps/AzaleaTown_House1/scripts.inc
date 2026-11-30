@@ -38,8 +38,12 @@ AzaleaTown_House1_EventScript_CharcoalMaster::
 	lock
 	faceplayer
 	goto_if_set FLAG_AZALEA_FIREFIGHTER_CHARCOAL, AzaleaTown_House1_EventScript_CharcoalReceived
-	goto_if_set FLAG_AZALEA_SQUAD_GOGGLES_RECEIVED, AzaleaTown_House1_EventScript_GiveCharcoal
-	goto_if_unset FLAG_AZALEA_FIREFIGHTER_RECEIVED, AzaleaTown_House1_EventScript_CharcoalWait
+	goto_if_unset FLAG_AZALEA_SQUAD_GOGGLES_RECEIVED, AzaleaTown_House1_EventScript_CharcoalWait
+	goto_if_set FLAG_AZALEA_WELL_DELIVERY_DONE, AzaleaTown_House1_EventScript_GiveCharcoal
+	setflag FLAG_AZALEA_WELL_DELIVERY_STARTED
+	msgbox AzaleaTown_House1_Text_WellDelivery, MSGBOX_DEFAULT
+	release
+	end
 
 AzaleaTown_House1_EventScript_GiveCharcoal:
 	msgbox AzaleaTown_House1_Text_CharcoalReward, MSGBOX_DEFAULT
@@ -81,8 +85,14 @@ AzaleaTown_House1_Text_CharcoalWait:
 	.string "My helper could use a hand.\n"
 	.string "Go talk to him.$"
 
+AzaleaTown_House1_Text_WellDelivery:
+	.string "Could you pass a message to the\n"
+	.string "girl east of SLOWPOKE WELL?\p"
+	.string "Tell her the kiln needs water.\n"
+	.string "Come back when you've told her.$"
+
 AzaleaTown_House1_Text_CharcoalReward:
-	.string "Thanks for helping my apprentice.\p"
+	.string "Thanks for arranging the water.\p"
 	.string "I made this CHARCOAL myself.\n"
 	.string "I'd like you to have it.$"
 
