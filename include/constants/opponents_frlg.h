@@ -793,7 +793,8 @@
 #define TRAINER_ROUTE39_NORMAN_REMATCH                781
 #define TRAINER_ROUTE44_VANCE_REMATCH                 782
 #define TRAINER_ROUTE47_GRANT_REMATCH                 783
-#define TRAINERS_COUNT_FRLG                         784
+#define TRAINER_OLIVINE_PIRATE_SAILOR                784
+#define TRAINERS_COUNT_FRLG                         785
 #define MAX_TRAINERS_COUNT_FRLG                     768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

@@ -31,33 +31,9 @@ AzaleaTown_Text_Slowpoke:
 	.string "SLOWPOKE: …Yawn…$"
 
 AzaleaTown_EventScript_FirefighterWellHelper::
-	lock
-	faceplayer
-	goto_if_set FLAG_AZALEA_FIREFIGHTER_WATER, AzaleaTown_EventScript_FirefighterWaterReady
-	goto_if_unset FLAG_AZALEA_FIREFIGHTER_STARTED, AzaleaTown_EventScript_FirefighterWellIdle
-	setflag FLAG_AZALEA_FIREFIGHTER_WATER
-	msgbox AzaleaTown_Text_FirefighterWaterSent, MSGBOX_DEFAULT
-	release
+	msgbox AzaleaTown_Text_WellHelper, MSGBOX_NPC
 	end
 
-AzaleaTown_EventScript_FirefighterWaterReady:
-	msgbox AzaleaTown_Text_FirefighterWaterReady, MSGBOX_DEFAULT
-	release
-	end
-
-AzaleaTown_EventScript_FirefighterWellIdle:
-	msgbox AzaleaTown_Text_FirefighterWellIdle, MSGBOX_DEFAULT
-	release
-	end
-
-AzaleaTown_Text_FirefighterWaterSent:
-	.string "You need water for the fire drill?\n"
-	.string "I'll send it to the kiln now.\p"
-	.string "Tell the helper it's on its way.$"
-
-AzaleaTown_Text_FirefighterWaterReady:
-	.string "I sent the water to the kiln.$"
-
-AzaleaTown_Text_FirefighterWellIdle:
-	.string "I supply water for the fire drills\n"
-	.string "at the CHARCOAL KILN.$"
+AzaleaTown_Text_WellHelper:
+	.string "The water from this well is\n"
+	.string "always cool, even in summer.$"

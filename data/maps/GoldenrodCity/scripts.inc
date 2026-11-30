@@ -92,42 +92,27 @@ GoldenrodCity_EventScript_Mime::
 GoldenrodCity_EventScript_BalloonSeller::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_POKEMON_GET, GoldenrodCity_EventScript_BalloonStartJourney
-	goto_if_set FLAG_GOLDENROD_BALLOON_PIKACHU_RECEIVED, GoldenrodCity_EventScript_GiveAirBalloon
-	specialvar VAR_RESULT, HasBalloonPikachu
-	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_EventScript_GiveAirBalloon
 	msgbox GoldenrodCity_Text_BalloonOffer, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, GoldenrodCity_EventScript_BalloonDecline
-	givemon SPECIES_PIKACHU_BALLOONS, 15, move1=MOVE_FLY
-	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_NoMoreRoomForPokemon
-	setflag FLAG_GOLDENROD_BALLOON_PIKACHU_RECEIVED
-	copyvar VAR_0x8005, VAR_RESULT
-	playfanfare MUS_OBTAIN_ITEM
-	message GoldenrodCity_Text_BalloonReceived
-	waitmessage
-	waitfanfare
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_PIKACHU_BALLOONS
-	call_if_eq VAR_0x8005, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
-	msgbox GoldenrodCity_Text_BalloonAgain, MSGBOX_DEFAULT
+	goto_if_eq VAR_RESULT, NO, GoldenrodCity_EventScript_BalloonSaleEnd
+	checkmoney 100
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodCity_EventScript_BalloonNotEnoughMoney
+	additem ITEM_AIR_BALLOON, 1
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodCity_EventScript_BalloonBagFull
+	removemoney 100
+	playse SE_SHOP
+	msgbox GoldenrodCity_Text_BalloonSold, MSGBOX_DEFAULT
+
+GoldenrodCity_EventScript_BalloonSaleEnd:
 	release
 	end
 
-GoldenrodCity_EventScript_GiveAirBalloon:
-	setflag FLAG_GOLDENROD_BALLOON_PIKACHU_RECEIVED
-	msgbox GoldenrodCity_Text_AirBalloon, MSGBOX_DEFAULT
-	giveitem ITEM_AIR_BALLOON
-	release
-	end
+GoldenrodCity_EventScript_BalloonNotEnoughMoney:
+	msgbox GoldenrodCity_Text_BalloonNotEnoughMoney, MSGBOX_DEFAULT
+	goto GoldenrodCity_EventScript_BalloonSaleEnd
 
-GoldenrodCity_EventScript_BalloonStartJourney:
-	msgbox GoldenrodCity_Text_BalloonStartJourney, MSGBOX_DEFAULT
-	release
-	end
-
-GoldenrodCity_EventScript_BalloonDecline:
-	msgbox GoldenrodCity_Text_BalloonDecline, MSGBOX_DEFAULT
-	release
-	end
+GoldenrodCity_EventScript_BalloonBagFull:
+	msgbox GoldenrodCity_Text_BalloonBagFull, MSGBOX_DEFAULT
+	goto GoldenrodCity_EventScript_BalloonSaleEnd
 
 GoldenrodCity_Text_Snubbull:
 	.string "SNUBBULL: Snubbull!$"
@@ -136,22 +121,13 @@ GoldenrodCity_Text_Mime:
 	.string "MR. MIME: …$"
 
 GoldenrodCity_Text_BalloonOffer:
-	.string "These balloons let PIKACHU fly!\p"
-	.string "Would you like one? It's free.$"
+	.string "Would you like an AIR BALLOON\nfor ¥100?$"
 
-GoldenrodCity_Text_BalloonReceived:
-	.string "{PLAYER} received a balloon PIKACHU!$"
+GoldenrodCity_Text_BalloonSold:
+	.string "Thanks! Here's your AIR BALLOON.$"
 
-GoldenrodCity_Text_BalloonAgain:
-	.string "Come back anytime for an\n"
-	.string "AIR BALLOON!$"
+GoldenrodCity_Text_BalloonNotEnoughMoney:
+	.string "You don't have enough money.$"
 
-GoldenrodCity_Text_AirBalloon:
-	.string "Here, have an AIR BALLOON!$"
-
-GoldenrodCity_Text_BalloonStartJourney:
-	.string "Come see me once you have your\n"
-	.string "first POKéMON.$"
-
-GoldenrodCity_Text_BalloonDecline:
-	.string "Okay! The offer still stands.$"
+GoldenrodCity_Text_BalloonBagFull:
+	.string "There's no room in your Bag.$"

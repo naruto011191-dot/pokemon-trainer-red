@@ -1461,6 +1461,8 @@ u16 GetTrainerDefeatFlag(u16 trainerId)
         return FLAG_DEFEATED_ROUTE44_VANCE_REMATCH;
     if (trainerId == TRAINER_ROUTE47_GRANT_REMATCH)
         return FLAG_DEFEATED_ROUTE47_GRANT_REMATCH;
+    if (trainerId == TRAINER_OLIVINE_PIRATE_SAILOR)
+        return FLAG_OLIVINE_PIRATE_TOTODILE_CAUGHT;
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }

@@ -22885,3 +22885,19 @@ Level: 55
 
 SPECIES_TORKOAL
 Level: 57
+
+=== TRAINER_OLIVINE_PIRATE_SAILOR ===
+Name: SAILOR
+Class: Sailor Frlg
+Pic: Sailor Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_TOTODILE_PIRATE
+Level: 20
+- MOVE_WATER_GUN
+- MOVE_BITE
+- MOVE_ICE_FANG
+- MOVE_THIEF

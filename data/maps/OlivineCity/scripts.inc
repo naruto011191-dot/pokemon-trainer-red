@@ -71,65 +71,56 @@ OlivineCity_EventScript_PirateSailor::
     lock
     faceplayer
     goto_if_set FLAG_OLIVINE_PIRATE_TOTODILE_CAUGHT, OlivineCity_EventScript_PirateSailorAfter
-    setflag FLAG_OLIVINE_PIRATE_TOTODILE_UNLOCKED
-    msgbox OlivineCity_Text_PirateSailor, MSGBOX_DEFAULT
-    release
-    end
-
-OlivineCity_EventScript_PirateSailorAfter:
-    msgbox OlivineCity_Text_PirateSailorAfter, MSGBOX_DEFAULT
-    release
-    end
-
-OlivineCity_EventScript_PirateTotodile::
-    lock
-    faceplayer
-    goto_if_unset FLAG_OLIVINE_PIRATE_TOTODILE_UNLOCKED, OlivineCity_EventScript_MeetPirateSailor
-    setvar VAR_0x8004, PARTY_SIZE
-    specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
-    goto_if_eq VAR_RESULT, 0, OlivineCity_EventScript_PirateHealFirst
-    playmoncry SPECIES_TOTODILE, CRY_MODE_NORMAL
-    waitmoncry
     msgbox OlivineCity_Text_PirateOffer, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, OlivineCity_EventScript_PirateEnd
+    checkitemspace ITEM_BLACK_SLUDGE
+    goto_if_eq VAR_RESULT, FALSE, OlivineCity_EventScript_PirateBagFull
     closemessage
-    setwildbattle SPECIES_TOTODILE_PIRATE, 20
-    special PrepareOlivinePirateTotodileEncounter
-    dowildbattle
+    trainerbattle_single TRAINER_OLIVINE_PIRATE_SAILOR, OlivineCity_Text_PirateSailor, OlivineCity_Text_PirateSailorBeaten, OlivineCity_EventScript_PirateReward
+    release
+    end
+
+OlivineCity_EventScript_PirateReward:
     specialvar VAR_RESULT, GetBattleOutcome
-    goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, OlivineCity_EventScript_PirateEnd
-    setflag FLAG_OLIVINE_PIRATE_TOTODILE_CAUGHT
-    removeobject VAR_LAST_TALKED
+    goto_if_ne VAR_RESULT, B_OUTCOME_WON, OlivineCity_EventScript_PirateEnd
+    giveitem ITEM_BLACK_SLUDGE
+    removeobject LOCALID_SPECIAL_PIRATE
 
 OlivineCity_EventScript_PirateEnd:
     release
     end
 
-OlivineCity_EventScript_MeetPirateSailor:
-    msgbox OlivineCity_Text_MeetPirateSailor, MSGBOX_DEFAULT
+OlivineCity_EventScript_PirateSailorAfter:
+    msgbox OlivineCity_Text_PirateSailorAfter, MSGBOX_DEFAULT
+    goto OlivineCity_EventScript_PirateEnd
+
+OlivineCity_EventScript_PirateBagFull:
+    msgbox OlivineCity_Text_PirateBagFull, MSGBOX_DEFAULT
+    goto OlivineCity_EventScript_PirateEnd
+
+OlivineCity_EventScript_PirateTotodile::
+    lock
+    faceplayer
+    playmoncry SPECIES_TOTODILE, CRY_MODE_NORMAL
+    msgbox OlivineCity_Text_PirateTotodile, MSGBOX_DEFAULT
+    waitmoncry
     release
     end
-
-OlivineCity_EventScript_PirateHealFirst:
-    msgbox OlivineCity_Text_PirateHealFirst, MSGBOX_DEFAULT
-    release
-    end
-
-OlivineCity_Text_PirateSailor:
-    .string "This little pirate washed ashore.\p"
-    .string "If you want to catch TOTODILE,\n"
-    .string "go ahead and give it a try!$"
-
-OlivineCity_Text_PirateSailorAfter:
-    .string "Take good care of that little\n"
-    .string "pirate, will you?$"
-
-OlivineCity_Text_MeetPirateSailor:
-    .string "TOTODILE looks toward the sailor.$"
-
-OlivineCity_Text_PirateHealFirst:
-    .string "You'll need a POKéMON that can\n"
-    .string "battle first.$"
 
 OlivineCity_Text_PirateOffer:
-    .string "Challenge the pirate TOTODILE?$"
+    .string "Want to battle my pirate TOTODILE?$"
+
+OlivineCity_Text_PirateSailor:
+    .string "Let's show you what this little\npirate can do!$"
+
+OlivineCity_Text_PirateSailorBeaten:
+    .string "You beat my little pirate!$"
+
+OlivineCity_Text_PirateSailorAfter:
+    .string "My little pirate is resting up.$"
+
+OlivineCity_Text_PirateBagFull:
+    .string "Make room in your Bag first.\nI've got a prize for the winner!$"
+
+OlivineCity_Text_PirateTotodile:
+    .string "TOTODILE: Toto!$"

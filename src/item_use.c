@@ -1182,6 +1182,18 @@ static u32 GetBallThrowableState(void)
 {
     bool32 isVictoryCatch = IsBossVictoryCatchBag();
 
+#if IS_FRLG
+    if ((u8)gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE34)
+     && (u8)gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE34)
+     && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK)))
+    {
+        enum BattlerId opponent = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        if (IsBattlerAlive(opponent)
+         && GetMonData(GetBattlerMon(opponent), MON_DATA_SPECIES) == SPECIES_PIKACHU_SURFBOARD)
+            return BALL_THROW_UNABLE_DISABLED_FLAG;
+    }
+#endif
+
     if (((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle()) && !isVictoryCatch)
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 

@@ -253,14 +253,22 @@ Route34_EventScript_Item_SuperPotion::
 Route34_EventScript_Surfer::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOLDENROD_SURFBOARD_PIKACHU_CAUGHT, Route34_EventScript_SurferAfterCatch
+	goto_if_set FLAG_GOLDENROD_SURFBOARD_PIKACHU_CAUGHT, Route34_EventScript_SurferAfterBattle
 	setflag FLAG_GOLDENROD_SURFBOARD_PIKACHU_UNLOCKED
 	msgbox Route34_Text_Surfer, MSGBOX_DEFAULT
 	release
 	end
 
-Route34_EventScript_SurferAfterCatch:
-	msgbox Route34_Text_SurferAfterCatch, MSGBOX_DEFAULT
+Route34_EventScript_SurferAfterBattle:
+	checkitem ITEM_WAILMER_PAIL
+	goto_if_eq VAR_RESULT, TRUE, Route34_EventScript_SurferThanks
+	msgbox Route34_Text_SurferReward, MSGBOX_DEFAULT
+	giveitem ITEM_WAILMER_PAIL
+	release
+	end
+
+Route34_EventScript_SurferThanks:
+	msgbox Route34_Text_SurferThanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -280,11 +288,11 @@ Route34_EventScript_SurfboardPikachu::
 	special PrepareSurfboardPikachuEncounter
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
-	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route34_EventScript_RecordCatch
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, Route34_EventScript_RecordPikachuVictory
 	release
 	end
 
-Route34_EventScript_RecordCatch:
+Route34_EventScript_RecordPikachuVictory:
 	setflag FLAG_GOLDENROD_SURFBOARD_PIKACHU_CAUGHT
 	removeobject VAR_LAST_TALKED
 	return
@@ -305,17 +313,22 @@ Route34_EventScript_TryLater:
 	end
 
 Route34_Text_Surfer:
-	.string "See that PIKACHU on the surfboard?\p"
-	.string "If you can reach it, talk to it\n"
-	.string "for a chance to catch it.$"
+	.string "See my PIKACHU on that surfboard?\p"
+	.string "It won't come home until someone\n"
+	.string "beats it in a battle. Can you help?\p"
+	.string "Surf out and talk to it.\n"
+	.string "Please don't try to catch it.$"
 
-Route34_Text_SurferAfterCatch:
-	.string "You caught the surfing PIKACHU!\n"
-	.string "Take good care of it.$"
+Route34_Text_SurferReward:
+	.string "PIKACHU came home! Thanks!\p"
+	.string "Take this to water your BERRIES.$"
+
+Route34_Text_SurferThanks:
+	.string "Thanks for bringing PIKACHU home!$"
 
 Route34_Text_Offer:
 	.string "PIKACHU is ready to battle!\n"
-	.string "Do you want to try catching it?$"
+	.string "Do you want to challenge it?$"
 
 Route34_Text_MeetSurfer:
 	.string "PIKACHU balances on its board.\n"

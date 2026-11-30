@@ -4,29 +4,34 @@ GoldenrodCity_FlowerShop_MapScripts::
 GoldenrodCity_FlowerShop_EventScript_Florist::
     lock
     faceplayer
-    goto_if_set FLAG_GOLDENROD_FLOWER_CROWN_EEVEE_RECEIVED, GoldenrodCity_FlowerShop_EventScript_EeveeReceived
-    givemon SPECIES_EEVEE_FLOWER_CROWN, 20, move1=MOVE_CHARM, shinyMode=SHINY_MODE_NEVER
-    goto_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_NoMoreRoomForPokemon
-    setflag FLAG_GOLDENROD_FLOWER_CROWN_EEVEE_RECEIVED
-    copyvar VAR_0x8005, VAR_RESULT
-    playfanfare MUS_OBTAIN_ITEM
-    message GoldenrodCity_FlowerShop_Text_EeveeGift
+    message gText_HowMayIServeYou
     waitmessage
-    waitfanfare
-    waitbuttonpress
-    setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_EEVEE_FLOWER_CROWN
-    call_if_eq VAR_0x8005, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+    pokemart GoldenrodCity_FlowerShop_Mints
+    msgbox gText_PleaseComeAgain
     release
     end
 
-GoldenrodCity_FlowerShop_EventScript_EeveeReceived:
-    msgbox GoldenrodCity_FlowerShop_Text_EeveeReceived, MSGBOX_DEFAULT
-    release
-    end
-
-GoldenrodCity_FlowerShop_Text_EeveeGift:
-    .string "{PLAYER} received an EEVEE wearing\n"
-    .string "a flower crown!$"
-
-GoldenrodCity_FlowerShop_Text_EeveeReceived:
-    .string "I hope EEVEE likes its new home!$"
+    .align 2
+GoldenrodCity_FlowerShop_Mints:
+    .2byte ITEM_LONELY_MINT
+    .2byte ITEM_ADAMANT_MINT
+    .2byte ITEM_NAUGHTY_MINT
+    .2byte ITEM_BRAVE_MINT
+    .2byte ITEM_BOLD_MINT
+    .2byte ITEM_IMPISH_MINT
+    .2byte ITEM_LAX_MINT
+    .2byte ITEM_RELAXED_MINT
+    .2byte ITEM_MODEST_MINT
+    .2byte ITEM_MILD_MINT
+    .2byte ITEM_RASH_MINT
+    .2byte ITEM_QUIET_MINT
+    .2byte ITEM_CALM_MINT
+    .2byte ITEM_GENTLE_MINT
+    .2byte ITEM_CAREFUL_MINT
+    .2byte ITEM_SASSY_MINT
+    .2byte ITEM_TIMID_MINT
+    .2byte ITEM_HASTY_MINT
+    .2byte ITEM_JOLLY_MINT
+    .2byte ITEM_NAIVE_MINT
+    .2byte ITEM_SERIOUS_MINT
+    .2byte ITEM_NONE
