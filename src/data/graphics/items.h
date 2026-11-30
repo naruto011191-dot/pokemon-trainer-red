@@ -50,6 +50,9 @@ const u16 gItemIconPalette_RepeatBall[] = INCGFX_U16("graphics/items/icon_palett
 const u32 gItemIcon_LuxuryBall[] = INCGFX_U32("graphics/items/icons/luxury_ball.png", ".4bpp.smol");
 const u16 gItemIconPalette_LuxuryBall[] = INCGFX_U16("graphics/items/icon_palettes/luxury_ball.pal", ".gbapal");
 
+const u32 gItemIcon_GsBall[] = INCGFX_U32("graphics/items/icons/gs_ball.png", ".4bpp.smol");
+const u16 gItemIconPalette_GsBall[] = INCGFX_U16("graphics/items/icon_palettes/gs_ball.pal", ".gbapal");
+
 const u32 gItemIcon_LevelBall[] = INCGFX_U32("graphics/items/icons/level_ball.png", ".4bpp.smol");
 const u16 gItemIconPalette_LevelBall[] = INCGFX_U16("graphics/items/icon_palettes/level_ball.pal", ".gbapal");
 

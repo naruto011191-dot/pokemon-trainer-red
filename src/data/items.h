@@ -7228,8 +7228,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_LuxuryBall,
-        .iconPalette = gItemIconPalette_LuxuryBall,
+        .iconPic = gItemIcon_GsBall,
+        .iconPalette = gItemIconPalette_GsBall,
     },
 
     [ITEM_GLIMMORANITE] =
