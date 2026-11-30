@@ -391,6 +391,8 @@ extern const u32 gItemIcon_RepeatBall[];
 extern const u16 gItemIconPalette_RepeatBall[];
 extern const u32 gItemIcon_LuxuryBall[];
 extern const u16 gItemIconPalette_LuxuryBall[];
+extern const u32 gItemIcon_GsBall[];
+extern const u16 gItemIconPalette_GsBall[];
 extern const u32 gItemIcon_LevelBall[];
 extern const u16 gItemIconPalette_LevelBall[];
 extern const u32 gItemIcon_LureBall[];
