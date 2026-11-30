@@ -713,7 +713,7 @@ def_special FrontCityGym_PrepareBattle
 	def_special BattleSetup_StartWildBattle
 	def_special ScriptGetDayOfWeek
 	def_special SetScriptedWildMonHiddenAbility
-	def_special UpdateLakeOfRageDondozo
+	def_special UpdateLakeOfRageObjects
 	def_special SetIlexCelebiRoarOfTime
 
 .if IS_FRLG
@@ -729,4 +729,5 @@ def_special FrontCityGym_PrepareBattle
 .if IS_FRLG
 	def_special GetElmJohtoBadgeCount
 	def_special GetElmAvailableStarters
+	def_special SellLakeOfRageMagikarp
 .endif

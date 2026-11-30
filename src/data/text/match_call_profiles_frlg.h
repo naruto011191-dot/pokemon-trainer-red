@@ -537,4 +537,22 @@ static const struct FrlgMatchCallProfile sFrlgTrainerProfiles[] =
         COMPOUND_STRING("I camp among the cliffs."),
         COMPOUND_STRING("Good boots go a long way."),
     } },
+    { TRAINER_LAKE_OF_RAGE_ANDRE, {
+        COMPOUND_STRING("Wait, then strike!"),
+        COMPOUND_STRING("GYARADOS"),
+        COMPOUND_STRING("I fish at the LAKE OF RAGE."),
+        COMPOUND_STRING("The best bites take time."),
+    } },
+    { TRAINER_LAKE_OF_RAGE_LOIS, {
+        COMPOUND_STRING("Slow rivals, then strike."),
+        COMPOUND_STRING("JUMPLUFF / NINETALES"),
+        COMPOUND_STRING("I train by the lake."),
+        COMPOUND_STRING("Look for my pink BUTTERFREE."),
+    } },
+    { TRAINER_LAKE_OF_RAGE_AARON, {
+        COMPOUND_STRING("Switch for type matchups."),
+        COMPOUND_STRING("VENUSAUR / CHARIZARD…"),
+        COMPOUND_STRING("I train starter Pokémon."),
+        COMPOUND_STRING("I drill with two trios."),
+    } },
 };

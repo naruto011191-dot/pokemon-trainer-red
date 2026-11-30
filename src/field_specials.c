@@ -6225,13 +6225,37 @@ void SetScriptedWildMonHiddenAbility(void)
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_ABILITY_NUM, &abilitySlot);
 }
 
-void UpdateLakeOfRageDondozo(void)
+void UpdateLakeOfRageObjects(void)
 {
 #if IS_FRLG
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    bool32 isFishingHouse = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LAKE_OF_RAGE_HOUSE2)
+                         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LAKE_OF_RAGE_HOUSE2);
+    bool32 isLowTideMap = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LAKE_OF_RAGE_LOW_TIDE)
+                       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LAKE_OF_RAGE_LOW_TIDE);
+    u32 firstAddedObject = LOCALID_LAKE_OF_RAGE_FULL_RESTORE;
+    if (isFishingHouse)
+        firstAddedObject = LOCALID_LAKE_OF_RAGE_MAGIKARP_BUYER;
+    else if (isLowTideMap)
+        firstAddedObject = LOCALID_LAKE_OF_RAGE_LOW_TIDE_ANDRE;
+
+    // Continue can restore templates from before these objects were added.
+    for (u32 i = firstAddedObject - 1; i < gMapHeader.events->objectEventCount; i++)
+    {
+        if (templates[i].localId == 0)
+            templates[i] = gMapHeader.events->objectEvents[i];
+    }
+
+    if (isLowTideMap || isFishingHouse)
+        return;
+
+    if (templates[LOCALID_LAKE_OF_RAGE_LOIS - 1].localId == LOCALID_LAKE_OF_RAGE_LOIS)
+        templates[LOCALID_LAKE_OF_RAGE_LOIS - 1].flagId = 0;
+
     const u8 localId = LOCALID_LAKE_OF_RAGE_DONDOZO;
     bool32 hide = gSaveBlock1Ptr->mapLayoutId == LAYOUT_LAKE_OF_RAGE_LOW_TIDE
                || FlagGet(FLAG_HIDE_LAKE_OF_RAGE_DONDOZO);
-    struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[localId - 1];
+    struct ObjectEventTemplate *template = &templates[localId - 1];
     u8 objectEventId;
 
     // A save made at the lake can still have the previous template's flag.

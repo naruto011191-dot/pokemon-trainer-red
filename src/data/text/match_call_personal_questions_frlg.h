@@ -362,5 +362,17 @@ static const struct FrlgPersonalCallQuestion sFrlgPersonalCallQuestions[] =
       COMPOUND_STRING("Hi, {STR_VAR_1} here!\pWould you camp on a\ncliff?"),
       COMPOUND_STRING("Pick a sheltered ledge\nand keep clear of the\pedge."),
       COMPOUND_STRING("I understand. A level\nvalley is easier on the\ptent.") },
+    { TRAINER_LAKE_OF_RAGE_ANDRE,
+      COMPOUND_STRING("Hi, {STR_VAR_1} here!\pWould you cast your line\nin deep water?"),
+      COMPOUND_STRING("Give it a try! I cast\nbeyond the reeds."),
+      COMPOUND_STRING("Try the shallows first.\nYou can see what bites.") },
+    { TRAINER_LAKE_OF_RAGE_LOIS,
+      COMPOUND_STRING("Hi, {STR_VAR_1} here!\pWould you watch for a\npink BUTTERFREE?"),
+      COMPOUND_STRING("Look by the shore! Mine\nlikes flying over the\pflowers."),
+      COMPOUND_STRING("It can take a while. Mine\nshowed up when I least\pexpected it.") },
+    { TRAINER_LAKE_OF_RAGE_AARON,
+      COMPOUND_STRING("Hi, {STR_VAR_1} here!\pDo you switch Pokémon\nfor a type advantage?"),
+      COMPOUND_STRING("So do I! A good switch\ncan win a tough battle."),
+      COMPOUND_STRING("Staying in can work.\nI still keep a second\pplan ready.") },
 };
 #endif

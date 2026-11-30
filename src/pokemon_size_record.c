@@ -1,6 +1,8 @@
 #include "global.h"
 #include "data.h"
 #include "event_data.h"
+#include "mail.h"
+#include "money.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_size_record.h"
@@ -244,3 +246,41 @@ void CompareMagikarpSize(void)
 
     gSpecialVar_Result = CompareMonSize(SPECIES_MAGIKARP, sizeRecord);
 }
+
+#if IS_FRLG
+u16 SellLakeOfRageMagikarp(void)
+{
+    enum
+    {
+        SALE_CANCELLED,
+        SALE_WRONG_SPECIES,
+        SALE_PAID,
+        SALE_PAID_LARGE,
+        SALE_LAST_USABLE_MON,
+        SALE_WALLET_FULL,
+    };
+    u16 slot = gSpecialVar_0x8004;
+    if (slot >= PARTY_SIZE)
+        return SALE_CANCELLED;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_MAGIKARP)
+        return SALE_WRONG_SPECIES;
+    if (CountPartyAliveNonEggMonsExcept(slot) == 0)
+        return SALE_LAST_USABLE_MON;
+
+    // GetMonSize scales the species height by 100 at normal size.
+    u32 size = GetMonSize(SPECIES_MAGIKARP, GetBoxMonSizeHash(&mon->box));
+    bool32 isLarge = size > GetSpeciesHeight(SPECIES_MAGIKARP) * 130;
+    u32 payment = isLarge ? 100000 : 2000;
+    if (GetMoney(&gSaveBlock1Ptr->money) > MAX_MONEY - payment)
+        return SALE_WALLET_FULL;
+
+    TakeMailFromMon(mon);
+    ZeroMonData(mon);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    AddMoney(&gSaveBlock1Ptr->money, payment);
+    return isLarge ? SALE_PAID_LARGE : SALE_PAID;
+}
+#endif

@@ -91,6 +91,9 @@ enum {
     REMATCH_ROUTE39_NORMAN,
     REMATCH_ROUTE44_VANCE,
     REMATCH_ROUTE47_GRANT,
+    REMATCH_LAKE_OF_RAGE_ANDRE,
+    REMATCH_LAKE_OF_RAGE_LOIS,
+    REMATCH_LAKE_OF_RAGE_AARON,
 #endif
     REMATCH_TABLE_ENTRIES // The total number of rematch entries. Must be last in enum
 };

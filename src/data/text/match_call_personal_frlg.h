@@ -451,6 +451,21 @@ static const struct FrlgPersonalCallTexts sFrlgPersonalCallTexts[] =
         COMPOUND_STRING("Hi, {STR_VAR_1} here!\nSHINX lights the path\pwhen I come back after\nsundown.") },
       { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nMARILL found a shallow\pcrossing I had walked\npast twice."),
         COMPOUND_STRING("Hi, {STR_VAR_1} here!\nLILLIPUP heard loose\pstones before I saw them\nfall.") } },
+    { TRAINER_LAKE_OF_RAGE_ANDRE,
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nGYARADOS splashed my\plunch right off the dock."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nThe water pulled back.\pNow I can see where my\nline kept getting snagged.") },
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nI tried fishing beside\pDONDOZO. The other fish\nstayed well away."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nMILOTIC glides along the\pshore while I reel in.") } },
+    { TRAINER_LAKE_OF_RAGE_LOIS,
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nJUMPLUFF drifts farther\pwhen the wind picks up."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nNINETALES keeps its tails\pout of the lake. You\nshould see it jump!") },
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nMy pink BUTTERFREE flew\palong the lakeshore today."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nAMPHAROS lit the path\pwhen I lost track of time.") } },
+    { TRAINER_LAKE_OF_RAGE_AARON,
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nI practiced switching\pVENUSAUR and CHARIZARD\ntoday."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nBLASTOISE stayed put even\pwhen the waves got rough.") },
+      { COMPOUND_STRING("Hi, {STR_VAR_1} here!\nDECIDUEYE watches our\pswitching drills from\nits perch."),
+        COMPOUND_STRING("Hi, {STR_VAR_1} here!\nTYPHLOSION and SAMUROTT\ptook turns leading our\ntraining today.") } },
 };
 
 #endif

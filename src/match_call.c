@@ -253,6 +253,12 @@ static u32 GetFrlgCallQuestionIndex(u32 trainerId)
     u32 i;
     u32 trainerClass = GetTrainerClassFromId(trainerId);
 
+    // These Johto contacts use the original class IDs for their battles.
+    if (trainerId == TRAINER_LAKE_OF_RAGE_ANDRE)
+        trainerClass = TRAINER_CLASS_FISHERMAN_FRLG;
+    else if (trainerId == TRAINER_LAKE_OF_RAGE_LOIS || trainerId == TRAINER_LAKE_OF_RAGE_AARON)
+        trainerClass = TRAINER_CLASS_COOLTRAINER_FRLG;
+
     switch (trainerClass)
     {
     case TRAINER_CLASS_YOUNGSTER:

@@ -333,6 +333,9 @@ const struct RematchTrainer gRematchTableFrlg[REMATCH_TABLE_ENTRIES] =
     [REMATCH_ROUTE39_NORMAN] = REMATCH(TRAINER_ROUTE39_NORMAN, TRAINER_ROUTE39_NORMAN_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_ROUTE39),
     [REMATCH_ROUTE44_VANCE] = REMATCH(TRAINER_ROUTE44_VANCE, TRAINER_ROUTE44_VANCE_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_ROUTE44),
     [REMATCH_ROUTE47_GRANT] = REMATCH(TRAINER_ROUTE47_GRANT, TRAINER_ROUTE47_GRANT_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_ROUTE47),
+    [REMATCH_LAKE_OF_RAGE_ANDRE] = REMATCH(TRAINER_LAKE_OF_RAGE_ANDRE, TRAINER_LAKE_OF_RAGE_ANDRE_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_LAKE_OF_RAGE),
+    [REMATCH_LAKE_OF_RAGE_LOIS] = REMATCH(TRAINER_LAKE_OF_RAGE_LOIS, TRAINER_LAKE_OF_RAGE_LOIS_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_LAKE_OF_RAGE),
+    [REMATCH_LAKE_OF_RAGE_AARON] = REMATCH(TRAINER_LAKE_OF_RAGE_AARON, TRAINER_LAKE_OF_RAGE_AARON_REMATCH, TRAINER_NONE, TRAINER_NONE, TRAINER_NONE, MAP_LAKE_OF_RAGE),
 };
 STATIC_ASSERT(REMATCH_TABLE_ENTRIES <= MAX_REMATCH_ENTRIES, FrlgRematchesFitInSave);
 #endif // IS_FRLG
@@ -1463,6 +1466,18 @@ u16 GetTrainerDefeatFlag(u16 trainerId)
         return FLAG_DEFEATED_ROUTE47_GRANT_REMATCH;
     if (trainerId == TRAINER_OLIVINE_PIRATE_SAILOR)
         return FLAG_OLIVINE_PIRATE_TOTODILE_CAUGHT;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_ANDRE)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_ANDRE;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_LOIS)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_LOIS;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_AARON)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_AARON;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_ANDRE_REMATCH)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_ANDRE_REMATCH;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_LOIS_REMATCH)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_LOIS_REMATCH;
+    if (trainerId == TRAINER_LAKE_OF_RAGE_AARON_REMATCH)
+        return FLAG_DEFEATED_LAKE_OF_RAGE_AARON_REMATCH;
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }
@@ -2250,6 +2265,13 @@ static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 table
 
 static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
 {
+#if IS_FRLG
+    if (mapGroup == MAP_GROUP(MAP_LAKE_OF_RAGE_LOW_TIDE) && mapNum == MAP_NUM(MAP_LAKE_OF_RAGE_LOW_TIDE))
+    {
+        mapGroup = MAP_GROUP(MAP_LAKE_OF_RAGE);
+        mapNum = MAP_NUM(MAP_LAKE_OF_RAGE);
+    }
+#endif
     return table[i].mapGroup == mapGroup && table[i].mapNum == mapNum;
 }
 
@@ -2301,7 +2323,7 @@ static bool32 DoesSomeoneWantRematchIn_(const struct RematchTrainer *table, u16 
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (table[i].mapGroup == mapGroup && table[i].mapNum == mapNum && gSaveBlock1Ptr->trainerRematches[i] != 0)
+        if (DoesCurrentMapMatchRematchTrainerMap(i, table, mapGroup, mapNum) && gSaveBlock1Ptr->trainerRematches[i] != 0)
             return TRUE;
     }
 #endif //FREE_MATCH_CALL
@@ -2315,7 +2337,7 @@ static bool32 IsRematchTrainerIn_(const struct RematchTrainer *table, u16 mapGro
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (table[i].mapGroup == mapGroup && table[i].mapNum == mapNum)
+        if (DoesCurrentMapMatchRematchTrainerMap(i, table, mapGroup, mapNum))
             return TRUE;
     }
 
