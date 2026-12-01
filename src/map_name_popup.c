@@ -565,7 +565,9 @@ static bool32 IsCeladonDeptStore(const struct MapHeader *mapHeader)
 
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
-    if (IsCeladonDeptStore(mapHeader))
+    if (IS_FRLG && mapHeader->mapLayoutId == LAYOUT_AREA_ZERO)
+        StringCopy(dest, COMPOUND_STRING("AREA ZERO"));
+    else if (IsCeladonDeptStore(mapHeader))
         StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
     else
         GetMapName(dest, mapHeader->regionMapSectionId, 0);
@@ -679,6 +681,9 @@ static u8 GetClassicMapPopupTheme(mapsec_u16_t themeIndex)
     bool32 johto = gMapHeader.mapLayout->isJohto;
     bool32 mainlandKanto = GetRegionForSectionId(section) == REGION_KANTO
                         && GetKantoSubregion(section) == KANTO_SUBREGION_KANTO;
+
+    if (IS_FRLG && gMapHeader.mapLayoutId == LAYOUT_AREA_ZERO)
+        return MAPPOPUP_THEME_STONE;
 
     if (!IS_FRLG || (!johto && !mainlandKanto))
         return sMapSectionToThemeId[themeIndex];

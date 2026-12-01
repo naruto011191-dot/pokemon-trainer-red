@@ -13117,6 +13117,19 @@
       "border_filepath": "data/layouts/SafariZone_Top_Left/border.bin",
       "blockdata_filepath": "data/layouts/SafariZone_Top_Left/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_AREA_ZERO",
+      "name": "AREA_ZERO_Layout",
+      "width": 30,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/AREA_ZERO/border.bin",
+      "blockdata_filepath": "data/layouts/AREA_ZERO/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

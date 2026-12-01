@@ -472,6 +472,7 @@ bool32 TryStartWildTeraEncounter(void)
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM12:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM13:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM14:
+    case MAP_AREA_ZERO:
         break;
     default:
         return FALSE;

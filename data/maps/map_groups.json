@@ -794,7 +794,8 @@
     "SixIsland_DottedHole_SapphireRoom_Frlg",
     "SixIsland_PatternBush_Frlg",
     "SixIsland_AlteringCave_Frlg",
-    "DynamaxDen"
+    "DynamaxDen",
+    "AREA_ZERO"
   ],
   "gMapGroup_SpecialArea_Frlg": [
     "NavelRock_Exterior_Frlg",

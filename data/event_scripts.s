@@ -2247,3 +2247,6 @@ JohtoCave_ShowNightPokemon:
 	.include "data/maps/SafariZone2/scripts.inc"
 	.include "data/maps/SafariZone3/scripts.inc"
 	.include "data/maps/SafariZone_Top_Left/scripts.inc"
+
+	.include "data/maps/AREA_ZERO/scripts.inc"
+	.include "data/maps/AREA_ZERO/text.inc"

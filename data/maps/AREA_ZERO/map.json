@@ -1,0 +1,30 @@
+{
+  "id": "MAP_AREA_ZERO",
+  "name": "AREA_ZERO",
+  "layout": "LAYOUT_AREA_ZERO",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region_map_section": "MAPSEC_WATER_LABYRINTH",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_KANTO"
+}
