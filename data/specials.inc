@@ -730,4 +730,5 @@ def_special FrontCityGym_PrepareBattle
 	def_special GetElmJohtoBadgeCount
 	def_special GetElmAvailableStarters
 	def_special SellLakeOfRageMagikarp
+	def_special UpdateWaterLabyrinthManaphyDisplay
 .endif

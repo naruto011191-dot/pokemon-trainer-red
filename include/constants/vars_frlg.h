@@ -211,7 +211,7 @@
 #define VAR_0x40C4                 0x40C4
 #define VAR_0x40C5                 0x40C5
 #define VAR_0x40C6                 0x40C6
-#define VAR_0x40C7                 0x40C7
+#define VAR_AREA_ZERO_SHARD_DAY    0x40C7 // Oldale rival state in Emerald.
 #define VAR_0x40C8                 0x40C8
 #define VAR_0x40C9                 0x40C9
 #define VAR_0x40CA                 0x40CA

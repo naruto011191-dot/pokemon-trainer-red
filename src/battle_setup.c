@@ -460,6 +460,16 @@ bool32 TryStartWildTeraEncounter(void)
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE:
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_1F:
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F:
+    case MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM1:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM2:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM3:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM4:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM5:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM6:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM7:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM8:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM9:
         // Keep these encounters single even when the Tera roll fails.
         if (Random() < 0x8000)
         {

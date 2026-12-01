@@ -15,7 +15,28 @@
 #include "tv.h"
 #include "wallclock.h"
 #include "constants/form_change_types.h"
+#include "constants/layouts.h"
 #include "apricorn_tree.h"
+
+#if IS_FRLG
+static void UpdateAreaZeroShards(void)
+{
+    if (gMapHeader.mapLayoutId != LAYOUT_AREA_ZERO)
+        return;
+
+    // Trainer Red uses the RTC even when the Emerald wall clock was never set.
+    u16 day = RtcGetMinuteCount() / (HOURS_PER_DAY * MINUTES_PER_HOUR);
+    if (day <= VarGet(VAR_AREA_ZERO_SHARD_DAY))
+        return;
+
+    FlagClear(FLAG_HIDDEN_ITEM_AREA_ZERO_DRAGON_TERA_SHARD);
+    FlagClear(FLAG_HIDDEN_ITEM_AREA_ZERO_GHOST_TERA_SHARD);
+    FlagClear(FLAG_HIDDEN_ITEM_AREA_ZERO_FAIRY_TERA_SHARD);
+    FlagClear(FLAG_HIDDEN_ITEM_AREA_ZERO_STELLAR_TERA_SHARD);
+    FlagClear(FLAG_HIDDEN_ITEM_AREA_ZERO_PSYCHIC_TERA_SHARD);
+    VarSet(VAR_AREA_ZERO_SHARD_DAY, day);
+}
+#endif
 
 static void UpdatePerDay(struct Time *localTime);
 static void UpdatePerMinute(struct Time *localTime);
@@ -30,6 +51,9 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
+#if IS_FRLG
+    UpdateAreaZeroShards();
+#endif
     if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
     {
         RtcCalcLocalTime();

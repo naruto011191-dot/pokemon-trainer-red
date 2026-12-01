@@ -6225,6 +6225,31 @@ void SetScriptedWildMonHiddenAbility(void)
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_ABILITY_NUM, &abilitySlot);
 }
 
+#if IS_FRLG
+void UpdateWaterLabyrinthManaphyDisplay(void)
+{
+    const u8 localId = LOCALID_WATER_LABYRINTH_MANAPHY_DISPLAY;
+    struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[localId - 1];
+    bool32 received = FlagGet(FLAG_GOT_WATER_LABYRINTH_MANAPHY);
+    u16 graphics = received ? OBJ_EVENT_GFX_SPECIES(PHIONE) : OBJ_EVENT_GFX_SPECIES(MANAPHY);
+    u8 objectId;
+
+    // Keep dialogue and graphics in sync until the next map load.
+    if (received)
+        FlagSet(FLAG_TEMP_1D);
+    else
+        FlagClear(FLAG_TEMP_1D);
+
+    if (saved->localId == 0)
+        *saved = gMapHeader.events->objectEvents[localId - 1];
+    saved->graphicsId = graphics;
+
+    if (!TryGetObjectEventIdByLocalIdAndMap(localId, MAP_NUM(MAP_FIVE_ISLAND_WATER_LABYRINTH),
+                                          MAP_GROUP(MAP_FIVE_ISLAND_WATER_LABYRINTH), &objectId))
+        gObjectEvents[objectId].graphicsId = graphics;
+}
+#endif
+
 void UpdateLakeOfRageObjects(void)
 {
 #if IS_FRLG

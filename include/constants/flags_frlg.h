@@ -1323,13 +1323,10 @@
 #define FLAG_ITEM_LAKE_OF_RAGE_FULL_RESTORE                                                                          (SYS_FLAGS + 0x19)
 #define FLAG_ITEM_LAKE_OF_RAGE_MAX_REVIVE                                                                            (SYS_FLAGS + 0x1A)
 #define FLAG_ITEM_LAKE_OF_RAGE_RARE_CANDY                                                                            (SYS_FLAGS + 0x1B)
-#define FLAG_0x81C                                                  (SYS_FLAGS + 0x1C)
-#define FLAG_0x81D                                                  (SYS_FLAGS + 0x1D)
-#define FLAG_0x81E                                                  (SYS_FLAGS + 0x1E)
-#define FLAG_0x81F                                                  (SYS_FLAGS + 0x1F)
+// 0x81C–0x81F are reserved for the Area Zero hidden items (see flags.h).
 
 // Permanent system flags
-#define PERMA_SYS_FLAGS_START                                       (FLAG_0x81F + 1)
+#define PERMA_SYS_FLAGS_START                                       (SYS_FLAGS + 0x20)
 
 #define FLAG_BADGE01_GET                                            (SYS_FLAGS + 0x20)
 #define FLAG_BADGE02_GET                                            (SYS_FLAGS + 0x21)

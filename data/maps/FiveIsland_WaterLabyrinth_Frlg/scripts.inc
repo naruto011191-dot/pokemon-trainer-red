@@ -1,5 +1,10 @@
 FiveIsland_WaterLabyrinth_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, FiveIsland_WaterLabyrinth_OnLoad
 	.byte 0
+
+FiveIsland_WaterLabyrinth_OnLoad:
+	special UpdateWaterLabyrinthManaphyDisplay
+	end
 
 FiveIsland_WaterLabyrinth_EventScript_EggGentleman::
 	lock
@@ -131,6 +136,7 @@ FiveIsland_WaterLabyrinth_EventScript_Manaphy::
         goto_if_set FLAG_GOT_WATER_LABYRINTH_MANAPHY, FiveIsland_WaterLabyrinth_EventScript_ManaphyAlreadyReceived
         msgbox FiveIsland_WaterLabyrinth_Text_GiveManaphy
         givemon SPECIES_MANAPHY, 50
+        goto_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_NoMoreRoomForPokemon
         setflag FLAG_GOT_WATER_LABYRINTH_MANAPHY
         release
         end
@@ -147,3 +153,31 @@ FiveIsland_WaterLabyrinth_Text_GiveManaphy::
 
 FiveIsland_WaterLabyrinth_Text_ManaphyAlreadyReceived::
         .string "Take good care of MANAPHY!$"
+
+FiveIsland_WaterLabyrinth_EventScript_CryManaphy::
+        lock
+        faceplayer
+        goto_if_set FLAG_TEMP_1D, FiveIsland_WaterLabyrinth_EventScript_CryPhione
+        playmoncry SPECIES_MANAPHY, CRY_MODE_NORMAL
+        msgbox FiveIsland_WaterLabyrinth_Text_CryManaphy
+        release
+        end
+
+FiveIsland_WaterLabyrinth_Text_CryManaphy::
+        .string "Naphy!$"
+
+FiveIsland_WaterLabyrinth_EventScript_CryPhione:
+        playmoncry SPECIES_PHIONE, CRY_MODE_NORMAL
+        msgbox FiveIsland_WaterLabyrinth_Text_CryPhione
+        release
+        end
+
+FiveIsland_WaterLabyrinth_Text_CryPhione:
+        .string "Phii phii one!$"
+
+FiveIsland_WaterLabyrinth_EventScript_AreaZero::
+        msgbox FiveIsland_WaterLabyrinth_Text_AreaZero, MSGBOX_SIGN
+        end
+
+FiveIsland_WaterLabyrinth_Text_AreaZero::
+        .string "AREA ZERO, WARNING!$"
