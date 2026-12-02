@@ -27030,7 +27030,7 @@
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_JANGMO_O"
               },
               {
                 "min_level": 50,
@@ -27070,7 +27070,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 35,
@@ -27080,7 +27080,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "species": "SPECIES_GOLDUCK"
               }
             ]
           },
@@ -27147,48 +27147,48 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
+                "min_level": 39,
                 "max_level": 44,
                 "species": "SPECIES_ROCKRUFF"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 24,
+                "max_level": 37,
                 "species": "SPECIES_YUNGOOS"
               },
               {
-                "min_level": 48,
+                "min_level": 39,
                 "max_level": 48,
                 "species": "SPECIES_STUFFUL"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 29,
+                "max_level": 33,
                 "species": "SPECIES_CUTIEFLY"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 20,
+                "max_level": 32,
                 "species": "SPECIES_SENTRET"
               },
               {
-                "min_level": 41,
+                "min_level": 35,
                 "max_level": 41,
                 "species": "SPECIES_MEOWTH_GALAR"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 29,
+                "max_level": 34,
                 "species": "SPECIES_ROCKRUFF"
               },
               {
-                "min_level": 41,
+                "min_level": 31,
                 "max_level": 41,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_FURRET"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 40,
+                "max_level": 48,
                 "species": "SPECIES_YUNGOOS"
               },
               {
@@ -27197,8 +27197,8 @@
                 "species": "SPECIES_GRIMER_ALOLA"
               },
               {
-                "min_level": 50,
-                "max_level": 50,
+                "min_level": 44,
+                "max_level": 48,
                 "species": "SPECIES_PIDGEOTTO"
               },
               {
@@ -27224,7 +27224,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 35,
@@ -27234,7 +27234,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "species": "SPECIES_GOLDUCK"
               }
             ]
           },
@@ -27455,14 +27455,14 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
+                "min_level": 36,
                 "max_level": 44,
                 "species": "SPECIES_STONJOURNER"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
-                "species": "SPECIES_DREEPY"
+                "min_level": 17,
+                "max_level": 19,
+                "species": "SPECIES_JANGMO_O"
               },
               {
                 "min_level": 48,
@@ -27470,47 +27470,47 @@
                 "species": "SPECIES_STUFFUL"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 23,
+                "max_level": 30,
                 "species": "SPECIES_CUTIEFLY"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_SENTRET"
               },
               {
-                "min_level": 41,
+                "min_level": 37,
                 "max_level": 41,
                 "species": "SPECIES_MEOWTH_GALAR"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 17,
+                "max_level": 21,
                 "species": "SPECIES_SQUAWKABILLY"
               },
               {
-                "min_level": 41,
+                "min_level": 36,
                 "max_level": 41,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SHROODLE"
               },
               {
-                "min_level": 50,
+                "min_level": 40,
                 "max_level": 50,
                 "species": "SPECIES_YUNGOOS"
               },
               {
-                "min_level": 47,
+                "min_level": 40,
                 "max_level": 47,
                 "species": "SPECIES_PERSIAN"
               },
               {
-                "min_level": 50,
+                "min_level": 45,
                 "max_level": 50,
                 "species": "SPECIES_PIDGEOTTO"
               },
               {
-                "min_level": 50,
+                "min_level": 47,
                 "max_level": 50,
                 "species": "SPECIES_PERSIAN"
               }
@@ -27532,7 +27532,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 35,
@@ -27542,7 +27542,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "species": "SPECIES_GOLDUCK"
               }
             ]
           },
@@ -27609,44 +27609,44 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 20,
+                "max_level": 30,
                 "species": "SPECIES_SHROODLE"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 24,
+                "max_level": 37,
                 "species": "SPECIES_VAROOM"
               },
               {
-                "min_level": 48,
-                "max_level": 48,
+                "min_level": 33,
+                "max_level": 38,
                 "species": "SPECIES_STUFFUL"
               },
               {
-                "min_level": 10,
-                "max_level": 10,
+                "min_level": 23,
+                "max_level": 26,
                 "species": "SPECIES_CUTIEFLY"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 17,
+                "max_level": 21,
                 "species": "SPECIES_SENTRET"
               },
               {
-                "min_level": 41,
+                "min_level": 34,
                 "max_level": 41,
                 "species": "SPECIES_MEOWTH_GALAR"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
+                "min_level": 21,
+                "max_level": 31,
                 "species": "SPECIES_FLAMIGO"
               },
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_JANGMO_O"
               },
               {
                 "min_level": 50,
@@ -27654,17 +27654,17 @@
                 "species": "SPECIES_YUNGOOS"
               },
               {
-                "min_level": 47,
-                "max_level": 47,
+                "min_level": 36,
+                "max_level": 43,
                 "species": "SPECIES_PERSIAN"
               },
               {
-                "min_level": 50,
+                "min_level": 46,
                 "max_level": 50,
                 "species": "SPECIES_PIDGEOTTO"
               },
               {
-                "min_level": 50,
+                "min_level": 44,
                 "max_level": 50,
                 "species": "SPECIES_PERSIAN"
               }
@@ -27686,7 +27686,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 35,
@@ -27696,7 +27696,7 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "species": "SPECIES_GOLDUCK"
               }
             ]
           },
