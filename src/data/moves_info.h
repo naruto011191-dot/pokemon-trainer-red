@@ -12307,7 +12307,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "then strikes the next turn."),
         .effect = EFFECT_SEMI_INVULNERABLE,
         .power = 120,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_GRASS,
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,

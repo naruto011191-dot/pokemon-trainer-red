@@ -6215,7 +6215,7 @@ void PreparePatternBushCelebiEncounter(void)
 
     SetMonData(celebi, MON_DATA_ABILITY_NUM, &abilitySlot);
     SetMonMoveSlot(celebi, MOVE_SUBSTITUTE, 0);
-    SetMonMoveSlot(celebi, MOVE_FLORAL_HEALING, 1);
+    SetMonMoveSlot(celebi, MOVE_LEECH_SEED, 1);
     SetMonMoveSlot(celebi, MOVE_PSYCHIC, 2);
     SetMonMoveSlot(celebi, MOVE_GRASSY_GLIDE, 3);
 }
