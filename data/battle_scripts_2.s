@@ -239,6 +239,21 @@ BattleScript_TrainerBallBlock::
 	waitmessage B_WAIT_TIME_LONG
 	finishaction
 
+BattleScript_WildTeraBallBlock::
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_WILD_TERA_BALL_BLOCK
+	waitmessage B_WAIT_TIME_LONG
+	finishaction
+
+BattleScript_WildTeraWeakeningEnd2::
+	call BattleScript_WildTeraWeakening
+	end2
+
+BattleScript_WildTeraWeakening::
+	printstring STRINGID_WILD_TERA_WEAKENING
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_RunByUsingItem::
 	playse SE_FLEE
 	setbyte gBattleOutcome, B_OUTCOME_RAN

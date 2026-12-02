@@ -158,6 +158,8 @@ enum SubCheck
 };
 
 void HandleAction_ThrowBall(void);
+void UpdateWildTeraCaptureProtection(enum BattlerId battler);
+bool32 TakeWildTeraWeakeningMessage(void);
 u32 GetCurrentBattleWeather(void);
 bool32 EndOrContinueWeather(void);
 enum DamageCategory GetReflectDamageMoveDamageCategory(enum BattlerId battler, enum Move move);

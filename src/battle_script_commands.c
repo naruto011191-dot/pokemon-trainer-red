@@ -1713,6 +1713,8 @@ static void Cmd_datahpupdate(void)
     if (gBattleMons[battler].hp > gBattleMons[battler].maxHP / 2)
         gBattleStruct->battlerState[battler].wasAboveHalfHp = TRUE;
 
+    if (gBattleTypeFlags & BATTLE_TYPE_WILD_TERA)
+        UpdateWildTeraCaptureProtection(battler);
 }
 
 static void Cmd_critmessage(void)
@@ -10063,6 +10065,15 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_TrainerBallBlock;
     }
+    else if (gBattleStruct->wildTeraCaptureProtection == WILD_TERA_CAPTURE_PROTECTED)
+    {
+        gBallToDisplay = gLastThrownBall = gLastUsedItem;
+        gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;
+        gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_WildTeraBallBlock;
+    }
     else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
     {
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
@@ -13839,6 +13850,13 @@ void BS_UndoDynamax(void)
 void BS_EndTurnEvents(void)
 {
     NATIVE_ARGS();
+
+    // A residual-effect script has returned. Resume this command after the message.
+    if (TakeWildTeraWeakeningMessage())
+    {
+        BattleScriptCall(BattleScript_WildTeraWeakening);
+        return;
+    }
 
     if (EndTurnEvents())
         return;

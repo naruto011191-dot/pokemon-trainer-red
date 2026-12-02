@@ -3891,6 +3891,7 @@ static void TryDoEventsBeforeFirstTurn(void)
             enum BattlerId wild = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
             if (IsBattlerAlive(wild))
             {
+                gBattleStruct->wildTeraCaptureProtection = WILD_TERA_CAPTURE_PROTECTED;
                 gBattlerAttacker = wild;
                 ActivateTera(wild);
                 return;
@@ -3905,6 +3906,11 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_FAINTED_BATTLERS:
+        if (TakeWildTeraWeakeningMessage())
+        {
+            BattleScriptExecute(BattleScript_WildTeraWeakeningEnd2);
+            return;
+        }
         // Handle any Pokemon that fainted from starting hazards before transitioning to action selection
         if (HandleFaintedMonActions())
             return;

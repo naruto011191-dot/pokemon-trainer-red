@@ -589,6 +589,14 @@ enum DenVictoryCatchState
     DEN_CATCH_DONE,
 };
 
+enum WildTeraCaptureProtection
+{
+    WILD_TERA_CAPTURE_NONE,
+    WILD_TERA_CAPTURE_PROTECTED,
+    WILD_TERA_CAPTURE_WEAKENING_PENDING,
+    WILD_TERA_CAPTURE_UNPROTECTED,
+};
+
 struct BattleStruct
 {
     // Battle-local capture state, never written to the save blocks.
@@ -614,7 +622,8 @@ struct BattleStruct
     u8 expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
-    u8 padding0:4;
+    u8 wildTeraCaptureProtection:2; // enum WildTeraCaptureProtection
+    u8 padding0:2;
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
     u8 wildVictorySong;

@@ -804,6 +804,30 @@ void HandleAction_SafariZoneBallThrow(void)
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
+void UpdateWildTeraCaptureProtection(enum BattlerId battler)
+{
+    if (gBattleStruct->wildTeraCaptureProtection == WILD_TERA_CAPTURE_PROTECTED
+     && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+     && IsBattlerAlive(battler)
+     && gBattleMons[battler].hp * 5u <= gBattleMons[battler].maxHP * 2u)
+        gBattleStruct->wildTeraCaptureProtection = WILD_TERA_CAPTURE_WEAKENING_PENDING;
+}
+
+bool32 TakeWildTeraWeakeningMessage(void)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_WILD_TERA))
+        return FALSE;
+
+    enum BattlerId wild = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    UpdateWildTeraCaptureProtection(wild);
+    if (gBattleStruct->wildTeraCaptureProtection != WILD_TERA_CAPTURE_WEAKENING_PENDING)
+        return FALSE;
+
+    // The threshold is latched even if another effect has already healed the Pokémon.
+    gBattleStruct->wildTeraCaptureProtection = WILD_TERA_CAPTURE_UNPROTECTED;
+    return gBattleOutcome == 0 && IsBattlerAlive(wild);
+}
+
 void HandleAction_ThrowBall(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -939,6 +963,13 @@ void HandleAction_WallyBallThrow(void)
 
 void HandleAction_TryFinish(void)
 {
+    // All hits and immediate after-move effects have finished at this point.
+    if (TakeWildTeraWeakeningMessage())
+    {
+        BattleScriptExecute(BattleScript_WildTeraWeakeningEnd2);
+        return;
+    }
+
     if (!HandleFaintedMonActions())
     {
         gBattleStruct->eventState.faintedAction = 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dexnav.h"
 #include "bug_contest.h"
 #include "card_extra_records.h"
 #include "title_defense.h"
@@ -449,18 +450,21 @@ void BattleSetup_StartDoubleWildBattle(void)
     DoStandardWildBattle(BATTLE_TYPE_DOUBLE);
 }
 
-bool32 TryStartWildTeraEncounter(void)
+static bool32 TryPrepareWildTeraEncounter(u32 *battleFlags)
 {
     if (!IS_FRLG || GetSafariZoneFlag() || IsBugContestActive())
         return FALSE;
 
     u16 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    bool32 terastallize = TRUE;
     switch (map)
     {
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE:
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_1F:
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F:
     case MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK:
+        terastallize = RandomPercentage(RNG_NONE, 20);
+        break;
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM1:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM2:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM3:
@@ -470,12 +474,7 @@ bool32 TryStartWildTeraEncounter(void)
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM7:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM8:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM9:
-        // Keep these encounters single even when the Tera roll fails.
-        if (Random() < 0x8000)
-        {
-            BattleSetup_StartWildBattle();
-            return TRUE;
-        }
+        terastallize = Random() >= 0x8000;
         break;
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM10:
     case MAP_FIVE_ISLAND_LOST_CAVE_ROOM11:
@@ -487,6 +486,11 @@ bool32 TryStartWildTeraEncounter(void)
     default:
         return FALSE;
     }
+
+    // Both results use a single wild Pokémon in these maps.
+    *battleFlags = 0;
+    if (!terastallize)
+        return TRUE;
 
     struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
@@ -508,7 +512,20 @@ bool32 TryStartWildTeraEncounter(void)
         SetMonData(mon, MON_DATA_TERA_TYPE, &type);
     }
 
-    DoStandardWildBattle(BATTLE_TYPE_WILD_TERA);
+    *battleFlags = BATTLE_TYPE_WILD_TERA;
+    return TRUE;
+}
+
+bool32 TryStartWildTeraEncounter(void)
+{
+    u32 battleFlags;
+    if (!TryPrepareWildTeraEncounter(&battleFlags))
+        return FALSE;
+
+    if (battleFlags & BATTLE_TYPE_WILD_TERA)
+        DoStandardWildBattle(battleFlags);
+    else
+        BattleSetup_StartWildBattle();
     return TRUE;
 }
 
@@ -651,6 +668,7 @@ void StartOldManTutorialBattle(void)
 
 void BattleSetup_StartScriptedWildBattle(void)
 {
+    u32 battleFlags = 0;
     if (IsDynamaxBossEncounter())
     {
         struct Pokemon *boss = &gParties[B_TRAINER_OPPONENT_A][0];
@@ -668,10 +686,15 @@ void BattleSetup_StartScriptedWildBattle(void)
         SetBoxMonPerfectIVs(&boss->box, 4);
         CalculateMonStats(boss);
     }
+    else if (gDexNavSpecies != SPECIES_NONE)
+    {
+        // Rotonav has already generated the Pokémon and needs the scripted field return.
+        TryPrepareWildTeraEncounter(&battleFlags);
+    }
 
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = 0;
+    gBattleTypeFlags = battleFlags;
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
