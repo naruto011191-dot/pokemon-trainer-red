@@ -9674,6 +9674,15 @@ static void Cmd_snatchsetbattlers(void)
 
 u8 GetCatchingBattler(void)
 {
+    if (gBattleStruct != NULL && gBattleStruct->ordinaryDoubleWildCatch)
+    {
+        // Opponent RIGHT is drawn at X=152; opponent LEFT is drawn at X=200.
+        enum BattlerId screenLeft = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+        if (IsBattlerPresent(screenLeft))
+            return screenLeft;
+        return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    }
+
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     else
@@ -9690,8 +9699,11 @@ static void FinalizeCapture(void)
         gBattleSpritesDataPtr->animationData->isCriticalCapture = TRUE;
         gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = TRUE;
     }
-    BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
-    MarkBattlerForControllerExec(gBattlerAttacker);
+    if (!gBattleStruct->ordinaryDoubleWildCatch)
+    {
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+    }
     TryBattleFormChange(gBattlerTarget, FORM_CHANGE_END_BATTLE, GetBattlerAbility(gBattlerTarget));
     gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
     struct Pokemon *caughtMon = GetBattlerMon(gBattlerTarget);
@@ -9714,6 +9726,90 @@ static void FinalizeCapture(void)
         u32 friendship = (B_FRIEND_BALL_MODIFIER >= GEN_8 ? 150 : 200);
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
     }
+
+    if (gBattleStruct->ordinaryDoubleWildCatch)
+    {
+        u8 partyIndex = gBattlerPartyIndexes[gBattlerTarget];
+        u16 lostItem = gBattleStruct->itemLost[B_TRAINER_OPPONENT_A][partyIndex].originalItem;
+        if (B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9 && lostItem != ITEM_NONE && GetItemPocket(lostItem) != POCKET_BERRIES)
+            SetMonData(caughtMon, MON_DATA_HELD_ITEM, &lostItem);
+
+        // Commit before playing success. If storage rejects the copy, the Pokémon stays on the field.
+        if (GiveCapturedMonToPC(caughtMon) != MON_GIVEN_TO_PC)
+        {
+            gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;
+            gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
+            gBattleCommunication[MULTISTRING_CHOOSER] = BALL_NO_SHAKES;
+            BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_NO_SHAKES);
+            MarkBattlerForControllerExec(gBattlerAttacker);
+            gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
+            return;
+        }
+
+        enum Species species = GetMonData(caughtMon, MON_DATA_SPECIES);
+        HandleSetPokedexFlagFromMon(caughtMon, FLAG_SET_CAUGHT);
+        gBattleResults.caughtMonSpecies = species;
+        GetMonData(caughtMon, MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
+        gBattleResults.caughtMonBall = GetMonData(caughtMon, MON_DATA_POKEBALL);
+        gBattleStruct->doubleCaughtBattler = gBattlerTarget;
+        gBattleStruct->doubleCatchAnimationPending = TRUE;
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_DoubleWildCapture;
+    }
+}
+
+void BS_DoubleWildCaptureWait(void)
+{
+    NATIVE_ARGS();
+    if (gBattleStruct->doubleCatchAnimationPending
+     || gBattleSpritesDataPtr->healthBoxesData[gBattlerAttacker].specialAnimActive)
+        return;
+
+    enum BattlerId battler = gBattleStruct->doubleCaughtBattler;
+    SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+    HideBattlerShadowSprite(battler);
+    gBattleStruct->battlerState[battler].notOnField = TRUE;
+    gBattlerTarget = battler;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_DoubleWildCaptureRemove(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattleStruct->doubleCaughtBattler;
+
+    gAbsentBattlerFlags |= 1u << battler;
+    gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
+    gChosenActionByBattler[battler] = B_ACTION_NOTHING_FAINTED;
+    gChosenMoveByBattler[battler] = MOVE_NONE;
+    gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+    for (u32 i = gCurrentTurnActionNumber + 1; i < gBattlersCount; i++)
+    {
+        if (gBattlerByTurnOrder[i] == battler)
+            gActionsByTurnOrder[i] = B_ACTION_NOTHING_FAINTED;
+    }
+
+    gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];
+    ZeroMonData(GetBattlerMon(battler));
+    gBattleMons[battler].hp = 0;
+    ClearBattlerOnDeparture(battler);
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff1, gBattleResults.caughtMonSpecies);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_DoubleWildCaptureContinue(void)
+{
+    NATIVE_ARGS();
+    if (NoAliveMonsForOpponent())
+        gBattleOutcome = B_OUTCOME_CAUGHT;
+    else
+    {
+        if (IsSEPlaying())
+            return;
+        PlayMapChosenOrBattleBGM(0);
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 struct BallData

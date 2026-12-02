@@ -3348,7 +3348,7 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
     Ai_UpdateSwitchInData(battler);
 }
 
-void FaintClearSetData(enum BattlerId battler)
+void ClearBattlerOnDeparture(enum BattlerId battler)
 {
     for (enum Stat i = 0; i < NUM_BATTLE_STATS; i++)
         gBattleMons[battler].statStages[i] = DEFAULT_STAT_STAGE;
@@ -3450,6 +3450,11 @@ void FaintClearSetData(enum BattlerId battler)
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
 
     Ai_UpdateFaintData(battler);
+}
+
+void FaintClearSetData(enum BattlerId battler)
+{
+    ClearBattlerOnDeparture(battler);
     TryBattleFormChange(battler, FORM_CHANGE_FAINT, GetBattlerAbility(battler));
 }
 
@@ -4604,6 +4609,15 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_THROW_BALL:
+                    if (gBattleStruct->ordinaryDoubleWildCatch && IsPokemonStorageFull())
+                    {
+                        RecordedBattle_ClearBattlerAction(battler, 1);
+                        gSelectionBattleScripts[battler] = BattleScript_PrintFullBox;
+                        gBattleCommunication[battler] = STATE_SELECTION_SCRIPT;
+                        gBattleStruct->battlerState[battler].selectionScriptFinished = FALSE;
+                        gBattleStruct->stateIdAfterSelScript[battler] = STATE_BEFORE_ACTION_CHOSEN;
+                        return;
+                    }
                     gBattleStruct->throwingPokeBall = TRUE;
                     gBattleCommunication[battler]++;
                     break;
@@ -4722,7 +4736,44 @@ static void HandleTurnActionSelectionState(void)
     {
         RecordedBattle_CheckMovesetChanges(B_RECORD_MODE_RECORDING);
 
-        if (WILD_DOUBLE_BATTLE
+        if (gBattleStruct->ordinaryDoubleWildCatch)
+        {
+            enum BattlerId thrower = MAX_BATTLERS_COUNT;
+            for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+            {
+                if (!IsOnPlayerSide(battler) || !IsBattlerAlive(battler))
+                    continue;
+
+                enum Item item = gBattleResources->bufferB[battler][1] | (gBattleResources->bufferB[battler][2] << 8);
+                if (gChosenActionByBattler[battler] == B_ACTION_THROW_BALL
+                 || (gChosenActionByBattler[battler] == B_ACTION_USE_ITEM
+                  && GetItemBattleUsage(item) == EFFECT_ITEM_THROW_BALL))
+                {
+                    thrower = battler;
+                    break;
+                }
+            }
+
+            if (thrower != MAX_BATTLERS_COUNT)
+            {
+                enum BattlerId partner = GetPartnerBattler(thrower);
+                if (IsBattlerAlive(partner))
+                {
+                    if (gChosenActionByBattler[partner] == B_ACTION_USE_ITEM)
+                    {
+                        enum Item item = gBattleResources->bufferB[partner][1] | (gBattleResources->bufferB[partner][2] << 8);
+                        RefundDoubleWildSelectionItem(item, partner);
+                    }
+                    gChosenActionByBattler[partner] = B_ACTION_NOTHING_FAINTED;
+                    gChosenMoveByBattler[partner] = MOVE_NONE;
+                    gBattleStruct->monToSwitchIntoId[partner] = PARTY_SIZE;
+                    gBattleStruct->gimmick.toActivate &= ~(1u << partner);
+                }
+            }
+            gBattleStruct->doubleCatchDebitedItems = 0;
+            gBattleStruct->throwingPokeBall = FALSE;
+        }
+        else if (WILD_DOUBLE_BATTLE
             && gBattleStruct->throwingPokeBall
             && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)] != B_ACTION_NOTHING_FAINTED)
         {

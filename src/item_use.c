@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_util.h"
 #include "bug_contest.h"
 #include "item_use.h"
 #include "debug.h"
@@ -994,7 +995,10 @@ static void UseTMHM(u8 taskId)
 
 static void RemoveUsedItem(void)
 {
-    RemoveBagItem(gSpecialVar_ItemId, 1);
+    if (gMain.inBattle)
+        DebitBattleSelectionItem(gSpecialVar_ItemId, gBattlerInMenuId);
+    else
+        RemoveBagItem(gSpecialVar_ItemId, 1);
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PlayerUsedVar2);
     if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
@@ -1197,10 +1201,11 @@ static u32 GetBallThrowableState(void)
     if (((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle()) && !isVictoryCatch)
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 
-    if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
+    if (!gBattleStruct->ordinaryDoubleWildCatch
+     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
      && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
         return BALL_THROW_UNABLE_TWO_MONS;
-    else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
+    else if (gBattleStruct->ordinaryDoubleWildCatch ? IsPokemonStorageFull() : IsPlayerPartyAndPokemonStorageFull())
         return BALL_THROW_UNABLE_NO_ROOM;
     else if (!isVictoryCatch
           && GetConfig(B_SEMI_INVULNERABLE_CATCH) >= GEN_4
@@ -1484,7 +1489,10 @@ void ItemUseInBattle_BagMenu(u8 taskId)
     else
     {
         PlaySE(SE_SELECT);
-        if (!GetItemImportance(gSpecialVar_ItemId) && !(B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL) && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)))
+        bool32 isBall = GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL;
+        if (!GetItemImportance(gSpecialVar_ItemId)
+         && !(isBall && (gBattleStruct->ordinaryDoubleWildCatch
+                     || (B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)))))
             RemoveUsedItem();
         ScheduleBgCopyTilemapToVram(2);
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)

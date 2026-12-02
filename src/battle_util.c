@@ -575,6 +575,18 @@ void HandleAction_Switch(void)
     TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_SWITCH_OUT, GetBattlerAbility(gBattlerAttacker));
 }
 
+void DebitBattleSelectionItem(enum Item item, enum BattlerId battler)
+{
+    if (RemoveBagItem(item, 1) && gBattleStruct->ordinaryDoubleWildCatch)
+        gBattleStruct->doubleCatchDebitedItems |= 1u << battler;
+}
+
+void RefundDoubleWildSelectionItem(enum Item item, enum BattlerId battler)
+{
+    if ((gBattleStruct->doubleCatchDebitedItems & (1u << battler)) && AddBagItem(item, 1))
+        gBattleStruct->doubleCatchDebitedItems &= ~(1u << battler);
+}
+
 void HandleAction_UseItem(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -583,6 +595,11 @@ void HandleAction_UseItem(void)
     ClearVariousBattlerFlags(gBattlerAttacker);
 
     gLastUsedItem = gBattleResources->bufferB[gBattlerAttacker][1] | (gBattleResources->bufferB[gBattlerAttacker][2] << 8);
+    if (gBattleStruct->ordinaryDoubleWildCatch
+     && IsOnPlayerSide(gBattlerAttacker)
+     && GetItemBattleUsage(gLastUsedItem) == EFFECT_ITEM_THROW_BALL
+     && !GetItemImportance(gLastUsedItem))
+        RemoveBagItem(gLastUsedItem, 1);
     if (X_ITEM_FRIENDSHIP_INCREASE > 0
         && GetItemEffectType(gLastUsedItem) == ITEM_EFFECT_X_ITEM
         && !ShouldSkipFriendshipChange())

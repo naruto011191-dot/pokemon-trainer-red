@@ -13,3 +13,12 @@ FiveIsland_House1_Text_HusbandWentOffFishing::
 	.string "I'm not sure if I can count on him\n"
 	.string "to live up to that promise.$"
 
+
+FiveIsland_House1_EventScript_StrangeCaves::
+	msgbox FiveIsland_House1_Text_StrangeCaves, MSGBOX_NPC
+	end
+
+FiveIsland_House1_Text_StrangeCaves:
+	.string "Over the past few years, strange\n"
+	.string "things have been happening in\l"
+	.string "these islands' caves.$"

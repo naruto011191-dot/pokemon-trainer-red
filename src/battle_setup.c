@@ -77,7 +77,7 @@ enum TransitionType
 static void DoBattlePikeWildBattle(void);
 static void DoSafariBattle(void);
 static void DoGhostBattle(void);
-static void DoStandardWildBattle(u32 battleFlags);
+static void DoStandardWildBattle(u32 battleFlags, bool32 ordinaryDouble);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndMarowakBattle(void);
@@ -343,6 +343,13 @@ STATIC_ASSERT(REMATCH_TABLE_ENTRIES <= MAX_REMATCH_ENTRIES, FrlgRematchesFitInSa
 
 #define tState data[0]
 #define tTransition data[1]
+#define tOrdinaryDouble data[2]
+
+static void CB2_InitOrdinaryDoubleWildBattle(void)
+{
+    CB2_InitBattle();
+    gBattleStruct->ordinaryDoubleWildCatch = TRUE;
+}
 
 static void Task_BattleStart(u8 taskId)
 {
@@ -363,7 +370,7 @@ static void Task_BattleStart(u8 taskId)
         {
             PrepareForFollowerNPCBattle();
             CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(CB2_InitBattle);
+            SetMainCallback2(tOrdinaryDouble ? CB2_InitOrdinaryDoubleWildBattle : CB2_InitBattle);
             RestartWildEncounterImmunitySteps();
             ClearPoisonStepCounter();
             DespawnOWEOnBattleStart();
@@ -373,12 +380,13 @@ static void Task_BattleStart(u8 taskId)
     }
 }
 
-static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
+static u8 CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
+    return taskId;
 }
 
 static void Task_BattleStart_Debug(u8 taskId)
@@ -442,12 +450,12 @@ void BattleSetup_StartWildBattle(void)
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         DoGhostBattle();
     else
-        DoStandardWildBattle(0);
+        DoStandardWildBattle(0, FALSE);
 }
 
 void BattleSetup_StartDoubleWildBattle(void)
 {
-    DoStandardWildBattle(BATTLE_TYPE_DOUBLE);
+    DoStandardWildBattle(BATTLE_TYPE_DOUBLE, TRUE);
 }
 
 static bool32 TryPrepareWildTeraEncounter(u32 *battleFlags)
@@ -523,7 +531,7 @@ bool32 TryStartWildTeraEncounter(void)
         return FALSE;
 
     if (battleFlags & BATTLE_TYPE_WILD_TERA)
-        DoStandardWildBattle(battleFlags);
+        DoStandardWildBattle(battleFlags, FALSE);
     else
         BattleSetup_StartWildBattle();
     return TRUE;
@@ -534,7 +542,7 @@ void BattleSetup_StartBattlePikeWildBattle(void)
     DoBattlePikeWildBattle();
 }
 
-static void DoStandardWildBattle(u32 battleFlags)
+static void DoStandardWildBattle(u32 battleFlags, bool32 ordinaryDouble)
 {
     LockPlayerFieldControls();
     FreezeObjectEvents();
@@ -550,12 +558,17 @@ static void DoStandardWildBattle(u32 battleFlags)
         VarSet(VAR_TEMP_E, 0);
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
     }
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    u8 taskId = CreateBattleStartTask(GetWildBattleTransition(), 0);
+    gTasks[taskId].tOrdinaryDouble = ordinaryDouble
+                                && gBattleTypeFlags == BATTLE_TYPE_DOUBLE
+                                && !GetSafariZoneFlag()
+                                && !IsDynamaxBossEncounter();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
 }
+#undef tOrdinaryDouble
 
 void DoStandardWildBattle_Debug(void)
 {

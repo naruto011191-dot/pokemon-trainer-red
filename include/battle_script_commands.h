@@ -68,5 +68,8 @@ void BS_DenRefreshBossHealthbox(void);
 void BS_DenPrepareVictoryCatch(void);
 void BS_DenChooseVictoryBall(void);
 void BS_DenDeclineVictoryCatch(void);
+void BS_DoubleWildCaptureWait(void);
+void BS_DoubleWildCaptureRemove(void);
+void BS_DoubleWildCaptureContinue(void);
 
 #endif // GUARD_BATTLE_SCRIPT_COMMANDS_H

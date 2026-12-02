@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_util.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -243,6 +244,19 @@ static void HandleInputChooseAction(enum BattlerId battler)
     else
         gPlayerDpadHoldFrames = 0;
 
+    if (B_LAST_USED_BALL == TRUE
+     && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
+     && gBattleStruct->ordinaryDoubleWildCatch
+     && JOY_NEW(B_LAST_USED_BALL_BUTTON)
+     && GetItemBattleUsage(gBallToDisplay) == EFFECT_ITEM_THROW_BALL
+     && CheckBagHasItem(gBallToDisplay, 1)
+     && IsPokemonStorageFull())
+    {
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
+        BtlController_Complete(battler);
+        return;
+    }
+
     if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
     && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
     {
@@ -372,9 +386,12 @@ static void HandleInputChooseAction(enum BattlerId battler)
          && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
             // Return item to bag if partner had selected one (if consumable).
-            if (gBattleResources->bufferA[battler][1] == B_ACTION_USE_ITEM && GetItemConsumability(itemId))
+            if (gBattleResources->bufferA[battler][1] == B_ACTION_USE_ITEM)
             {
-                AddBagItem(itemId, 1);
+                if (gBattleStruct->ordinaryDoubleWildCatch)
+                    RefundDoubleWildSelectionItem(itemId, GetPartnerBattler(battler));
+                else if (GetItemConsumability(itemId))
+                    AddBagItem(itemId, 1);
             }
             PlaySE(SE_SELECT);
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_CANCEL_PARTNER, 0);

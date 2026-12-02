@@ -158,6 +158,8 @@ enum SubCheck
 };
 
 void HandleAction_ThrowBall(void);
+void DebitBattleSelectionItem(enum Item item, enum BattlerId battler);
+void RefundDoubleWildSelectionItem(enum Item item, enum BattlerId battler);
 void UpdateWildTeraCaptureProtection(enum BattlerId battler);
 bool32 TakeWildTeraWeakeningMessage(void);
 u32 GetCurrentBattleWeather(void);

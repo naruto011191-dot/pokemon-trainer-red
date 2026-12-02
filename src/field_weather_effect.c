@@ -5,6 +5,7 @@
 #include "field_weather.h"
 #include "overworld.h"
 #include "random.h"
+#include "rtc.h"
 #include "script.h"
 #include "constants/region_map_sections.h"
 #include "constants/weather.h"
@@ -2648,6 +2649,42 @@ static const u8 *GetDynamicWeatherPool(u8 *count)
     return sDefaultDynamicWeathers;
 }
 
+static u8 GetWeatherForRtcDay(rng_value_t *state, u8 count)
+{
+    u32 index = LocalRandom32(state) % count;
+    if (count < 2)
+        return index;
+
+    // Replay the map's sequence from the RTC epoch. Each step must change weather.
+    // This also accounts for dates on which the player did not visit the map.
+    u32 day = RtcGetMinuteCount() / (HOURS_PER_DAY * MINUTES_PER_HOUR);
+    if (count == 4)
+    {
+        while (day-- != 0)
+        {
+            u32 step;
+            do
+                step = LocalRandom32(state) >> 30;
+            while (step == 0);
+            index = (index + step) & 3;
+        }
+    }
+    else
+    {
+        const u32 choices = count - 1;
+        const u32 limit = MAX_u32 - MAX_u32 % choices;
+        while (day-- != 0)
+        {
+            u32 roll;
+            do
+                roll = LocalRandom32(state);
+            while (roll >= limit);
+            index = (index + 1 + roll % choices) % count;
+        }
+    }
+    return index;
+}
+
 static u8 GetDynamicWeather(void)
 {
     u8 count;
@@ -2655,7 +2692,7 @@ static u8 GetDynamicWeather(void)
     rng_value_t localRngState;
     const u32 hashPieces[] =
     {
-        gSaveBlock1Ptr->dailySeed,
+        IS_FRLG ? READ_OTID_FROM_SAVE : gSaveBlock1Ptr->dailySeed,
         gSaveBlock1Ptr->location.mapGroup,
         gSaveBlock1Ptr->location.mapNum,
         gMapHeader.mapLayoutId,
@@ -2666,6 +2703,8 @@ static u8 GetDynamicWeather(void)
         return WEATHER_NONE;
 
     localRngState = LocalRandomSeed(Crc32B((const u8 *)hashPieces, sizeof(hashPieces)));
+    if (IS_FRLG)
+        return weathers[GetWeatherForRtcDay(&localRngState, count)];
     return weathers[LocalRandom32(&localRngState) % count];
 }
 

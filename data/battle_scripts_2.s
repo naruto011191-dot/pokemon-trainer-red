@@ -212,6 +212,22 @@ BattleScript_SuccessBallThrowEnd::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
 
+BattleScript_DoubleWildCapture::
+	incrementgamestat GAME_STAT_POKEMON_CAPTURES
+	printstring STRINGID_GOTCHAPKMNCAUGHTPLAYER
+	callnative BS_DoubleWildCaptureWait
+	waitmessage B_WAIT_TIME_LONG
+	jumpifbyte CMP_NOT_EQUAL, sEXP_CATCH, TRUE, BattleScript_DoubleWildCaptureCleanup
+	setbyte sGIVEEXP_STATE, 0
+	getexp BS_TARGET
+	sethword gBattle_BG2_X, 0
+BattleScript_DoubleWildCaptureCleanup:
+	callnative BS_DoubleWildCaptureRemove
+	printstring STRINGID_DOUBLE_WILD_SENT_TO_BILL
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_DoubleWildCaptureContinue
+	finishaction
+
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT

@@ -13,3 +13,12 @@ FiveIsland_House2_Text_MeadowBelongedToFamily::
 	.string "It would be preferable to having\n"
 	.string "those thugs run wild on it!$"
 
+
+FiveIsland_House2_EventScript_StrangePhenomena::
+	msgbox FiveIsland_House2_Text_StrangePhenomena, MSGBOX_NPC
+	end
+
+FiveIsland_House2_Text_StrangePhenomena:
+	.string "Strange activity lately has brought\n"
+	.string "Terastallization and Dynamax to\l"
+	.string "these islands.$"

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_util.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -4860,7 +4861,7 @@ void ItemUseCB_BattleScript(u8 taskId, TaskFunc task)
         gPartyMenuUseExitCallback = TRUE;
         PlaySE(SE_SELECT);
         if (!IsItemFlute(gSpecialVar_ItemId))
-            RemoveBagItem(gSpecialVar_ItemId, 1);
+            DebitBattleSelectionItem(gSpecialVar_ItemId, gBattlerInMenuId);
         ScheduleBgCopyTilemapToVram(2);
         gTasks[taskId].func = task;
     }
@@ -5562,7 +5563,7 @@ static void TryUseItemOnMove(u8 taskId)
             gBattleStruct->itemPartyIndex[gBattlerInMenuId] = GetPartyIdFromBattleSlot(gPartyMenu.slotId);
             gBattleStruct->itemMoveIndex[gBattlerInMenuId] = ptr->data1;
             gPartyMenuUseExitCallback = TRUE;
-            RemoveBagItem(gSpecialVar_ItemId, 1);
+            DebitBattleSelectionItem(gSpecialVar_ItemId, gBattlerInMenuId);
             ScheduleBgCopyTilemapToVram(2);
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         }

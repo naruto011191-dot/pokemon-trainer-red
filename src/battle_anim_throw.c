@@ -72,6 +72,7 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *);
 static void MakeCaptureStars(struct Sprite *);
 static void SpriteCB_Ball_FadeOut(struct Sprite *);
 static void DestroySpriteAfterOneFrame(struct Sprite *);
+static void DestroyDoubleWildCaptureBall(struct Sprite *);
 static void LoadBallParticleGfx(enum PokeBall);
 static void SpriteCB_CaptureStar_Flicker(struct Sprite *);
 static void SpriteCB_Ball_Release_Wait(struct Sprite *);
@@ -1354,7 +1355,8 @@ static void SpriteCB_Ball_Capture(struct Sprite *sprite)
 // Fade and unfade ball, create star animations, play sound effects
 static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
 {
-    enum BattlerId *battler = &gBattleAnimTarget;
+    enum BattlerId battler = gBattleStruct->doubleCatchAnimationPending
+                          ? gBattleStruct->doubleCaughtBattler : gBattleAnimTarget;
 
     sprite->sTimer++;
     if (sprite->sTimer == 40)
@@ -1376,8 +1378,8 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
     }
     else if (sprite->sTimer == 315)
     {
-        FreeOamMatrix(gSprites[gBattlerSpriteIds[*battler]].oam.matrixNum);
-        DestroySprite(&gSprites[gBattlerSpriteIds[*battler]]);
+        FreeOamMatrix(gSprites[gBattlerSpriteIds[battler]].oam.matrixNum);
+        DestroySprite(&gSprites[gBattlerSpriteIds[battler]]);
 
         sprite->sState = 0;
         sprite->callback = SpriteCB_Ball_FadeOut;
@@ -1427,7 +1429,8 @@ static void SpriteCB_Ball_FadeOut(struct Sprite *sprite)
             SetGpuReg(REG_OFFSET_BLDALPHA, 0);
 
             sprite->sFrame = 0;
-            sprite->callback = DestroySpriteAfterOneFrame;
+            sprite->callback = gBattleStruct->doubleCatchAnimationPending
+                             ? DestroyDoubleWildCaptureBall : DestroySpriteAfterOneFrame;
         }
         break;
     }
@@ -1451,6 +1454,13 @@ static void DestroySpriteAfterOneFrame(struct Sprite *sprite)
     }
 }
 #undef sFrame
+
+static void DestroyDoubleWildCaptureBall(struct Sprite *sprite)
+{
+    DestroySpriteAfterOneFrame(sprite);
+    if (!sprite->inUse)
+        gBattleStruct->doubleCatchAnimationPending = FALSE;
+}
 
 #define sDuration  data[0]
 #define sTargetX   data[2]

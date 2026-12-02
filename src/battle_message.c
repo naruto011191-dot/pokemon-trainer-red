@@ -196,6 +196,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TOTEM_ALLY_APPEARED] = COMPOUND_STRING("{B_BUFF1} answered the call!"),
     [STRINGID_WILD_TERA_BALL_BLOCK] = COMPOUND_STRING("The Tera energy repelled the\nPoké Ball!"),
     [STRINGID_WILD_TERA_WEAKENING] = COMPOUND_STRING("The Terastal energy is weakening!"),
+    [STRINGID_DOUBLE_WILD_SENT_TO_BILL] = COMPOUND_STRING("{B_BUFF1} was sent to\nBill's PC!"),
     [STRINGID_DEN_VICTORY_CATCH] = COMPOUND_STRING("The boss Pokémon was defeated!\nWould you like to catch it?"),
     [STRINGID_DEN_CATCH_UNAVAILABLE] = COMPOUND_STRING("You cannot catch this Pokémon now.\nCheck your Poké Balls and PC space."),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),

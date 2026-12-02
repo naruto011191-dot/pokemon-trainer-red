@@ -3379,14 +3379,23 @@ void CopyMon(void *dest, void *src, size_t size)
     memcpy(dest, src, size);
 }
 
-u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
+static void SetCapturedMonOwner(struct Pokemon *mon)
 {
-    s32 i;
-
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
+}
 
+u8 GiveCapturedMonToPC(struct Pokemon *mon)
+{
+    SetCapturedMonOwner(mon);
+    return CopyMonToPC(mon);
+}
+
+u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
+{
+    s32 i;
+    SetCapturedMonOwner(mon);
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
