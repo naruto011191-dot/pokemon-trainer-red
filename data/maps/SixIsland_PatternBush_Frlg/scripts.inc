@@ -262,6 +262,7 @@ SixIsland_PatternBush_EventScript_Celebi::
         playbgm MUS_RG_ENCOUNTER_GYM_LEADER, 0
         waitbuttonpress
         setwildbattle SPECIES_CELEBI, 50
+        special PreparePatternBushCelebiEncounter
         setflag FLAG_SYS_CTRL_OBJ_DELETE
         special BattleSetup_StartLegendaryBattle
         clearflag FLAG_SYS_CTRL_OBJ_DELETE

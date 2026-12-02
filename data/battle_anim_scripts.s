@@ -7103,6 +7103,12 @@ gBattleAnimMove_FellStinger::
 	clearmonbg ANIM_TARGET
 	end
 
+gBattleAnimMove_TimeRift::
+	choosetwoturnanim PhantomForcePrep TimeRiftAttack
+TimeRiftAttack:
+	visible ANIM_ATTACKER
+	goto gBattleAnimMove_RoarOfTime
+
 gBattleAnimMove_PhantomForce::
 	choosetwoturnanim PhantomForcePrep PhantomForceAttack
 PhantomForceWaitEnd:

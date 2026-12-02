@@ -249,6 +249,7 @@ bool32 IsMoveBlockedByMaxGuard(enum Move move)
     case MOVE_PHANTOM_FORCE:
     case MOVE_PSYCH_UP:
     case MOVE_SHADOW_FORCE:
+    case MOVE_TIME_RIFT:
     case MOVE_TEATIME:
     case MOVE_TRANSFORM:
         return TRUE;

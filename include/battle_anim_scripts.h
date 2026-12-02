@@ -569,6 +569,7 @@ extern const u8 gBattleAnimMove_Rototiller[];
 extern const u8 gBattleAnimMove_StickyWeb[];
 extern const u8 gBattleAnimMove_FellStinger[];
 extern const u8 gBattleAnimMove_PhantomForce[];
+extern const u8 gBattleAnimMove_TimeRift[];
 extern const u8 gBattleAnimMove_TrickOrTreat[];
 extern const u8 gBattleAnimMove_NobleRoar[];
 extern const u8 gBattleAnimMove_IonDeluge[];
