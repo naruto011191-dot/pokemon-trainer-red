@@ -21613,47 +21613,47 @@
             "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 43,
-                "max_level": 43,
+                "min_level": 37,
+                "max_level": 39,
                 "species": "SPECIES_DARUMAKA_GALAR"
               },
               {
-                "min_level": 45,
-                "max_level": 45,
+                "min_level": 41,
+                "max_level": 44,
                 "species": "SPECIES_MR_MIME_GALAR"
               },
               {
-                "min_level": 45,
-                "max_level": 45,
-                "species": "SPECIES_ROCKRUFF"
+                "min_level": 38,
+                "max_level": 43,
+                "species": "SPECIES_ROCKRUFF_OWN_TEMPO"
               },
               {
-                "min_level": 47,
+                "min_level": 45,
                 "max_level": 47,
                 "species": "SPECIES_SEEL"
               },
               {
-                "min_level": 40,
+                "min_level": 37,
                 "max_level": 40,
                 "species": "SPECIES_ZIGZAGOON_GALAR"
               },
               {
-                "min_level": 49,
-                "max_level": 49,
+                "min_level": 39,
+                "max_level": 44,
                 "species": "SPECIES_SANDSHREW_ALOLA"
               },
               {
-                "min_level": 51,
-                "max_level": 51,
+                "min_level": 39,
+                "max_level": 46,
                 "species": "SPECIES_STUFFUL"
               },
               {
-                "min_level": 41,
+                "min_level": 38,
                 "max_level": 41,
                 "species": "SPECIES_YAMASK_GALAR"
               },
               {
-                "min_level": 48,
+                "min_level": 44,
                 "max_level": 48,
                 "species": "SPECIES_CORSOLA_GALAR"
               },
@@ -21663,12 +21663,12 @@
                 "species": "SPECIES_DEWGONG"
               },
               {
-                "min_level": 48,
+                "min_level": 44,
                 "max_level": 48,
                 "species": "SPECIES_SLOWPOKE_GALAR"
               },
               {
-                "min_level": 53,
+                "min_level": 51,
                 "max_level": 53,
                 "species": "SPECIES_BEWEAR"
               }
@@ -29050,7 +29050,7 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_PIDGEOTTO"
               },
               {
                 "min_level": 18,
@@ -29204,7 +29204,7 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_STUNFISK_GALAR"
               },
               {
                 "min_level": 18,
@@ -29512,7 +29512,7 @@
               {
                 "min_level": 44,
                 "max_level": 44,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_STUNFISK_GALAR"
               },
               {
                 "min_level": 18,
@@ -29664,9 +29664,9 @@
                 "species": "SPECIES_NICKIT"
               },
               {
-                "min_level": 44,
+                "min_level": 38,
                 "max_level": 44,
-                "species": "SPECIES_SPEAROW"
+                "species": "SPECIES_PIDGEOTTO"
               },
               {
                 "min_level": 18,
@@ -29991,8 +29991,8 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 28,
+                "max_level": 35,
                 "species": "SPECIES_SPEAROW"
               },
               {
@@ -30006,7 +30006,7 @@
                 "species": "SPECIES_NYMBLE"
               },
               {
-                "min_level": 48,
+                "min_level": 44,
                 "max_level": 48,
                 "species": "SPECIES_FEAROW"
               },
@@ -30023,7 +30023,7 @@
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_FEAROW"
+                "species": "SPECIES_STUNFISK_GALAR"
               },
               {
                 "min_level": 41,
@@ -30129,8 +30129,8 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 24,
+                "max_level": 34,
                 "species": "SPECIES_SPEAROW"
               },
               {
@@ -30166,7 +30166,7 @@
               {
                 "min_level": 41,
                 "max_level": 41,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_STUNFISK_GALAR"
               },
               {
                 "min_level": 15,
@@ -30198,8 +30198,8 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 30,
+                "max_level": 36,
                 "species": "SPECIES_SPEAROW"
               },
               {

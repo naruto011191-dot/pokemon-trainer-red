@@ -284,7 +284,7 @@ Route34_EventScript_SurfboardPikachu::
 	msgbox Route34_Text_Offer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route34_EventScript_TryLater
 	closemessage
-	setwildbattle SPECIES_PIKACHU_SURFBOARD, 25
+	setwildbattle SPECIES_PIKACHU_SURFBOARD, 63
 	special PrepareSurfboardPikachuEncounter
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome

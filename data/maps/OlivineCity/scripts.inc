@@ -84,7 +84,6 @@ OlivineCity_EventScript_PirateReward:
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_ne VAR_RESULT, B_OUTCOME_WON, OlivineCity_EventScript_PirateEnd
     giveitem ITEM_BLACK_SLUDGE
-    removeobject LOCALID_SPECIAL_PIRATE
 
 OlivineCity_EventScript_PirateEnd:
     release
