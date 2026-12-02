@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Apply the Pokémon Trainer Red BPS patch locally in your browser.">
+  <title>Pokémon Trainer Red | Official ROM Patcher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="patcher.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subtitle">Official ROM Patcher</p>
+      <h1>Pokémon Trainer Red</h1>
+    </header>
+    <section class="panel" aria-labelledby="rom-label">
+      <label id="rom-label" for="rom">Original Pokémon Emerald USA ROM</label>
+      <p class="hint" id="rom-hint">Select an unmodified 16 MiB ROM (.gba).</p>
+      <input type="file" id="rom" aria-describedby="rom-hint" disabled>
+      <noscript><p>Enable JavaScript to apply the patch in your browser.</p></noscript>
+      <dl class="checks">
+        <div><dt>ROM compatibility</dt><dd id="compatibility" role="status">No ROM selected</dd></div>
+        <div><dt>Trainer Red patch</dt><dd id="patch-status" role="status">Waiting to load</dd></div>
+      </dl>
+      <button id="apply" type="button" disabled>Apply Patch</button>
+      <div id="progress-area" hidden>
+        <label id="progress-label" for="progress">Working</label>
+        <progress id="progress" max="3"></progress>
+      </div>
+      <p id="result" role="status" hidden></p>
+      <p class="privacy">Your ROM is processed on this device. No uploads.</p>
+    </section>
+    <footer>
+      <a href="https://github.com/naruto011191-dot/pokemon-trainer-red">GitHub repository</a>
+      <span>Powered by <a href="https://github.com/marcrobledo/RomPatcher.js">Rom Patcher JS</a> by Marc Robledo · <a href="vendor/rom-patcher-js/LICENSE">MIT license</a></span>
+    </footer>
+  </main>
+</body>
+</html>
