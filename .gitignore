@@ -66,3 +66,21 @@ tools/aif2pcm/aif2pcm
 *.smolTM
 __pycache__
 .map_version
+
+# Local ROM packages, emulator saves, and development snapshots.
+/PokemonTrainerRed.zip
+/PokemonTrainerRed_Beta1.zip
+/Pokemon_Trainer_Red_Beta1.zip
+*.srm
+*.sav
+*.TMP
+*.tmp
+*.bak
+*.bak_*
+*.bak-*
+*.before_*
+*.backup_*
+*.restore_decor_backup
+/backups/
+/*-backups/
+/backup_*_20??????_??????_*/
