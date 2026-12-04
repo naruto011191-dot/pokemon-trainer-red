@@ -7,7 +7,7 @@ TinTower_4F_EventScript_Item_MAX_POTION::
 	end
 
 TinTower_4F_EventScript_Item_ESCAPE_ROPE::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_RARE_CANDY
 	end
 
 TinTower_4F_EventScript_Item_ULTRA_BALL::

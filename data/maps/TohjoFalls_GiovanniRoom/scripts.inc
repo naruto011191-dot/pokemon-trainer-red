@@ -126,19 +126,20 @@ TohjoFalls_GiovanniRoom_Text_TimeTravel:
 
 TohjoFalls_GiovanniRoom_Text_Broadcast:
     .string "RADIO: This is TEAM ROCKET!\p"
-    .string "We've waited three years to return.\n"
+    .string "After two years, we're back on\n"
+    .string "FIVE ISLAND.\p"
     .string "GIOVANNI, can you hear us?$"
 
 TohjoFalls_GiovanniRoom_Text_Giovanni:
     .string "That broadcast was meant for me.\p"
-    .string "My old team is waiting in GOLDENROD.\n"
+    .string "They're waiting on FIVE ISLAND.\n"
     .string "Do you mean to stand in my way?$"
 
 TohjoFalls_GiovanniRoom_Text_Defeat:
     .string "How did you defeat me again?$"
 
 TohjoFalls_GiovanniRoom_Text_After:
-    .string "Three years of training, and I\n"
+    .string "Two years of training, and I\n"
     .string "still couldn't change the outcome.\p"
     .string "TEAM ROCKET will have to go on\n"
     .string "without me.$"

@@ -74,7 +74,7 @@ SproutTower_Text_SageLiAfter:
 	.string "I hope you and your POKéMON\nkeep learning together.$"
 
 SproutTower_3F_EventScript_EscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_RARE_CANDY
 	end
 
 SproutTower_3F_EventScript_Potion::

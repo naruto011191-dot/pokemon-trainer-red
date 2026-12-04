@@ -2167,6 +2167,35 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 #if IS_FRLG
+static bool32 IsJohtoEliteRematchMap(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE1
+        || gMapHeader.mapLayoutId == LAYOUT_TIN_TOWER_ROOF_DAY
+        || gMapHeader.mapLayoutId == LAYOUT_WHIRL_ISLANDS_LUGIA_CHAMBER;
+}
+
+static void RestoreSavedJohtoEliteRematchObjects(void)
+{
+    RunOnTransitionMapScript();
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *current = &gMapHeader.events->objectEvents[i];
+        if (current->flagId != FLAG_TEMP_1 && current->flagId != FLAG_TEMP_2)
+            continue;
+
+        struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[i];
+        if (saved->localId != current->localId)
+            *saved = *current;
+        saved->flagId = current->flagId;
+
+        u8 objectId;
+        if (FlagGet(current->flagId)
+         && !TryGetObjectEventIdByLocalIdAndMap(current->localId, gSaveBlock1Ptr->location.mapNum,
+                                              gSaveBlock1Ptr->location.mapGroup, &objectId))
+            gObjectEvents[objectId].active = FALSE;
+    }
+}
+
 static const struct ObjectEventTemplate *GetBirthRogueObject(void)
 {
     u32 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
@@ -2364,6 +2393,8 @@ void CB2_ContinueSavedGame(void)
 
 #if IS_FRLG
     RestoreSavedBossObject();
+    if (IsJohtoEliteRematchMap())
+        RestoreSavedJohtoEliteRematchObjects();
     const struct ObjectEventTemplate *rogue = GetBirthRogueObject();
     if (rogue != NULL)
     {
@@ -2890,6 +2921,7 @@ static void InitObjectEventsReturnToField(void)
 #if IS_FRLG
      || gMapHeader.mapLayoutId == LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM
      || GetBirthRogueObject() != NULL
+     || IsJohtoEliteRematchMap()
 #endif
     )
         TrySpawnObjectEvents(0, 0);

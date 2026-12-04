@@ -30,6 +30,7 @@
       "flag": "FLAG_WHIRL_ISLANDS_LAPRAS_CAUGHT"
     },
     {
+      "local_id": "LOCALID_KAREN_FIRST_BATTLE",
       "graphics_id": "OBJ_EVENT_GFX_KAREN",
       "x": 29,
       "y": 17,
@@ -40,7 +41,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WhirlIslands_LugiaChamber_EventScript_Karen",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "type": "object",
