@@ -12,6 +12,10 @@
 #include "constants/opponents_frlg.h"
 #include "constants/vars.h"
 
+// Pack the retry flag into the existing saved challenger ID.
+#define TITLE_DEFENSE_RETRY_FLAG (1 << 15)
+#define TITLE_DEFENSE_TRAINER_ID_MASK (TITLE_DEFENSE_RETRY_FLAG - 1)
+
 static u8 sFanClubBattleKind;
 
 struct TitleDefenseChallenger
@@ -189,7 +193,7 @@ static const struct TitleDefenseChallenger *FindChallenger(u16 trainerId)
 static const struct TitleDefenseChallenger *GetCurrentChallenger(void)
 {
     const struct TitleDefenseChallenger *challenger =
-        FindChallenger(VarGet(VAR_TITLE_DEFENSE_LAST_CHALLENGER));
+        FindChallenger(VarGet(VAR_TITLE_DEFENSE_LAST_CHALLENGER) & TITLE_DEFENSE_TRAINER_ID_MASK);
 
     if (challenger == NULL)
         challenger = &sTitleDefenseNormalChallengers[0];
@@ -199,17 +203,25 @@ static const struct TitleDefenseChallenger *GetCurrentChallenger(void)
 
 void TitleDefense_SelectChallenger(void)
 {
+    u16 savedChallenger = VarGet(VAR_TITLE_DEFENSE_LAST_CHALLENGER);
+    u16 lastTrainerId = savedChallenger & TITLE_DEFENSE_TRAINER_ID_MASK;
+    const struct TitleDefenseChallenger *lastChallenger = FindChallenger(lastTrainerId);
     const struct TitleDefenseChallenger *challenger = NULL;
-    u16 lastTrainerId = VarGet(VAR_TITLE_DEFENSE_LAST_CHALLENGER);
     u32 poolCount = ARRAY_COUNT(sTitleDefenseNormalChallengers);
     u32 selectableCount;
     u32 selectedIndex;
     u32 i;
 
+    if ((savedChallenger & TITLE_DEFENSE_RETRY_FLAG) && lastChallenger != NULL)
+    {
+        VarSet(VAR_OBJ_GFX_ID_0, lastChallenger->objectGfxId);
+        return;
+    }
+
     if (VarGet(VAR_TITLE_DEFENSE_WINS) >= 5)
         poolCount += ARRAY_COUNT(sTitleDefenseHardChallengers);
     selectableCount = poolCount;
-    if (FindChallenger(lastTrainerId) != NULL && poolCount > 1)
+    if (lastChallenger != NULL && poolCount > 1)
         selectableCount--;
 
     selectedIndex = RandomUniform(
@@ -334,6 +346,16 @@ void TitleDefense_FinishFanClubBattle(void)
     u8 kind = sFanClubBattleKind;
 
     sFanClubBattleKind = 0;
+    if (kind == 1)
+    {
+        u16 trainerId = TRAINER_BATTLE_PARAM.opponentA;
+
+        if (gBattleOutcome == B_OUTCOME_WON)
+            VarSet(VAR_TITLE_DEFENSE_LAST_CHALLENGER, trainerId);
+        else if (gBattleOutcome == B_OUTCOME_LOST || gBattleOutcome == B_OUTCOME_DREW || gBattleOutcome == B_OUTCOME_FORFEITED)
+            VarSet(VAR_TITLE_DEFENSE_LAST_CHALLENGER, trainerId | TITLE_DEFENSE_RETRY_FLAG);
+    }
+
     if (kind != 0)
     {
         TitleDefense_RecordBattleResult(kind == 2, gBattleOutcome);
