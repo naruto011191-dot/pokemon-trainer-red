@@ -1452,6 +1452,13 @@ static const struct MenuAction sMultichoiceList_WildLandTotemTest[TOTEM_PROFILE_
     [TOTEM_PROFILE_VIKAVOLT] = {COMPOUND_STRING("Vikavolt")},
 };
 
+static const struct MenuAction sMultichoiceList_BirthRogueReward[] =
+{
+    {COMPOUND_STRING("Ability Capsule")},
+    {COMPOUND_STRING("Ability Patch")},
+    {gText_Cancel2},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1644,6 +1651,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_DRAGONS_DEN_QUIZ_4] = MULTICHOICE(MultichoiceList_ElderQuiz4),
     [MULTI_DRAGONS_DEN_QUIZ_5] = MULTICHOICE(MultichoiceList_ElderQuiz5),
     [MULTI_WILD_LAND_TOTEM_TEST] = MULTICHOICE(sMultichoiceList_WildLandTotemTest),
+    [MULTI_BIRTH_ROGUE_REWARD] = MULTICHOICE(sMultichoiceList_BirthRogueReward),
     [MULTI_BNET_SIM_MENU] = MULTICHOICE(MultichoiceList_BnetSimMenu),
     [MULTI_BNET_TYPE_1] = MULTICHOICE(MultichoiceList_BnetType1),
     [MULTI_BNET_TYPE_2] = MULTICHOICE(MultichoiceList_BnetType2),

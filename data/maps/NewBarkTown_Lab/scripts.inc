@@ -163,10 +163,65 @@ NewBarkTown_Lab_EventScript_BoosterBagFull:
 	goto NewBarkTown_Lab_EventScript_BoosterEnd
 
 NewBarkTown_Lab_EventScript_Birch::
-	msgbox NewBarkTown_Lab_Text_Birch, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_MYSTIC_TICKET, NewBarkTown_Lab_EventScript_BirchAfterTicket
+	checkitem ITEM_SILVER_FEATHER
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_Lab_EventScript_BirchMissingFeathers
+	checkitem ITEM_RAINBOW_FEATHER
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_Lab_EventScript_BirchMissingFeathers
+	removeitem ITEM_SILVER_FEATHER
+	removeitem ITEM_RAINBOW_FEATHER
+	checkitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_EventScript_BirchEnableNavelRock
+	additem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_Lab_EventScript_BirchReturnFeathers
+	msgbox NewBarkTown_Lab_Text_BirchFoundNavelRock
+	msgreceiveditem NewBarkTown_Lab_Text_BirchReceivedMysticTicket, ITEM_MYSTIC_TICKET, 1, MUS_RG_OBTAIN_KEY_ITEM
+	goto NewBarkTown_Lab_EventScript_BirchEnableNavelRock
+
+NewBarkTown_Lab_EventScript_BirchEnableNavelRock:
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	setflag FLAG_RECEIVED_MYSTIC_TICKET
+	goto NewBarkTown_Lab_EventScript_BirchAfterTicket
+
+NewBarkTown_Lab_EventScript_BirchReturnFeathers:
+	additem ITEM_SILVER_FEATHER
+	additem ITEM_RAINBOW_FEATHER
+	goto EventScript_BagIsFull
+
+NewBarkTown_Lab_EventScript_BirchMissingFeathers:
+	msgbox NewBarkTown_Lab_Text_BirchMissingFeathers
+	release
 	end
 
-NewBarkTown_Lab_Text_Birch:
-	.string "Congratulations! You've earned\n"
-	.string "your title.\p"
-	.string "You should take on the STAR BATTLE!$"
+NewBarkTown_Lab_EventScript_BirchAfterTicket:
+	msgbox NewBarkTown_Lab_Text_BirchAfterTicket
+	release
+	end
+
+NewBarkTown_Lab_Text_BirchMissingFeathers:
+	.string "BIRCH: Lugia and Ho-Oh have\n"
+	.string "disappeared!\p"
+	.string "I'd look for clues where they\n"
+	.string "used to roost.\p"
+	.string "Try the WHIRL ISLANDS for Lugia\n"
+	.string "and the BELL TOWER for Ho-Oh.\p"
+	.string "Bring me anything they left behind.$"
+
+NewBarkTown_Lab_Text_BirchFoundNavelRock:
+	.string "A SILVER FEATHER and a\n"
+	.string "RAINBOW FEATHER!\p"
+	.string "I found another place near the\n"
+	.string "SEVII ISLANDS where they often rest.\p"
+	.string "It's called NAVEL ROCK. This\n"
+	.string "ticket will get you there.$"
+
+NewBarkTown_Lab_Text_BirchReceivedMysticTicket:
+	.string "{PLAYER} received the MYSTIC TICKET!$"
+
+NewBarkTown_Lab_Text_BirchAfterTicket:
+	.string "Show your MYSTIC TICKET at the\n"
+	.string "VERMILION CITY harbor.\p"
+	.string "The ferry can take you to NAVEL\n"
+	.string "ROCK. See what you find there!$"

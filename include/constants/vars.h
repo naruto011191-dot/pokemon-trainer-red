@@ -234,9 +234,17 @@
 #define VAR_SS_TIDAL_SCOTT_STATE                         0x40D4 // Always equal to FLAG_MET_SCOTT_ON_SS_TIDAL
 #define VAR_ROAMER_POKEMON                               0x40D5 // 0 = Latias, 1 = Latios
 #define VAR_TRAINER_HILL_IS_ACTIVE                       0x40D6
+#if defined(FIRERED) || defined(LEAFGREEN)
+// These Hoenn-only scenes are outside the FireRed story. Keep their debug
+// map scripts away from the FireRed Rogue Mega save variables.
+#define VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE                  VAR_TEMP_7
+#define VAR_SOOTOPOLIS_WALLACE_STATE                      0x40D8
+#define VAR_HAS_TALKED_TO_SEAFLOOR_CAVERN_ENTRANCE_GRUNT  VAR_TEMP_8
+#else
 #define VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE                 0x40D7
 #define VAR_SOOTOPOLIS_WALLACE_STATE                     0x40D8
 #define VAR_HAS_TALKED_TO_SEAFLOOR_CAVERN_ENTRANCE_GRUNT 0x40D9
+#endif
 #define VAR_REGISTER_BIRCH_STATE                         0x40DA
 #define VAR_UNUSED_0x40DB                                0x40DB // DexNav
 // 0x40DC reserved for VAR_RESORT_GOREGEOUS_STEP_COUNTER.

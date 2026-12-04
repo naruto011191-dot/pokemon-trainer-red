@@ -74,6 +74,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_FOUGHT_BIRTH_ISLAND_LATIAS"
+    },
+    {
+      "local_id": "LOCALID_BIRTH_ISLAND_ROGUE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GENGAR)",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 5,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BirthIsland_Exterior_Frlg_EventScript_Rogue",
+      "flag": "FLAG_TEMP_8"
     }
   ],
   "warp_events": [

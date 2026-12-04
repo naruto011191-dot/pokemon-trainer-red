@@ -1198,7 +1198,8 @@ static u32 GetBallThrowableState(void)
     }
 #endif
 
-    if (((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle()) && !isVictoryCatch)
+    if (gBattleStruct->rogueMegaSpecies != SPECIES_NONE
+     || (((gBattleTypeFlags & BATTLE_TYPE_TOTEM) || IsDynamaxBossBattle()) && !isVictoryCatch))
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 
     if (!gBattleStruct->ordinaryDoubleWildCatch

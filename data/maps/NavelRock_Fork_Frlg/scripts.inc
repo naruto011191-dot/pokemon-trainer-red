@@ -1,6 +1,49 @@
 NavelRock_Fork_Frlg_MapScripts::
 	.byte 0
 
+NavelRock_Fork_EventScript_SignRestingPlace::
+        msgbox NavelRock_Fork_Text_SignRestingPlace, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_EventScript_SignLightning::
+        msgbox NavelRock_Fork_Text_SignLightning, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_EventScript_SignWaters::
+        msgbox NavelRock_Fork_Text_SignWaters, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_EventScript_SignVolcano::
+        msgbox NavelRock_Fork_Text_SignVolcano, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_EventScript_SignLegendOfTheSkies::
+        msgbox NavelRock_Fork_Text_SignLegendOfTheSkies, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_EventScript_SignLegendOfTheDepths::
+        msgbox NavelRock_Fork_Text_SignLegendOfTheDepths, MSGBOX_SIGN
+        end
+
+NavelRock_Fork_Text_SignRestingPlace:
+        .string "The resting place of\n"
+        .string "Johto's legends.$"
+
+NavelRock_Fork_Text_SignLightning:
+        .string "The Lightning$"
+
+NavelRock_Fork_Text_SignWaters:
+        .string "The Waters$"
+
+NavelRock_Fork_Text_SignVolcano:
+        .string "The Volcano$"
+
+NavelRock_Fork_Text_SignLegendOfTheSkies:
+        .string "The Legend of the Skies$"
+
+NavelRock_Fork_Text_SignLegendOfTheDepths:
+        .string "The Legend of the Depths$"
+
 NavelRock_Fork_EventScript_Entei::
         lock
         faceplayer

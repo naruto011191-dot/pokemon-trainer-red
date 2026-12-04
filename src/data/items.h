@@ -14203,6 +14203,36 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_MysticTicket,
     },
 
+    [ITEM_SILVER_FEATHER] =
+    {
+        .name = ITEM_NAME("Silver Feather"),
+        .description = COMPOUND_STRING(
+            "A silvery feather\n"
+            "left behind by\n"
+            "Lugia."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PrettyFeather,
+        .iconPalette = gItemIconPalette_PrettyFeather,
+    },
+
+    [ITEM_RAINBOW_FEATHER] =
+    {
+        .name = ITEM_NAME("Rainbow Feather"),
+        .description = COMPOUND_STRING(
+            "A rainbow-colored\n"
+            "feather left behind\n"
+            "by Ho-Oh."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_FairyFeather,
+        .iconPalette = gItemIconPalette_FairyFeather,
+    },
+
     [ITEM_AURORA_TICKET] =
     {
         .name = ITEM_NAME("Aurora Ticket"),

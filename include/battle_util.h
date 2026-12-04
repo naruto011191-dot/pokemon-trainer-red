@@ -277,6 +277,7 @@ bool32 CanMegaEvolve(enum BattlerId battler);
 bool32 CanUltraBurst(enum BattlerId battler);
 bool32 CanEternamax(enum BattlerId battler);
 void ActivateMegaEvolution(enum BattlerId battler);
+void ActivateRogueMegaEvolution(enum BattlerId battler);
 void ActivateUltraBurst(enum BattlerId battler);
 void ActivateEternamax(enum BattlerId battler);
 bool32 IsBattlerMegaEvolved(enum BattlerId battler);

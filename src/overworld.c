@@ -5,6 +5,7 @@
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "birth_rogue.h"
 #include "berry.h"
 #include "bg.h"
 #include "cable_club.h"
@@ -2166,6 +2167,69 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 #if IS_FRLG
+static const struct ObjectEventTemplate *GetBirthRogueObject(void)
+{
+    u32 map = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    u8 localId;
+
+    if (map == MAP_BIRTH_ISLAND_HARBOR_FRLG)
+        localId = LOCALID_BIRTH_ISLAND_ROGUE_CELIO;
+    else if (map == MAP_BIRTH_ISLAND_EXTERIOR_FRLG)
+        localId = LOCALID_BIRTH_ISLAND_ROGUE;
+    else
+        return NULL;
+
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        if (gMapHeader.events->objectEvents[i].localId == localId)
+            return &gMapHeader.events->objectEvents[i];
+    }
+    return NULL;
+}
+#endif
+
+void BirthRogue_PrepareMap(void)
+{
+#if IS_FRLG
+    const struct ObjectEventTemplate *object = GetBirthRogueObject();
+    if (object == NULL)
+        return;
+
+    BirthRogue_RefreshDaily();
+    enum Species species = BirthRogue_GetVisibleSpecies();
+    bool32 celio = object->localId == LOCALID_BIRTH_ISLAND_ROGUE_CELIO
+                && object->flagId == FLAG_TEMP_7;
+    bool32 visible = celio ? BirthRogue_CanMeetCelio() : species != SPECIES_NONE;
+
+    // Restore the newly added template when loading a save from before the event.
+    struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[object - gMapHeader.events->objectEvents];
+    if (saved->localId != object->localId)
+        *saved = *object;
+    saved->graphicsId = !celio && visible ? OBJ_EVENT_MON + species : object->graphicsId;
+    saved->flagId = object->flagId;
+    saved->script = object->script;
+    if (visible)
+        FlagClear(object->flagId);
+    else
+        FlagSet(object->flagId);
+#endif
+}
+
+void BirthRogue_RefreshOnField(void)
+{
+#if IS_FRLG
+    if ((u8)gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG)
+     || (u8)gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG)
+     || ScriptContext_IsEnabled() || !FlagGet(FLAG_TEMP_8))
+        return;
+
+    BirthRogue_PrepareMap();
+    if (!FlagGet(FLAG_TEMP_8))
+        TrySpawnObjectEvents(0, 0);
+#endif
+}
+
+#if IS_FRLG
 static bool32 IsDenBossGraphics(u16 graphics)
 {
     return graphics > OBJ_EVENT_MON && graphics < OBJ_EVENT_MON + NUM_SPECIES;
@@ -2279,11 +2343,41 @@ void CB2_ContinueSavedGame(void)
         LoadBattlePyramidFloorObjectEventScripts();
     else if (trainerHillMapId != 0 && trainerHillMapId != TRAINER_HILL_ENTRANCE)
         LoadTrainerHillFloorObjectEventScripts();
+    else if (IS_FRLG && gMapHeader.mapLayoutId == LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM)
+    {
+        // A save in this room can still contain the original Giovanni object.
+        LoadObjEventTemplatesFromHeader();
+        RunOnTransitionMapScript();
+        FlagClear(FLAG_TEMP_2);
+        VarSet(VAR_TEMP_0, 0);
+        for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+        {
+            u8 objectId;
+            if (!TryGetObjectEventIdByLocalIdAndMap(gMapHeader.events->objectEvents[i].localId,
+                                                  gSaveBlock1Ptr->location.mapNum,
+                                                  gSaveBlock1Ptr->location.mapGroup, &objectId))
+                gObjectEvents[objectId].active = FALSE;
+        }
+    }
     else
         LoadSaveblockObjEventScripts();
 
 #if IS_FRLG
     RestoreSavedBossObject();
+    const struct ObjectEventTemplate *rogue = GetBirthRogueObject();
+    if (rogue != NULL)
+    {
+        u8 objectId;
+        BirthRogue_PrepareMap();
+        if (!TryGetObjectEventIdByLocalIdAndMap(rogue->localId, gSaveBlock1Ptr->location.mapNum,
+                                              gSaveBlock1Ptr->location.mapGroup, &objectId))
+        {
+            if (FlagGet(rogue->flagId))
+                gObjectEvents[objectId].active = FALSE;
+            else
+                gObjectEvents[objectId].graphicsId = GetObjectEventTemplate(rogue->localId)->graphicsId;
+        }
+    }
 #endif
 
     UnfreezeObjectEvents();
@@ -2792,7 +2886,12 @@ static void InitObjectEventsLocal(void)
 static void InitObjectEventsReturnToField(void)
 {
     SpawnObjectEventsOnReturnToField(0, 0);
-    if (IsJohennWildLandMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+    if (IsJohennWildLandMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum)
+#if IS_FRLG
+     || gMapHeader.mapLayoutId == LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM
+     || GetBirthRogueObject() != NULL
+#endif
+    )
         TrySpawnObjectEvents(0, 0);
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();

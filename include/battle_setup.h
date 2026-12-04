@@ -63,6 +63,7 @@ void BattleSetup_StartBattlePikeWildBattle(void);
 void BattleSetup_StartRoamerBattle(void);
 void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
+bool32 BattleSetup_StartRogueMegaBattle(enum Species species, enum Species mega);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
 bool32 BattleSetup_StartTotemBattle(u16 profileId);
 void QueueWildLandTotemAura(void);

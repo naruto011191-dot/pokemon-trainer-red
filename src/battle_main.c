@@ -3904,6 +3904,16 @@ static void TryDoEventsBeforeFirstTurn(void)
         }
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
+        if (gBattleStruct->rogueMegaSpecies != SPECIES_NONE)
+        {
+            enum BattlerId boss = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            if (IsBattlerAlive(boss) && GetActiveGimmick(boss) == GIMMICK_NONE)
+            {
+                gBattleScripting.battler = gBattlerAttacker = boss;
+                ActivateRogueMegaEvolution(boss);
+                return;
+            }
+        }
         gBattleStruct->eventState.switchIn = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;

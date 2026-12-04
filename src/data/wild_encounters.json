@@ -10829,7 +10829,7 @@
               {
                 "min_level": 8,
                 "max_level": 8,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 14,
@@ -10842,9 +10842,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -10862,14 +10862,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
                 "min_level": 8,
                 "max_level": 8,
-                "species": "SPECIES_AVALUGG_HISUI"
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
                 "min_level": 14,
@@ -27752,6 +27752,314 @@
                 "min_level": 25,
                 "max_level": 35,
                 "species": "SPECIES_PSYDUCK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FARAWAY_ISLAND",
+          "base_label": "sFarawayIsland_FireRed",
+          "land_mons": {
+            "encounter_rate": 21,
+            "mons": [
+              {
+                "min_level": 11,
+                "max_level": 11,
+                "species": "SPECIES_CHIKORITA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_MUDKIP"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_TREECKO"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_TORCHIC"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_TURTWIG"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_CHIMCHAR"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_SNIVY"
+              },
+              {
+                "min_level": 9,
+                "max_level": 10,
+                "species": "SPECIES_TEPIG"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_TOTODILE"
+              },
+              {
+                "min_level": 9,
+                "max_level": 10,
+                "species": "SPECIES_PIPLUP"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_CYNDAQUIL"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_OSHAWOTT"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 11,
+                "species": "SPECIES_TOTODILE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 10,
+                "species": "SPECIES_PIPLUP"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_POPPLIO"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_QUAXLY"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_OSHAWOTT"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 14,
+                "max_level": 15,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 25,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 15,
+                "max_level": 25,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 25,
+                "max_level": 50,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 30,
+                "max_level": 45,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NATURE_PRESERVE",
+          "base_label": "sNaturePreserve_FireRed",
+          "land_mons": {
+            "encounter_rate": 21,
+            "mons": [
+              {
+                "min_level": 11,
+                "max_level": 11,
+                "species": "SPECIES_CHESPIN"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_FENNEKIN"
+              },
+              {
+                "min_level": 9,
+                "max_level": 10,
+                "species": "SPECIES_GROOKEY"
+              },
+              {
+                "min_level": 9,
+                "max_level": 10,
+                "species": "SPECIES_LITTEN"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_TURTWIG"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_SCORBUNNY"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_SPRIGATITO"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_FUECOCO"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_QUAXLY"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_SOBBLE"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_FROAKIE"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_ROWLET"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 11,
+                "species": "SPECIES_FROAKIE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 10,
+                "species": "SPECIES_SOBBLE"
+              },
+              {
+                "min_level": 10,
+                "max_level": 10,
+                "species": "SPECIES_QUAXLY"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_OSHAWOTT"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_TOTODILE"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 14,
+                "max_level": 15,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 25,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 15,
+                "max_level": 25,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 25,
+                "max_level": 50,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 30,
+                "max_level": 45,
+                "species": "SPECIES_MILOTIC"
               }
             ]
           }
@@ -46892,9 +47200,9 @@
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 33,
-                "max_level": 36,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "min_level": 28,
+                "max_level": 38,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 37,
@@ -46907,9 +47215,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 33,
-                "max_level": 37,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 14,
+                "max_level": 20,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 26,
@@ -46927,14 +47235,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
-                "min_level": 28,
-                "max_level": 38,
-                "species": "SPECIES_AVALUGG_HISUI"
+                "min_level": 33,
+                "max_level": 36,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
                 "min_level": 33,
@@ -46961,9 +47269,9 @@
                 "species": "SPECIES_VOLTORB"
               },
               {
-                "min_level": 21,
-                "max_level": 32,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 14,
@@ -46976,9 +47284,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 32,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "min_level": 14,
+                "max_level": 20,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -46996,14 +47304,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 20,
+                "max_level": 32,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_AVALUGG_HISUI"
+                "min_level": 21,
+                "max_level": 32,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
                 "min_level": 22,
@@ -47030,9 +47338,9 @@
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 23,
-                "max_level": 31,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 14,
@@ -47045,9 +47353,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 22,
-                "max_level": 33,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 14,
+                "max_level": 25,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -47065,14 +47373,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 25,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 22,
+                "max_level": 33,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_AVALUGG_HISUI"
+                "min_level": 23,
+                "max_level": 31,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
                 "min_level": 20,
@@ -47099,9 +47407,9 @@
                 "species": "SPECIES_ZORUA_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 31,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
                 "min_level": 14,
@@ -47114,9 +47422,9 @@
                 "species": "SPECIES_URSALUNA_BLOODMOON"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 14,
+                "max_level": 22,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -47134,19 +47442,19 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 22,
-                "species": "SPECIES_SLIGGOO_HISUI"
-              },
-              {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_SNEASEL_HISUI"
-              },
-              {
                 "min_level": 24,
                 "max_level": 32,
                 "species": "SPECIES_SAMUROTT_HISUI"
+              },
+              {
+                "min_level": 20,
+                "max_level": 31,
+                "species": "SPECIES_TYPHLOSION_HISUI"
+              },
+              {
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               }
             ]
           }
@@ -47168,9 +47476,9 @@
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 25,
-                "max_level": 33,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AMAURA"
               },
               {
                 "min_level": 14,
@@ -47183,9 +47491,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 31,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 14,
+                "max_level": 24,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -47203,19 +47511,19 @@
                 "species": "SPECIES_TYRUNT"
               },
               {
-                "min_level": 14,
-                "max_level": 24,
-                "species": "SPECIES_SLIGGOO_HISUI"
-              },
-              {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_AMAURA"
-              },
-              {
                 "min_level": 20,
                 "max_level": 33,
                 "species": "SPECIES_TYPHLOSION_HISUI"
+              },
+              {
+                "min_level": 25,
+                "max_level": 33,
+                "species": "SPECIES_DECIDUEYE_HISUI"
+              },
+              {
+                "min_level": 20,
+                "max_level": 31,
+                "species": "SPECIES_SAMUROTT_HISUI"
               }
             ]
           }
@@ -47237,9 +47545,9 @@
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 21,
-                "max_level": 31,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_AMAURA"
               },
               {
                 "min_level": 14,
@@ -47252,9 +47560,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 20,
-                "max_level": 33,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_GOODRA_HISUI"
               },
               {
                 "min_level": 16,
@@ -47272,14 +47580,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 34,
-                "max_level": 40,
-                "species": "SPECIES_GOODRA_HISUI"
+                "min_level": 20,
+                "max_level": 33,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_AMAURA"
+                "min_level": 21,
+                "max_level": 31,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
                 "min_level": 20,
@@ -47306,9 +47614,9 @@
                 "species": "SPECIES_ELECTRODE_HISUI"
               },
               {
-                "min_level": 36,
-                "max_level": 36,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "min_level": 38,
+                "max_level": 38,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 40,
@@ -47321,9 +47629,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 37,
-                "max_level": 37,
-                "species": "SPECIES_SAMUROTT_HISUI"
+                "min_level": 14,
+                "max_level": 20,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 26,
@@ -47341,14 +47649,14 @@
                 "species": "SPECIES_TYRUNT"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 37,
+                "max_level": 37,
+                "species": "SPECIES_SAMUROTT_HISUI"
               },
               {
-                "min_level": 38,
-                "max_level": 38,
-                "species": "SPECIES_AVALUGG_HISUI"
+                "min_level": 36,
+                "max_level": 36,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
                 "min_level": 44,
@@ -47375,9 +47683,9 @@
                 "species": "SPECIES_VOLTORB_HISUI"
               },
               {
-                "min_level": 32,
-                "max_level": 36,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYRUNT"
               },
               {
                 "min_level": 14,
@@ -47390,9 +47698,9 @@
                 "species": "SPECIES_SNEASEL_HISUI"
               },
               {
-                "min_level": 34,
-                "max_level": 37,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "min_level": 14,
+                "max_level": 22,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -47410,14 +47718,14 @@
                 "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
-                "min_level": 14,
-                "max_level": 22,
-                "species": "SPECIES_SLIGGOO_HISUI"
+                "min_level": 34,
+                "max_level": 37,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_TYRUNT"
+                "min_level": 32,
+                "max_level": 36,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
                 "min_level": 27,
@@ -47446,7 +47754,7 @@
               {
                 "min_level": 8,
                 "max_level": 8,
-                "species": "SPECIES_TYPHLOSION_HISUI"
+                "species": "SPECIES_SNEASEL_HISUI"
               },
               {
                 "min_level": 14,
@@ -47459,9 +47767,9 @@
                 "species": "SPECIES_URSALUNA"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_DECIDUEYE_HISUI"
+                "min_level": 14,
+                "max_level": 19,
+                "species": "SPECIES_SLIGGOO_HISUI"
               },
               {
                 "min_level": 16,
@@ -47479,19 +47787,19 @@
                 "species": "SPECIES_AMAURA"
               },
               {
-                "min_level": 14,
-                "max_level": 19,
-                "species": "SPECIES_SLIGGOO_HISUI"
-              },
-              {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_SNEASEL_HISUI"
+                "min_level": 12,
+                "max_level": 12,
+                "species": "SPECIES_DECIDUEYE_HISUI"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
                 "species": "SPECIES_SAMUROTT_HISUI"
+              },
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_TYPHLOSION_HISUI"
               }
             ]
           }
@@ -50103,13 +50411,13 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 63,
-                "max_level": 63,
+                "min_level": 57,
+                "max_level": 60,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 64,
-                "max_level": 64,
+                "min_level": 55,
+                "max_level": 56,
                 "species": "SPECIES_URSARING"
               },
               {
@@ -50118,12 +50426,12 @@
                 "species": "SPECIES_ONIX"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
+                "min_level": 58,
+                "max_level": 59,
                 "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 63,
+                "min_level": 60,
                 "max_level": 63,
                 "species": "SPECIES_ELECTABUZZ"
               },
@@ -50133,8 +50441,8 @@
                 "species": "SPECIES_URSARING"
               },
               {
-                "min_level": 62,
-                "max_level": 62,
+                "min_level": 55,
+                "max_level": 57,
                 "species": "SPECIES_ONIX"
               },
               {
@@ -50143,14 +50451,14 @@
                 "species": "SPECIES_PUPITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
+                "min_level": 60,
+                "max_level": 64,
                 "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_GIBLE"
               },
               {
                 "min_level": 15,
@@ -50158,9 +50466,9 @@
                 "species": "SPECIES_LARVITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 35,
+                "max_level": 40,
+                "species": "SPECIES_GABITE"
               }
             ]
           },
@@ -50247,34 +50555,34 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 63,
-                "max_level": 63,
+                "min_level": 59,
+                "max_level": 61,
                 "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 64,
-                "max_level": 64,
+                "min_level": 58,
+                "max_level": 60,
                 "species": "SPECIES_MACHOKE"
               },
               {
-                "min_level": 62,
-                "max_level": 62,
-                "species": "SPECIES_ONIX"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_LARVITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
+                "min_level": 60,
+                "max_level": 62,
                 "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 63,
-                "max_level": 63,
+                "min_level": 61,
+                "max_level": 64,
                 "species": "SPECIES_ELECTABUZZ"
               },
               {
-                "min_level": 64,
-                "max_level": 64,
-                "species": "SPECIES_MACHOKE"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_AXEW"
               },
               {
                 "min_level": 62,
@@ -50287,24 +50595,24 @@
                 "species": "SPECIES_PUPITAR"
               },
               {
-                "min_level": 65,
+                "min_level": 63,
                 "max_level": 65,
-                "species": "SPECIES_MAGMAR"
+                "species": "SPECIES_ELECTABUZZ"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 35,
+                "max_level": 40,
+                "species": "SPECIES_FRAXURE"
               },
               {
-                "min_level": 62,
-                "max_level": 64,
+                "min_level": 52,
+                "max_level": 60,
                 "species": "SPECIES_PARASECT"
               },
               {
-                "min_level": 65,
+                "min_level": 60,
                 "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_CROBAT"
               }
             ]
           },
@@ -50436,24 +50744,24 @@
                 "species": "SPECIES_ONIX"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
+                "min_level": 58,
+                "max_level": 60,
                 "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 63,
-                "max_level": 63,
+                "min_level": 60,
+                "max_level": 60,
                 "species": "SPECIES_ELECTABUZZ"
               },
               {
-                "min_level": 64,
-                "max_level": 64,
-                "species": "SPECIES_URSARING"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_BAGON"
               },
               {
                 "min_level": 62,
                 "max_level": 62,
-                "species": "SPECIES_ONIX"
+                "species": "SPECIES_AXEW"
               },
               {
                 "min_level": 35,
@@ -50461,14 +50769,14 @@
                 "species": "SPECIES_PUPITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_MAGMAR"
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_GOOMY"
               },
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_JANGMO_O"
               },
               {
                 "min_level": 15,
@@ -50476,9 +50784,9 @@
                 "species": "SPECIES_LARVITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_PARASECT"
+                "min_level": 35,
+                "max_level": 40,
+                "species": "SPECIES_SHELGON"
               }
             ]
           },
@@ -50486,29 +50794,29 @@
             "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 60,
-                "max_level": 65,
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_GOLDUCK"
               },
               {
-                "min_level": 60,
-                "max_level": 65,
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_SEAKING"
               },
               {
-                "min_level": 40,
+                "min_level": 45,
                 "max_level": 60,
                 "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 40,
-                "max_level": 60,
-                "species": "SPECIES_LAPRAS"
+                "min_level": 35,
+                "max_level": 40,
+                "species": "SPECIES_DRATINI"
               },
               {
                 "min_level": 40,
-                "max_level": 60,
-                "species": "SPECIES_LAPRAS"
+                "max_level": 50,
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           },
@@ -50543,7 +50851,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_DRATINI"
               },
               {
                 "min_level": 40,
@@ -50553,17 +50866,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_GYARADOS"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           },
@@ -50612,7 +50920,7 @@
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_MAGMAR"
+                "species": "SPECIES_GOOMY"
               },
               {
                 "min_level": 63,
@@ -50622,7 +50930,7 @@
               {
                 "min_level": 64,
                 "max_level": 64,
-                "species": "SPECIES_GOLDUCK"
+                "species": "SPECIES_SLIGGOO"
               },
               {
                 "min_level": 62,
@@ -50635,24 +50943,24 @@
                 "species": "SPECIES_PUPITAR"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 35,
+                "max_level": 45,
+                "species": "SPECIES_LARVESTA"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 35,
+                "max_level": 45,
+                "species": "SPECIES_HAKAMO_O"
               },
               {
                 "min_level": 62,
                 "max_level": 64,
-                "species": "SPECIES_PARASECT"
+                "species": "SPECIES_VOLCARONA"
               },
               {
-                "min_level": 65,
+                "min_level": 60,
                 "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_CROBAT"
               }
             ]
           },
@@ -50660,29 +50968,29 @@
             "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 60,
-                "max_level": 65,
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_GOLDUCK"
               },
               {
-                "min_level": 60,
-                "max_level": 65,
+                "min_level": 50,
+                "max_level": 58,
                 "species": "SPECIES_QUAGSIRE"
               },
               {
-                "min_level": 40,
+                "min_level": 50,
                 "max_level": 60,
                 "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 40,
-                "max_level": 60,
-                "species": "SPECIES_LAPRAS"
+                "min_level": 35,
+                "max_level": 40,
+                "species": "SPECIES_DRATINI"
               },
               {
                 "min_level": 40,
-                "max_level": 60,
-                "species": "SPECIES_LAPRAS"
+                "max_level": 50,
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           },
@@ -50717,7 +51025,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_DRATINI"
               },
               {
                 "min_level": 40,
@@ -50727,17 +51040,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_GYARADOS"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           },
@@ -50789,9 +51097,9 @@
                 "species": "SPECIES_URSARING"
               },
               {
-                "min_level": 63,
-                "max_level": 63,
-                "species": "SPECIES_URSARING"
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_VIBRAVA"
               },
               {
                 "min_level": 64,
@@ -50799,9 +51107,9 @@
                 "species": "SPECIES_CROBAT"
               },
               {
-                "min_level": 62,
-                "max_level": 62,
-                "species": "SPECIES_ONIX"
+                "min_level": 53,
+                "max_level": 60,
+                "species": "SPECIES_FLYGON"
               },
               {
                 "min_level": 35,
@@ -50811,22 +51119,22 @@
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_CROBAT"
+                "species": "SPECIES_SLIGGOO"
               },
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_CROBAT"
+                "species": "SPECIES_FRAXURE"
               },
               {
                 "min_level": 62,
                 "max_level": 64,
-                "species": "SPECIES_URSARING"
+                "species": "SPECIES_ARCTIBAX"
               },
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_GABITE"
               }
             ]
           },
@@ -50973,6 +51281,26 @@
                 "species": "SPECIES_POLIWAG"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_BULBASAUR"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_SQUIRTLE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_CHARMANDER"
+              }
+            ]
           }
         },
         {
@@ -51029,12 +51357,12 @@
               {
                 "min_level": 50,
                 "max_level": 50,
-                "species": "SPECIES_WALREIN"
+                "species": "SPECIES_TYRANITAR"
               },
               {
                 "min_level": 54,
                 "max_level": 54,
-                "species": "SPECIES_WALREIN"
+                "species": "SPECIES_TYRANITAR"
               },
               {
                 "min_level": 50,
@@ -51057,19 +51385,19 @@
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 34,
-                "max_level": 44,
-                "species": "SPECIES_POLIWAG"
+                "min_level": 50,
+                "max_level": 53,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 54,
+                "max_level": 57,
+                "species": "SPECIES_WALREIN"
               },
               {
                 "min_level": 34,
                 "max_level": 44,
-                "species": "SPECIES_POLIWAG"
-              },
-              {
-                "min_level": 34,
-                "max_level": 44,
-                "species": "SPECIES_POLIWAG"
+                "species": "SPECIES_FEEBAS"
               }
             ]
           },
@@ -51104,7 +51432,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_DRATINI"
               },
               {
                 "min_level": 40,
@@ -51112,19 +51445,14 @@
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "min_level": 50,
+                "max_level": 60,
+                "species": "SPECIES_GYARADOS"
               },
               {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 40,
-                "max_level": 40,
-                "species": "SPECIES_POLIWAG"
+                "min_level": 50,
+                "max_level": 60,
+                "species": "SPECIES_MILOTIC"
               }
             ]
           }
@@ -51141,48 +51469,48 @@
                 "species": "SPECIES_URSARING"
               },
               {
-                "min_level": 68,
-                "max_level": 68,
+                "min_level": 61,
+                "max_level": 66,
                 "species": "SPECIES_SNEASEL"
               },
               {
-                "min_level": 68,
-                "max_level": 68,
+                "min_level": 61,
+                "max_level": 65,
                 "species": "SPECIES_MACHOKE"
               },
               {
-                "min_level": 65,
+                "min_level": 61,
                 "max_level": 65,
                 "species": "SPECIES_SKARMORY"
               },
               {
                 "min_level": 61,
-                "max_level": 69,
+                "max_level": 66,
                 "species": "SPECIES_MISDREAVUS"
               },
               {
-                "min_level": 68,
-                "max_level": 68,
+                "min_level": 51,
+                "max_level": 60,
                 "species": "SPECIES_PILOSWINE"
               },
               {
-                "min_level": 68,
-                "max_level": 68,
-                "species": "SPECIES_PILOSWINE"
+                "min_level": 33,
+                "max_level": 34,
+                "species": "SPECIES_FRIGIBAX"
               },
               {
-                "min_level": 61,
-                "max_level": 69,
+                "min_level": 48,
+                "max_level": 58,
                 "species": "SPECIES_HOUNDOOM"
               },
               {
-                "min_level": 61,
-                "max_level": 69,
+                "min_level": 58,
+                "max_level": 61,
                 "species": "SPECIES_HOUNDOOM"
               },
               {
-                "min_level": 65,
-                "max_level": 65,
+                "min_level": 50,
+                "max_level": 60,
                 "species": "SPECIES_RAPIDASH"
               },
               {
@@ -51191,9 +51519,29 @@
                 "species": "SPECIES_RAPIDASH"
               },
               {
-                "min_level": 65,
+                "min_level": 48,
+                "max_level": 53,
+                "species": "SPECIES_ARCTIBAX"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 60,
                 "max_level": 65,
-                "species": "SPECIES_HOUNDOOM"
+                "species": "SPECIES_DRAGONITE"
               }
             ]
           }
@@ -59755,6 +60103,1248 @@
                 "min_level": 5,
                 "max_level": 8,
                 "species": "SPECIES_DUSKULL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_FORK_FRLG",
+          "base_label": "sNavelRockFork_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_SUMMIT_PATH_2F",
+          "base_label": "sNavelRockSummitPath2F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_SUMMIT_PATH_3F",
+          "base_label": "sNavelRockSummitPath3F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_SUMMIT_PATH_4F",
+          "base_label": "sNavelRockSummitPath4F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_SUMMIT_PATH_5F",
+          "base_label": "sNavelRockSummitPath5F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_SUMMIT",
+          "base_label": "sNavelRockSummit_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B1F",
+          "base_label": "sNavelRockBasePathB1F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B2F",
+          "base_label": "sNavelRockBasePathB2F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B3F",
+          "base_label": "sNavelRockBasePathB3F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B4F",
+          "base_label": "sNavelRockBasePathB4F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B5F",
+          "base_label": "sNavelRockBasePathB5F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B6F",
+          "base_label": "sNavelRockBasePathB6F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B7F",
+          "base_label": "sNavelRockBasePathB7F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B8F",
+          "base_label": "sNavelRockBasePathB8F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B9F",
+          "base_label": "sNavelRockBasePathB9F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B10F",
+          "base_label": "sNavelRockBasePathB10F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_PATH_B11F",
+          "base_label": "sNavelRockBasePathB11F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BASE_FRLG",
+          "base_label": "sNavelRockBase_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_METAGROSS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUCARIO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_DRAGAPULT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_ZOROARK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_MIDDAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LYCANROC_DUSK"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
               }
             ]
           }

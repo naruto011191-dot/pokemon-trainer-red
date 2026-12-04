@@ -901,8 +901,8 @@
 #define FLAG_AZALEA_LEPPA_TREE_INITIALIZED                  0x38F
 #define DAILY_FLAGS_START                           (FLAG_AZALEA_LEPPA_TREE_INITIALIZED + (8 - FLAG_AZALEA_LEPPA_TREE_INITIALIZED % 8))
 
-#define FLAG_0x390               0x390
-#define FLAG_0x391               0x391
+#define FLAG_GOT_SILVER_FEATHER_FROM_KAREN                0x390
+#define FLAG_GOT_RAINBOW_FEATHER_FROM_WILL                 0x391
 #define FLAG_0x392               0x392
 #define FLAG_0x393               0x393
 #define FLAG_0x394               0x394

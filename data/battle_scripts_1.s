@@ -3939,6 +3939,18 @@ BattleScript_WishMegaEvolution::
 	printstring STRINGID_FERVENTWISHREACHED
 	goto BattleScript_MegaEvolutionAfterString
 
+BattleScript_RogueMegaEvolution::
+	flushtextbox
+	printstring STRINGID_ROGUE_MEGA_SURGE
+	waitmessage B_WAIT_TIME_LONG
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_EVOLUTION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_MEGAEVOEVOLVED
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
 BattleScript_PrimalReversion::
 	flushtextbox
 	handleformchange BS_SCRIPTING, 0

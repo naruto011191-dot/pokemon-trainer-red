@@ -8,6 +8,8 @@ AzaleaTown_KurtsHouse_EventScript_Girl::
 AzaleaTown_KurtsHouse_EventScript_Kurt::
 	lock
 	faceplayer
+	checkitem ITEM_GS_BALL
+	call_if_eq VAR_RESULT, TRUE, AzaleaTown_KurtsHouse_EventScript_GSBallHint
 	msgbox AzaleaTown_KurtsHouse_Text_Offer, MSGBOX_DEFAULT
 	closemessage
 AzaleaTown_KurtsHouse_EventScript_Menu:
@@ -87,6 +89,11 @@ AzaleaTown_KurtsHouse_EventScript_Leave:
 	release
 	end
 
+AzaleaTown_KurtsHouse_EventScript_GSBallHint:
+	msgbox AzaleaTown_KurtsHouse_Text_GSBallHint, MSGBOX_DEFAULT
+	closemessage
+	return
+
 AzaleaTown_KurtsHouse_Movement_Craft:
 	face_up
 	walk_in_place_fast_up
@@ -99,6 +106,12 @@ AzaleaTown_KurtsHouse_Movement_Craft:
 AzaleaTown_KurtsHouse_Text_Girl:
 	.string "Grandpa makes special BALLS by\n"
 	.string "hand. I like watching him work.$"
+
+AzaleaTown_KurtsHouse_Text_GSBallHint:
+	.string "A GS BALL? Try taking it to the\n"
+	.string "shrine in ILEX FOREST.\p"
+	.string "The forest's guardian may know\n"
+	.string "more about it than I do.$"
 
 AzaleaTown_KurtsHouse_Text_Offer:
 	.string "I make five BALLS at a time.\p"

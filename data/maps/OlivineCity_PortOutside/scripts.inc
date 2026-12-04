@@ -20,10 +20,27 @@ TrainerRed_OlivinePort_Text_TravelToKanto::
     .string "Would you like to sail to KANTO\n"
     .string "aboard the SEAGALLOP?$"
 
-OlivineCity_PortOutside_EventScript_HoennSailor::
-    msgbox OlivineCity_PortOutside_Text_HoennSailor, MSGBOX_NPC
+OlivineCity_PortOutside_EventScript_FarawaySailor::
+    lock
+    faceplayer
+    checkitem ITEM_OLD_SEA_MAP
+    goto_if_eq VAR_RESULT, FALSE, OlivineCity_PortOutside_EventScript_FarawaySailorNoMap
+    msgbox OlivineCity_PortOutside_Text_TravelToFaraway, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, TrainerRed_OlivinePort_EventScript_SailorKanto_Cancel
+    warp MAP_FARAWAY_ISLAND, 12, 13
+    waitstate
+    release
     end
 
-OlivineCity_PortOutside_Text_HoennSailor:
-    .string "This ship will set sail for Hoenn.\p"
-    .string "Sorry, it's still too early to board.$"
+OlivineCity_PortOutside_EventScript_FarawaySailorNoMap:
+    msgbox OlivineCity_PortOutside_Text_FarawaySailorNoMap
+    release
+    end
+
+OlivineCity_PortOutside_Text_FarawaySailorNoMap:
+    .string "I've heard of FARAWAY ISLAND, but\n"
+    .string "I'd need a chart to get us there.$"
+
+OlivineCity_PortOutside_Text_TravelToFaraway:
+    .string "That OLD SEA MAP shows the way!\p"
+    .string "Shall we sail to FARAWAY ISLAND?$"

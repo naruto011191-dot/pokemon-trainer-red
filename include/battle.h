@@ -602,6 +602,7 @@ struct BattleStruct
 {
     // Battle-local capture state, never written to the save blocks.
     u8 denCatchState;
+    u16 rogueMegaSpecies;
     bool8 denFirstBarBroken;
     u8 totemPhase;
     u8 denCatchSavedAttacker;

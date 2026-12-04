@@ -734,3 +734,10 @@ def_special FrontCityGym_PrepareBattle
 .endif
 
 	def_special PreparePatternBushCelebiEncounter
+	def_special BirthRogue_PrepareMap
+	def_special BirthRogue_TryUnlock
+	def_special BirthRogue_GetRewardPending
+	def_special BirthRogue_GetActiveSpecies
+	def_special BirthRogue_StartBattle
+	def_special BirthRogue_RecordVictory
+	def_special BirthRogue_RecordRewardClaim

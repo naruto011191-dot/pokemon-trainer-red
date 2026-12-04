@@ -1747,6 +1747,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/wild_encounter.inc"
 
 	.include "data/maps/FrontCity_Frlg/scripts.inc"
+	.include "data/maps/FarawayIsland_Frlg/scripts.inc"
+	.include "data/maps/NaturePreserve_Frlg/scripts.inc"
 	.include "data/maps/FrontCity_Frlg/text.inc"
 
 	.include "data/maps/FrontCity_Gym_Frlg/scripts.inc"

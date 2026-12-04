@@ -1,5 +1,5 @@
 BirthIsland_Exterior_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, BirthIsland_Exterior_Frlg_OnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, BirthIsland_Exterior_Frlg_OnTransition_WithRogue
 	map_script MAP_SCRIPT_ON_RESUME, BirthIsland_Exterior_Frlg_OnResume
 	map_script MAP_SCRIPT_ON_RETURN_TO_FIELD, BirthIsland_Exterior_Frlg_OnReturnToField
 	.byte 0
@@ -7,6 +7,10 @@ BirthIsland_Exterior_Frlg_MapScripts::
 BirthIsland_Exterior_Frlg_OnReturnToField::
 	special SetDeoxysRockPalette
 	end
+
+BirthIsland_Exterior_Frlg_OnTransition_WithRogue:
+	special BirthRogue_PrepareMap
+	goto BirthIsland_Exterior_Frlg_OnTransition
 
 BirthIsland_Exterior_Frlg_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR
@@ -147,3 +151,35 @@ BirthIsland_Exterior_Frlg_EventScript_LatiasTrigger::
 BirthIsland_Exterior_Frlg_EventScript_LatiTriggerEnd::
         releaseall
         end
+
+BirthIsland_Exterior_Frlg_EventScript_Rogue::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, BirthRogue_GetActiveSpecies
+	goto_if_eq VAR_RESULT, SPECIES_NONE, BirthIsland_Exterior_Frlg_EventScript_RogueEnd
+	playmoncry VAR_RESULT, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox BirthIsland_Exterior_Frlg_Text_RogueChallenge, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BirthIsland_Exterior_Frlg_EventScript_RogueEnd
+	closemessage
+	specialvar VAR_RESULT, BirthRogue_StartBattle
+	goto_if_eq VAR_RESULT, FALSE, BirthIsland_Exterior_Frlg_EventScript_RogueEnd
+	waitstate
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BirthIsland_Exterior_Frlg_EventScript_RogueEnd
+	special BirthRogue_RecordVictory
+	goto_if_eq VAR_RESULT, FALSE, BirthIsland_Exterior_Frlg_EventScript_RogueEnd
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BIRTH_ISLAND_ROGUE
+	fadescreen FADE_FROM_BLACK
+	msgbox BirthIsland_Exterior_Frlg_Text_RogueWon
+BirthIsland_Exterior_Frlg_EventScript_RogueEnd:
+	release
+	end
+
+BirthIsland_Exterior_Frlg_Text_RogueChallenge:
+	.string "Challenge the Rogue Pokémon?$"
+
+BirthIsland_Exterior_Frlg_Text_RogueWon:
+	.string "The strange energy faded.\n"
+	.string "Report back to CELIO at the harbor.$"

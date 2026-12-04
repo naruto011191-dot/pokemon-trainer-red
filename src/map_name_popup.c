@@ -567,6 +567,8 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
     if (IS_FRLG && mapHeader->mapLayoutId == LAYOUT_AREA_ZERO)
         StringCopy(dest, COMPOUND_STRING("AREA ZERO"));
+    else if (IS_FRLG && mapHeader->mapLayoutId == LAYOUT_NATURE_PRESERVE)
+        StringCopy(dest, COMPOUND_STRING("NATURE PRESERVE"));
     else if (IsCeladonDeptStore(mapHeader))
         StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
     else

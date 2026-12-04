@@ -227,9 +227,9 @@
 #define VAR_0x40D4                 0x40D4
 #define VAR_0x40D5                 0x40D5
 #define VAR_0x40D6                 0x40D6
-#define VAR_0x40D7                 0x40D7
+#define VAR_BIRTH_ROGUE_STATE      0x40D7
 #define VAR_0x40D8                 0x40D8
-#define VAR_0x40D9                 0x40D9
+#define VAR_BIRTH_ROGUE_LAST_WIN_DAY 0x40D9
 #define VAR_0x40DA                 0x40DA
 #define VAR_0x40DB                 0x40DB
 // 0x40DC reserved for VAR_RESORT_GOREGEOUS_STEP_COUNTER.

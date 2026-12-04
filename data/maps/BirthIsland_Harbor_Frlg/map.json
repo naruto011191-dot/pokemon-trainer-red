@@ -3,7 +3,6 @@
   "name": "BirthIsland_Harbor_Frlg",
   "layout": "LAYOUT_ISLAND_HARBOR_FRLG",
   "music": "MUS_NONE",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_BIRTH_ISLAND_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -14,7 +13,7 @@
   "show_map_name": false,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "object",
@@ -43,6 +42,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BirthIsland_Harbor_EventScript_Sailor_Frlg",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BIRTH_ISLAND_ROGUE_CELIO",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CELIO",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BirthIsland_Harbor_EventScript_RogueCelio",
+      "flag": "FLAG_TEMP_7"
     }
   ],
   "warp_events": [
@@ -54,10 +68,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

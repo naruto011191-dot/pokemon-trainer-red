@@ -5219,8 +5219,8 @@
       "name": "FarawayIsland_Entrance_Layout",
       "width": 34,
       "height": 46,
-      "border_width": 0,
-      "border_height": 0,
+      "border_width": 2,
+      "border_height": 2,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/FarawayIsland_Entrance/border.bin",
@@ -13129,6 +13129,32 @@
       "secondary_tileset": "gTileset_Cave_Frlg",
       "border_filepath": "data/layouts/AREA_ZERO/border.bin",
       "blockdata_filepath": "data/layouts/AREA_ZERO/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FARAWAY_ISLAND",
+      "name": "FarawayIsland_Frlg_Layout",
+      "width": 24,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands45",
+      "border_filepath": "data/layouts/FarawayIsland_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/FarawayIsland_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_NATURE_PRESERVE",
+      "name": "NaturePreserve_Frlg_Layout",
+      "width": 24,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands45",
+      "border_filepath": "data/layouts/NaturePreserve_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/NaturePreserve_Frlg/map.bin",
       "layout_version": "frlg"
     }
   ]

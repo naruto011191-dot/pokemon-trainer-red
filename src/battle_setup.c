@@ -344,11 +344,18 @@ STATIC_ASSERT(REMATCH_TABLE_ENTRIES <= MAX_REMATCH_ENTRIES, FrlgRematchesFitInSa
 #define tState data[0]
 #define tTransition data[1]
 #define tOrdinaryDouble data[2]
+#define tRogueMegaSpecies data[3]
 
 static void CB2_InitOrdinaryDoubleWildBattle(void)
 {
     CB2_InitBattle();
     gBattleStruct->ordinaryDoubleWildCatch = TRUE;
+}
+
+static void CB2_InitRogueMegaBattle(void)
+{
+    CB2_InitBattle();
+    gBattleStruct->rogueMegaSpecies = gSpecialVar_0x8004;
 }
 
 static void Task_BattleStart(u8 taskId)
@@ -370,7 +377,15 @@ static void Task_BattleStart(u8 taskId)
         {
             PrepareForFollowerNPCBattle();
             CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(tOrdinaryDouble ? CB2_InitOrdinaryDoubleWildBattle : CB2_InitBattle);
+            if (tRogueMegaSpecies != SPECIES_NONE)
+            {
+                gSpecialVar_0x8004 = tRogueMegaSpecies;
+                SetMainCallback2(CB2_InitRogueMegaBattle);
+            }
+            else
+            {
+                SetMainCallback2(tOrdinaryDouble ? CB2_InitOrdinaryDoubleWildBattle : CB2_InitBattle);
+            }
             RestartWildEncounterImmunitySteps();
             ClearPoisonStepCounter();
             DespawnOWEOnBattleStart();
@@ -679,41 +694,66 @@ void StartOldManTutorialBattle(void)
     CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
+static void SetBossIVs(struct Pokemon *boss)
+{
+    // Clear incidental perfect IVs before selecting exactly four.
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        if (GetMonData(boss, MON_DATA_HP_IV + i) == MAX_PER_STAT_IVS)
+        {
+            u32 iv = Random() % MAX_PER_STAT_IVS;
+            SetMonData(boss, MON_DATA_HP_IV + i, &iv);
+        }
+    }
+
+    SetBoxMonPerfectIVs(&boss->box, 4);
+    CalculateMonStats(boss);
+}
+
+static void StartScriptedWildBattle(u32 battleFlags, enum Species rogueMega)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndScriptedWildBattle;
+    gBattleTypeFlags = battleFlags;
+    u8 taskId = CreateBattleStartTask(GetWildBattleTransition(), 0);
+    gTasks[taskId].tRogueMegaSpecies = rogueMega;
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
+bool32 BattleSetup_StartRogueMegaBattle(enum Species species, enum Species mega)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsValidForBattle(&gParties[B_TRAINER_PLAYER][i]))
+        {
+            CreateWildMon(species, 60);
+            SetBossIVs(&gParties[B_TRAINER_OPPONENT_A][0]);
+            StartScriptedWildBattle(0, mega);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
 void BattleSetup_StartScriptedWildBattle(void)
 {
     u32 battleFlags = 0;
     if (IsDynamaxBossEncounter())
-    {
-        struct Pokemon *boss = &gParties[B_TRAINER_OPPONENT_A][0];
-
-        // Clear incidental perfect IVs before selecting exactly four.
-        for (u32 i = 0; i < NUM_STATS; i++)
-        {
-            if (GetMonData(boss, MON_DATA_HP_IV + i) == MAX_PER_STAT_IVS)
-            {
-                u32 iv = Random() % MAX_PER_STAT_IVS;
-                SetMonData(boss, MON_DATA_HP_IV + i, &iv);
-            }
-        }
-
-        SetBoxMonPerfectIVs(&boss->box, 4);
-        CalculateMonStats(boss);
-    }
+        SetBossIVs(&gParties[B_TRAINER_OPPONENT_A][0]);
     else if (gDexNavSpecies != SPECIES_NONE)
     {
         // Rotonav has already generated the Pokémon and needs the scripted field return.
         TryPrepareWildTeraEncounter(&battleFlags);
     }
 
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = battleFlags;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
-    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    IncrementGameStat(GAME_STAT_WILD_BATTLES);
-    IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
+    StartScriptedWildBattle(battleFlags, SPECIES_NONE);
 }
+
+#undef tRogueMegaSpecies
 
 void BattleSetup_StartScriptedDoubleWildBattle(void)
 {

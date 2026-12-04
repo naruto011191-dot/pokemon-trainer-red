@@ -10161,14 +10161,16 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_TrainerBallBlock;
     }
-    else if (gBattleStruct->wildTeraCaptureProtection == WILD_TERA_CAPTURE_PROTECTED)
+    else if (gBattleStruct->wildTeraCaptureProtection == WILD_TERA_CAPTURE_PROTECTED
+          || gBattleStruct->rogueMegaSpecies != SPECIES_NONE)
     {
         gBallToDisplay = gLastThrownBall = gLastUsedItem;
         gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;
         gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gBattlerAttacker);
-        gBattlescriptCurrInstr = BattleScript_WildTeraBallBlock;
+        gBattlescriptCurrInstr = gBattleStruct->rogueMegaSpecies != SPECIES_NONE
+            ? BattleScript_RogueMegaBallBlock : BattleScript_WildTeraBallBlock;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
     {
@@ -14173,7 +14175,9 @@ bool32 TryBossFaint(enum BattlerId battler)
 {
     bool32 isTotem = (gBattleTypeFlags & BATTLE_TYPE_TOTEM) != 0;
 
-    if (isTotem ? gBattleStruct->totemPhase != TOTEM_SECOND_LIFE : !IsDynamaxBossBattle())
+    bool32 isRogue = gBattleStruct->rogueMegaSpecies != SPECIES_NONE;
+
+    if (isTotem ? gBattleStruct->totemPhase != TOTEM_SECOND_LIFE : (!isRogue && !IsDynamaxBossBattle()))
         return FALSE;
     if (battler != GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
      || IsBattlerAlive(battler)
@@ -14195,6 +14199,9 @@ bool32 TryBossFaint(enum BattlerId battler)
         BattleScriptCall(BattleScript_DenFirstBarBreak);
         return TRUE;
     }
+
+    if (isRogue)
+        return FALSE;
 
     gBattleStruct->denCatchState = DEN_CATCH_READY;
     gBattleStruct->denCatchSavedAttacker = gBattlerAttacker;

@@ -8664,6 +8664,19 @@ void ActivateMegaEvolution(enum BattlerId battler)
     }
 }
 
+void ActivateRogueMegaEvolution(enum BattlerId battler)
+{
+    struct Pokemon *mon = GetBattlerMon(battler);
+    u32 mega = gBattleStruct->rogueMegaSpecies;
+    GetBattlerPartyState(battler)->changedSpecies = gBattleMons[battler].species;
+    SetMonData(mon, MON_DATA_SPECIES, &mega);
+    gBattleMons[battler].species = mega;
+    SetActiveGimmick(battler, GIMMICK_MEGA);
+    SetGimmickAsActivated(battler, GIMMICK_MEGA);
+    RecalcBattlerStats(battler, mon, FALSE);
+    BattleScriptPushCursorAndCallback(BattleScript_RogueMegaEvolution);
+}
+
 void ActivateUltraBurst(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
@@ -9659,13 +9672,25 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
             }
         }
     }
+    bool32 rogue = gBattleStruct->rogueMegaSpecies != SPECIES_NONE
+                && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+                && gBattleMons[battler].species == gBattleStruct->rogueMegaSpecies;
+    if (rogue)
+    {
+        // CalculateMonStats resets the maximum to its unboosted value.
+        u32 maxHp = GetMonData(mon, MON_DATA_MAX_HP) * 2;
+        u32 scaledHp = hp == 0 ? 0 : max(1, (hp * maxHp + oldMaxHp / 2) / oldMaxHp);
+        scaledHp = min(scaledHp, maxHp);
+        SetMonData(mon, MON_DATA_MAX_HP, &maxHp);
+        SetMonData(mon, MON_DATA_HP, &scaledHp);
+    }
     CopyMonLevelAndBaseStatsToBattleMon(battler, mon);
     CopyMonAbilityAndTypesToBattleMon(battler, mon);
 
-    // Apply the den boss bonus to freshly recalculated battle stats.
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
-     && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
-     && IsDynamaxBossBattle())
+    // Apply the boss bonus to freshly recalculated battle stats.
+    if (rogue || (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
+               && battler == GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)
+               && IsDynamaxBossBattle()))
     {
         gBattleMons[battler].attack = gBattleMons[battler].attack * 125 / 100;
         gBattleMons[battler].spAttack = gBattleMons[battler].spAttack * 125 / 100;

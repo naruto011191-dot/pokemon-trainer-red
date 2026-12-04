@@ -261,6 +261,12 @@ BattleScript_WildTeraBallBlock::
 	waitmessage B_WAIT_TIME_LONG
 	finishaction
 
+BattleScript_RogueMegaBallBlock::
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_ROGUE_MEGA_BALL_BLOCK
+	waitmessage B_WAIT_TIME_LONG
+	finishaction
+
 BattleScript_WildTeraWeakeningEnd2::
 	call BattleScript_WildTeraWeakening
 	end2
