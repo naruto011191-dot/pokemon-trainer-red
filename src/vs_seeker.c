@@ -238,11 +238,13 @@ bool8 UpdateVsSeekerStepCounter(void)
     // This condition helps in case your save file is switching between vs seeker and matchcall
     if (gSaveBlock1Ptr->trainerRematchStepCounter > VSSEEKER_RECHARGE_STEPS && gSaveBlock1Ptr->trainerRematchStepCounter <= 0xFF)
         gSaveBlock1Ptr->trainerRematchStepCounter = 0;
+#if !IS_FRLG
     if (CheckBagHasItem(ITEM_VS_SEEKER, 1))
     {
         if ((gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) < VSSEEKER_RECHARGE_STEPS)
             gSaveBlock1Ptr->trainerRematchStepCounter++;
     }
+#endif
 
     if (FlagGet(I_VS_SEEKER_CHARGING))
     {
@@ -413,7 +415,12 @@ static void GatherNearbyTrainerInfo(void)
 
     for (objectEventIdx = 0; objectEventIdx < gMapHeader.events->objectEventCount; objectEventIdx++)
     {
-        u16 trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
+        u16 trainerIdx;
+
+        if (TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+            continue;
+
+        trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
         if (trainerIdx == TRAINER_NONE && (!I_SHOW_NO_ID_TRAINER || templates[objectEventIdx].trainerType == TRAINER_TYPE_NONE))
             continue;
         if (trainerIdx == TRAINER_NONE && templates[objectEventIdx].trainerType != TRAINER_TYPE_NONE)
@@ -421,7 +428,6 @@ static void GatherNearbyTrainerInfo(void)
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].script = templates[objectEventIdx].script;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].trainerIdx = trainerIdx;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = templates[objectEventIdx].localId;
-        TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].objectEventId = objectEventId;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].xCoord = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].yCoord = gObjectEvents[objectEventId].currentCoords.y - MAP_OFFSET;
@@ -434,6 +440,9 @@ static void GatherNearbyTrainerInfo(void)
 static u8 CanUseVsSeeker(void)
 {
 #if FREE_MATCH_CALL == FALSE
+#if IS_FRLG
+    return HasFightableTrainers() ? VSSEEKER_CAN_USE : VSSEEKER_NO_ONE_IN_RANGE;
+#else
     u8 vsSeekerChargeSteps = gSaveBlock1Ptr->trainerRematchStepCounter;
 
     if ((vsSeekerChargeSteps == VSSEEKER_RECHARGE_STEPS) && !HasFightableTrainers())
@@ -444,6 +453,7 @@ static u8 CanUseVsSeeker(void)
 
     ConvertIntToDecimalStringN(gStringVar1, (VSSEEKER_RECHARGE_STEPS - vsSeekerChargeSteps), STR_CONV_MODE_LEFT_ALIGN, 3);
     return VSSEEKER_NOT_CHARGED;
+#endif
 #else
     return VSSEEKER_NO_ONE_IN_RANGE;
 #endif //FREE_MATCH_CALL
@@ -610,7 +620,11 @@ bool32 IsVsSeekerEnabled(void)
     if (I_VS_SEEKER_CHARGING == 0)
         return FALSE;
 
-    return (CheckBagHasItem(ITEM_VS_SEEKER, 1));
+#if IS_FRLG
+    return FlagGet(FLAG_GOT_VS_SEEKER);
+#else
+    return CheckBagHasItem(ITEM_VS_SEEKER, 1);
+#endif
 }
 
 static bool8 ObjectEventIdIsSane(u8 objectEventId)
@@ -771,7 +785,7 @@ static void ClearAllTrainerRematchStates(void)
 #if FREE_MATCH_CALL == FALSE
     u32 i;
 
-    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    if (!IsVsSeekerEnabled())
         return;
 
     for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)

@@ -13951,7 +13951,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-    #if I_VS_SEEKER_CHARGING != 0
+    #if !IS_FRLG && I_VS_SEEKER_CHARGING != 0
         .fieldUseFunc = FieldUseFunc_VsSeeker,
     #else
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -14122,7 +14122,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_FAME_CHECKER] =
     {
-        .name = ITEM_NAME("Badge Champion"),
+        .name = ITEM_NAME("Champion Badge"),
         .price = 0,
         .description = COMPOUND_STRING(
             "Stores information\n"

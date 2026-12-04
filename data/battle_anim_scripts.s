@@ -3334,8 +3334,8 @@ gBattleAnimMove_DoubleHit::
 	blendoff
 	end
 
-gBattleAnimMove_RoarOfTime::
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB_BLACK
+	.macro roar_of_time_prep color:req
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, \color
 	delay 32
 	monbg ANIM_ATK_PARTNER
 	setalpha 12, 8
@@ -3344,8 +3344,13 @@ gBattleAnimMove_RoarOfTime::
 	waitforvisualfinish
 	clearmonbg ANIM_ATK_PARTNER
 	blendoff
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 16, 0, RGB_BLACK
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 16, 0, \color
 	waitforvisualfinish
+	.endm
+
+gBattleAnimMove_RoarOfTime::
+	roar_of_time_prep RGB_BLACK
+RoarOfTimeImpact:
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB_WHITEALPHA
 	createvisualtask SoundTask_PlayDoubleCry, 2, ANIM_ATTACKER, DOUBLE_CRY_GROWL
 	delay 32
@@ -3644,10 +3649,10 @@ gBattleAnimMove_ShadowForce::
 ShadowForceWaitEnd:
 	waitforvisualfinish
 	end
-ShadowForcePrep:
+	.macro shadow_force_prep color:req
 	monbg ANIM_ATTACKER
 	playsewithpan SE_M_FAINT_ATTACK, SOUND_PAN_ATTACKER
-	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
+	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=0, target_blend_y=16, color=\color
 	set_grayscale_pal battler=ANIM_TARGET
 	set_grayscale_pal battler=ANIM_ATTACKER
 	set_grayscale_pal battler=ANIM_ATK_PARTNER
@@ -3655,7 +3660,7 @@ ShadowForcePrep:
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 18, 6, 1, 3
 	attacker_fade_to_invisible step_delay=1
 	delay 80
-	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=16, target_blend_y=0, color=RGB_BLACK
+	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=16, target_blend_y=0, color=\color
 	set_original_pal battler=ANIM_TARGET
 	set_original_pal battler=ANIM_ATTACKER
 	set_original_pal battler=ANIM_ATK_PARTNER
@@ -3665,6 +3670,10 @@ ShadowForcePrep:
 	invisible ANIM_ATTACKER
 	delay 1
 	goto ShadowForceWaitEnd
+	.endm
+
+ShadowForcePrep:
+	shadow_force_prep RGB_BLACK
 ShadowForceAttack:
 	monbg ANIM_ATTACKER
 	splitbgprio ANIM_ATTACKER
@@ -7103,11 +7112,16 @@ gBattleAnimMove_FellStinger::
 	clearmonbg ANIM_TARGET
 	end
 
+	.equ TIME_RIFT_BG_COLOR, RGB(0, 12, 4)
+
 gBattleAnimMove_TimeRift::
-	choosetwoturnanim PhantomForcePrep TimeRiftAttack
+	choosetwoturnanim TimeRiftPrep TimeRiftAttack
+TimeRiftPrep:
+	shadow_force_prep TIME_RIFT_BG_COLOR
 TimeRiftAttack:
 	visible ANIM_ATTACKER
-	goto gBattleAnimMove_RoarOfTime
+	roar_of_time_prep TIME_RIFT_BG_COLOR
+	goto RoarOfTimeImpact
 
 gBattleAnimMove_PhantomForce::
 	choosetwoturnanim PhantomForcePrep PhantomForceAttack

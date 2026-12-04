@@ -1,5 +1,6 @@
 // Trainer Red: one real, deterministic daily Kanto swarm, shared by all readers.
 #include "global.h"
+#include "vs_seeker.h"
 #include "kanto_swarm.h"
 #include "item.h"
 #include "overworld.h"
@@ -50,7 +51,7 @@ bool32 KantoSwarm_GetEvent(struct KantoSwarmEvent *event)
     u32 seed;
     const struct KantoSwarmRoute *route;
     const struct KantoSwarmCandidate *candidate;
-    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    if (!IsVsSeekerEnabled())
         return FALSE;
     RtcCalcLocalTime();
     // No Random() calls and no changes to SaveBlocks or daily gift state.

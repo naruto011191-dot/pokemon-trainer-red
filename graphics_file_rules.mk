@@ -298,9 +298,10 @@ $(WALLPAPERGFXDIR)/whiscash/tiles.4bpp: $(WALLPAPERGFXDIR)/friends_frame2.4bpp $
 ### Pokenav ###
 
 # The radio menu shares the map button with the standard PokéNav menu.
-graphics/pokenav/tr_radio/options.4bpp: graphics/pokenav/tr_radio/options.png $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp
+graphics/pokenav/tr_radio/options.4bpp: graphics/pokenav/tr_radio/options.png $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp graphics/pokenav/trainers_finder.4bpp graphics/pokenav/seeker.4bpp
 	@$(GFX) $< $@.tmp.4bpp
 	@dd if=$(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp of=$@.tmp.4bpp conv=notrunc status=none
+	@cat graphics/pokenav/trainers_finder.4bpp graphics/pokenav/seeker.4bpp >> $@.tmp.4bpp
 	@mv $@.tmp.4bpp $@
 
 $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \

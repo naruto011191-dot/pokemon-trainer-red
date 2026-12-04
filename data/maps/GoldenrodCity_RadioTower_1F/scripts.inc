@@ -217,7 +217,7 @@ RadioTower1F_Text_QuizQuestion1:
 
 RadioTower1F_Text_QuizQuestion2:
 	.string "Correct!\p"
-	.string "Does a POKéNAV PLUS have a radio?$"
+	.string "Does a POKéNAV have a radio?$"
 
 RadioTower1F_Text_QuizQuestion3:
 	.string "Correct!\p"

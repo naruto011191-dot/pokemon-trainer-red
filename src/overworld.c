@@ -2261,6 +2261,18 @@ void CB2_ContinueSavedGame(void)
 #endif
 
     LoadSaveblockMapHeader();
+#if IS_FRLG
+    // Move the legacy PokéNav Plus unlock to the menu before retiring the item.
+    if (CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    {
+        FlagSet(FLAG_GOT_VS_SEEKER);
+        FlagSet(FLAG_SYS_POKENAV_GET);
+        while (CheckBagHasItem(ITEM_VS_SEEKER, 1) && RemoveBagItem(ITEM_VS_SEEKER, 1))
+            ;
+    }
+    if (gSaveBlock1Ptr->registeredItem == ITEM_VS_SEEKER)
+        gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+#endif
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

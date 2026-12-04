@@ -1,4 +1,5 @@
 #include "global.h"
+#include "vs_seeker.h"
 #include "constants/items.h"
 #include "item.h"
 #include "malloc.h"
@@ -1569,7 +1570,7 @@ bool32 TryStartMatchCall(void)
 {
 #if IS_FRLG
     // The actual PokeNav item controls calls, including older saves without both flags.
-    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    if (!IsVsSeekerEnabled())
         return FALSE;
     if (Mom_TryTriggerGiftCall())
         return TRUE;

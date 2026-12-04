@@ -1757,12 +1757,19 @@ static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
         gBattleMons[cv->battlerAtk].volatiles.multipleTurns = FALSE;
         if (gBattleMoveEffects[cv->moveEffect].semiInvulnerableEffect)
             gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
+        if (cv->move == MOVE_TIME_RIFT && !gBattleStruct->battlerState[cv->battlerAtk].timeRiftDodgedAttack)
+        {
+            gBattlescriptCurrInstr = BattleScript_ButItFailed;
+            return CANCELER_RESULT_FAILURE;
+        }
         result = CANCELER_RESULT_SUCCESS;
     }
     else if (!gProtectStructs[cv->battlerAtk].chargingTurn) // First turn charge
     {
         gLockedMoves[cv->battlerAtk] = cv->move;
         gProtectStructs[cv->battlerAtk].chargingTurn = TRUE;
+        if (cv->move == MOVE_TIME_RIFT)
+            gBattleStruct->battlerState[cv->battlerAtk].timeRiftDodgedAttack = FALSE;
         if (gBattleMoveEffects[cv->moveEffect].semiInvulnerableEffect)
             gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = GetMoveTwoTurnAttackStatus(cv->move);
         BattleScriptCall(BattleScript_TwoTurnMoveCharging);
@@ -1779,7 +1786,7 @@ static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
                 gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
             result = CANCELER_RESULT_SUCCESS;
         }
-        else if (cv->holdEffects[cv->battlerAtk] == HOLD_EFFECT_POWER_HERB)
+        else if (cv->move != MOVE_TIME_RIFT && cv->holdEffects[cv->battlerAtk] == HOLD_EFFECT_POWER_HERB)
         {
             gBattleScripting.animTurn = 1;
             gBattleScripting.animTargetsHit = 0;
@@ -1997,6 +2004,15 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
         }
         else if (!CanBreakThroughSemiInvulnerablity(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef], cv->move))
         {
+            if (gLockedMoves[cv->battlerDef] == MOVE_TIME_RIFT
+             && gBattleMons[cv->battlerDef].volatiles.multipleTurns
+             && gBattleMons[cv->battlerDef].volatiles.semiInvulnerable == STATE_PHANTOM_FORCE
+             && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef)
+             && !IsBattleMoveStatus(cv->move)
+             && cv->moveEffect != EFFECT_FUTURE_SIGHT
+             && (cv->moveEffect != EFFECT_PRESENT || gBattleStruct->presentBasePower != 0))
+                gBattleStruct->battlerState[cv->battlerDef].timeRiftDodgedAttack = TRUE;
+
             gBattleStruct->moveResultFlags[cv->battlerDef] |= MOVE_RESULT_FAILED;
             if (cv->moveEffect == EFFECT_FLING)
                 BattleScriptCall(BattleScript_TargetAvoidsAttackConsumeFlingItem);

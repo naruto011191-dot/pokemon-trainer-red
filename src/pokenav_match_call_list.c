@@ -14,6 +14,7 @@
 #include "string_util.h"
 #include "strings.h"
 #include "constants/songs.h"
+#include "constants/map_groups.h"
 #include "constants/region_map_sections.h"
 #include "constants/trainers.h"
 
@@ -417,11 +418,29 @@ enum TrainerPicID GetMatchCallTrainerPic(int index)
     return gFacilityClassToPicIndex[index];
 }
 
+static bool32 CanPlaceMatchCall(void)
+{
+#if IS_FRLG
+    // These outdoor maps use indoor or underground map types.
+    switch (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8))
+    {
+    case MAP_CELADON_CITY_CONDOMINIUMS_ROOF:
+    case MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF:
+    case MAP_SSANNE_EXTERIOR:
+    case MAP_TRAINER_TOWER_ROOF:
+    case MAP_MT_EMBER_SUMMIT:
+    case MAP_NAVEL_ROCK_SUMMIT:
+        return TRUE;
+    }
+#endif
+    return Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);
+}
+
 const u8 *GetMatchCallMessageText(int index, bool8 *newRematchRequest)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     *newRematchRequest = FALSE;
-    if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType))
+    if (!CanPlaceMatchCall())
         return gText_CallCantBeMadeHere;
 
     if (!state->matchCallEntries[index].isSpecialTrainer)
@@ -600,7 +619,11 @@ static bool32 ShouldDoNearbyMessage(void)
     int selection = PokenavList_GetSelectedIndex();
     if (!state->matchCallEntries[selection].isSpecialTrainer)
     {
+#if IS_FRLG
+        if (ShouldDrawRematchPokeballIcon(selection))
+#else
         if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId)
+#endif
         {
             if (!gSaveBlock1Ptr->trainerRematches[state->matchCallEntries[selection].headerId])
                 return TRUE;

@@ -697,13 +697,11 @@ static const struct DebugMenuOption sTrainerChallengeMenu[] =
     { COMPOUND_STRING("Trainer: {STR_VAR_1}"), TrainerChallenge_ChooseTrainer },
     { COMPOUND_STRING("Heal Party"), DebugAction_Party_HealParty },
     { COMPOUND_STRING("Try Battle (Match {STR_VAR_2})"), TrainerChallenge_TryBattle },
-    { COMPOUND_STRING("Recharge VS Seeker"), DebugAction_Trainers_RechargeVsSeeker },
     { COMPOUND_STRING("Cancel"), TrainerChallenge_Cancel },
     { NULL }
 };
 
 static void BadgeChamp_HealParty(u8 taskId);
-static void BadgeChamp_RechargeVsSeeker(u8 taskId);
 #ifdef FIRERED
 extern const u8 BadgeChamp_EventScript_Discharged[];
 #endif
@@ -713,7 +711,6 @@ static const struct DebugMenuOption sChampionEmblemMenu[] =
     { COMPOUND_STRING("Choose trainer from map"), ChampionEmblem_ChooseFromMap },
     { COMPOUND_STRING("Trainer 1: {STR_VAR_1}"), ChampionEmblem_ChooseFromMap },
     { COMPOUND_STRING("Heal Party"), BadgeChamp_HealParty },
-    { COMPOUND_STRING("Recharge VS Seeker"), BadgeChamp_RechargeVsSeeker },
     { COMPOUND_STRING("Try Battle (Match {STR_VAR_2})"), ChampionEmblem_TryBattle },
     { COMPOUND_STRING("Cancel"), ChampionEmblem_Cancel },
     { NULL }
@@ -2735,19 +2732,6 @@ static void BadgeChamp_HealParty(u8 taskId)
     FlagSet(FLAG_BADGE_CHAMP_DISCHARGED);
 #endif
     DebugAction_Party_HealParty(taskId);
-}
-
-static void BadgeChamp_RechargeVsSeeker(u8 taskId)
-{
-#ifdef FIRERED
-    if (FlagGet(FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED))
-    {
-        Debug_DestroyMenu_Full_Script(taskId, BadgeChamp_EventScript_Discharged);
-        return;
-    }
-    FlagSet(FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED);
-#endif
-    DebugAction_Trainers_RechargeVsSeeker(taskId);
 }
 
 static void DebugAction_Trainers_RechargeVsSeeker(u8 taskId)

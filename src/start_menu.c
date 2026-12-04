@@ -1,4 +1,5 @@
 #include "global.h"
+#include "vs_seeker.h"
 #include "bug_contest.h"
 #include "constants/items.h"
 #include "item.h"
@@ -371,7 +372,7 @@ static void BuildNormalStartMenu(void)
 
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (IS_FRLG ? CheckBagHasItem(ITEM_VS_SEEKER, 1)
+    if (IS_FRLG ? IsVsSeekerEnabled()
                 : FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
 
@@ -390,7 +391,7 @@ static void BuildDebugStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
-    if (IS_FRLG ? CheckBagHasItem(ITEM_VS_SEEKER, 1)
+    if (IS_FRLG ? IsVsSeekerEnabled()
                 : FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
     AddStartMenuAction(MENU_ACTION_PLAYER);
@@ -416,7 +417,7 @@ static void BuildLinkModeStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (IS_FRLG ? CheckBagHasItem(ITEM_VS_SEEKER, 1)
+    if (IS_FRLG ? IsVsSeekerEnabled()
                 : FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
     {
         AddStartMenuAction(MENU_ACTION_POKENAV);
@@ -432,7 +433,7 @@ static void BuildUnionRoomStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (IS_FRLG ? CheckBagHasItem(ITEM_VS_SEEKER, 1)
+    if (IS_FRLG ? IsVsSeekerEnabled()
                 : FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
     {
         AddStartMenuAction(MENU_ACTION_POKENAV);

@@ -22,8 +22,7 @@ IlexForest_EventScript_Shrine::
     waitmoncry
     setwildbattle SPECIES_CELEBI, 70
     special SetScriptedWildMonShiny
-    special SetIlexCelebiTimeRift
-    special SetScriptedWildMonHiddenAbility
+    special PrepareIlexCelebiEncounter
     special BattleSetup_StartLegendaryBattle
     specialvar VAR_RESULT, GetBattleOutcome
     call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_EventScript_CelebiCaught

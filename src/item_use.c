@@ -1652,6 +1652,24 @@ static bool32 IsValidLocationForVsSeeker(void)
     return FALSE;
 }
 
+#if IS_FRLG
+static void Task_UsePokenavSeeker(u8 taskId)
+{
+    if (!IsValidLocationForVsSeeker())
+        DisplayDadsAdviceCannotUseItemMessage(taskId, TRUE);
+    else
+        Task_InitVsSeekerAndCheckForTrainersOnScreen(taskId);
+}
+
+void FieldCB_UsePokenavSeeker(void)
+{
+    FreezeObjectEvents();
+    LockPlayerFieldControls();
+    sItemUseOnFieldCB = Task_UsePokenavSeeker;
+    FieldCB_UseItemOnField();
+}
+#endif
+
 void FieldUseFunc_VsSeeker(u8 taskId)
 {
     if (IsValidLocationForVsSeeker())

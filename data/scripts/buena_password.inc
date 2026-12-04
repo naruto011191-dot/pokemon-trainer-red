@@ -66,7 +66,7 @@ BuenaPassword_Option3:
 BuenaPassword_Text_Listen:
 	.string "Welcome to our radio prize desk!\p"
 	.string "Listen to BUENA'S PASSWORD on\n"
-	.string "your POKéNAV PLUS today.\p"
+	.string "your POKéNAV today.\p"
 	.string "Wait until you hear the password,\n"
 	.string "then come and tell me!\p"
 	.string "One correct answer earns a prize,\n"

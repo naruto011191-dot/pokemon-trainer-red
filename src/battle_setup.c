@@ -1750,11 +1750,46 @@ void SetUpTwoTrainersBattle(void)
     LockPlayerFieldControls();
 }
 
+// Keep the real defeat flag for scripts and the PokéNav, but let regular
+// Kanto Gym trainers offer another battle until their leader is defeated.
+static bool8 HasCompletedTrainerChallenge(u16 trainerId, u8 battleMode)
+{
+    if (!HasTrainerBeenFought(trainerId))
+        return FALSE;
+
+#if IS_FRLG
+    if (battleMode == TRAINER_BATTLE_SINGLE || battleMode == TRAINER_BATTLE_CONTINUE_SCRIPT)
+    {
+        switch (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8))
+        {
+        case MAP_PEWTER_CITY_GYM:
+            return trainerId == TRAINER_LEADER_BROCK || FlagGet(FLAG_DEFEATED_BROCK);
+        case MAP_CERULEAN_CITY_GYM:
+            return trainerId == TRAINER_LEADER_MISTY || FlagGet(FLAG_DEFEATED_MISTY);
+        case MAP_VERMILION_CITY_GYM:
+            return trainerId == TRAINER_LEADER_LT_SURGE || FlagGet(FLAG_DEFEATED_LT_SURGE);
+        case MAP_CELADON_CITY_GYM:
+            return trainerId == TRAINER_LEADER_ERIKA || FlagGet(FLAG_DEFEATED_ERIKA);
+        case MAP_FUCHSIA_CITY_GYM:
+            return trainerId == TRAINER_LEADER_KOGA || FlagGet(FLAG_DEFEATED_KOGA);
+        case MAP_SAFFRON_CITY_GYM:
+            return trainerId == TRAINER_LEADER_SABRINA || FlagGet(FLAG_DEFEATED_SABRINA);
+        case MAP_CINNABAR_ISLAND_GYM:
+            return trainerId == TRAINER_LEADER_BLAINE || FlagGet(FLAG_DEFEATED_BLAINE);
+        case MAP_VIRIDIAN_CITY_GYM:
+            return trainerId == TRAINER_LEADER_GIOVANNI || FlagGet(FLAG_DEFEATED_LEADER_GIOVANNI);
+        }
+    }
+#endif
+
+    return TRUE;
+}
+
 #define OPCODE_OFFSET 1
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     TrainerBattleParameter *temp = (TrainerBattleParameter*)(data + OPCODE_OFFSET);
-    return HasTrainerBeenFought(temp->params.opponentA);
+    return HasCompletedTrainerChallenge(temp->params.opponentA, temp->params.mode);
 }
 
 bool32 GetRematchFromScriptPointer(const u8 *data)
@@ -1799,7 +1834,7 @@ bool8 GetTrainerFlag(void)
     else if (InTrainerHill())
         return GetHillTrainerFlag(gSelectedObjectEvent);
     else
-        return FlagGet(GetTrainerAFlag());
+        return HasCompletedTrainerChallenge(TRAINER_BATTLE_PARAM.opponentA, TRAINER_BATTLE_PARAM.mode);
 }
 
 static void SetBattledTrainersFlags(void)
@@ -2339,7 +2374,7 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
 {
     s32 i;
 
-    if (CheckBagHasItem(ITEM_VS_SEEKER, 1) && I_VS_SEEKER_CHARGING != 0)
+    if (IsVsSeekerEnabled())
         return FALSE;
 
     for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)

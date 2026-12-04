@@ -1,4 +1,5 @@
 #include "global.h"
+#include "vs_seeker.h"
 #include "mom_savings.h"
 #include "main.h"
 #include "item.h"
@@ -259,7 +260,7 @@ bool8 Mom_TryTriggerGiftCall(void)
 {
     u8 mapType = gMapHeader.mapType;
     if (!MomReadBits(31, 1) || !MomReadBits(47, 1) || IsMatchCallTaskActive()
-     || !CheckBagHasItem(ITEM_VS_SEEKER, 1))
+     || !IsVsSeekerEnabled())
         return FALSE;
     if (mapType != MAP_TYPE_ROUTE && mapType != MAP_TYPE_OCEAN_ROUTE
      && mapType != MAP_TYPE_CITY && mapType != MAP_TYPE_TOWN)

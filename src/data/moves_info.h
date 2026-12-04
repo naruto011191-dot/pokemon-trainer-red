@@ -12303,15 +12303,15 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Time Rift"),
         .description = COMPOUND_STRING(
-            "Vanishes on the first turn\n"
-            "then strikes the next turn."),
+            "Vanishes to counter a\n"
+            "missed hit. Uses Sp. Atk."),
         .effect = EFFECT_SEMI_INVULNERABLE,
         .power = 120,
         .type = TYPE_GRASS,
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,
-        .category = DAMAGE_CATEGORY_SPECIAL,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
         .ignoresProtect = TRUE,
         .sleepTalkBanned = TRUE,
         .instructBanned = TRUE,

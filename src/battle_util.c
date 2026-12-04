@@ -6922,7 +6922,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     }
     else
     {
-        if (IsBattleMovePhysical(move))
+        if (IsBattleMovePhysical(move) && move != MOVE_TIME_RIFT)
         {
             atkStat = gBattleMons[battlerAtk].attack;
             atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];

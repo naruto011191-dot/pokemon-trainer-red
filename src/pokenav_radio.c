@@ -1,6 +1,7 @@
 // Radio UI/programs adapted from Pokemon Heart & Soul Expansion.
 // Donor commit: 167aa6d537b109bb229c231ddce4616974c4da71
 #include "global.h"
+#include "vs_seeker.h"
 #include "constants/buena_password.h"
 #if IS_FRLG
 #include "event_data.h"
@@ -936,7 +937,7 @@ u16 BuenaPassword_PrepareQuiz(void)
     u32 category, word, rotation;
 
     sBuenaQuizActive = FALSE;
-    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1) || state == BUENA_STATE_UNHEARD)
+    if (!IsVsSeekerEnabled() || state == BUENA_STATE_UNHEARD)
         return BUENA_QUIZ_NEED_RADIO;
     if (state == BUENA_STATE_CLAIMED)
         return BUENA_QUIZ_ALREADY_CLAIMED;
@@ -964,7 +965,7 @@ u16 BuenaPassword_CheckAnswer(void)
     if (answer >= 3)
         return BUENA_ANSWER_CANCEL;
     if (!active || day != sBuenaQuizDay
-     || !CheckBagHasItem(ITEM_VS_SEEKER, 1)
+     || !IsVsSeekerEnabled()
      || BuenaPassword_ReadState(day) != BUENA_STATE_HEARD)
         return BUENA_ANSWER_EXPIRED;
     if (answer != sBuenaQuizCorrectChoice)
@@ -983,7 +984,7 @@ u16 BuenaPassword_GivePrize(void)
     sBuenaQuizActive = FALSE;
     if (state == BUENA_STATE_CLAIMED)
         return BUENA_PRIZE_ALREADY_CLAIMED;
-    if (state != BUENA_STATE_VERIFIED || !CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    if (state != BUENA_STATE_VERIFIED || !IsVsSeekerEnabled())
         return BUENA_PRIZE_NOT_ELIGIBLE;
 
     // Daily pseudorandom prize: bag-full retries cannot reroll the reward.

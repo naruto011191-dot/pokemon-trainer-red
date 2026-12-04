@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item_use.h"
 #include "malloc.h"
 #include "task.h"
 #include "main.h"
@@ -477,10 +478,10 @@ static void Task_Pokenav(u8 taskId)
         tState = 3;
     case 3:
         menuId = GetCurrentMenuCB();
-        if (menuId == POKENAV_MENU_FUNC_EXIT)
+        if (menuId == POKENAV_MENU_FUNC_EXIT || menuId == POKENAV_MENU_FUNC_EXIT_TO_SEEKER)
         {
             ShutdownPokenav();
-            tState = 5;
+            tState = (menuId == POKENAV_MENU_FUNC_EXIT_TO_SEEKER) ? 6 : 5;
         }
         else if (menuId >= POKENAV_MENU_IDS_START)
         {
@@ -508,12 +509,22 @@ static void Task_Pokenav(u8 taskId)
             tState = 3;
         break;
     case 5:
+    case 6:
         if (!WaitForPokenavShutdownFade())
         {
             bool32 calledFromScript = (gPokenavResources->mode != POKENAV_MODE_NORMAL);
 
             FreeMenuHandlerSubstruct1();
             FreePokenavResources();
+#if IS_FRLG
+            if (tState == 6)
+            {
+                gFieldCallback2 = NULL;
+                gFieldCallback = FieldCB_UsePokenavSeeker;
+                SetMainCallback2(CB2_ReturnToField);
+            }
+            else
+#endif
             if (calledFromScript)
                 SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             else

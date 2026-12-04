@@ -714,7 +714,7 @@ def_special FrontCityGym_PrepareBattle
 	def_special ScriptGetDayOfWeek
 	def_special SetScriptedWildMonHiddenAbility
 	def_special UpdateLakeOfRageObjects
-	def_special SetIlexCelebiTimeRift
+	def_special PrepareIlexCelebiEncounter
 
 .if IS_FRLG
 	def_special HasJohennFeederBerry

@@ -60,7 +60,6 @@ EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg::
 	waitmovement 0
 	special HealPlayerParty
 	clearflag FLAG_BADGE_CHAMP_DISCHARGED
-	clearflag FLAG_BADGE_CHAMP_VS_SEEKER_DISCHARGED
 	callnative UpdateFollowingPokemon
 	return
 

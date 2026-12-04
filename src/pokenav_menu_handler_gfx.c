@@ -55,6 +55,9 @@ static bool32 GetCurrentLoopedTaskActive(void);
 static u32 LoopedTask_OpenMenu(s32);
 static u32 LoopedTask_MoveMenuCursor(s32);
 static u32 LoopedTask_OpenConditionMenu(s32);
+#if IS_FRLG
+static u32 LoopedTask_ReplaceMenuOptions(s32);
+#endif
 static u32 LoopedTask_ReturnToMainMenu(s32);
 static u32 LoopedTask_OpenConditionSearchMenu(s32);
 static u32 LoopedTask_ReturnToConditionMenu(s32);
@@ -148,6 +151,9 @@ static const LoopedTask sMenuHandlerLoopTaskFuncs[] =
     [POKENAV_MENU_FUNC_RETURN_TO_CONDITION]   = LoopedTask_ReturnToConditionMenu,
     [POKENAV_MENU_FUNC_NO_RIBBON_WINNERS]     = LoopedTask_SelectRibbonsNoWinners,
     [POKENAV_MENU_FUNC_RESHOW_DESCRIPTION]    = LoopedTask_ReShowDescription,
+#if IS_FRLG
+    [POKENAV_MENU_FUNC_REPLACE_OPTIONS]       = LoopedTask_ReplaceMenuOptions,
+#endif
     [POKENAV_MENU_FUNC_OPEN_FEATURE]          = LoopedTask_OpenPokenavFeature
 };
 
@@ -160,7 +166,7 @@ static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
     {
 #if IS_FRLG
         .data = sTrainerRedRadioOptionsGfx,
-        .size = 0x3800,
+        .size = 0x4000,
 #else
         .data = gPokenavOptions_Gfx,
         .size = 0x3400,
@@ -199,6 +205,8 @@ static const u16 sOptionsLabelGfx_Cute[]      = {0x120, PALTAG_OPTIONS_PINK - PA
 static const u16 sOptionsLabelGfx_Smart[]     = {0x140, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Tough[]     = {0x160, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 #if IS_FRLG
+static const u16 sOptionsLabelGfx_TrainersFinder[] = {0x1C0, PALTAG_OPTIONS_RED - PALTAG_OPTIONS_START};
+static const u16 sOptionsLabelGfx_Seeker[] = {0x1E0, PALTAG_OPTIONS_RED - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Radio[] = {0x1A0, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 #endif
 static const u16 sOptionsLabelGfx_Cancel[]    = {0x180, PALTAG_OPTIONS_BEIGE - PALTAG_OPTIONS_START};
@@ -217,7 +225,7 @@ struct
         .gfx = {
             sOptionsLabelGfx_RegionMap,
 #if IS_FRLG
-            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_TrainersFinder,
             sOptionsLabelGfx_Radio,
 #else
             sOptionsLabelGfx_Condition,
@@ -258,6 +266,14 @@ struct
             sOptionsLabelGfx_Cancel
         }
     },
+#if IS_FRLG
+    [POKENAV_MENU_TYPE_TRAINERS_FINDER] =
+    {
+        .yStart = 56,
+        .deltaY = 20,
+        .gfx = {sOptionsLabelGfx_MatchCall, sOptionsLabelGfx_Seeker}
+    },
+#endif
     [POKENAV_MENU_TYPE_CONDITION_SEARCH] =
     {
         .yStart = 40,
@@ -288,6 +304,8 @@ static const u8 *const sPageDescriptions[] =
 {
 #if IS_FRLG
     [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the KANTO region."),
+    [POKENAV_MENUITEM_TRAINERS_FINDER]         = COMPOUND_STRING("Find TRAINERS or call a contact."),
+    [POKENAV_MENUITEM_SEEKER]                  = COMPOUND_STRING("Scan for TRAINERS ready to battle."),
     [POKENAV_MENUITEM_RADIO]                   = COMPOUND_STRING("Tune in to the radio."),
 #else
     [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the HOENN region"),
@@ -592,6 +610,33 @@ static u32 LoopedTask_MoveMenuCursor(s32 state)
     }
     return LT_FINISH;
 }
+
+#if IS_FRLG
+static u32 LoopedTask_ReplaceMenuOptions(s32 state)
+{
+    switch (state)
+    {
+    case 0:
+        ResetBldCnt();
+        StartOptionAnimations_Exit();
+        PlaySE(SE_SELECT);
+        return LT_INC_AND_PAUSE;
+    case 1:
+        if (AreMenuOptionSpritesMoving())
+            return LT_PAUSE;
+        DrawCurrentMenuOptionLabels();
+        StartOptionAnimations_Enter();
+        PrintCurrentOptionDescription();
+        return LT_INC_AND_PAUSE;
+    case 2:
+        if (AreMenuOptionSpritesMoving() || IsDma3ManagerBusyWithBgCopy_())
+            return LT_PAUSE;
+        InitMenuOptionGlow();
+        break;
+    }
+    return LT_FINISH;
+}
+#endif
 
 static u32 LoopedTask_OpenConditionMenu(s32 state)
 {

@@ -6211,21 +6211,25 @@ void SetScriptedWildMonShiny(void)
 void PreparePatternBushCelebiEncounter(void)
 {
     struct Pokemon *celebi = &gParties[B_TRAINER_OPPONENT_A][0];
-    u32 abilitySlot = 1; // Grassy Surge
+    u8 abilitySlot = NUM_NORMAL_ABILITY_SLOTS; // Grass Pelt
 
     SetMonData(celebi, MON_DATA_ABILITY_NUM, &abilitySlot);
     SetMonMoveSlot(celebi, MOVE_SUBSTITUTE, 0);
     SetMonMoveSlot(celebi, MOVE_LEECH_SEED, 1);
     SetMonMoveSlot(celebi, MOVE_PSYCHIC, 2);
-    SetMonMoveSlot(celebi, MOVE_GRASSY_GLIDE, 3);
+    SetMonMoveSlot(celebi, MOVE_GRASSY_TERRAIN, 3);
 }
 
-void SetIlexCelebiTimeRift(void)
+void PrepareIlexCelebiEncounter(void)
 {
     struct Pokemon *celebi = &gParties[B_TRAINER_OPPONENT_A][0];
+    u8 abilitySlot = 1; // Grassy Surge
 
-    if (!MonKnowsMove(celebi, MOVE_TIME_RIFT))
-        SetMonMoveSlot(celebi, MOVE_TIME_RIFT, 0);
+    SetMonData(celebi, MON_DATA_ABILITY_NUM, &abilitySlot);
+    SetMonMoveSlot(celebi, MOVE_GRASSY_GLIDE, 0);
+    SetMonMoveSlot(celebi, MOVE_TIME_RIFT, 1);
+    SetMonMoveSlot(celebi, MOVE_FORESIGHT, 2);
+    SetMonMoveSlot(celebi, MOVE_FUTURE_SIGHT, 3);
 }
 
 u16 ScriptGetDayOfWeek(void)

@@ -23,6 +23,9 @@ static void SetMenuIdAndCB(struct Pokenav_Menu *, u32);
 static u32 CB2_ReturnToConditionMenu(struct Pokenav_Menu *);
 static u32 CB2_ReturnToMainMenu(struct Pokenav_Menu *);
 static u32 HandleConditionSearchMenuInput(struct Pokenav_Menu *);
+#if IS_FRLG
+static u32 HandleTrainersFinderInput(struct Pokenav_Menu *);
+#endif
 static u32 HandleConditionMenuInput(struct Pokenav_Menu *);
 static u32 HandleCantOpenRibbonsInput(struct Pokenav_Menu *);
 static u32 HandleMainMenuInputEndTutorial(struct Pokenav_Menu *);
@@ -38,7 +41,8 @@ static const u8 sLastCursorPositions[] =
     [POKENAV_MENU_TYPE_UNLOCK_MC]         = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 4,
     [POKENAV_MENU_TYPE_CONDITION]         = 2,
-    [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5
+    [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5,
+    [POKENAV_MENU_TYPE_TRAINERS_FINDER]   = 1
 };
 
 static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
@@ -47,7 +51,7 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
     {
         POKENAV_MENUITEM_MAP,
 #if IS_FRLG
-        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_TRAINERS_FINDER,
         POKENAV_MENUITEM_RADIO,
 #else
         POKENAV_MENUITEM_CONDITION,
@@ -80,6 +84,13 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
         POKENAV_MENUITEM_CONDITION_CANCEL,
         [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
     },
+#if IS_FRLG
+    [POKENAV_MENU_TYPE_TRAINERS_FINDER] =
+    {
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_SEEKER,
+    },
+#endif
     [POKENAV_MENU_TYPE_CONDITION_SEARCH] =
     {
         POKENAV_MENUITEM_CONDITION_SEARCH_COOL,
@@ -130,8 +141,8 @@ bool32 PokenavCallback_Init_MainMenuCursorOnMatchCall(void)
     if (!menu)
         return FALSE;
 
-    menu->menuType = GetPokenavMainMenuType();
-    menu->cursorPos = IS_FRLG ? 1 : POKENAV_MENUITEM_MATCH_CALL;
+    menu->menuType = IS_FRLG ? POKENAV_MENU_TYPE_TRAINERS_FINDER : GetPokenavMainMenuType();
+    menu->cursorPos = IS_FRLG ? 0 : POKENAV_MENUITEM_MATCH_CALL;
     menu->currMenuItem = POKENAV_MENUITEM_MATCH_CALL;
     menu->helpBarIndex = HELPBAR_NONE;
     SetMenuInputHandler(menu);
@@ -205,6 +216,11 @@ static void SetMenuInputHandler(struct Pokenav_Menu *menu)
     case POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS:
         menu->callback = GetMainMenuInputHandler();
         break;
+#if IS_FRLG
+    case POKENAV_MENU_TYPE_TRAINERS_FINDER:
+        menu->callback = HandleTrainersFinderInput;
+        break;
+#endif
     case POKENAV_MENU_TYPE_CONDITION:
         menu->callback = HandleConditionMenuInput;
         break;
@@ -275,6 +291,12 @@ static u32 HandleMainMenuInput(struct Pokenav_Menu *menu)
                 return POKENAV_MENU_FUNC_NO_RIBBON_WINNERS;
             }
 #if IS_FRLG
+        case POKENAV_MENUITEM_TRAINERS_FINDER:
+            menu->menuType = POKENAV_MENU_TYPE_TRAINERS_FINDER;
+            menu->cursorPos = 0;
+            menu->currMenuItem = POKENAV_MENUITEM_MATCH_CALL;
+            menu->callback = HandleTrainersFinderInput;
+            return POKENAV_MENU_FUNC_REPLACE_OPTIONS;
         case POKENAV_MENUITEM_RADIO:
             menu->helpBarIndex = HELPBAR_NONE;
             SetMenuIdAndCB(menu, POKENAV_RADIO);
@@ -371,6 +393,32 @@ static u32 HandleCantOpenRibbonsInput(struct Pokenav_Menu *menu)
 
     return POKENAV_MENU_FUNC_NONE;
 }
+
+#if IS_FRLG
+static u32 HandleTrainersFinderInput(struct Pokenav_Menu *menu)
+{
+    if (UpdateMenuCursorPos(menu))
+        return POKENAV_MENU_FUNC_MOVE_CURSOR;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        if (menu->currMenuItem == POKENAV_MENUITEM_SEEKER)
+            return POKENAV_MENU_FUNC_EXIT_TO_SEEKER;
+
+        menu->helpBarIndex = HELPBAR_MC_TRAINER_LIST;
+        SetMenuIdAndCB(menu, POKENAV_MATCH_CALL);
+        return POKENAV_MENU_FUNC_OPEN_FEATURE;
+    }
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        ReturnToMainMenu(menu);
+        return POKENAV_MENU_FUNC_REPLACE_OPTIONS;
+    }
+
+    return POKENAV_MENU_FUNC_NONE;
+}
+#endif
 
 static u32 HandleConditionMenuInput(struct Pokenav_Menu *menu)
 {
