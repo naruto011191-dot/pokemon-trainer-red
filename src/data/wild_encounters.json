@@ -60108,6 +60108,75 @@
           }
         },
         {
+          "map": "MAP_BIRTH_ISLAND_EXTERIOR_FRLG",
+          "base_label": "sBirthIslandExterior_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_MEDICHAM"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_SCIZOR"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_MAWILE"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_MEDICHAM"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 45,
+                "max_level": 55,
+                "species": "SPECIES_AGGRON"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_NAVEL_ROCK_FORK_FRLG",
           "base_label": "sNavelRockFork_FireRed",
           "land_mons": {
