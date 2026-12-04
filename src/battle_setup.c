@@ -1750,36 +1750,78 @@ void SetUpTwoTrainersBattle(void)
     LockPlayerFieldControls();
 }
 
-// Keep the real defeat flag for scripts and the PokéNav, but let regular
-// Kanto Gym trainers offer another battle until their leader is defeated.
-static bool8 HasCompletedTrainerChallenge(u16 trainerId, u8 battleMode)
+#if IS_FRLG
+// Map-local storage resets on entry and survives returning from a battle.
+#define VAR_KANTO_GYM_VISIT_WINS VAR_TEMP_F
+
+static const struct
+{
+    u16 map;
+    u16 leaderDefeatFlag;
+    u16 trainers[8];
+} sKantoGymChallenges[] =
+{
+    {MAP_PEWTER_CITY_GYM, FLAG_DEFEATED_BROCK,
+     {TRAINER_CAMPER_LIAM}},
+    {MAP_CERULEAN_CITY_GYM, FLAG_DEFEATED_MISTY,
+     {TRAINER_PICNICKER_DIANA, TRAINER_SWIMMER_MALE_LUIS}},
+    {MAP_VERMILION_CITY_GYM, FLAG_DEFEATED_LT_SURGE,
+     {TRAINER_SAILOR_DWAYNE, TRAINER_ENGINEER_BAILY, TRAINER_GENTLEMAN_TUCKER}},
+    {MAP_CELADON_CITY_GYM, FLAG_DEFEATED_ERIKA,
+     {TRAINER_LASS_KAY, TRAINER_LASS_LISA, TRAINER_PICNICKER_TINA,
+      TRAINER_BEAUTY_BRIDGET, TRAINER_BEAUTY_TAMIA, TRAINER_BEAUTY_LORI,
+      TRAINER_COOLTRAINER_MARY}},
+    {MAP_FUCHSIA_CITY_GYM, FLAG_DEFEATED_KOGA,
+     {TRAINER_TAMER_PHIL, TRAINER_TAMER_EDGAR, TRAINER_JUGGLER_KIRK,
+      TRAINER_JUGGLER_SHAWN, TRAINER_JUGGLER_KAYDEN, TRAINER_JUGGLER_NATE}},
+    {MAP_SAFFRON_CITY_GYM, FLAG_DEFEATED_SABRINA,
+     {TRAINER_PSYCHIC_JOHAN, TRAINER_PSYCHIC_TYRON, TRAINER_PSYCHIC_CAMERON,
+      TRAINER_PSYCHIC_PRESTON, TRAINER_CHANNELER_AMANDA, TRAINER_CHANNELER_STACY,
+      TRAINER_CHANNELER_TASHA}},
+    {MAP_CINNABAR_ISLAND_GYM, FLAG_DEFEATED_BLAINE,
+     {TRAINER_SUPER_NERD_ERIK, TRAINER_SUPER_NERD_AVERY, TRAINER_SUPER_NERD_DEREK,
+      TRAINER_SUPER_NERD_ZAC, TRAINER_BURGLAR_QUINN, TRAINER_BURGLAR_RAMON,
+      TRAINER_BURGLAR_DUSTY}},
+    {MAP_VIRIDIAN_CITY_GYM, FLAG_DEFEATED_LEADER_GIOVANNI,
+     {TRAINER_TAMER_JASON, TRAINER_TAMER_COLE, TRAINER_BLACK_BELT_ATSUSHI,
+      TRAINER_BLACK_BELT_KIYO, TRAINER_BLACK_BELT_TAKASHI, TRAINER_COOLTRAINER_SAMUEL,
+      TRAINER_COOLTRAINER_YUJI, TRAINER_COOLTRAINER_WARREN}},
+};
+
+static u16 GetKantoGymVisitTrainerMask(u16 trainerId)
+{
+    u16 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    if (trainerId == TRAINER_NONE)
+        return 0;
+
+    for (u32 gym = 0; gym < ARRAY_COUNT(sKantoGymChallenges); gym++)
+    {
+        if (sKantoGymChallenges[gym].map != map)
+            continue;
+        if (FlagGet(sKantoGymChallenges[gym].leaderDefeatFlag))
+            break;
+
+        for (u32 slot = 0; slot < ARRAY_COUNT(sKantoGymChallenges[gym].trainers); slot++)
+        {
+            if (sKantoGymChallenges[gym].trainers[slot] == trainerId)
+                return 1u << slot;
+        }
+        break;
+    }
+    return 0;
+}
+#endif
+
+static bool8 HasCompletedTrainerChallenge(u16 trainerId)
 {
     if (!HasTrainerBeenFought(trainerId))
         return FALSE;
 
 #if IS_FRLG
-    if (battleMode == TRAINER_BATTLE_SINGLE || battleMode == TRAINER_BATTLE_CONTINUE_SCRIPT)
-    {
-        switch (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8))
-        {
-        case MAP_PEWTER_CITY_GYM:
-            return trainerId == TRAINER_LEADER_BROCK || FlagGet(FLAG_DEFEATED_BROCK);
-        case MAP_CERULEAN_CITY_GYM:
-            return trainerId == TRAINER_LEADER_MISTY || FlagGet(FLAG_DEFEATED_MISTY);
-        case MAP_VERMILION_CITY_GYM:
-            return trainerId == TRAINER_LEADER_LT_SURGE || FlagGet(FLAG_DEFEATED_LT_SURGE);
-        case MAP_CELADON_CITY_GYM:
-            return trainerId == TRAINER_LEADER_ERIKA || FlagGet(FLAG_DEFEATED_ERIKA);
-        case MAP_FUCHSIA_CITY_GYM:
-            return trainerId == TRAINER_LEADER_KOGA || FlagGet(FLAG_DEFEATED_KOGA);
-        case MAP_SAFFRON_CITY_GYM:
-            return trainerId == TRAINER_LEADER_SABRINA || FlagGet(FLAG_DEFEATED_SABRINA);
-        case MAP_CINNABAR_ISLAND_GYM:
-            return trainerId == TRAINER_LEADER_BLAINE || FlagGet(FLAG_DEFEATED_BLAINE);
-        case MAP_VIRIDIAN_CITY_GYM:
-            return trainerId == TRAINER_LEADER_GIOVANNI || FlagGet(FLAG_DEFEATED_LEADER_GIOVANNI);
-        }
-    }
+    u16 visitMask = GetKantoGymVisitTrainerMask(trainerId);
+    if (visitMask != 0)
+        return (VarGet(VAR_KANTO_GYM_VISIT_WINS) & visitMask) != 0;
 #endif
 
     return TRUE;
@@ -1789,7 +1831,7 @@ static bool8 HasCompletedTrainerChallenge(u16 trainerId, u8 battleMode)
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     TrainerBattleParameter *temp = (TrainerBattleParameter*)(data + OPCODE_OFFSET);
-    return HasCompletedTrainerChallenge(temp->params.opponentA, temp->params.mode);
+    return HasCompletedTrainerChallenge(temp->params.opponentA);
 }
 
 bool32 GetRematchFromScriptPointer(const u8 *data)
@@ -1834,7 +1876,7 @@ bool8 GetTrainerFlag(void)
     else if (InTrainerHill())
         return GetHillTrainerFlag(gSelectedObjectEvent);
     else
-        return HasCompletedTrainerChallenge(TRAINER_BATTLE_PARAM.opponentA, TRAINER_BATTLE_PARAM.mode);
+        return HasCompletedTrainerChallenge(TRAINER_BATTLE_PARAM.opponentA);
 }
 
 static void SetBattledTrainersFlags(void)
@@ -2076,6 +2118,16 @@ static void CB2_EndTrainerBattle(void)
         {
             RegisterTrainerInMatchCall();
             SetBattledTrainersFlags();
+#if IS_FRLG
+            if (gBattleOutcome == B_OUTCOME_WON)
+            {
+                u16 visitMask = GetKantoGymVisitTrainerMask(TRAINER_BATTLE_PARAM.opponentA)
+                              | GetKantoGymVisitTrainerMask(TRAINER_BATTLE_PARAM.opponentB);
+
+                if (visitMask != 0)
+                    VarSet(VAR_KANTO_GYM_VISIT_WINS, VarGet(VAR_KANTO_GYM_VISIT_WINS) | visitMask);
+            }
+#endif
         }
     }
 }
