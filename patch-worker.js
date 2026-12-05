@@ -10,11 +10,11 @@ const expected = {
   sourceSize: 16 * 1024 * 1024,
   sourceCRC: 0x1f1c08fb,
   sourceSHA1: 'f3ae088181bf583e55daf962a92bb46f4f1d07b7',
-  patchSize: 23306907,
-  patchSHA256: 'a9ebc0c85598e4e9ef62aaf008c870a8627425de23ae134afdbae6d5f8cf787f',
+  patchSize: 23320676,
+  patchSHA256: '46320860c95f5a72a8f95dd0986c7964c0836f5dcd7a7186c3be0def270f539d',
   targetSize: 32 * 1024 * 1024,
-  targetCRC: 0xbf805fdb,
-  targetSHA256: 'e8aef15b8b1be7ff13fc3fd2012dca057172061f1d6df486a3ab2633196e00fa'
+  targetCRC: 0x1804a19d,
+  targetSHA256: '0658a24fa05debcf57075e0b939f7bcfe53661f0b9abd97b3c749cfb119c1271'
 };
 
 let patch;
@@ -26,7 +26,7 @@ async function digest(algorithm, bytes) {
 }
 
 async function loadPatch() {
-  const response = await fetch('./PokemonTrainerRed.bps', { credentials: 'omit' });
+  const response = await fetch('./PokemonTrainerRed.bps' + self.location.search, { credentials: 'omit' });
   if (!response.ok)
     throw new Error('The patch could not be loaded. Reload to try again.');
 

@@ -45,7 +45,7 @@ function initialize() {
     return;
   }
 
-  const worker = new Worker('./patch-worker.js');
+  const worker = new Worker('./patch-worker.js' + new URL(document.currentScript.src).search);
   const updateButton = () => { apply.disabled = !(patchReady && romReady); };
   status(patchStatus, 'Loading and verifying…');
   worker.postMessage({ type: 'load' });
