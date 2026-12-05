@@ -36,7 +36,8 @@ DynamaxDen_EventScript_TestBoss::
         goto_if_eq VAR_RESULT, NO, DynamaxDen_EventScript_Cancel
         closemessage
         copyvar VAR_0x8004, VAR_OBJ_GFX_ID_D
-        subvar VAR_0x8004, OBJ_EVENT_MON
+        @ OBJ_EVENT_MON shares its numeric value with VAR_TEMP_0.
+        addvar VAR_0x8004, -OBJ_EVENT_MON
         goto_if_eq VAR_0x8004, SPECIES_BUTTERFREE, DynamaxDen_EventScript_Battle_BUTTERFREE
         goto_if_eq VAR_0x8004, SPECIES_PIKACHU, DynamaxDen_EventScript_Battle_PIKACHU
         goto_if_eq VAR_0x8004, SPECIES_MEOWTH, DynamaxDen_EventScript_Battle_MEOWTH
