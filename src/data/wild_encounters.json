@@ -60225,12 +60225,12 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
+                "species": "SPECIES_LYCANROC_DUSK"
               },
               {
                 "min_level": 55,
@@ -60294,12 +60294,12 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
+                "species": "SPECIES_LYCANROC_DUSK"
               },
               {
                 "min_level": 55,
@@ -60363,12 +60363,12 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
+                "species": "SPECIES_LYCANROC_DUSK"
               },
               {
                 "min_level": 55,
@@ -60432,7 +60432,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
@@ -60442,7 +60442,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDDAY"
               },
               {
                 "min_level": 55,
@@ -60501,7 +60501,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
@@ -60511,7 +60511,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDDAY"
               },
               {
                 "min_level": 55,
@@ -60570,7 +60570,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
@@ -60580,7 +60580,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDDAY"
               },
               {
                 "min_level": 55,
@@ -60639,7 +60639,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
@@ -60649,7 +60649,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDDAY"
               },
               {
                 "min_level": 55,
@@ -60708,7 +60708,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDNIGHT"
+                "species": "SPECIES_CYCLIZAR"
               },
               {
                 "min_level": 55,
@@ -60718,7 +60718,7 @@
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDDAY"
               },
               {
                 "min_level": 55,
@@ -60777,17 +60777,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -60846,17 +60846,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -60915,17 +60915,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -60984,17 +60984,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61053,17 +61053,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61122,17 +61122,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61191,17 +61191,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61260,17 +61260,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61329,17 +61329,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61398,17 +61398,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61467,17 +61467,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
@@ -61536,17 +61536,17 @@
               {
                 "min_level": 55,
                 "max_level": 60,
+                "species": "SPECIES_CYCLIZAR"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
                 "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
                 "max_level": 60,
-                "species": "SPECIES_LYCANROC_MIDDAY"
-              },
-              {
-                "min_level": 55,
-                "max_level": 60,
-                "species": "SPECIES_LYCANROC_DUSK"
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
               },
               {
                 "min_level": 55,
