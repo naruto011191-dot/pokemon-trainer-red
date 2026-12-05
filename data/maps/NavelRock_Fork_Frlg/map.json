@@ -133,6 +133,38 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NavelRock_Fork_EventScript_SignLegendOfTheDepths"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NavelRock_Fork_EventScript_SignLegendOfTheSkies"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NavelRock_Fork_EventScript_SignLegendOfTheSkies"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NavelRock_Fork_EventScript_SignLegendOfTheDepths"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NavelRock_Fork_EventScript_SignLegendOfTheDepths"
     }
   ],
   "region": "REGION_KANTO"

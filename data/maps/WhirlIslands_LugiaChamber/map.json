@@ -31,6 +31,7 @@
     },
     {
       "local_id": "LOCALID_KAREN_FIRST_BATTLE",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_KAREN",
       "x": 29,
       "y": 17,
@@ -46,8 +47,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(HORSEA)",
-      "x": 23,
-      "y": 30,
+      "x": 20,
+      "y": 27,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -60,8 +61,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(TENTACOOL)",
-      "x": 30,
-      "y": 30,
+      "x": 38,
+      "y": 27,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,

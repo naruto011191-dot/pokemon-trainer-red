@@ -60,10 +60,10 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORSOLA)",
-      "x": 11,
-      "y": 50,
-      "elevation": 1,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "x": 12,
+      "y": 45,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -130,7 +130,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MANTINE)",
-      "x": 40,
+      "x": 39,
       "y": 44,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
