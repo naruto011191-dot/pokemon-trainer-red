@@ -2,7 +2,7 @@
   "id": "MAP_FARAWAY_ISLAND",
   "name": "FarawayIsland_Frlg",
   "layout": "LAYOUT_FARAWAY_ISLAND",
-  "music": "MUS_RG_SEVII_45",
+  "music": "MUS_ABANDONED_SHIP",
   "region_map_section": "MAPSEC_FARAWAY_ISLAND",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -56,6 +56,14 @@
       "x": 28,
       "y": 13,
       "target_local_id": "4",
+      "target_map": "MAP_NATURE_PRESERVE"
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_MEW",
+      "x": 29,
+      "y": 16,
+      "target_local_id": "1",
       "target_map": "MAP_NATURE_PRESERVE"
     }
   ],

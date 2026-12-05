@@ -2,7 +2,7 @@
   "id": "MAP_NATURE_PRESERVE",
   "name": "NaturePreserve_Frlg",
   "layout": "LAYOUT_NATURE_PRESERVE",
-  "music": "MUS_RG_SEVII_ROUTE",
+  "music": "MUS_ABANDONED_SHIP",
   "region_map_section": "MAPSEC_SPECIAL_AREA",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
