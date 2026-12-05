@@ -139,7 +139,7 @@ TohjoFalls_GiovanniRoom_Text_Defeat:
     .string "How did you defeat me again?$"
 
 TohjoFalls_GiovanniRoom_Text_After:
-    .string "Two years of training, and I\n"
+    .string "One years of training, and I\n"
     .string "still couldn't change the outcome.\p"
     .string "TEAM ROCKET will have to go on\n"
     .string "without me.$"
