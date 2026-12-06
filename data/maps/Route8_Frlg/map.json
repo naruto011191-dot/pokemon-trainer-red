@@ -5,7 +5,7 @@
   "music": "MUS_RG_ROUTE3",
   "region_map_section": "MAPSEC_ROUTE_8",
   "requires_flash": false,
-  "weather": "WEATHER_DYNAMIC",
+  "weather": "WEATHER_SUNNY",
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -71,8 +71,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
-      "x": 29,
-      "y": 3,
+      "x": 31,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -85,8 +85,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
-      "x": 29,
-      "y": 4,
+      "x": 31,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -100,7 +100,7 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
       "x": 29,
-      "y": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -114,7 +114,7 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
       "x": 29,
-      "y": 6,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -235,6 +235,14 @@
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route8_EventScript_Jaren",
       "flag": "0"
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 76,
+      "y": 11,
+      "target_local_id": "4",
+      "target_map": "MAP_LAVENDER_TOWN"
     }
   ],
   "warp_events": [
