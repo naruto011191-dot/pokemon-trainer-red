@@ -5,7 +5,6 @@ LakeOfRage_House2_MapScripts::
 LakeOfRage_House2_EventScript_MagikarpBuyer::
 	lock
 	faceplayer
-	goto_if_unset FLAG_HIDE_LAKE_OF_RAGE_DONDOZO, LakeOfRage_House2_EventScript_BuyerBeforeDondozo
 	msgbox LakeOfRage_House2_Text_BuyMagikarp, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LakeOfRage_House2_EventScript_BuyerDone
 	special ChoosePartyMon
@@ -17,10 +16,6 @@ LakeOfRage_House2_EventScript_MagikarpBuyer::
 	case 3, LakeOfRage_House2_EventScript_BuyerPaidLarge
 	case 4, LakeOfRage_House2_EventScript_BuyerLastMon
 	case 5, LakeOfRage_House2_EventScript_BuyerWalletFull
-	goto LakeOfRage_House2_EventScript_BuyerDone
-
-LakeOfRage_House2_EventScript_BuyerBeforeDondozo:
-	msgbox LakeOfRage_House2_Text_LakeHistory, MSGBOX_DEFAULT
 	goto LakeOfRage_House2_EventScript_BuyerDone
 
 LakeOfRage_House2_EventScript_BuyerWrongSpecies:
@@ -48,12 +43,6 @@ LakeOfRage_House2_EventScript_BuyerDone:
 	closemessage
 	release
 	end
-
-LakeOfRage_House2_Text_LakeHistory:
-	.string "They say rampaging GYARADOS\n"
-	.string "carved out this lake long ago.\p"
-	.string "Now folks are talking about a\n"
-	.string "shiny DONDOZO out there.$"
 
 LakeOfRage_House2_Text_BuyMagikarp:
 	.string "I buy MAGIKARP for ¥2,000.\n"

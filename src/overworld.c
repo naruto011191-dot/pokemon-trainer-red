@@ -801,6 +801,34 @@ void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 void SetWarpDestinationToEscapeWarp(void)
 {
+#if IS_FRLG
+    // Treat all Mt. Silver dungeon sections as one escape destination.
+    static const u16 mtSilverMaps[] =
+    {
+        MAP_MT_SILVER_1F_WATERFALL_ROOM,
+        MAP_MT_SILVER_1F_MOLTRES_ROOM,
+        MAP_MT_SILVER_1F_ITEM_ROOM,
+        MAP_MT_SILVER_2F,
+        MAP_MT_SILVER_3F,
+        MAP_MT_SILVER_MOUNTAIN_SIDE,
+        MAP_MT_SILVER_SNOW,
+        MAP_MT_SILVER_SUMMIT_DAY,
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(mtSilverMaps); i++)
+    {
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(mtSilverMaps[i])
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(mtSilverMaps[i]))
+        {
+            SetWarpDestination(
+                MAP_GROUP(MAP_MT_SILVER_OUTSIDE),
+                MAP_NUM(MAP_MT_SILVER_OUTSIDE),
+                WARP_ID_NONE, 17, 8);
+            return;
+        }
+    }
+#endif
+
     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 
