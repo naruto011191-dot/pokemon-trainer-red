@@ -102,7 +102,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZUBAT)",
-      "x": 18,
+      "x": 19,
       "y": 19,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -116,7 +116,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZUBAT)",
-      "x": 17,
+      "x": 18,
       "y": 18,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -130,7 +130,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZUBAT)",
-      "x": 16,
+      "x": 17,
       "y": 18,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -144,8 +144,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOLBAT)",
-      "x": 19,
-      "y": 20,
+      "x": 16,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
