@@ -10,11 +10,11 @@ const expected = {
   sourceSize: 16 * 1024 * 1024,
   sourceCRC: 0x1f1c08fb,
   sourceSHA1: 'f3ae088181bf583e55daf962a92bb46f4f1d07b7',
-  patchSize: 23320676,
-  patchSHA256: '46320860c95f5a72a8f95dd0986c7964c0836f5dcd7a7186c3be0def270f539d',
+  patchSize: 23321085,
+  patchSHA256: 'ca1c8938d72f7e34cb51d1d67b5cc5a140f44b01f5debe4811617c15dc3db221',
   targetSize: 32 * 1024 * 1024,
-  targetCRC: 0x1804a19d,
-  targetSHA256: '0658a24fa05debcf57075e0b939f7bcfe53661f0b9abd97b3c749cfb119c1271'
+  targetCRC: 0x9f39c65e,
+  targetSHA256: '8dc01a776300deb290a81a7db2bcea3ce91f346b0c3d27bd34fe4493d5aab224'
 };
 
 let patch;
